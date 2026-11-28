@@ -87,7 +87,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 <div id="title"><img class="logo" src="img/menu/logo.webp" alt="パクッとおやつキャッチ">
 <div class="tbs"><button class="btn big" id="tGo">はじめる</button><div class="g2"><button class="btn s" id="tSel">ステージえらび</button><button class="btn s" id="tRnd">🎲 ランダム</button><button class="btn s" id="tHow">あそびかた</button><button class="btn s" id="tSet">せってい</button></div></div></div>
 <div id="menu" style="display:none"><div id="stbar"></div><div class="msg">ステージをえらんでね</div><div class="grid" id="grid"></div>
-<p style="font-size:11px;opacity:.75;margin-top:12px">アイテムを置いてから「はっしゃ！」。おやつをはねかえして、ワンコのお口へとどけよう。<br>★1 キャッチ ／ ★2 ほねっこをとる ／ ★3 はっしゃ3回以内</p></div>
+<p style="font-size:11px;opacity:.75;margin-top:12px">アイテムを置いてから「はっしゃ！」。おやつをはねかえして、ワンコのお口へとどけよう。<br>★1 キャッチ ／ ★2 コインをとる ／ ★3 はっしゃ3回以内</p></div>
 
 <div id="play" style="display:none">
 <div class="bar"><div class="pn"><small>ステージ</small><b id="sn">1</b></div><div class="pn"><small>ちょうせん</small><b id="tr">0</b></div></div><div class="goalt" id="goal"></div>
@@ -101,7 +101,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 <div class="mdl" id="mHow"><div class="box"><h2>あそびかた</h2><div class="how"><ol style="padding-left:18px;margin:0"><li><b>アイテムをおく</b>　下のボタンで板・ボール・スポンジ・トランポリンを出して、ドラッグでうごかすよ。板のはしの○をまわすと向きをかえられるよ。</li><li><b>「はっしゃ！」</b>　おやつが飛び出して、アイテムではねかえるよ。</li><li><b>パクッ！</b>　ワンコのお口にとどけたらクリア！</li></ol>
 <p style="margin:8px 0 2px"><b>アイテム</b></p><ul><li>🪵 板：まっすぐはねかえす</li><li>⚽ ボール：ころがして、おやつを運ぶ</li><li>🧽 スポンジ：スピードをすいとって、ゆっくりにする</li><li>🛋 トランポリン：ぽよんと強くはねかえす（まん中をつかってね）</li></ul>
 <p style="margin:8px 0 2px"><b>ぎみっく</b></p><ul><li>🌀 ワープ：入るとべつの出口から出てくるよ</li><li>🦴 ちゅうけい：かかれた順にぜんぶ取ってからお口へ</li></ul>
-<p style="margin:8px 0 2px"><b>★のもらいかた</b></p><ul><li>★1　キャッチ！</li><li>★2　ほねっこ（ちゅうけい）をぜんぶ取る</li><li>★3　はっしゃ3回以内でクリア</li></ul></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
+<p style="margin:8px 0 2px"><b>★のもらいかた</b></p><ul><li>★1　キャッチ！</li><li>★2　コインをぜんぶ取る</li><li>★3　はっしゃ3回以内でクリア</li></ul></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
 <div class="mdl" id="mSet"><div class="box"><h2>せってい</h2><div style="font-weight:900;font-size:14px">スキン</div><div class="skrow"><button class="skb" data-s="natural">ナチュラル</button><button class="skb" data-s="retro">レトロ</button><button class="skb" data-s="neon">ネオン</button></div><div class="tg"><span>こうかおん</span><button class="skb" id="sndB">ON</button></div><div class="tg"><span>きろく（★）</span><button class="skb" id="rstB">ぜんぶけす</button></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
 <div id="res"><div class="box"><div id="rt" style="font-weight:900;font-size:18px">パクッ！</div>
 <div class="pic"><img id="rimg" alt=""><div class="bub" id="rb"></div></div>
@@ -173,8 +173,8 @@ function drawItemImg(it){const im=IIMG[skin+'_'+it.k],m=IMETA[skin+'_'+it.k];if(
  x.save();x.translate(it.x,it.y);if(it.k!=='ball')x.rotate(-it.a*Math.PI/180);x.drawImage(im,-Wc/2-m[0]*fw,-ay*Hc-m[1]*fh,fw,fh);x.restore();return true}
 
 // 背景・たな板・おやつ・発射機の絵（スキン別）
-const AM={"bg_natural": 0.946, "bg_retro": 0.9453, "bg_neon": 0.9049, "natural_board": [0.003, 0.032, 0.997, 0.968], "retro_board": [0.003, 0.029, 0.997, 0.971], "neon_board": [0.015, 0.164, 0.984, 0.836], "natural_treat": [0.024, 0.024, 0.976, 0.976], "natural_bone": [0.015, 0.015, 0.985, 0.985], "natural_base": [0.013, 0.01, 0.987, 0.99], "natural_nozzle": [0.012, 0.02, 0.988, 0.98], "retro_treat": [0.021, 0.021, 0.979, 0.979], "retro_bone": [0.013, 0.013, 0.987, 0.987], "retro_base": [0.013, 0.01, 0.987, 0.99], "retro_nozzle": [0.012, 0.019, 0.988, 0.981], "neon_treat": [0.125, 0.127, 0.875, 0.873], "neon_bone": [0.093, 0.088, 0.907, 0.912], "neon_base": [0.088, 0.041, 0.912, 0.93], "neon_nozzle": [0.08, 0.122, 0.92, 0.878]},AIMG={};
-for(const [sk] of SKINS){for(const n of ['board','treat','bone','base','nozzle']){const im=new Image();im.src='img/'+n+'_'+sk+'.webp';AIMG[sk+'_'+n]=im}const b=new Image();b.src='img/bg_'+sk+'.webp';AIMG['bg_'+sk]=b}
+const AM={"bg_natural": 0.946, "bg_retro": 0.9453, "bg_neon": 0.9049, "natural_board": [0.003, 0.032, 0.997, 0.968], "retro_board": [0.003, 0.029, 0.997, 0.971], "neon_board": [0.015, 0.164, 0.984, 0.836], "natural_treat": [0.024, 0.024, 0.976, 0.976], "natural_bone": [0.01, 0.01, 0.99, 0.99], "natural_base": [0.013, 0.01, 0.987, 0.99], "natural_nozzle": [0.012, 0.02, 0.988, 0.98], "retro_treat": [0.021, 0.021, 0.979, 0.979], "retro_bone": [0.01, 0.01, 0.99, 0.99], "retro_base": [0.013, 0.01, 0.987, 0.99], "retro_nozzle": [0.012, 0.019, 0.988, 0.981], "neon_treat": [0.125, 0.127, 0.875, 0.873], "neon_bone": [0.01, 0.01, 0.99, 0.99], "neon_base": [0.088, 0.041, 0.912, 0.93], "neon_nozzle": [0.08, 0.122, 0.92, 0.878]},AIMG={};
+for(const [sk] of SKINS){for(const n of ['board','treat','bone','base','nozzle']){const im=new Image();im.src='img/'+n+'_'+sk+'.webp'+(n==='bone'?'?v=2':'');AIMG[sk+'_'+n]=im}const b=new Image();b.src='img/bg_'+sk+'.webp';AIMG['bg_'+sk]=b}
 
 // ワープ・レアおやつの絵
 Object.assign(AM,{"natural_warp0": [0.007, 0.007, 0.993, 0.993], "natural_warp1": [0.007, 0.007, 0.993, 0.993], "retro_warp0": [0.007, 0.007, 0.993, 0.993], "retro_warp1": [0.007, 0.007, 0.993, 0.993], "neon_warp0": [0.037, 0.036, 0.963, 0.964], "neon_warp1": [0.037, 0.036, 0.963, 0.964], "natural_rare0": [0.018, 0.017, 0.982, 0.983], "natural_rare1": [0.019, 0.015, 0.981, 0.985], "natural_rare2": [0.015, 0.016, 0.985, 0.984], "natural_rare3": [0.017, 0.014, 0.983, 0.986], "natural_rare4": [0.017, 0.015, 0.983, 0.985], "natural_rare5": [0.015, 0.017, 0.985, 0.983], "retro_rare0": [0.017, 0.017, 0.983, 0.983], "retro_rare1": [0.019, 0.016, 0.981, 0.984], "retro_rare2": [0.016, 0.017, 0.984, 0.983], "retro_rare3": [0.019, 0.015, 0.981, 0.985], "retro_rare4": [0.018, 0.016, 0.982, 0.984], "retro_rare5": [0.015, 0.017, 0.985, 0.983], "neon_rare0": [0.078, 0.076, 0.922, 0.924], "neon_rare1": [0.08, 0.069, 0.92, 0.931], "neon_rare2": [0.07, 0.075, 0.93, 0.925], "neon_rare3": [0.079, 0.067, 0.921, 0.933], "neon_rare4": [0.078, 0.072, 0.922, 0.928], "neon_rare5": [0.069, 0.075, 0.938, 0.925]});
@@ -212,7 +212,7 @@ function menu(){state='menu';setBack();$('menu').style.display='';$('play').styl
   b.innerHTML='<span>'+(i+1)+'</span><small>'+[0,1,2].map(k=>ms(k<n?'star':'star_off')).join('')+'</small>';b.onclick=()=>{rmode=null;start(i)};g.appendChild(b)})}
 function start(i){cur=i;st=STAGES[i];placed=[];sel=-1;world=null;lastPath=null;tries=0;hintN=0;hintUsed=false;state='edit';pops=[];setBack();
  $('menu').style.display='none';$('play').style.display='';$('sn').textContent=(i+1)+'/'+STAGES.length;
- $('goal').textContent=(rmode?'🎲 ランダム ｜ ':'')+'目標：★'+(st.bones.length>1?'ちゅうけいを ぜんぶ':'ほねっこ')+' ★はっしゃ3回以内（アイテムは何こでもOK）';
+ $('goal').textContent=(rmode?'🎲 ランダム ｜ ':'')+'目標：★'+(st.bones.length>1?'コインを ぜんぶ':'コイン')+' ★はっしゃ3回以内（アイテムは何こでもOK）';
  msg('「'+st.n+'」 '+st.hint);ui()}
 function msg(t){$('m').textContent=t}
 function left(k){return(st.items[k]||0)-placed.filter(p=>p.k===k).length}
@@ -248,7 +248,7 @@ $('go').onclick=()=>{if(state==='fly'){world.stopped=true;world.end('fail','と�
 const SPECIAL=[{e:'🧀',n:'チーズ'},{e:'🍓',n:'いちご'},{e:'🍠',n:'おいも'},{e:'🥕',n:'にんじん'},{e:'🍎',n:'りんご'},{e:'🦴',n:'ほねガム'}];let special=null;
 const rpick=a=>a[Math.floor(Math.random()*a.length)];function popAdd(px,py,t){pops.push({x:px,y:py,t,life:1})}
 function tick(){if(state==='fly'&&world){for(let i=0;i<4&&!world.res;i++){world.step();
-   if(world.msg){const p=world.p;if(world.msg==='bone')sfx('bone');if(world.msg==='door')sfx('warp');if(world.msg==='head')sfx('ouch');if(world.msg==='bone')popAdd(p.x,p.y-14,world.bones.length>1?'ちゅうけい '+world.bones.filter(b=>b.got).length+'/'+world.bones.length+'！':'ほねっこゲット！');if(world.msg==='door')popAdd(p.x,p.y-20,'ワープ！');if(world.msg==='head'&&world.hitDog)world.hitDog.hitT=performance.now();if(world.msg==='head')popAdd(p.x,p.y-16,rpick(['いてっ！','いたたっ…','あいたっ！','きゃんっ！','うぅ…いたい','ごっつん！ いてて…']));if(world.msg==='body')popAdd(p.x,p.y-16,rpick(['くすぐったい！','わふ〜','おっとっと','ぽふっ！','もふっ！']));if(world.msg==='fast'){popAdd(p.x,p.y-14,'はやすぎ〜！');fastT=performance.now()}world.msg=''}}
+   if(world.msg){const p=world.p;if(world.msg==='bone')sfx('bone');if(world.msg==='door')sfx('warp');if(world.msg==='head')sfx('ouch');if(world.msg==='bone')popAdd(p.x,p.y-14,world.bones.length>1?'コイン '+world.bones.filter(b=>b.got).length+'/'+world.bones.length+'！':'コインゲット！');if(world.msg==='door')popAdd(p.x,p.y-20,'ワープ！');if(world.msg==='head'&&world.hitDog)world.hitDog.hitT=performance.now();if(world.msg==='head')popAdd(p.x,p.y-16,rpick(['いてっ！','いたたっ…','あいたっ！','きゃんっ！','うぅ…いたい','ごっつん！ いてて…']));if(world.msg==='body')popAdd(p.x,p.y-16,rpick(['くすぐったい！','わふ〜','おっとっと','ぽふっ！','もふっ！']));if(world.msg==='fast'){popAdd(p.x,p.y-14,'はやすぎ〜！');fastT=performance.now()}world.msg=''}}
   if(world.res==='catch'){sfx('catch');state='caught';caughtT=performance.now();catchP={x:world.p.x,y:world.p.y};if(special)popAdd(world.p.x,world.p.y-30,'レア！'+special.n);setTimeout(result,1000)}
   else if(world.res){if(!world.stopped)sfx('fail');lastPath=world.path.slice();const d=target();if(world.stopped){mood='';msg(world.why)}else{mood='sad';msg(world.why+'　'+DOG[d.k].n+'「'+pick(SAY[d.k].fail)+'」')}state='edit';ui()}}
  draw();requestAnimationFrame(tick)}
@@ -256,7 +256,7 @@ function result(){const got=world.bones.every(b=>b.got),d=target(),fast=tries<=3
  stars[cur]=Math.max(stars[cur]||0,n);SS('stars30',stars);
  const sp=sprOK(d.k);$('rimg').src=sp?'img/'+d.k+'_2.webp':'../../img/'+(d.k==='moon'?'moon':'colon')+'.webp';$('rimg').className=sp?'spr':'';$('rb').textContent=special?special.n+'だ〜！ラッキー！'+pick(['もう一個ちょうだい！','しあわせ〜','だいすき！']):pick(n===3?SAY[d.k].three:SAY[d.k].ok);
  $('rst').innerHTML=sxs(1+(got?1:0)+(fast?1:0));
- $('rl2').innerHTML='✔ キャッチ<br>'+(got?'✔':'✕')+' ほねっこ<br>'+(fast?'✔':'✕')+' はっしゃ3回以内（'+tries+'回め）';
+ $('rl2').innerHTML='✔ キャッチ<br>'+(got?'✔':'✕')+' コイン<br>'+(fast?'✔':'✕')+' はっしゃ3回以内（'+tries+'回め）';
  $('re3').style.display=n<3?'':'none';$('nx').textContent=rmode?'つぎのランダム':'つぎへ';$('nx').style.display=(rmode||cur<STAGES.length-1)?'':'none';$('res').style.display='flex'}
 $('nx').onclick=()=>{$('res').style.display='none';if(rmode)startRandom();else start(cur+1)};
 $('re3').onclick=()=>{$('res').style.display='none';start(cur);msg('★3を めざそう！')};$('ag').onclick=()=>{$('res').style.display='none';state='edit';world=null;ui();msg('置きかたを かえてみよう')};
@@ -379,7 +379,7 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);bg();if(!st)return;const w=world
   x.fillStyle='#6b7280';rr(cx-26,FLOOR-14,52,14,7);x.fill();x.fillStyle='#9ca3af';rr(cx-20,FLOOR-17,40,6,3);x.fill();x.fillStyle='#34d399';x.beginPath();x.arc(cx,FLOOR-8,2.5,0,7);x.fill()}
  for(const c of st.cats||[]){x.font='34px sans-serif';x.textAlign='center';x.fillText('🐱',c[0],c[1]-4)}
  const bs=w?w.bones:(st.bones||[]).map(b=>({x:b[0],y:b[1],got:false}));const pulse=1+Math.sin(performance.now()/250)*.08;
- for(const b of bs)if(!b.got){if(drawCore('bone',b.x,b.y,30*pulse,30*pulse*coreAsp('bone')))continue;x.fillStyle='rgba(255,214,90,.35)';x.beginPath();x.arc(b.x,b.y,15*pulse,0,7);x.fill();bone(b.x,b.y,1.05,'#fffdf5','#d9b45a')}
+ for(const b of bs)if(!b.got){if(drawCore('bone',b.x,b.y,38*pulse,38*pulse*coreAsp('bone')))continue;x.fillStyle='rgba(255,214,90,.35)';x.beginPath();x.arc(b.x,b.y,15*pulse,0,7);x.fill();bone(b.x,b.y,1.05,'#fffdf5','#d9b45a')}
  if(lastPath&&state==='edit'){x.fillStyle='rgba(160,97,45,.35)';for(let i=0;i<lastPath.length;i+=4){x.beginPath();x.arc(lastPath[i],lastPath[i+1],1.8,0,7);x.fill()}}
  if(false){x.save();x.globalAlpha=.42;st.sol.slice(0,hintN).forEach(it=>drawItem(it,-1));x.restore();x.save();x.strokeStyle='rgba(255,170,0,.9)';x.lineWidth=2;x.setLineDash([5,4]);st.sol.slice(0,hintN).forEach(it=>{if(it.k==='ball'){x.beginPath();x.arc(it.x,it.y,ITEMS.ball.r+4,0,7);x.stroke()}else{const s=itemSeg(it);x.beginPath();x.moveTo(s.x1,s.y1);x.lineTo(s.x2,s.y2);x.stroke()}});x.restore()}
  placed.forEach(drawItem);
