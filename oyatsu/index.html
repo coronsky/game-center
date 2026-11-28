@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】パクッとおやつキャッチ</title><link rel="stylesheet" href="../lab.css">
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>【叩き台】パクッとおやつキャッチ</title><link rel="stylesheet" href="../lab/lab.css">
 <style>
 #cv{width:min(100%,calc((100dvh - 300px)*.6667));margin:0 auto;border:2px solid #e2cfb2;background:#fff}
 .tray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
@@ -82,7 +82,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 .wh{grid-column:1/-1;width:158px;height:54px;background:var(--m-tab) center/100% 100% no-repeat;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:9px;font-size:11px;font-weight:900;color:var(--tb);margin:6px 0 0;box-sizing:border-box}.wh.on{background-image:var(--m-tab_on)}.wh .mi{width:16px;height:16px}
 #stbar{height:44px;background:var(--m-bar) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:16px;color:var(--tb);margin-bottom:6px}#stbar .mi{width:20px;height:20px}
 </style></head><body><div class="wrap">
-<div class="top" style="margin-bottom:4px"><a href="../" id="bk">ラボ</a><h1>パクッとおやつキャッチ <span class="tag">叩き台</span></h1><button id="gear" aria-label="せってい">⚙</button></div>
+<div class="top" style="margin-bottom:4px"><a href="../" id="bk">ホーム</a><h1>パクッとおやつキャッチ</h1><button id="gear" aria-label="せってい">⚙</button></div>
 
 <div id="title"><img class="logo" src="img/menu/logo.webp" alt="パクッとおやつキャッチ">
 <div class="tbs"><button class="btn big" id="tGo">はじめる</button><div class="g2"><button class="btn s" id="tSel">ステージえらび</button><button class="btn s" id="tRnd">🎲 ランダム</button><button class="btn s" id="tHow">あそびかた</button><button class="btn s" id="tSet">せってい</button></div></div></div>
@@ -396,7 +396,7 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);bg();if(!st)return;const w=world
 document.querySelectorAll('.skb').forEach(b=>b.onclick=()=>setSkin(b.dataset.s));setSkin(skin);
 
 let rmode=null;
-function setBack(){const a=$('bk');document.body.classList.toggle('ttl',state==='title');if(state!=='title'&&document.body.dataset.skin!==skin)applyLook(skin);if(state==='title'){a.textContent='ラボ';a.href='../';a.onclick=null}else{a.textContent='タイトル';a.href='#';a.onclick=e=>{e.preventDefault();$('res').style.display='none';title()}}}
+function setBack(){const a=$('bk');document.body.classList.toggle('ttl',state==='title');if(state!=='title'&&document.body.dataset.skin!==skin)applyLook(skin);if(state==='title'){a.textContent='ホーム';a.href='../';a.onclick=null}else{a.textContent='タイトル';a.href='#';a.onclick=e=>{e.preventDefault();$('res').style.display='none';title()}}}
 function title(){state='title';applyLook('natural');rmode=null;world=null;$('menu').style.display='none';$('play').style.display='none';$('title').style.display='block';const ci=stars.findIndex(v=>!v),any=stars.some(v=>v>0);$('tGo').textContent=any?(ci<0?'はじめから':'つづきから'):'はじめる';$('tGo').dataset.i=ci<0?0:ci;setBack()}
 function openM(id){$(id).style.display='flex'}
 document.querySelectorAll('.mdl').forEach(m=>{m.onclick=e=>{if(e.target===m||e.target.dataset.x)m.style.display='none'}});
