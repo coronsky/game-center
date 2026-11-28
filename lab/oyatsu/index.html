@@ -206,7 +206,7 @@ const target=()=>st.dogs.find(d=>d.target);
 function menu(){state='menu';setBack();$('menu').style.display='';$('play').style.display='none';const g=$('grid');g.innerHTML='';
  const tot=STAGES.reduce((a,_,i)=>a+(stars[i]||0),0),ms=v=>'<img class="mi" src="img/menu/'+document.body.dataset.skin+'_'+v+'.webp">';
  $('stbar').innerHTML=ms('star')+' '+tot+' / '+STAGES.length*3;
- const W3=[[0,29,'はじめて（1〜30）'],[30,39,'ワープ（31〜40）'],[40,49,'ちゅうけい（41〜50）']];
+ const W3=[[0,49,'ステージ（1〜50）']];
  STAGES.forEach((s,i)=>{const w=W3.find(w=>w[0]===i);if(w){const all=[...Array(w[1]-w[0]+1)].map((_,k)=>stars[w[0]+k]||0),h=document.createElement('div');h.className='wh'+(all.every(v=>v>0)?' on':'');h.innerHTML=(all.every(v=>v>=3)?ms('crown'):'')+w[2];g.appendChild(h)}
   const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';
   b.innerHTML='<span>'+(i+1)+'</span><small>'+[0,1,2].map(k=>ms(k<n?'star':'star_off')).join('')+'</small>';b.onclick=()=>{rmode=null;start(i)};g.appendChild(b)})}
