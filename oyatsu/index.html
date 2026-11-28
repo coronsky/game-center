@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>【叩き台】パクッとおやつキャッチ</title><link rel="stylesheet" href="../lab/lab.css">
 <style>
-#cv{width:min(100%,calc((100dvh - 300px)*.6667));margin:0 auto;border:2px solid #e2cfb2;background:#fff}
+#cv{width:min(100%,calc((100dvh - 345px)*.6667));margin:0 auto;border:2px solid #e2cfb2;background:#fff}
 .tray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .tray button,.tool button{border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;padding:5px 9px;font:inherit;font-weight:900;font-size:12px;color:#5a3d2b;cursor:pointer}
 .tray button b{font-size:15px;margin-left:3px}.tray button:disabled,.tool button:disabled{opacity:.35}
@@ -73,7 +73,7 @@ body[data-skin] .bar{margin:0 0 2px}#play .goalt{margin:0 0 2px;font-size:9.5px}
 body[data-skin]{background:var(--u-pbg) center top/cover fixed no-repeat,#f3e2c4}body.ttl{background:url(img/menu/title_bg.webp) center/cover fixed no-repeat,#f3e2c4}
 body[data-skin=neon]{color:#e6f6ff}body[data-skin=neon] .top h1,body[data-skin=neon] #menu p,body[data-skin=neon] #play .goalt,body[data-skin=neon] .bar{color:#e6f6ff}
 body[data-skin=natural]{--tn:#5a3d2b;--tnd:#5a3d2b;--tpt:0px;--tb:#5a3d2b}body[data-skin=retro]{--tn:#5a3d2b;--tnd:#fff4d6;--tpt:12px;--tb:#5a3d2b}body[data-skin=neon]{--tn:#dff;--tnd:#fff;--tpt:12px;--tb:#dff}
-#gear{margin-left:auto;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#56705a;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 6px #0003;padding:0}body.ttl #gear,body.ttl .top h1{display:none}
+.wrap{position:relative;padding-top:30px}.top h1{font-size:15px;white-space:nowrap}#gear{margin-left:auto;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#56705a;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 6px #0003;padding:0}body.ttl .top h1,body.ttl #hm,body.ttl #skq{display:none}#hm,#skq{width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#56705a;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 2px 6px #0003;padding:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none}#skq{margin-left:auto}#skq+#gear{margin-left:6px}body.ttl #gear{margin-left:auto}
 #title .logo{width:min(92%,420px);display:block;margin:6px auto 0;position:relative;top:-34px;filter:drop-shadow(0 4px 6px #0003)}
 body.ttl #title{min-height:calc(100dvh - 70px);display:none;flex-direction:column;justify-content:space-between}body.ttl #title[style*="block"]{display:flex!important}body.ttl #title .tbs{margin-bottom:6px}
 .grid button{background:var(--m-tile) center/100% 100% no-repeat;border:0;border-radius:0;color:var(--tn);padding-top:var(--tpt);position:relative}.grid button.done{background:var(--m-tile_d) center/100% 100% no-repeat;border:0;color:var(--tnd);text-shadow:0 1px 3px #0008}
@@ -82,7 +82,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 .wh{grid-column:1/-1;width:158px;height:54px;background:var(--m-tab) center/100% 100% no-repeat;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:9px;font-size:11px;font-weight:900;color:var(--tb);margin:6px 0 0;box-sizing:border-box}.wh.on{background-image:var(--m-tab_on)}.wh .mi{width:16px;height:16px}
 #stbar{height:44px;background:var(--m-bar) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:16px;color:var(--tb);margin-bottom:6px}#stbar .mi{width:20px;height:20px}
 </style></head><body><div class="wrap">
-<div class="top" style="margin-bottom:4px"><a href="../" id="bk">ホーム</a><h1>パクッとおやつキャッチ</h1><button id="gear" aria-label="せってい">⚙</button></div>
+<div class="top" style="margin-bottom:4px"><a href="../" id="bk">ホーム</a><a href="../" id="hm" aria-label="ホーム">🏠</a><h1>パクッとおやつキャッチ</h1><button id="skq" aria-label="スキン">🎨</button><button id="gear" aria-label="せってい">⚙</button></div>
 
 <div id="title"><img class="logo" src="img/menu/logo.webp" alt="パクッとおやつキャッチ">
 <div class="tbs"><button class="btn big" id="tGo">はじめる</button><div class="g2"><button class="btn s" id="tSel">ステージえらび</button><button class="btn s" id="tRnd">🎲 ランダム</button><button class="btn s" id="tHow">あそびかた</button><button class="btn s" id="tSet">せってい</button></div></div></div>
@@ -418,7 +418,8 @@ function sfx(n){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkit
  else if(n==='ouch'){tone(200,.16,'sawtooth',.1,0,90)}
  else if(n==='catch'){tone(500,.07,'triangle',.2,0,300);[660,784,988,1318].forEach((f,i)=>tone(f,.18,'triangle',.14,.12+i*.09))}
  else if(n==='fail'){tone(330,.28,'sawtooth',.08,0,150)}}catch(e){}}
+$('skq').onclick=()=>{sndUI();const o=['natural','retro','neon'];setSkin(o[(o.indexOf(skin)+1)%3])};
 $('gear').onclick=()=>{sndUI();openM('mSet')};
 title();
 requestAnimationFrame(tick);
-</script></body></html>
+</script><script src="../bgm.js" data-mount=".wrap"></script></body></html>
