@@ -159,7 +159,7 @@ const MISS={natural:{sg_bt_new:'rv_bt_new'},neon:{sg_bt_flag:'sg_bt_set'}};
 const IMG=f=>'../img/'+skin+'/'+((MISS[skin]||{})[f]||f)+'.webp';
 if(PROTO)$('retry').textContent='やりなおす';
 const sxs=(n)=>[0,1,2].map(i=>'<img class="sx" src="../img/ui/star_'+({natural:'n',retro:'r',neon:'x'}[skin])+(i<n?'':'0')+'.webp?v=3">').join('');
-function uiVars(v){v=v||document.body.dataset.skin||skin;const r=document.documentElement.style;for(const k of ['go','wide','sq','pa','msg'])r.setProperty('--u-'+k,'url(../img/'+v+'/ui_'+k+'.webp?v=1)');for(const k of ['tile','tile_d','tile_l','tab','tab_on','bar','star','star_off','crown','key'])r.setProperty('--m-'+k,'url(img/menu/'+v+'_'+k+'.webp?v=1)');r.setProperty('--u-pbg','url(img/menu/bg_'+v+'.webp?v=1)')}
+function uiVars(v){v=v||document.body.dataset.skin||skin;const r=document.documentElement.style;for(const k of ['go','wide','sq','pa','msg'])r.setProperty('--u-'+k,'url(../img/'+v+'/ui_'+k+'.webp?v=4)');for(const k of ['tile','tile_d','tile_l','tab','tab_on','bar','star','star_off','crown','key'])r.setProperty('--m-'+k,'url(img/menu/'+v+'_'+k+'.webp?v=1)');r.setProperty('--u-pbg','url(img/menu/bg_'+v+'.webp?v=1)')}
 function applyLook(v){document.body.dataset.skin=v;uiVars(v)}
 function protoVars(){uiVars(document.body.dataset.skin);if(!PROTO)return;const r=document.documentElement.style,m={go:'btn_play',reset:'bt_cont',hint:'sg_bt_hint',new:'sg_bt_new',undo:'sg_bt_undo',back:'sg_bt_flag',next:'btn_play',again:'bt_cont',card:'stg_frame',cardc:'stg_frame_clear'};for(const k in m)r.setProperty('--i-'+k,'url('+IMG(m[k])+')')}
 function setSkin(v){skin=v;try{localStorage.setItem('mc_vt',v)}catch(e){}applyLook(state==='title'?'natural':v);protoVars();skinUI();if(typeof menu==='function'&&state==='menu')menu()}
