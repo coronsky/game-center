@@ -103,7 +103,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 <p style="margin:8px 0 2px"><b>アイテム</b></p><ul><li>🪵 板：まっすぐはねかえす</li><li>⚽ ボール：ころがして、おやつを運ぶ</li><li>🧽 スポンジ：スピードをすいとって、ゆっくりにする</li><li>🛋 トランポリン：ぽよんと強くはねかえす（まん中をつかってね）</li></ul>
 <p style="margin:8px 0 2px"><b>ぎみっく</b></p><ul><li>🌀 ワープ：入るとべつの出口から出てくるよ</li><li>🪙 コイン：かかれた順にぜんぶ取ってからお口へ</li></ul>
 <p style="margin:8px 0 2px"><b>★のもらいかた</b></p><ul><li>★1　キャッチ！</li><li>★2　コインをぜんぶ取る</li><li>★3　はっしゃ3回以内でクリア</li></ul></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
-<div class="mdl" id="mSet"><div class="box"><h2>せってい</h2><div class="tg"><span>こうかおん</span><button class="skb" id="sndB">ON</button></div><div class="tg"><span>ランダムステージ</span><button class="skb" id="rndB">あそぶ</button></div><div class="tg"><span>きろく（★）</span><button class="skb" id="rstB">ぜんぶけす</button></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
+<div class="mdl" id="mCf"><div class="box"><h2 id="cfT">もどりますか？</h2><p id="cfP" style="margin:6px 0 10px;font-weight:700;font-size:14px"></p><div class="row"><button class="btn sub" id="cfY">はい</button><button class="btn sub" id="cfN">いいえ</button></div></div></div><div class="mdl" id="mSet"><div class="box"><h2>せってい</h2><div class="tg"><span>こうかおん</span><button class="skb" id="sndB">ON</button></div><div class="tg"><span>ランダムステージ</span><button class="skb" id="rndB">あそぶ</button></div><div class="tg"><span>きろく（★）</span><button class="skb" id="rstB">ぜんぶけす</button></div><div class="row"><button class="btn sub" data-x="1">とじる</button></div></div></div>
 <div id="res"><div class="box"><div id="rt" style="font-weight:900;font-size:18px">パクッ！</div>
 <div class="pic"><img id="rimg" alt=""><div class="bub" id="rb"></div></div>
 <div class="st" id="rst"></div><div class="lst" id="rl2"></div>
@@ -397,7 +397,9 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);bg();if(!st)return;const w=world
 setSkin(skin);
 
 let rmode=null;
-function setBack(){const a=$('bk');document.body.classList.toggle('ttl',state==='title');if(state!=='title'&&document.body.dataset.skin!==skin)applyLook(skin);if(state==='title'){a.textContent='ホーム';a.href='../';a.onclick=null}else{a.textContent='タイトル';a.href='#';a.onclick=e=>{e.preventDefault();$('res').style.display='none';title()}}}
+function setBack(){const a=$('bk');document.body.classList.toggle('ttl',state==='title');if(state!=='title'&&document.body.dataset.skin!==skin)applyLook(skin);if(state==='title'){a.textContent='ホーム';a.href='../';a.onclick=e=>{e.preventDefault();ask('ホームにもどりますか？','ゲームセンターのホームにもどります。',()=>{location.href='../'})}}else{a.textContent='タイトル';a.href='#';a.onclick=e=>{e.preventDefault();ask('タイトルにもどりますか？','いまのステージはとちゅうでおわります。',()=>{$('res').style.display='none';title()})}}}
+function ask(t,p,fn){sndUI();$('cfT').textContent=t;$('cfP').textContent=p;$('mCf').style.display='flex';$('cfY').onclick=()=>{$('mCf').style.display='none';fn()};$('cfN').onclick=()=>{sndUI();$('mCf').style.display='none'}}
+$('hm').onclick=e=>{e.preventDefault();ask('ホームにもどりますか？','ゲームセンターのホームにもどります。',()=>{location.href='../'})};
 function title(){state='title';applyLook('natural');rmode=null;world=null;$('menu').style.display='none';$('play').style.display='none';$('title').style.display='block';const ci=stars.findIndex(v=>!v),any=stars.some(v=>v>0);$('tGo').textContent='スタート';$('tGo').dataset.i=0;$('tCon').style.display=any?'':'none';$('tCon').dataset.i=ci<0?0:ci;setBack()}
 function openM(id){$(id).style.display='flex'}
 document.querySelectorAll('.mdl').forEach(m=>{m.onclick=e=>{if(e.target===m||e.target.dataset.x)m.style.display='none'}});
