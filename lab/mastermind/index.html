@@ -21,7 +21,7 @@
 <div class="tabs"><button class="on" data-t="st">じけんファイル</button><button data-t="dy">きょうの事件</button><button data-t="pp">ふたりで</button></div>
 <div id="t_st" class="card2"><b>じけんを えらんでね</b><div class="mid">かくれた ならびを 推理して あてよう</div><div class="sel" id="sel"></div></div>
 <div id="t_dy" class="card2" style="display:none"><b>きょうの事件</b><div class="mid" id="dyi"></div><div class="row"><button class="btn" id="dyb">そうさ かいし！</button></div></div>
-<div id="t_pp" class="card2" style="display:none"><b>ふたりで あそぶ</b><div class="mid">ひとりが「かくす人」、もうひとりが「あてる人」。<br>かくす人が 7しゅるいから 4つ えらんで ならべたら、スマホを わたしてね。7かいまでに あてたら あてる人の かち！</div><div class="row r3"><button class="btn sub" data-pp="dog">いぬしゅ</button><button class="btn sub" data-pp="toy">おもちゃ</button><button class="btn sub" data-pp="food">フード</button><button class="btn sub" data-pp="goods">グッズ</button></div></div>
+<div id="t_pp" class="card2" style="display:none"><b>ふたりで あそぶ</b><div class="mid">ひとりが「かくす人」、もうひとりが「あてる人」。<br>かくす人が 7しゅるいから 4つ えらんで ならべたら、スマホを わたしてね。7かいまでに あてたら あてる人の かち！</div><div class="row r3"><button class="btn sub" data-pp="dog">いぬしゅ</button><button class="btn sub" data-pp="tf">おもちゃ＆フード</button><button class="btn sub" data-pp="mix">ミックス</button></div></div>
 <div class="card2"><b>あそびかた</b><div class="mid">・かくれている ならびを、おなじ じゅんばんで あてるよ。<br>・「けってい」すると 手がかりが でるよ。<br>　🐾 ぴったり（ものも ばしょも あっている）<br>　🦴 おしい（ものは あっているけど ばしょが ちがう）<br>　※ どれが あたりかは おしえないよ。数だけ！<br>・「メモ」で ないと思うものに ✕ をつけて 整理しよう。<br>・ヒントは 1じけんで 2回まで。つかうと ★が へるよ。</div></div></div>
 <div id="play" style="display:none"><div class="info"><div>じけん<b id="sn">1</b></div><div>かいすう<b id="tr">0/10</b></div><div>ならべる<b id="sl">4</b>こ</div></div>
 <div class="dt"><img id="who" alt=""><div class="msg" id="m"></div></div><div class="rows" id="rows"></div><div class="cur" id="cur"></div><div class="lg"><span>🐾 ぴったり</span><span>🦴 おしい</span><span id="dupn"></span></div><div class="pal" id="pal"></div>
@@ -30,7 +30,7 @@
 <div class="ov" id="hide"><div class="box"><b id="hideT">かくす人の ばんだよ</b><div class="mid" style="margin:6px 0">あてる人は みないでね！<br>7しゅるいから 4つを ならべよう</div><div class="cur" id="hcur"></div><div class="pal" id="hpal"></div><div class="row"><button class="btn sub" id="hclr">やりなおし</button><button class="btn" id="hok">かくした！</button></div></div></div>
 <div class="ov" id="pass"><div class="box"><div style="font-size:40px">📱</div><b>あてる人に わたしてね！</b><div class="row"><button class="btn" id="pok">じゅんび OK</button></div></div></div>
 <div class="ov" id="res"><div class="box"><div style="font-weight:900;font-size:18px" id="rt"></div><div style="font-size:34px;margin:6px 0" id="rs"></div><div id="rm" style="font-weight:700;margin-bottom:8px"></div><div id="ra" style="display:flex;gap:6px;justify-content:center;margin-bottom:10px"></div><div class="row"><button class="btn" id="nx">つぎへ</button><button class="btn sub" id="rt2">もういちど</button><button class="btn sub" id="rb">もどる</button></div></div></div>
-<p style="font-size:11px;opacity:.7">叩き台：ものの絵は 絵文字と色の丸の かりもの。あとで ChatGPT の画像に入れかえます。</p></div>
+<p style="font-size:11px;opacity:.7">叩き台：絵は ナチュラル用のみ。レトロ・ネオン用は あとで 入れかえます。</p></div>
 <script>
 const $=id=>document.getElementById(id),LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 /* ---- おと ---- */
@@ -40,29 +40,27 @@ function sndUI(){$('snd').textContent=snd?'♪ON':'♪OFF'}$('snd').onclick=()=>
 /* ---- アイテム ---- */
 const DOGS=[['moon','ムーン'],['coron','コロン'],['shiba','しばいぬ'],['dalmatian','ダルメシアン'],['lab','ラブラドール'],['pug','パグ'],['husky','ハスキー'],['dachs','ダックス'],['collie','コリー'],['beagle','ビーグル'],['corgi','コーギー'],['schnauzer','シュナウザー'],['yorkie','ヨーキー'],['chow','チャウチャウ'],['shihtzu','シーズー'],['pom','ポメラニアン']];
 const SETS={dog:{n:'いぬしゅ',it:DOGS.map(([k,t])=>({id:'d'+k,t,img:'img/'+k+'.webp'}))},
- toy:{n:'おもちゃ',it:[['ボール','⚽'],['ぬいぐるみ','🧸'],['ロープ','🪢'],['フリスビー','🥏'],['すず','🔔'],['ほねガム','🦴'],['テニスボール','🎾'],['ピーピー','🪀']].map(([a,e])=>({id:'t'+a,t:a,e}))},
- food:{n:'フード',it:[['おにく','🍖'],['ささみ','🍗'],['クッキー','🍪'],['にんじん','🥕'],['りんご','🍎'],['おいも','🍠'],['チーズ','🧀'],['いちご','🍓']].map(([a,e])=>({id:'f'+a,t:a,e}))},
- goods:{n:'グッズ',it:[['くびわ','🎀'],['ベッド','🛏️'],['ブラシ','🪮'],['おふく','👕'],['ぼうし','🧢'],['ハウス','🏠'],['ごはん皿','🥣'],['ふく袋','🛍️']].map(([a,e])=>({id:'g'+a,t:a,e}))}};
-const THEMES=['dog','toy','food','goods','mix'];
-const STORY={dog:'おやつどろぼうの ワンコは どの犬しゅ？',toy:'こわされた おもちゃは どれ？',food:'ごちそうを つまみ食いしたのは？',goods:'なくなった おさんぽグッズを さがせ！',mix:'ミックス事件！ なんでもあり！'};
+ tf:{n:'おもちゃ＆フード',it:[['ball','ボール'],['bear','ぬいぐるみ'],['frisbee','フリスビー'],['bonegum','ほねガム'],['meat','おにく'],['cookie','クッキー'],['carrot','にんじん']].map(([k,t])=>({id:'t'+k,t,img:'img/'+k+'.webp'}))}};
+const THEMES=['dog','tf','mix'];
+const STORY={dog:'おやつどろぼうの ワンコは どの犬しゅ？',tf:'おもちゃと ごちそうの なぞを とけ！',mix:'ミックス事件！ ワンコも おもちゃも ごちゃまぜ！'};
 const TIER=[[3,4,0,8,3],[4,5,0,10,4],[4,6,1,10,5],[5,6,0,10,5],[5,8,0,12,6],[5,8,1,12,7]];
 const ST=[];TIER.forEach((t,ti)=>THEMES.forEach(th=>ST.push({th,s:t[0],k:t[1],dup:t[2],max:t[3],par:t[4]})));
-const RANKS=[[0,'みならい たんてい'],[8,'ひよっこ たんてい'],[22,'たんてい'],[42,'ベテラン たんてい'],[65,'めいたんてい'],[84,'でんせつの たんてい']];
+const RANKS=[[0,'みならい たんてい'],[5,'ひよっこ たんてい'],[13,'たんてい'],[25,'ベテラン たんてい'],[39,'めいたんてい'],[50,'でんせつの たんてい']];
 let stars=LS('lab_mm_stars',[]),G,cur=-1,over=false,memo=false,mode='st',hintN=0;
 const R=a=>{let s=a>>>0;return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
 const shuf=(a,rnd)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const poolOf=th=>th==='mix'?[].concat(...['dog','toy','food','goods'].map(k=>SETS[k].it)):SETS[th].it;
+const poolOf=(th,rnd=Math.random)=>th==='mix'?shuf(SETS.dog.it,rnd).slice(0,4).concat(shuf(SETS.tf.it,rnd).slice(0,4)):SETS[th].it;
 const tok=it=>it.img?`<span class="tk img" title="${it.t}"><img src="${it.img}" alt="${it.t}"></span>`:`<span class="tk">${it.e}<small>${it.t.slice(0,4)}</small></span>`;
 const dogimg=n=>'../../oyatsu/img/moon_'+n+'.webp';
 /* ---- メニュー ---- */
 function total(){return stars.reduce((a,b)=>a+(b||0),0)}
 function menu(){$('menu').style.display='block';$('play').style.display='none';['res','hide','pass'].forEach(i=>$(i).style.display='none');
- const t=total();let r=RANKS[0];RANKS.forEach(x=>{if(t>=x[0])r=x});$('rank').textContent=r[1];const nx=RANKS.find(x=>x[0]>t);$('rankn').textContent='★ '+t+' / 90'+(nx?'　つぎの ランクまで あと★'+(nx[0]-t):'　さいこうランク！');
- $('sel').innerHTML='';ST.forEach((s,i)=>{const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';b.innerHTML=(i+1)+'<small>'+'★'.repeat(n)+'☆'.repeat(3-n)+'</small><small>'+(s.th==='mix'?'ミックス':SETS[s.th].n)+'</small>';b.onclick=()=>begin({...s,i,mode:'st'});$('sel').appendChild(b)});
+ const t=total();let r=RANKS[0];RANKS.forEach(x=>{if(t>=x[0])r=x});$('rank').textContent=r[1];const nx=RANKS.find(x=>x[0]>t);$('rankn').textContent='★ '+t+' / '+ST.length*3+(nx?'　つぎの ランクまで あと★'+(nx[0]-t):'　さいこうランク！');
+ $('sel').innerHTML='';ST.forEach((s,i)=>{const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';b.innerHTML=(i+1)+'<small>'+'★'.repeat(n)+'☆'.repeat(3-n)+'</small><small>'+(s.th==='mix'?'ミックス':s.th==='tf'?'おもちゃ他':SETS[s.th].n)+'</small>';b.onclick=()=>begin({...s,i,mode:'st'});$('sel').appendChild(b)});
  const d=LS('lab_mm_daily',{}),td=today();$('dyi').innerHTML='まいにち かわる 1じけん（4つ・7しゅるい・7かい）。<br>'+(d.date===td?'きょうは クリア済み！ '+(d.win?d.tries+'かいで 解決':'ざんねん')+'　れんぞく '+(d.streak||0)+'日':'れんぞく '+(d.streak||0)+'日　あてて れんぞく記録を のばそう！');$('dyb').disabled=d.date===td&&d.win;$('dyb').style.opacity=$('dyb').disabled?.5:1}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['st','dy','pp'].forEach(k=>$('t_'+k).style.display=k===b.dataset.t?'block':'none')});
-$('dyb').onclick=()=>{const td=today(),rnd=R(td),th=THEMES[td%5];const pool=poolOf(th),items=shuf(pool,rnd).slice(0,7);begin({th,s:4,k:7,dup:0,max:7,par:5,mode:'dy',items,secret:shuf(items,rnd).slice(0,4),i:-1})};
+$('dyb').onclick=()=>{const td=today(),rnd=R(td),th=THEMES[td%3];const pool=poolOf(th,rnd),items=shuf(pool,rnd).slice(0,7);begin({th,s:4,k:7,dup:0,max:7,par:5,mode:'dy',items,secret:shuf(items,rnd).slice(0,4),i:-1})};
 document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const th=b.dataset.pp,items=shuf(poolOf(th),Math.random).slice(0,7);hidePhase({th,s:4,k:7,dup:0,max:7,par:99,mode:'pp',items,i:-1})});
 /* ---- かくす人 ---- */
 let HP=null;function hidePhase(cfg){HP={cfg,sel:Array(4).fill(null)};$('hide').style.display='flex';hdraw()}
