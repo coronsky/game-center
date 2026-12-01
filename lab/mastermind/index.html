@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】ワンコのかくれんぼ（マスターマインド）</title><link rel="stylesheet" href="../lab.css"><style>
+.sel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.sel button{aspect-ratio:1;border:2px solid #e2cfb2;border-radius:12px;background:#fffaf1;font:900 14px inherit;color:#5a3d2b;position:relative}
+.sel button small{display:block;font-size:9px;font-weight:700;opacity:.8}.sel button.done{background:#fff3c8;border-color:#e6b422}
+.tk{width:40px;height:40px;border-radius:50%;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;border:2px solid #d6c19a;background:#fff;flex:none;position:relative}
+.tk small{font-size:8px;font-weight:900;margin-top:1px;line-height:1}.tk.dog{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #cdb88c}.tk.dog small{font-size:9px}
+.rows{display:flex;flex-direction:column;gap:4px}.rw{display:flex;align-items:center;gap:6px;background:#fffaf1;border:2px solid #e2cfb2;border-radius:12px;padding:4px 6px}.rw .n{width:16px;font-size:10px;font-weight:900;opacity:.6}.rw .tks{display:flex;gap:4px;flex:1}.rw .fb{display:grid;grid-template-columns:repeat(3,14px);gap:2px;width:50px}
+.pg{width:14px;height:14px;border-radius:50%;border:2px solid #cfc6b5}.pg.a{background:#3aa655;border-color:#2a7a3e}.pg.b{background:#fff;border-color:#e08a1e;box-shadow:inset 0 0 0 3px #ffd98f}
+.slot{width:46px;height:46px;border-radius:50%;border:3px dashed #c9b690;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:0;position:relative}.slot.on{border-style:solid;border-color:#e6a23c}.slot .tk{border:0;background:none}
+.pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.pal button{padding:0;border:0;background:none}.pal button:active{transform:scale(.92)}.pal .tk{width:48px;height:48px;font-size:24px}
+.lg{font-size:11px;display:flex;gap:10px;justify-content:center;margin:2px 0 6px}
+.cur{display:flex;gap:8px;justify-content:center;margin:6px 0}
+#res{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;z-index:9}#res .box{background:#fffaf1;border:3px solid #e2cfb2;border-radius:20px;padding:16px;width:min(340px,92vw);text-align:center}
+.mid{font-size:11px;opacity:.75}</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコのかくれんぼ <span class="tag">叩き台</span></h1></div>
+<div id="menu"><div class="card2"><b>ステージをえらんでね</b><div class="mid">かくれた ならびを あてよう（マスターマインド）</div><div class="sel" id="sel"></div></div>
+<div class="card2"><b>あそびかた</b><div class="mid" style="line-height:1.6">・かくれている ならびを、おなじ じゅんばんで あてるよ。<br>・「けってい」すると、ヒントが でるよ。<br>　<span class="pg a" style="display:inline-block;vertical-align:-3px"></span> ぴったり（もの も ばしょ も あっている）<br>　<span class="pg b" style="display:inline-block;vertical-align:-3px"></span> おしい（ものは あっているけど ばしょが ちがう）<br>・すくない かいすうで あてるほど ★が ふえるよ。</div></div></div>
+<div id="play" style="display:none"><div class="info"><div>ステージ<b id="sn">1</b></div><div>かいすう<b id="tr">0/10</b></div><div>ならべる<b id="sl">4</b>こ</div></div><div class="msg" id="m"></div><div class="rows" id="rows"></div><div class="cur" id="cur"></div><div class="lg"><span><span class="pg a" style="display:inline-block;vertical-align:-3px"></span> ぴったり</span><span><span class="pg b" style="display:inline-block;vertical-align:-3px"></span> おしい</span><span id="dupn"></span></div><div class="pal" id="pal"></div>
+<div class="row"><button class="btn sub" id="hint">ヒント</button><button class="btn sub" id="clr">ぜんぶ けす</button><button class="btn" id="ok">けってい</button></div><div class="row"><button class="btn sub" id="back">ステージえらび</button></div></div>
+<div id="res"><div class="box"><div style="font-weight:900;font-size:18px" id="rt"></div><div style="font-size:34px;margin:6px 0" id="rs"></div><div id="rm" style="font-weight:700;margin-bottom:8px"></div><div id="ra" style="display:flex;gap:6px;justify-content:center;margin-bottom:10px"></div><div class="row"><button class="btn" id="nx">つぎへ</button><button class="btn sub" id="rt2">もういちど</button><button class="btn sub" id="rb">ステージえらび</button></div></div></div>
+<p style="font-size:11px;opacity:.7">叩き台：絵はぜんぶ絵文字と色の丸のかりもの。あとで ChatGPT の画像に入れかえます。</p></div>
+<script>
+const $=id=>document.getElementById(id),LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+// ---- アイテム（各8種・合計32） ----
+const SETS={
+ dog:{n:'いぬしゅ',it:[['トイプードル','#c98a4b'],['しばいぬ','#d9772b'],['チワワ','#e0a56b'],['ダックス','#8a4b2a'],['コーギー','#e59a3a'],['ビション','#8ea0b8'],['ポメラニアン','#e8873a'],['マルチーズ','#a68fc4']].map(([a,c])=>({id:'d'+a,t:a,e:'🐶',c}))},
+ toy:{n:'おもちゃ',it:[['ボール','⚽'],['ぬいぐるみ','🧸'],['ロープ','🪢'],['フリスビー','🥏'],['すず','🔔'],['ほねガム','🦴'],['テニスボール','🎾'],['ピーピー','🪀']].map(([a,e])=>({id:'t'+a,t:a,e}))},
+ food:{n:'フード',it:[['おにく','🍖'],['ささみ','🍗'],['クッキー','🍪'],['にんじん','🥕'],['りんご','🍎'],['おいも','🍠'],['チーズ','🧀'],['いちご','🍓']].map(([a,e])=>({id:'f'+a,t:a,e}))},
+ goods:{n:'グッズ',it:[['くびわ','🎀'],['ベッド','🛏️'],['ブラシ','🪮'],['おふく','👕'],['ぼうし','🧢'],['ハウス','🏠'],['ごはん皿','🥣'],['ふく袋','🛍️']].map(([a,e])=>({id:'g'+a,t:a,e}))}};
+const THEMES=['dog','toy','food','goods','mix'];
+// ---- ステージ（30面）：[あな, しゅるい, ダブりOK, かいすう, ★3のかいすう] ----
+const TIER=[[3,4,0,8,3],[4,5,0,10,4],[4,6,1,10,5],[5,6,0,10,5],[5,8,0,12,6],[5,8,1,12,7]];
+const ST=[];TIER.forEach((t,ti)=>THEMES.forEach((th,k)=>ST.push({th,s:t[0],k:t[1],dup:t[2],max:t[3],par:t[4],tier:ti})));
+let stars=LS('lab_mm_stars',[]),cur=0,G,hintUsed=0,over=false;
+const pick=(a,n)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const tok=it=>`<span class="tk ${it.c?'dog':''}" style="${it.c?'background:'+it.c:''}">${it.e}<small>${it.t.slice(0,4)}</small></span>`;
+function menu(){$('menu').style.display='block';$('play').style.display='none';$('res').style.display='none';
+ $('sel').innerHTML='';ST.forEach((s,i)=>{const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';b.innerHTML=(i+1)+'<small>'+'★'.repeat(n)+'☆'.repeat(3-n)+'</small><small>'+(s.th==='mix'?'ミックス':SETS[s.th].n)+'</small>';b.onclick=()=>start(i);$('sel').appendChild(b)})}
+function start(i){cur=i;const s=ST[i];const pool=s.th==='mix'?[].concat(...['dog','toy','food','goods'].map(k=>SETS[k].it)):SETS[s.th].it;
+ G={s,items:pick(pool,s.k),rows:[],sel:Array(s.s).fill(null)};G.secret=s.dup?Array.from({length:s.s},()=>G.items[Math.random()*G.items.length|0]):pick(G.items,s.s);hintUsed=0;over=false;
+ $('menu').style.display='none';$('play').style.display='block';$('res').style.display='none';
+ $('sn').textContent=i+1;$('sl').textContent=s.s;$('dupn').textContent=s.dup?'※おなじものが 2こ以上 あるかも':'※おなじものは 1こずつ';
+ $('pal').innerHTML='';G.items.forEach(it=>{const b=document.createElement('button');b.innerHTML=tok(it);b.onclick=()=>put(it);$('pal').appendChild(b)});
+ msg(SETS[s.th]?.n?'「'+SETS[s.th].n+'」がかくれているよ':'いろいろ ミックス！');draw()}
+function msg(t){$('m').textContent=t}
+function put(it){if(over)return;const k=G.sel.indexOf(null);if(k<0)return;G.sel[k]=it;draw()}
+function draw(){$('tr').textContent=G.rows.length+'/'+G.s.max;
+ $('rows').innerHTML=G.rows.map((r,i)=>`<div class="rw"><span class="n">${i+1}</span><div class="tks">${r.g.map(tok).join('')}</div><div class="fb">${'<i class="pg a"></i>'.repeat(r.a)}${'<i class="pg b"></i>'.repeat(r.b)}</div></div>`).join('');
+ $('cur').innerHTML='';G.sel.forEach((it,i)=>{const b=document.createElement('button');b.className='slot'+(it?' on':'');b.innerHTML=it?tok(it):'';b.onclick=()=>{if(over)return;G.sel[i]=null;draw()};$('cur').appendChild(b)});
+ $('ok').disabled=G.sel.includes(null)||over;$('ok').style.opacity=$('ok').disabled?.5:1}
+function judge(g,sec){let a=0;const gl=[],sl=[];g.forEach((x,i)=>{if(x===sec[i])a++;else{gl.push(x);sl.push(sec[i])}});let b=0;gl.forEach(x=>{const j=sl.indexOf(x);if(j>=0){b++;sl.splice(j,1)}});return{a,b}}
+$('ok').onclick=()=>{if(over||G.sel.includes(null))return;const g=G.sel.slice(),r=judge(g,G.secret);G.rows.push({g,a:r.a,b:r.b});G.sel=Array(G.s.s).fill(null);
+ if(r.a===G.s.s)return fin(true);if(G.rows.length>=G.s.max)return fin(false);msg(r.a?'ぴったり '+r.a+'こ！':r.b?'おしい…！ ばしょを かえてみよう':'ぜんぶ ちがうよ。べつのものを つかおう');draw()};
+$('clr').onclick=()=>{if(over)return;G.sel=Array(G.s.s).fill(null);draw()};
+$('hint').onclick=()=>{if(over||hintUsed)return;hintUsed=1;const i=Math.random()*G.s.s|0;G.sel=Array(G.s.s).fill(null);G.sel[i]=G.secret[i];msg((i+1)+'ばんめは これだよ！（★は さいだい 2こ）');draw()};
+function fin(win){over=true;draw();const n=G.rows.length;let st=0;if(win){st=n<=G.s.par?3:n<=G.s.max-2?2:1;if(hintUsed)st=Math.min(st,2);stars[cur]=Math.max(stars[cur]||0,st);localStorage.setItem('lab_mm_stars',JSON.stringify(stars))}
+ $('rt').textContent=win?'あたり！':'ざんねん…';$('rs').textContent=win?'★'.repeat(st)+'☆'.repeat(3-st):'';$('rm').textContent=win?n+'かいで あてたよ！':'こたえは これだよ';$('ra').innerHTML=G.secret.map(tok).join('');
+ $('nx').style.display=win&&cur<ST.length-1?'':'none';$('res').style.display='flex'}
+$('nx').onclick=()=>start(cur+1);$('rt2').onclick=()=>start(cur);$('rb').onclick=menu;$('back').onclick=menu;menu();
+</script></body></html>
