@@ -52,6 +52,8 @@ body.ttl .wrap{display:none}
 .slot{width:58px;height:58px}
 .cur{display:flex;justify-content:center;gap:6px;margin:6px 0;width:100%}.cur .slot{flex:0 0 calc((100% - 6px*(var(--n) - 1))/var(--n));max-width:88px;width:auto;height:auto;aspect-ratio:1}.slot .tk,.slot .tk.img{width:100%;height:100%}
 .rw .fb{width:88px;gap:3px}.pw{width:27px;height:27px}.lgi{width:24px;height:24px;vertical-align:-6px}
+.dt{flex-direction:row-reverse}.dt .msg{transform:scaleX(-1)}.dt .msg span{transform:scaleX(-1);display:block;text-align:center;word-break:keep-all;text-wrap:balance;line-height:1.5;font-weight:800;color:#3b2415;font-size:14px;padding:0 4px}
+.lg{flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:14px;font-weight:800;color:#3b2415}.lg span{display:inline-flex;align-items:center;gap:4px;height:28px;white-space:nowrap}.lg #dupn{flex:0 0 100%;justify-content:center;height:auto;font-size:13px}
 </style></head><body><div id="title"><div class="tw"><button class="hmb" id="tHm" aria-label="ホームへ"></button><div class="tb"><button class="btn big" id="tGo">スタート</button><button class="btn" id="tCon" style="display:none">つづきから</button><div class="g2"><button class="btn" id="tFile">じけんファイル</button><button class="btn" id="tDay">きょうの事件</button></div><div class="g2"><button class="btn" id="tPp">ふたりで</button><button class="btn" id="tHow">あそびかた</button></div><button class="btn" id="tSet">せってい</button></div></div></div>
 <div class="ov" id="mHow"><div class="box how"><b>あそびかた</b><div class="l">1. かくれた ならびを あてよう</div><div class="l">2. 「けってい」で 手がかりが でるよ</div><div class="l">3. <img class="lgi" src="img/peg_a.webp" alt=""> ぴったり</div><div class="l s">（ものも ばしょも あっている）</div><div class="l">4. <img class="lgi" src="img/peg_b.webp" alt=""> おしい</div><div class="l s">（ものだけ あっている）</div><div class="l">5. 手がかりは 数だけ。どれかは ひみつ</div><div class="l">6. 「メモ」で ✕を つけて せいり</div><div class="l">7. ヒントは 2回まで ★が へるよ</div><div class="l">8. ★3つで めいたんてい！</div><div class="row"><button class="btn" id="mHowC">とじる</button></div></div></div>
 <div class="ov" id="mSet"><div class="box"><b>せってい</b><div class="row"><button class="btn sub" id="stSnd"></button></div><div class="row"><button class="btn sub" id="stRst">ぜんぶ けす</button></div><div class="mid">「ぜんぶ けす」は ★や きょうの事件の きろくを けします</div><div class="row"><button class="btn" id="mSetC">とじる</button></div></div></div>
@@ -91,7 +93,7 @@ const R=a=>{let s=a>>>0;return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|
 const shuf=(a,rnd)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const poolOf=(th,rnd=Math.random)=>th==='mix'?shuf(SETS.dog.it,rnd).slice(0,4).concat(shuf(SETS.tf.it,rnd).slice(0,4)):SETS[th].it;
 const tok=it=>it.img?`<span class="tk img" title="${it.t}"><img src="${it.img}" alt="${it.t}"></span>`:`<span class="tk">${it.e}<small>${it.t.slice(0,4)}</small></span>`;
-const dogimg=n=>'../oyatsu/img/moon_'+n+'.webp';
+const dogimg=(n,w)=>'../oyatsu/img/'+(w||'moon')+'_'+n+'.webp';
 /* ---- メニュー ---- */
 function total(){return stars.reduce((a,b)=>a+(b||0),0)}
 function menu(){$('menu').style.display='block';$('play').style.display='none';['res','hide','pass'].forEach(i=>$(i).style.display='none');
@@ -116,7 +118,7 @@ function begin(c){const items=c.items||shuf(poolOf(c.th),Math.random).slice(0,c.
  $('dupn').textContent=c.dup?'※おなじものが 2こ以上 あるかも':'※おなじものは 1こずつ';
  $('h1').style.display=$('h2').style.display=mode==='pp'?'none':'';
  say(STORY[c.th]||'');face(0);pal();draw()}
-function say(t){$('m').textContent=t}function face(n){$('who').src=dogimg(n)}
+function say(t){$('m').innerHTML='<span></span>';$('m').firstChild.textContent=t}function face(n){$('who').src=dogimg(n,Math.random()<.5?'moon':'coron')}
 function pal(){const pb=[];G.items.forEach(it=>{const b=document.createElement('button');b.dataset.id=it.id;b.innerHTML=tok(it);b.onclick=()=>{if(over)return;if(memo){G.notes.has(it.id)?G.notes.delete(it.id):G.notes.add(it.id);sfx('del');palMark();return}
   const k=G.sel.indexOf(null);if(k<0)return;if(!G.c.dup&&G.sel.includes(it))return;G.sel[k]=it;sfx('put');draw()};pb.push(b)});rowsInto($('pal'),pb);palMark()}
 function rowsInto(el,bs){el.innerHTML='';const n=bs.length,r=n>5?[bs.slice(0,n>>1),bs.slice(n>>1)]:[bs];const mx=Math.max(...r.map(g=>g.length));r.forEach(g=>{const d=document.createElement('div');d.className='pr';d.style.setProperty('--n',mx);g.forEach(b=>d.appendChild(b));el.appendChild(d)})}
