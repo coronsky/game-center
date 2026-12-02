@@ -16,7 +16,23 @@
 .lg{font-size:11px;display:flex;gap:10px;justify-content:center;margin:2px 0 4px}
 .ov{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;z-index:9}.ov .box{background:#fffaf1;border:3px solid #e2cfb2;border-radius:20px;padding:16px;width:min(340px,92vw);text-align:center}
 .mid{font-size:11px;opacity:.75;line-height:1.6}.rk{font-size:20px;font-weight:900}
-.row.r3 .btn{flex:1;padding:8px 4px;font-size:13px}</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコ探偵団 <span class="tag">叩き台</span></h1><button class="btn sub" id="snd" style="padding:4px 8px;font-size:12px">♪ON</button></div>
+.row.r3 .btn{flex:1;padding:8px 4px;font-size:13px}
+/* ---- ナチュラル UI ---- */
+html{background:#f6e2b8}body{background:#f6e2b8 url(img/bg.webp) center top/cover no-repeat;min-height:100vh}
+.card2,.info div{background:none;border:solid transparent;border-width:14px;border-image:url(img/panel.webp) 50 fill/14px stretch;border-radius:0;padding:2px 4px;box-shadow:none}
+.info div{border-width:9px;border-image:url(img/panel.webp) 50 fill/9px stretch;padding:0}
+.msg{background:none;border:solid transparent;border-width:14px 14px 14px 20px;border-image:url(img/bubble.webp) 70 fill/14px 14px 14px 20px stretch;border-radius:0;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center}
+.btn,.btn.sub{border:0;border-radius:0;box-shadow:none;background:url(img/btn_brown.webp) center/100% 100% no-repeat;color:#fff;text-shadow:0 1px 1px rgba(60,30,10,.5);min-height:38px}
+#ok,#dyb,#hok,#pok{background-image:url(img/btn_gold.webp);color:#5a3414;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#nx{background-image:url(img/btn_green.webp)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.98)}
+#memo.on{background-image:url(img/btn_gold.webp);color:#5a3414;text-shadow:none}
+.sel button{border:0;border-radius:0;background:url(img/tile_new.webp) center/100% 100% no-repeat;color:#5a3d2b}.sel button.done{background-image:url(img/tile_done.webp)}
+.sel small img{width:12px;height:12px;vertical-align:-1px}
+.rw{background:rgba(255,250,236,.85);border-color:#e6c98c}
+.stars img{width:34px;height:34px;margin:0 2px}
+.tabs button{border:0;border-radius:0;background:url(img/tile_new.webp) center/100% 100% no-repeat;color:#5a3d2b;min-height:36px}.tabs button.on{background-image:url(img/btn_gold.webp);color:#5a3414;border:0}.ov .box{background:none;border:solid transparent;border-width:20px;border-image:url(img/panel.webp) 50 fill/20px stretch;border-radius:0}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコ探偵団 <span class="tag">叩き台</span></h1><button class="btn sub" id="snd" style="padding:4px 8px;font-size:12px">♪ON</button></div>
 <div id="menu"><div class="hd"><img class="dt2" src="img/detectives.webp" alt=""><div class="tt"><img src="img/emblem.webp" alt="">ワンコ探偵団</div></div><div class="card2"><div class="mid">探偵ランク</div><div class="rk" id="rank"></div><div class="mid" id="rankn"></div></div>
 <div class="tabs"><button class="on" data-t="st">じけんファイル</button><button data-t="dy">きょうの事件</button><button data-t="pp">ふたりで</button></div>
 <div id="t_st" class="card2"><b>じけんを えらんでね</b><div class="mid">かくれた ならびを 推理して あてよう</div><div class="sel" id="sel"></div></div>
@@ -56,7 +72,7 @@ const dogimg=n=>'../../oyatsu/img/moon_'+n+'.webp';
 function total(){return stars.reduce((a,b)=>a+(b||0),0)}
 function menu(){$('menu').style.display='block';$('play').style.display='none';['res','hide','pass'].forEach(i=>$(i).style.display='none');
  const t=total();let r=RANKS[0];RANKS.forEach(x=>{if(t>=x[0])r=x});$('rank').textContent=r[1];const nx=RANKS.find(x=>x[0]>t);$('rankn').textContent='★ '+t+' / '+ST.length*3+(nx?'　つぎの ランクまで あと★'+(nx[0]-t):'　さいこうランク！');
- $('sel').innerHTML='';ST.forEach((s,i)=>{const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';b.innerHTML=(i+1)+'<small>'+'★'.repeat(n)+'☆'.repeat(3-n)+'</small><small>'+(s.th==='mix'?'ミックス':s.th==='tf'?'おもちゃ他':SETS[s.th].n)+'</small>';b.onclick=()=>begin({...s,i,mode:'st'});$('sel').appendChild(b)});
+ $('sel').innerHTML='';ST.forEach((s,i)=>{const b=document.createElement('button'),n=stars[i]||0;if(n)b.className='done';b.innerHTML=(i+1)+'<small>'+'<img src="img/star_on.webp" alt="">'.repeat(n)+'<img src="img/star_off.webp" alt="">'.repeat(3-n)+'</small><small>'+(s.th==='mix'?'ミックス':s.th==='tf'?'おもちゃ他':SETS[s.th].n)+'</small>';b.onclick=()=>begin({...s,i,mode:'st'});$('sel').appendChild(b)});
  const d=LS('lab_mm_daily',{}),td=today();$('dyi').innerHTML='まいにち かわる 1じけん（4つ・7しゅるい・7かい）。<br>'+(d.date===td?'きょうは クリア済み！ '+(d.win?d.tries+'かいで 解決':'ざんねん')+'　れんぞく '+(d.streak||0)+'日':'れんぞく '+(d.streak||0)+'日　あてて れんぞく記録を のばそう！');$('dyb').disabled=d.date===td&&d.win;$('dyb').style.opacity=$('dyb').disabled?.5:1}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['st','dy','pp'].forEach(k=>$('t_'+k).style.display=k===b.dataset.t?'block':'none')});
@@ -100,7 +116,7 @@ function fin(win){over=true;const n=G.rows.length,c=G.c;let st=0;draw();
  if(win&&mode!=='pp'){st=n<=c.par?3:n<=c.max-2?2:1;st=Math.min(st,3-Math.min(hintN,2));if(mode==='st'){stars[cur]=Math.max(stars[cur]||0,st);SV('lab_mm_stars',stars)}}
  if(mode==='dy'){const d=LS('lab_mm_daily',{}),td=today(),y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();SV('lab_mm_daily',{date:td,win,tries:n,streak:win?((d.date===yd||d.date===td)?(d.streak||0)+1:1):0})}
  sfx(win?'win':'lose');
- $('rmed').src=win?'img/medal_win.webp':'img/medal_lose.webp';$('rmed').style.display=mode==='pp'?'none':'';$('rt').textContent=mode==='pp'?(win?'あてる人の かち！':'かくす人の かち！'):win?'事件かいけつ！':'迷宮入り…';$('rs').textContent=mode==='pp'?'':win?'★'.repeat(st)+'☆'.repeat(3-st):'';$('rm').textContent=win?n+'かいで 推理せいこう！':'ほんとうの こたえは これだよ';$('ra').innerHTML=G.secret.map(tok).join('');
+ $('rmed').src=win?'img/medal_win.webp':'img/medal_lose.webp';$('rmed').style.display=mode==='pp'?'none':'';$('rt').textContent=mode==='pp'?(win?'あてる人の かち！':'かくす人の かち！'):win?'事件かいけつ！':'迷宮入り…';$('rs').className='stars';$('rs').innerHTML=mode==='pp'||!win?'':'<img src="img/star_on.webp" alt="">'.repeat(st)+'<img src="img/star_off.webp" alt="">'.repeat(3-st);$('rm').textContent=win?n+'かいで 推理せいこう！':'ほんとうの こたえは これだよ';$('ra').innerHTML=G.secret.map(tok).join('');
  $('nx').style.display=win&&mode==='st'&&cur<ST.length-1?'':'none';$('rt2').style.display=mode==='dy'?'none':'';$('res').style.display='flex'}
 $('nx').onclick=()=>begin({...ST[cur+1],i:cur+1,mode:'st'});$('rt2').onclick=()=>{if(mode==='pp')hidePhase({...G.c,secret:null,items:shuf(poolOf(G.c.th),Math.random).slice(0,7)});else begin(mode==='st'?{...ST[cur],i:cur,mode:'st'}:G.c)};$('rb').onclick=menu;$('back').onclick=menu;menu();
 </script></body></html>
