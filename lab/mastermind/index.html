@@ -32,6 +32,10 @@ html{background:#f6e2b8}body{background:#f6e2b8 url(img/bg.webp) center top/cove
 .rw{background:rgba(255,250,236,.85);border-color:#e6c98c}
 .stars img{width:34px;height:34px;margin:0 2px}
 .tabs button{border:0;border-radius:0;background:url(img/tile_new.webp) center/100% 100% no-repeat;color:#5a3d2b;min-height:36px}.tabs button.on{background-image:url(img/btn_gold.webp);color:#5a3414;border:0}.ov .box{background:none;border:solid transparent;border-width:20px;border-image:url(img/panel.webp) 50 fill/20px stretch;border-radius:0}
+.pal{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:8px}.pr{display:flex;gap:8px;justify-content:center}
+.dt{gap:10px;margin-bottom:8px}.dt img{width:112px;height:112px}
+.sel button.done{background:url(img/tile_done.webp) center/100% 100% no-repeat}
+#cfY{background-image:url(img/btn_gold.webp);color:#5a3414;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 </style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコ探偵団 <span class="tag">叩き台</span></h1><button class="btn sub" id="snd" style="padding:4px 8px;font-size:12px">♪ON</button></div>
 <div id="menu"><div class="hd"><img class="dt2" src="img/detectives.webp" alt=""><div class="tt"><img src="img/emblem.webp" alt="">ワンコ探偵団</div></div><div class="card2"><div class="mid">探偵ランク</div><div class="rk" id="rank"></div><div class="mid" id="rankn"></div></div>
 <div class="tabs"><button class="on" data-t="st">じけんファイル</button><button data-t="dy">きょうの事件</button><button data-t="pp">ふたりで</button></div>
@@ -44,6 +48,7 @@ html{background:#f6e2b8}body{background:#f6e2b8 url(img/bg.webp) center top/cove
 <div class="row r3"><button class="btn sub" id="memo">メモ ✕</button><button class="btn sub" id="h1">ヒント①ないもの</button><button class="btn sub" id="h2">ヒント②1かしょ</button></div>
 <div class="row r3"><button class="btn sub" id="clr">ぜんぶ けす</button><button class="btn" id="ok">けってい</button><button class="btn sub" id="back">もどる</button></div></div>
 <div class="ov" id="hide"><div class="box"><b id="hideT">かくす人の ばんだよ</b><div class="mid" style="margin:6px 0">あてる人は みないでね！<br>7しゅるいから 4つを ならべよう</div><div class="cur" id="hcur"></div><div class="pal" id="hpal"></div><div class="row"><button class="btn sub" id="hclr">やりなおし</button><button class="btn" id="hok">かくした！</button></div></div></div>
+<div class="ov" id="cf"><div class="box"><b id="cfT"></b><div class="mid" id="cfM" style="margin:8px 0"></div><div class="row"><button class="btn" id="cfY">はい</button><button class="btn sub" id="cfN">いいえ</button></div></div></div>
 <div class="ov" id="pass"><div class="box"><div style="font-size:40px">📱</div><b>あてる人に わたしてね！</b><div class="row"><button class="btn" id="pok">じゅんび OK</button></div></div></div>
 <div class="ov" id="res"><div class="box"><img id="rmed" class="mdl" alt=""><div style="font-weight:900;font-size:18px" id="rt"></div><div style="font-size:34px;margin:6px 0" id="rs"></div><div id="rm" style="font-weight:700;margin-bottom:8px"></div><div id="ra" style="display:flex;gap:6px;justify-content:center;margin-bottom:10px"></div><div class="row"><button class="btn" id="nx">つぎへ</button><button class="btn sub" id="rt2">もういちど</button><button class="btn sub" id="rb">もどる</button></div></div></div>
 <p style="font-size:11px;opacity:.7">叩き台：絵は ナチュラル用のみ。レトロ・ネオン用は あとで 入れかえます。</p></div>
@@ -81,7 +86,7 @@ document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const th=b.data
 /* ---- かくす人 ---- */
 let HP=null;function hidePhase(cfg){HP={cfg,sel:Array(4).fill(null)};$('hide').style.display='flex';hdraw()}
 function hdraw(){$('hcur').innerHTML='';HP.sel.forEach((it,i)=>{const b=document.createElement('button');b.className='slot'+(it?' on':'');b.innerHTML=it?tok(it):'';b.onclick=()=>{HP.sel[i]=null;hdraw()};$('hcur').appendChild(b)});
- $('hpal').innerHTML='';HP.cfg.items.forEach(it=>{const b=document.createElement('button'),u=HP.sel.includes(it);b.className=u?'used':'';b.innerHTML=tok(it);b.onclick=()=>{if(u)return;const k=HP.sel.indexOf(null);if(k<0)return;HP.sel[k]=it;sfx('put');hdraw()};$('hpal').appendChild(b)})}
+ const hb=[];HP.cfg.items.forEach(it=>{const b=document.createElement('button'),u=HP.sel.includes(it);b.className=u?'used':'';b.innerHTML=tok(it);b.onclick=()=>{if(u)return;const k=HP.sel.indexOf(null);if(k<0)return;HP.sel[k]=it;sfx('put');hdraw()};hb.push(b)});rowsInto($('hpal'),hb)}
 $('hclr').onclick=()=>{HP.sel.fill(null);hdraw()};
 $('hok').onclick=()=>{if(HP.sel.includes(null))return;HP.cfg.secret=HP.sel.slice();$('hide').style.display='none';$('pass').style.display='flex'};
 $('pok').onclick=()=>{$('pass').style.display='none';begin(HP.cfg)};
@@ -93,9 +98,10 @@ function begin(c){const items=c.items||shuf(poolOf(c.th),Math.random).slice(0,c.
  $('h1').style.display=$('h2').style.display=mode==='pp'?'none':'';
  say(STORY[c.th]||'');face(0);pal();draw()}
 function say(t){$('m').textContent=t}function face(n){$('who').src=dogimg(n)}
-function pal(){$('pal').innerHTML='';G.items.forEach(it=>{const b=document.createElement('button');b.dataset.id=it.id;b.innerHTML=tok(it);b.onclick=()=>{if(over)return;if(memo){G.notes.has(it.id)?G.notes.delete(it.id):G.notes.add(it.id);sfx('del');palMark();return}
-  const k=G.sel.indexOf(null);if(k<0)return;if(!G.c.dup&&G.sel.includes(it))return;G.sel[k]=it;sfx('put');draw()};$('pal').appendChild(b)});palMark()}
-function palMark(){[...$('pal').children].forEach(b=>{const id=b.dataset.id,it=G.items.find(x=>x.id===id);b.className=(G.notes.has(id)?'x ':'')+(!G.c.dup&&G.sel.includes(it)?'used':'')})}
+function pal(){const pb=[];G.items.forEach(it=>{const b=document.createElement('button');b.dataset.id=it.id;b.innerHTML=tok(it);b.onclick=()=>{if(over)return;if(memo){G.notes.has(it.id)?G.notes.delete(it.id):G.notes.add(it.id);sfx('del');palMark();return}
+  const k=G.sel.indexOf(null);if(k<0)return;if(!G.c.dup&&G.sel.includes(it))return;G.sel[k]=it;sfx('put');draw()};pb.push(b)});rowsInto($('pal'),pb);palMark()}
+function rowsInto(el,bs){el.innerHTML='';const n=bs.length,r=n>5?[bs.slice(0,n>>1),bs.slice(n>>1)]:[bs];r.forEach(g=>{const d=document.createElement('div');d.className='pr';g.forEach(b=>d.appendChild(b));el.appendChild(d)})}
+function palMark(){[...$('pal').querySelectorAll('button')].forEach(b=>{const id=b.dataset.id,it=G.items.find(x=>x.id===id);b.className=(G.notes.has(id)?'x ':'')+(!G.c.dup&&G.sel.includes(it)?'used':'')})}
 function draw(fresh){const c=G.c;$('tr').textContent=G.rows.length+'/'+c.max;
  $('rows').innerHTML=G.rows.map((r,i)=>`<div class="rw${fresh&&i===G.rows.length-1?' new':''}"><span class="n">${i+1}</span><div class="tks">${r.g.map(tok).join('')}</div><div class="fb">${'<img class="pw" data-k="a" src="img/peg_a.webp" alt="">'.repeat(r.a)}${'<img class="pw" data-k="b" src="img/peg_b.webp" alt="">'.repeat(r.b)}</div></div>`).join('');
  if(fresh){[...$('rows').lastElementChild.querySelectorAll('.pw')].forEach((p,i)=>{p.style.animationDelay=(i*.18+.15)+'s';setTimeout(()=>sfx(p.dataset.k==='a'?'hit':'near',i),(i*.18+.15)*1000)})}
@@ -118,5 +124,5 @@ function fin(win){over=true;const n=G.rows.length,c=G.c;let st=0;draw();
  sfx(win?'win':'lose');
  $('rmed').src=win?'img/medal_win.webp':'img/medal_lose.webp';$('rmed').style.display=mode==='pp'?'none':'';$('rt').textContent=mode==='pp'?(win?'あてる人の かち！':'かくす人の かち！'):win?'事件かいけつ！':'迷宮入り…';$('rs').className='stars';$('rs').innerHTML=mode==='pp'||!win?'':'<img src="img/star_on.webp" alt="">'.repeat(st)+'<img src="img/star_off.webp" alt="">'.repeat(3-st);$('rm').textContent=win?n+'かいで 推理せいこう！':'ほんとうの こたえは これだよ';$('ra').innerHTML=G.secret.map(tok).join('');
  $('nx').style.display=win&&mode==='st'&&cur<ST.length-1?'':'none';$('rt2').style.display=mode==='dy'?'none':'';$('res').style.display='flex'}
-$('nx').onclick=()=>begin({...ST[cur+1],i:cur+1,mode:'st'});$('rt2').onclick=()=>{if(mode==='pp')hidePhase({...G.c,secret:null,items:shuf(poolOf(G.c.th),Math.random).slice(0,7)});else begin(mode==='st'?{...ST[cur],i:cur,mode:'st'}:G.c)};$('rb').onclick=menu;$('back').onclick=menu;menu();
+$('nx').onclick=()=>begin({...ST[cur+1],i:cur+1,mode:'st'});$('rt2').onclick=()=>{if(mode==='pp')hidePhase({...G.c,secret:null,items:shuf(poolOf(G.c.th),Math.random).slice(0,7)});else begin(mode==='st'?{...ST[cur],i:cur,mode:'st'}:G.c)};let cfFn=null;function ask(t,m,fn){$('cfT').textContent=t;$('cfM').textContent=m;cfFn=fn;$('cf').style.display='flex'}$('cfN').onclick=()=>{$('cf').style.display='none'};$('cfY').onclick=()=>{$('cf').style.display='none';cfFn&&cfFn()};$('rb').onclick=menu;$('back').onclick=()=>{if(over)return menu();ask('もどりますか？','いまの じけんは とちゅうで やめることに なるよ',menu)};menu();
 </script></body></html>
