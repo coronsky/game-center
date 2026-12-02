@@ -31,13 +31,27 @@ html{background:#f6e2b8}body{background:#f6e2b8 url(img/bg.webp) center top/cove
 .sel small img{width:12px;height:12px;vertical-align:-1px}
 .rw{background:rgba(255,250,236,.85);border-color:#e6c98c}
 .stars img{width:34px;height:34px;margin:0 2px}
-.tabs button{border:0;border-radius:0;background:url(img/tile_new.webp) center/100% 100% no-repeat;color:#5a3d2b;min-height:36px}.tabs button.on{background-image:url(img/btn_gold.webp);color:#5a3414;border:0}.ov .box{background:none;border:solid transparent;border-width:20px;border-image:url(img/panel.webp) 50 fill/20px stretch;border-radius:0}
+.tabs button{border:0;border-radius:0;background:url(img/tile_new.webp) center/100% 100% no-repeat;color:#5a3d2b;min-height:36px}.tabs button.on{background:url(img/btn_gold.webp) center/100% 100% no-repeat;color:#5a3414;border:0}.ov .box{background:none;border:solid transparent;border-width:20px;border-image:url(img/panel.webp) 50 fill/20px stretch;border-radius:0}
 .pal{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:8px}.pr{display:flex;gap:8px;justify-content:center}
 .dt{gap:10px;margin-bottom:8px}.dt img{width:112px;height:112px}
 .sel button.done{background:url(img/tile_done.webp) center/100% 100% no-repeat}
 #cfY{background-image:url(img/btn_gold.webp);color:#5a3414;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコ探偵団 <span class="tag">叩き台</span></h1><button class="btn sub" id="snd" style="padding:4px 8px;font-size:12px">♪ON</button></div>
-<div id="menu"><div class="hd"><img class="dt2" src="img/detectives.webp" alt=""><div class="tt"><img src="img/emblem.webp" alt="">ワンコ探偵団</div></div><div class="card2"><div class="mid">探偵ランク</div><div class="rk" id="rank"></div><div class="mid" id="rankn"></div></div>
+
+#title{position:fixed;inset:0;overflow:auto;z-index:8;background:#f6e2b8}
+#title .tw{position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:720/1556;background:url(img/title.webp) center/100% 100% no-repeat}
+#title .tb{position:absolute;left:12%;right:12%;top:59%;bottom:6%;display:flex;flex-direction:column;gap:2.2%;justify-content:center}
+#title .tb .btn{width:100%;min-height:0;flex:1;max-height:56px;font-size:15px}
+#title .tb .big{max-height:64px;font-size:19px;flex:1.3}
+#title .g2{display:flex;gap:8px;flex:1;max-height:50px}#title .g2 .btn{font-size:13px;max-height:none;height:100%}
+#title .lab{position:absolute;left:5%;top:2.2%;width:44px;height:44px;border-radius:50%;background:#56705a;color:#fff;text-decoration:none;font-size:11px;font-weight:900;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.how{text-align:left;font-size:12px;line-height:1.7}.how b{display:block;margin-bottom:4px;text-align:center;font-size:15px}
+body.ttl .wrap{display:none}
+#tGo{background-image:url(img/btn_gold.webp);color:#5a3414;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+</style></head><body><div id="title"><div class="tw"><a class="lab" href="../">ラボ</a><div class="tb"><button class="btn big" id="tGo">スタート</button><button class="btn" id="tCon" style="display:none">つづきから</button><div class="g2"><button class="btn" id="tFile">じけんファイル</button><button class="btn" id="tDay">きょうの事件</button></div><div class="g2"><button class="btn" id="tPp">ふたりで</button><button class="btn" id="tHow">あそびかた</button></div><button class="btn" id="tSet">せってい</button></div></div></div>
+<div class="ov" id="mHow"><div class="box how"><b>あそびかた</b>1. かくれている ならびを、おなじ じゅんばんで あてよう<br>2. 「けってい」すると 手がかりが でるよ<br>3. <img class="lgi" src="img/peg_a.webp" alt=""> ぴったり（ものも ばしょも あっている）<br>4. <img class="lgi" src="img/peg_b.webp" alt=""> おしい（ものは あっているけど ばしょが ちがう）<br>5. 数だけで、どれが あたりかは おしえないよ<br>6. 「メモ」で ないと思うものに ✕ をつけて 整理しよう<br>7. ヒントは 1じけんで 2回まで。つかうと ★が へるよ<br>8. ★3つで めいたんてい！<div class="row"><button class="btn" id="mHowC">とじる</button></div></div></div>
+<div class="ov" id="mSet"><div class="box"><b>せってい</b><div class="row"><button class="btn sub" id="stSnd"></button></div><div class="row"><button class="btn sub" id="stRst">ぜんぶ けす</button></div><div class="mid">「ぜんぶ けす」は ★や きょうの事件の きろくを けします</div><div class="row"><button class="btn" id="mSetC">とじる</button></div></div></div>
+<div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコ探偵団 <span class="tag">叩き台</span></h1><button class="btn sub" id="snd" style="padding:4px 8px;font-size:12px">♪ON</button></div>
+<div id="menu"><div class="row" style="margin:0 0 4px;justify-content:flex-start"><button class="btn sub" id="toTitle" style="min-height:32px;padding:4px 14px;font-size:12px">← タイトルへ</button></div><div class="hd"><img class="dt2" src="img/detectives.webp" alt=""><div class="tt"><img src="img/emblem.webp" alt="">ワンコ探偵団</div></div><div class="card2"><div class="mid">探偵ランク</div><div class="rk" id="rank"></div><div class="mid" id="rankn"></div></div>
 <div class="tabs"><button class="on" data-t="st">じけんファイル</button><button data-t="dy">きょうの事件</button><button data-t="pp">ふたりで</button></div>
 <div id="t_st" class="card2"><b>じけんを えらんでね</b><div class="mid">かくれた ならびを 推理して あてよう</div><div class="sel" id="sel"></div></div>
 <div id="t_dy" class="card2" style="display:none"><b>きょうの事件</b><div class="mid" id="dyi"></div><div class="row"><button class="btn" id="dyb">そうさ かいし！</button></div></div>
@@ -124,5 +138,18 @@ function fin(win){over=true;const n=G.rows.length,c=G.c;let st=0;draw();
  sfx(win?'win':'lose');
  $('rmed').src=win?'img/medal_win.webp':'img/medal_lose.webp';$('rmed').style.display=mode==='pp'?'none':'';$('rt').textContent=mode==='pp'?(win?'あてる人の かち！':'かくす人の かち！'):win?'事件かいけつ！':'迷宮入り…';$('rs').className='stars';$('rs').innerHTML=mode==='pp'||!win?'':'<img src="img/star_on.webp" alt="">'.repeat(st)+'<img src="img/star_off.webp" alt="">'.repeat(3-st);$('rm').textContent=win?n+'かいで 推理せいこう！':'ほんとうの こたえは これだよ';$('ra').innerHTML=G.secret.map(tok).join('');
  $('nx').style.display=win&&mode==='st'&&cur<ST.length-1?'':'none';$('rt2').style.display=mode==='dy'?'none':'';$('res').style.display='flex'}
-$('nx').onclick=()=>begin({...ST[cur+1],i:cur+1,mode:'st'});$('rt2').onclick=()=>{if(mode==='pp')hidePhase({...G.c,secret:null,items:shuf(poolOf(G.c.th),Math.random).slice(0,7)});else begin(mode==='st'?{...ST[cur],i:cur,mode:'st'}:G.c)};let cfFn=null;function ask(t,m,fn){$('cfT').textContent=t;$('cfM').textContent=m;cfFn=fn;$('cf').style.display='flex'}$('cfN').onclick=()=>{$('cf').style.display='none'};$('cfY').onclick=()=>{$('cf').style.display='none';cfFn&&cfFn()};$('rb').onclick=menu;$('back').onclick=()=>{if(over)return menu();ask('もどりますか？','いまの じけんは とちゅうで やめることに なるよ',menu)};menu();
+$('nx').onclick=()=>begin({...ST[cur+1],i:cur+1,mode:'st'});$('rt2').onclick=()=>{if(mode==='pp')hidePhase({...G.c,secret:null,items:shuf(poolOf(G.c.th),Math.random).slice(0,7)});else begin(mode==='st'?{...ST[cur],i:cur,mode:'st'}:G.c)};function hasProg(){return stars.some(v=>v>0)}
+function showTitle(){document.body.classList.add('ttl');$('title').style.display='block';$('tCon').style.display=hasProg()?'':'none';$('tGo').textContent=hasProg()?'さいしょから':'スタート';['res','hide','pass','cf'].forEach(i=>$(i).style.display='none')}
+function leaveTitle(){document.body.classList.remove('ttl');$('title').style.display='none'}
+function openTab(t){leaveTitle();menu();document.querySelector('.tabs button[data-t='+t+']').click()}
+function nextIdx(){const i=ST.findIndex((_,k)=>!stars[k]);return i<0?ST.length-1:i}
+$('tGo').onclick=()=>{const go=()=>{leaveTitle();begin({...ST[0],i:0,mode:'st'})};hasProg()?ask('さいしょから はじめますか？','きろくは のこったまま、1ばんの じけんから あそぶよ',go):go()};
+$('tCon').onclick=()=>{leaveTitle();const i=nextIdx();begin({...ST[i],i,mode:'st'})};
+$('tFile').onclick=()=>openTab('st');$('tDay').onclick=()=>openTab('dy');$('tPp').onclick=()=>openTab('pp');
+$('tHow').onclick=()=>{$('mHow').style.display='flex'};$('mHowC').onclick=()=>{$('mHow').style.display='none'};
+function stUI(){$('stSnd').textContent='おと：'+(snd?'ON':'OFF')}
+$('tSet').onclick=()=>{stUI();$('mSet').style.display='flex'};$('mSetC').onclick=()=>{$('mSet').style.display='none'};
+$('stSnd').onclick=()=>{snd=snd?0:1;SV('lab_mm_snd',snd);sndUI();stUI();sfx('put')};
+$('stRst').onclick=()=>{$('mSet').style.display='none';ask('ぜんぶ けしますか？','★の きろくも きょうの事件の きろくも ぜんぶ きえるよ',()=>{stars=[];localStorage.removeItem('lab_mm_stars');localStorage.removeItem('lab_mm_daily');menu();showTitle()})};
+let cfFn=null;function ask(t,m,fn){$('cfT').textContent=t;$('cfM').textContent=m;cfFn=fn;$('cf').style.display='flex'}$('cfN').onclick=()=>{$('cf').style.display='none'};$('cfY').onclick=()=>{$('cf').style.display='none';cfFn&&cfFn()};$('rb').onclick=menu;$('toTitle').onclick=showTitle;$('back').onclick=()=>{if(over)return menu();ask('もどりますか？','いまの じけんは とちゅうで やめることに なるよ',menu)};menu();showTitle();
 </script></body></html>
