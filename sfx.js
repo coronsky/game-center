@@ -30,7 +30,7 @@ const SFX = (() => {
       ctx = new AudioCtx();
 
       masterGain = ctx.createGain();
-      masterGain.gain.value = isMuted ? 0 : 0.45; // マスターゲイン 0.5 以下
+      masterGain.gain.value = 0.45; // マスターゲイン 0.5 以下
 
       // スマホスピーカーでの音割れ・連続再生時のピーク防止用リミッター
       const compressor = ctx.createDynamicsCompressor();
@@ -1539,9 +1539,10 @@ const SFX = (() => {
     }
   };
 
-  return {
-    play(name, arg) {
-      if (isMuted) return;
+  const api = {
+    // force=true: 各ゲーム側のサウンド設定(SND.on)で判定済みの場合に使う
+    play(name, arg, force) {
+      if (isMuted && !force) return;
       const fn = SOUNDS[name];
       if (typeof fn === 'function') {
         fn(arg);
@@ -1568,6 +1569,19 @@ const SFX = (() => {
 
     names() {
       return Object.keys(SOUNDS);
+    },
+
+    // 各ゲームの既存呼び出し(SFX.tap() など)を効果音名に割り当てる。
+    // map: { 旧メソッド名: '効果音名' | ['効果音名', 引数] }, isOn: そのゲームの音ON判定
+    bind(map, isOn) {
+      Object.keys(map).forEach(k => {
+        const v = map[k];
+        const name = Array.isArray(v) ? v[0] : v;
+        const def = Array.isArray(v) ? v[1] : undefined;
+        api[k] = (a) => { if (isOn && !isOn()) return; api.play(name, a === undefined ? def : a, true); };
+      });
+      return api;
     }
   };
+  return api;
 })();

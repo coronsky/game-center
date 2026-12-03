@@ -243,7 +243,7 @@ html body .app .vtBtn,html body .app .homeBtn{width:90px!important;height:30px!i
 html body[data-vt=natural] .app .vtBtn{background-image:url(../img/ui/natural_skin.webp?v=2)!important}html body[data-vt=natural] .app .homeBtn{background-image:url(../img/ui/natural_home.webp?v=2)!important}
 html body[data-vt=retro] .app .vtBtn{background-image:url(../img/ui/retro_skin.webp?v=2)!important}html body[data-vt=retro] .app .homeBtn{background-image:url(../img/ui/retro_home.webp?v=2)!important}
 html body[data-vt=neon] .app .vtBtn{background-image:url(../img/ui/neon_skin.webp?v=2)!important}html body[data-vt=neon] .app .homeBtn{background-image:url(../img/ui/neon_home.webp?v=2)!important}
-</style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style></head>
+</style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
   <div class="ttl"><div class="s">コロン＆ムーンの</div><div class="m">迷路</div></div>
@@ -312,9 +312,7 @@ function bark(p,t0=0){ const a=actx(); if(!a||!SND.on) return; const base=p===1?
   const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter(); o.type='sawtooth'; fl.type='bandpass'; fl.frequency.value=base*1.6; fl.Q.value=2; const s=a.currentTime+t0;
   o.frequency.setValueAtTime(base,s); o.frequency.linearRampToValueAtTime(base*1.35,s+.04); o.frequency.exponentialRampToValueAtTime(base*.55,s+.16);
   g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.35,s+.015); g.gain.exponentialRampToValueAtTime(.001,s+.18); o.connect(fl).connect(g).connect(a.destination); o.start(s); o.stop(s+.2); }
-const SFX={tap(){tone(700,0,.05,'sine',.08)},put(){tone(330,0,.09,'triangle',.25);tone(165,0,.06,'sine',.2)},
-  win(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.25,'triangle',.2))},lose(){[392,349,311].forEach((f,k)=>tone(f,k*.18,.3,'triangle',.16))},
-  ok(){[784,988].forEach((f,k)=>tone(f,k*.08,.14,'triangle',.15))},ng(){tone(220,0,.18,'triangle',.12)},alarm(){[880,660,880].forEach((f,k)=>tone(f,k*.12,.1,'square',.06))}};
+SFX.bind({"tap": "ui_tap", "put": "coin_set", "win": "win", "lose": "lose", "ok": "item_get", "ng": "invalid_move", "alarm": "timer_warning"},()=>SND.on);
 const TALK={on:true}, bt={};
 const PAT={1:['えへへ〜','もっとなでて！','くすぐったいワン','しっぽフリフリ','わんっ！'],2:['ふわふわでしょ♪','きもちいい〜','もっと〜','わふっ','おさんぽ行きたい！']};
 function sayText(p,t,force){ if(!TALK.on&&!force) return; const key=p===1?'B':'W', el=$('bub'+key); el.textContent=t; el.classList.add('show');

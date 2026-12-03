@@ -267,7 +267,7 @@ body[data-vt=natural] .tile{background-image:url(img/ui/natural_t0.webp);color:#
 body[data-vt=retro] .tile{background-image:url(img/ui/retro_t0.webp);color:#5a2a12}body[data-vt=retro] .tile.ck{background-image:url(img/ui/retro_t1.webp)}body[data-vt=retro] .tile.cur{background-image:url(img/ui/retro_t2.webp)}body[data-vt=retro] .tile.lk{background-image:url(img/ui/retro_t3.webp)}body[data-vt=retro] .tile.pf{background-image:url(img/ui/retro_t4.webp);padding-bottom:12%}
 body[data-vt=neon] .tile{background-image:url(img/ui/neon_t0.webp);color:#ffffff}body[data-vt=neon] .tile.ck{background-image:url(img/ui/neon_t1.webp)}body[data-vt=neon] .tile.cur{background-image:url(img/ui/neon_t2.webp)}body[data-vt=neon] .tile.lk{background-image:url(img/ui/neon_t3.webp)}body[data-vt=neon] .tile.pf{background-image:url(img/ui/neon_t4.webp);padding-bottom:12%}
 </style>
-</head>
+<script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
   <div class="ttl"><div class="s">コロン＆ムーンの</div><div class="m">ドキドキ鬼ごっこ</div></div>
@@ -341,9 +341,7 @@ function bark(p,t0=0){ const a=actx(); if(!a||!SND.on) return; const base=p===1?
   const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter(); o.type='sawtooth'; fl.type='bandpass'; fl.frequency.value=base*1.6; fl.Q.value=2; const s=a.currentTime+t0;
   o.frequency.setValueAtTime(base,s); o.frequency.linearRampToValueAtTime(base*1.35,s+.04); o.frequency.exponentialRampToValueAtTime(base*.55,s+.16);
   g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.35,s+.015); g.gain.exponentialRampToValueAtTime(.001,s+.18); o.connect(fl).connect(g).connect(a.destination); o.start(s); o.stop(s+.2); }
-const SFX={tap(){tone(700,0,.05,'sine',.08)},put(){tone(330,0,.09,'triangle',.25);tone(165,0,.06,'sine',.2)},
-  win(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.13,.25,'triangle',.2))},lose(){[392,349,311].forEach((f,k)=>tone(f,k*.18,.3,'triangle',.16))},
-  ok(){[784,988].forEach((f,k)=>tone(f,k*.08,.14,'triangle',.15))},ng(){tone(220,0,.18,'triangle',.12)},alarm(){[880,660,880].forEach((f,k)=>tone(f,k*.12,.1,'square',.06))}};
+SFX.bind({"tap": "ui_tap", "put": "power_up", "win": "win", "lose": "lose", "ok": "item_get", "ng": "invalid_move", "alarm": "timer_warning", "cd": "countdown_tick", "go": "countdown_go"},()=>SND.on);
 const TALK={on:true}, bt={};
 const PAT={1:['えへへ〜','もっとなでて！','くすぐったいワン','しっぽフリフリ','わんっ！'],2:['ふわふわでしょ♪','きもちいい〜','もっと〜','わふっ','おさんぽ行きたい！']};
 function sayText(p,t,force){ if(!TALK.on&&!force) return; const key=p===1?'B':'W', el=$('bub'+key); el.textContent=t; el.classList.add('show');
@@ -494,7 +492,7 @@ function nextCell(from,to,wander){ const opts=['u','r','d','l'].filter(d=>okDir(
 function pickItem(t){ SFX.ok(); const q=pl; if(t==='dash'){fx.dash=3.5;S2.dash++;sayText(meP(),'ダッシュ！⚡',true)} else if(t==='bar'){q.bar=true;sayText(meP(),'バリア！🛡️',true)} else if(t==='ice'){fx.ice=4;S2.ice++;sayText(chP(),'うごけない〜❄️',true)} else if(t==='gold'){score+=500;S2.gold++;sayText(meP(),'金のおやつ！⭐',true)} snUpd(); }
 function burst(k,em){ const r=cv.getBoundingClientRect(),f=r.width/cv.width; burstAt(r.left+(BX+((k%N)+.5)*BC)*f,r.top+(BY+(((k/N)|0)+.5)*BC)*f,em,6,40); }
 function loop(ts){ raf=requestAnimationFrame(loop); const dt=Math.min(.05,(ts-(last||ts))/1000); last=ts; if(done) return; if(document.querySelector('.modal.show')) return;
-  if(cd>0){ cd-=dt; if(cd>.6){ const n=Math.ceil(cd-.6); if(n!==cdn){ cdn=n; SFX.tap(); } draw(); return; } if(cdn!==0){ cdn=0; SFX.ok(); } }
+  if(cd>0){ cd-=dt; if(cd>.6){ const n=Math.ceil(cd-.6); if(n!==cdn){ cdn=n; SFX.cd(); } draw(); return; } if(cdn!==0){ cdn=0; SFX.go(); } }
   const [vx,vy]=vec(), L=Math.hypot(vx,vy), en=ST.mode==='endless';
   if(L>.05){ if(!t0){t0=Date.now();wait=1.4;tick=setInterval(()=>{$('tm').textContent=fmt(Date.now()-t0);snUpd();if(ST.mode==='mission')setStatus(statusMsg())},500)}
     const sp=VP*(fx.dash>0?1.7:1); pl.x+=vx*sp*dt; resolve(); pl.y+=vy*sp*dt; resolve(); pl.mv=true; pl.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?'r':'l'):(vy>0?'d':'u'); pl.an+=dt*10*Math.max(.6,L)*(fx.dash>0?1.4:1); } else pl.mv=false;
