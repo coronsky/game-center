@@ -26,20 +26,18 @@ canvas{display:block;width:100%;touch-action:none}
 /* ===== 画面・投影（素材画像の座標に合わせる） ===== */
 const SW=360,SH=640;                   // 画面（論理px）
 const FW=260,FH=290;                   // 物理フィールド（真上から見た座標）
-const IMG_SX=SW/1536,CAB_H=1024*IMG_SX; // 筐体画像は幅360に合わせて描画（高さ240）
-const FL_Y=CAB_H-2,FL_SX=SW/1536,FL_SY=.30; // 床画像：筐体の直下、縦は少し伸ばす
+const SLOT={x:10,y:8,w:340,h:190.5,reels:[[100,90,45.8,60],[156.2,90.2,47.6,59.6],[214,90.2,46,59.8]],bar:[139.3,170.4,108.9,15.8],shop:[20.4,94.4,61.1,42.2],item:[279.3,94.4,61.1,42.2]};
+const G={Yb:268,Yf:472,XLb:84,XRb:276,XLf:40,XRf:320,PA:.1908}; // 台の幾何（画面座標）
+const CAB_H=206;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
 cv.width=SW*dpr;cv.height=SH*dpr;ctx.scale(dpr,dpr);
 const $=id=>document.getElementById(id);
-// 床画像(1536x1024)内：fy=35(押し板が一番引いた位置)↔y330、fy=FH(手前の縁)↔y890。幅は奥910→手前1150
-const PY_MIN=35,IY0=330,IY1=890,IW0=910,IW1=1150;
-function proj(fx,fy){
-  const iy=IY0+(fy-PY_MIN)*(IY1-IY0)/(FH-PY_MIN),tt=(iy-IY0)/(IY1-IY0),w=IW0+(IW1-IW0)*tt;
-  const k=w*FL_SX/FW;
-  return{x:SW/2+(fx-FW/2)*k,y:FL_Y+iy*FL_SY,k:k}
+function proj(fx,fy){ // 真上座標→画面（台形・遠近）
+  const u=fy/FH,kb=(G.XRb-G.XLb)/FW,kf=(G.XRf-G.XLf)/FW,k=kb+(kf-kb)*u;
+  return{x:SW/2+(fx-FW/2)*k,y:G.Yb+(G.Yf-G.Yb)*(u*(kb+(kf-kb)*u/2)/((kb+kf)/2)),k:k}
 }
 /* ===== 素材読み込み ===== */
-const IMG={},NAMES=['cab.jpg','floor.png','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','btn_shop.png','btn_item.png','dog_colon.png','dog_moon.png'];
+const IMG={},NAMES=['bg2.jpg','floor2.webp','walls2.webp','pillars2.webp','tray2.webp','plate2.webp','slot2.webp','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','dog_colon.png','dog_moon.png'];
 let loaded=0,ready=false;
 NAMES.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{if(++loaded===NAMES.length)ready=true};im.src='assets/'+n;IMG[n.split('.')[0]]=im});
 /* ===== 状態 ===== */
@@ -62,7 +60,7 @@ const sfx={drop(){tone(520,.08,'square',.04,0,300)},fall(n){tone(1200+n*60,.12,'
   big(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.08,i*.08))},tick(){tone(900,.03,'square',.03)}};
 function say(t,c){const m=$('msg');m.textContent=t;m.style.color=c||'#fff';m.classList.remove('show');void m.offsetWidth;m.classList.add('show')}
 /* ===== スロット ===== */
-const SYM=['sy_paw','sy_bone','sy_colon','sy_moon','sy_star','sy_meat'],CELL=46;
+const SYM=['sy_paw','sy_bone','sy_colon','sy_moon','sy_star','sy_meat'],CELL=40;
 const reels=[0,1,2].map(i=>({pos:i*2,mode:'idle',speed:0,stopAt:0,target:0,res:0}));
 let slotStock=0,slotRun=null,slotTime=0,slotRes=null;
 function lotSlot(){
@@ -91,7 +89,7 @@ function updateSlot(dt){
   if(done&&slotRun&&reels.every(r=>r.mode==='idle')){slotRun=false;slotPay(slotRes)}
 }
 function slotPay(res){
-  if(res.k!=='miss'){slotWinT=res.k==='jp'?3:1.8;for(let i=0;i<16;i++)particles.push({x:CX(770)+rnd(-60,60),y:CX(640)+rnd(-20,20),vx:rnd(-140,140),vy:rnd(-260,-60),life:.9,e:i%3?'✨':'🪙'})}
+  if(res.k!=='miss'){slotWinT=res.k==='jp'?3:1.8;for(let i=0;i<16;i++)particles.push({x:185+rnd(-60,60),y:120+rnd(-20,20),vx:rnd(-140,140),vy:rnd(-260,-60),life:.9,e:i%3?'✨':'🪙'})}
   if(res.k==='jp'){addCoins(20);say('👑 JACKPOT!! +20','#fff27a');shower=2.5;sfx.big()}
   else if(res.k==='dog'){addCoins(6);say('🐶 ワンコ揃い +6','#ffd0e0');shower=1;sfx.big()}
   else if(res.k==='bone'){addCoins(3);say('🦴 ほねっこ揃い +3','#ffe9b0');sfx.big()}
@@ -156,64 +154,44 @@ function gain(c){
   if(combo===15){addCoins(2);fever=8;say('🔥 フィーバー！ +2','#ffb02e')}
 }
 /* ===== 描画：筐体 ===== */
-const CX=v=>v*IMG_SX; // 筐体画像座標→画面
-function drawCabinet(){
-  ctx.fillStyle='#120a1f';ctx.fillRect(0,0,SW,SH);
-  if(IMG.cab.complete)ctx.drawImage(IMG.cab,0,0,SW,CAB_H);
+function drawSlotUnit(){
+  if(IMG.slot2.complete)ctx.drawImage(IMG.slot2,SLOT.x,SLOT.y,SLOT.w,SLOT.h);
   ctx.textBaseline='middle';
-  // COIN表示窓
-  ctx.fillStyle='#ffe9a0';ctx.font='bold 24px "Courier New",monospace';ctx.textAlign='right';ctx.shadowColor='#ffb02e';ctx.shadowBlur=8;
-  ctx.fillText(String(hand),CX(1020),CX(385));ctx.shadowBlur=0;
-  ctx.font='bold 9px sans-serif';ctx.textAlign='left';ctx.fillStyle='#ffd27a';ctx.fillText('COIN',CX(520),CX(350));ctx.fillText('STOCK '+slotStock,CX(520),CX(420));
+  // COIN / STOCK 表示（クリーム色の帯）
+  const b=SLOT.bar;ctx.fillStyle='#7a3b0c';ctx.textAlign='left';ctx.font='bold 10px sans-serif';ctx.fillText('COIN',b[0]+6,b[1]+b[3]/2+1);
+  ctx.textAlign='right';ctx.font='bold 14px "Courier New",monospace';ctx.fillText(String(hand),b[0]+b[2]*.5,b[1]+b[3]/2+1);
+  ctx.textAlign='left';ctx.font='bold 9px sans-serif';ctx.fillText('STOCK '+slotStock,b[0]+b[2]*.56,b[1]+b[3]/2+1);
   // スロット窓（3リール）
-  [[415,640],[665,875],[900,1120]].forEach((rg,i)=>{
-    const r=reels[i],x0=CX(rg[0]),w=CX(rg[1]-rg[0]),y0=CX(505),h=CX(275),cy=y0+h/2;
+  SLOT.reels.forEach((rg,i)=>{
+    const r=reels[i],x0=rg[0],w=rg[2],y0=rg[1],h=rg[3],cy=y0+h/2;
     ctx.save();ctx.beginPath();ctx.rect(x0,y0,w,h);ctx.clip();
     const base=Math.floor(r.pos);
     for(let d=-2;d<=2;d++){const idx=base+d,y=cy+(r.pos-idx)*CELL,im=IMG[SYM[((idx%6)+6)%6]],sz=(CELL-4)*((d===0&&slotWinT>0)?1+.14*Math.sin(t*18):1);if(im.complete)ctx.drawImage(im,x0+w/2-sz/2,y-sz/2,sz,sz)}
-    // 上下の影（円筒感）
     const g=ctx.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(.3,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=g;ctx.fillRect(x0,y0,w,h);
     if(slotWinT>0){ctx.fillStyle='rgba(255,235,120,'+(.22+.16*Math.sin(t*20))+')';ctx.fillRect(x0,y0,w,h)}
     ctx.restore();
   });
-  ctx.fillStyle='rgba(229,72,77,.55)';ctx.fillRect(CX(430),CX(640)-1,CX(690),2);
-  if(slotWinT>0){ctx.strokeStyle='rgba(255,240,110,'+(.6+.4*Math.sin(t*22))+')';ctx.lineWidth=3;ctx.strokeRect(CX(405),CX(495),CX(725),CX(295))}
-  // ランプ（消灯時は暗く、点灯時は光らせる）
-  for(let i=0;i<6;i++){const lx=CX(523+i*98.2),ly=CX(897),on=(lamp>0||slotRun||jackpotT>0)?((i+Math.floor(t*12))%2===0):true;
-    if(!on){ctx.fillStyle='rgba(70,40,0,.55)';ctx.beginPath();ctx.arc(lx,ly,CX(36),0,6.283);ctx.fill()}
-    else if(lamp>0||slotRun||jackpotT>0){const g=ctx.createRadialGradient(lx,ly,0,lx,ly,16);g.addColorStop(0,'rgba(255,240,150,.8)');g.addColorStop(1,'rgba(255,240,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx,ly,16,0,6.283);ctx.fill()}}
-  // 左：ジャックポットチャレンジ（ゲージ）
-  const gx=CX(150),gw=CX(120),gy0=CX(860),gh=CX(470);
-  ctx.fillStyle='#ffd27a';ctx.font='bold 7px sans-serif';ctx.textAlign='center';ctx.fillText('JACKPOT',CX(210),CX(405));
-  for(let i=0;i<GMAX;i++){const sh=gh/GMAX,y=gy0-(i+1)*sh+1;ctx.fillStyle=i<gauge?(jackpotT>0?'#fff':'#ffd23a'):'rgba(0,0,0,.45)';ctx.fillRect(gx,y,gw,sh-2.5)}
-  // 右：SHOP / ITEM
-  [[1200,410,1435,625,'btn_shop','SHOP','+20'],[1200,650,1435,870,'btn_item','ITEM ×'+items,'10枚']].forEach(b=>{
-    const bx=CX(b[0]),by=CX(b[1]),bw=CX(b[2]-b[0]),bh=CX(b[3]-b[1]),im=IMG[b[4]];
-    if(im.complete){const dw=bw-2,dh=dw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,bx+1,by+(bh-dh)/2,dw,dh);
-      ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.shadowColor='#5a2d00';ctx.shadowBlur=3;ctx.fillText(b[5],bx+bw/2,by+bh/2+3);ctx.shadowBlur=0}
-  });
-  if(jackpotT>0){ctx.fillStyle='rgba(255,220,80,'+(.12+.08*Math.sin(t*20))+')';ctx.fillRect(0,0,SW,SH)}
+  const r0=SLOT.reels[0],r2=SLOT.reels[2];
+  ctx.fillStyle='rgba(229,72,77,.5)';ctx.fillRect(r0[0],r0[1]+r0[3]/2-.5,r2[0]+r2[2]-r0[0],1.2);
+  if(slotWinT>0||lamp>0||slotRun){const a=slotWinT>0?.6+.4*Math.sin(t*22):.35+.25*Math.sin(t*14);ctx.strokeStyle='rgba(255,240,110,'+a+')';ctx.lineWidth=3;ctx.strokeRect(r0[0]-3,r0[1]-3,r2[0]+r2[2]-r0[0]+6,r0[3]+6)}
+  // ジャックポットゲージ（スロットの下）
+  const gx=62,gw=236,gy=SLOT.y+SLOT.h+5,gh=7,sw=gw/GMAX;
+  ctx.fillStyle='rgba(20,8,0,.6)';ctx.fillRect(gx-2,gy-2,gw+4,gh+4);
+  for(let i=0;i<GMAX;i++){ctx.fillStyle=i<gauge?(jackpotT>0?'#fff':'#ffd23a'):'rgba(255,255,255,.12)';ctx.fillRect(gx+i*sw+.5,gy,sw-1,gh)}
+  ctx.fillStyle='#ffd27a';ctx.font='bold 8px sans-serif';ctx.textAlign='right';ctx.fillText('JACKPOT',gx-5,gy+gh/2+.5);
+  // SHOP / ITEM の補足
+  ctx.textAlign='center';ctx.font='bold 9px sans-serif';ctx.fillStyle='#fff';ctx.shadowColor='#5a2d00';ctx.shadowBlur=3;
+  ctx.fillText('+20枚',SLOT.shop[0]+SLOT.shop[2]/2,SLOT.shop[1]+SLOT.shop[3]+8);ctx.fillText('×'+items+'（10枚）',SLOT.item[0]+SLOT.item[2]/2,SLOT.item[1]+SLOT.item[3]+8);ctx.shadowBlur=0;
 }
+function drawCabinet(){ctx.fillStyle='#120a1f';ctx.fillRect(0,0,SW,SH);if(IMG.bg2.complete)ctx.drawImage(IMG.bg2,0,0,SW,SH)}
 /* ===== 描画：台 ===== */
-function drawFloor(){if(IMG.floor.complete)ctx.drawImage(IMG.floor,0,FL_Y,SW,1024*FL_SY)}
-function drawDeck(){ // 固定の板があった位置（柱より手前側）を、床の木目で埋める。板が引いたあとに見える
-  const im=IMG.floor;if(!im.complete)return;
-  const nx=im.naturalWidth/1536,ny=im.naturalHeight/1024;
-  const x=CX(330),w=CX(880),y=FL_Y+172*FL_SY,h=(326-172)*FL_SY;
-  ctx.drawImage(im,330*nx,350*ny,880*nx,110*ny,x,y,w,h);
-  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(40,18,0,.30)');g.addColorStop(.5,'rgba(40,18,0,.08)');g.addColorStop(1,'rgba(20,8,0,0)');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
-}
+function drawFloor(){if(IMG.floor2.complete)ctx.drawImage(IMG.floor2,0,0,SW,SH)}
 function drawPusher(){
-  // 押し板（柱の足元より下の部分 y172〜325 だけを切り出して動かす。柱・奥の縁は固定のまま）
-  const im=IMG.floor;if(!im.complete)return;
-  const py=pushY(),p0=proj(FW/2,PY_MIN),p1=proj(FW/2,py),dy=p1.y-p0.y;
-  const sx0=300,sy0=172,sw0=940,sh0=153;
-  const scale=1+(p1.k/p0.k-1)*.9;
-  const dw=sw0*FL_SX*scale,dh=sh0*FL_SY*scale;
-  const nx=im.naturalWidth/1536,ny=im.naturalHeight/1024,top=FL_Y+sy0*FL_SY+dy;
-  // 板の奥側に落ちる影（切り口を自然に見せる）
-  const g=ctx.createLinearGradient(0,top-8,0,top);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');ctx.fillStyle=g;ctx.fillRect(SW/2-dw/2+CX(20),top-8,dw-CX(40),8);
-  ctx.drawImage(im,sx0*nx,sy0*ny,sw0*nx,sh0*ny,SW/2-dw/2,top,dw,dh);
+  const im=IMG.plate2;if(!im.complete)return;
+  const p=proj(FW/2,pushY()),dw=FW*p.k*1.0,dh=dw*G.PA;
+  ctx.save();ctx.beginPath();ctx.rect(0,G.Yb-1,SW,SH);ctx.clip();
+  const g=ctx.createLinearGradient(0,p.y-dh-8,0,p.y-dh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.fillRect(p.x-dw/2,p.y-dh-8,dw,8);
+  ctx.drawImage(im,p.x-dw/2,p.y+2-dh,dw,dh);ctx.restore();
 }
 function drawCoin(c,sq){
   const p=proj(c.x,c.y),rx=c.r*p.k,ry=rx*.66;sq=sq||1;
@@ -233,7 +211,7 @@ function drawCoinBody(c,p,rx,ry){
 function drawFalling(){
   const py=pushY();
   for(const f of falling){
-    const u=Math.min(1,f.age/f.dur),lp=proj(f.fx,py-10),sy=CAB_H-34;
+    const u=Math.min(1,f.age/f.dur),lp=proj(f.fx,py-10),sy=CAB_H;
     const y=sy+(lp.y-sy)*u*u,flip=Math.max(.25,Math.abs(Math.cos(f.age*16+f.rot)));
     const T=TYPE[f.t],r=T.r*lp.k;
     if(f.t==='c'){const im=IMG.coin_obl;if(!im.complete)continue;const dw=r*2.15,dh=dw*im.naturalHeight/im.naturalWidth*flip;ctx.drawImage(im,lp.x-dw/2,y-dh*.45,dw,dh)}
@@ -241,19 +219,24 @@ function drawFalling(){
   }
 }
 function drawField(){
-  drawFloor();drawDeck();drawPusher();
-  const am=proj(aimX,pushY());ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.moveTo(am.x-7,CAB_H+10);ctx.lineTo(am.x+7,CAB_H+10);ctx.lineTo(am.x,CAB_H+22);ctx.fill();
+  drawFloor();drawPusher();
+  const am=proj(aimX,0);ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.moveTo(am.x-7,G.Yb-26);ctx.lineTo(am.x+7,G.Yb-26);ctx.lineTo(am.x,G.Yb-14);ctx.fill();
   const arr=coins.slice().sort((a,b)=>(a.y+a.z*3)-(b.y+b.z*3));for(const c of arr)drawCoin(c);drawFalling();
+  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq)});
+  // 壁・柱・受け皿（手前）
+  if(IMG.walls2.complete)ctx.drawImage(IMG.walls2,0,0,SW,SH);
+  if(IMG.pillars2.complete)ctx.drawImage(IMG.pillars2,0,0,SW,SH);
+  const TY=474,TH=344*IMG.tray2.naturalHeight/Math.max(1,IMG.tray2.naturalWidth);
+  if(IMG.tray2.complete)ctx.drawImage(IMG.tray2,8,TY,344,TH);
+  drawSlotUnit();
   // 落下エフェクト／パーティクル
   ctx.textAlign='center';ctx.textBaseline='middle';
   fallers.forEach(f=>{ctx.globalAlpha=Math.max(0,f.life/.6);ctx.font=(24*f.k)+'px sans-serif';ctx.fillText(f.e,f.x,f.y)});ctx.globalAlpha=1;
   ctx.font='14px sans-serif';particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.6);ctx.fillText(p.e,p.x,p.y)});ctx.globalAlpha=1;
-  // 手前の受け口と応援ワンコ
-  const by=FL_Y+1024*FL_SY;let g=ctx.createLinearGradient(0,by-20,0,SH);g.addColorStop(0,'#2a1a14');g.addColorStop(1,'#120a1f');ctx.fillStyle=g;ctx.fillRect(0,by-8,SW,SH-by+8);
-  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq)});
+  if(jackpotT>0){ctx.fillStyle='rgba(255,220,80,'+(.12+.08*Math.sin(t*20))+')';ctx.fillRect(0,0,SW,SH)}
   const jump=dogUp>0?-10:0;
   [['dog_colon',8],['dog_moon',SW-8-96]].forEach(d=>{const im=IMG[d[0]];if(im.complete)ctx.drawImage(im,d[1],SH-96+jump-2,96,96*im.naturalHeight/im.naturalWidth)});
-  ctx.fillStyle='#ffd27a';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('▼ ここに落とすとゲット ▼',SW/2,by+14);
+  ctx.fillStyle='#ffd27a';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('▼ ここに落とすとゲット ▼',SW/2,TY+TH+10);
 }
 let last=performance.now();
 (function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(ready){step(dt);ctx.clearRect(0,0,SW,SH);drawCabinet();drawField()}requestAnimationFrame(loop)})(last);
@@ -261,10 +244,10 @@ let last=performance.now();
 function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*SW,y:(e.clientY-r.top)/r.height*SH}}
 function setAim(e){const p=pos(e),k=proj(0,pushY()).k;aimX=Math.max(16,Math.min(FW-16,FW/2+(p.x-SW/2)/k))}
 cv.addEventListener('pointerdown',e=>{
-  const p=pos(e),ix=p.x/IMG_SX,iy=p.y/IMG_SX;
-  if(ix>=1200&&ix<=1435&&iy>=410&&iy<=625){hand+=20;say('SHOP：+20コイン（仮）','#9affc0');return}
-  if(ix>=1200&&ix<=1435&&iy>=650&&iy<=870){if(items>0){items--;for(let i=0;i<10;i++)setTimeout(()=>dropFrom('c',rnd(24,FW-24),rnd(0,20)),i*70);say('🎒 10枚ばらまき！','#ffd27a');sfx.big()}else say('アイテムがないよ','#ffd27a');return}
-  if(p.y<CAB_H)return;
+  const p=pos(e),inR=r=>p.x>=r[0]&&p.x<=r[0]+r[2]&&p.y>=r[1]&&p.y<=r[1]+r[3];
+  if(inR(SLOT.shop)){hand+=20;say('SHOP：+20コイン（仮）','#9affc0');return}
+  if(inR(SLOT.item)){if(items>0){items--;for(let i=0;i<10;i++)setTimeout(()=>dropFrom('c',rnd(24,FW-24),rnd(0,20)),i*70);say('🎒 10枚ばらまき！','#ffd27a');sfx.big()}else say('アイテムがないよ','#ffd27a');return}
+  if(p.y<CAB_H+14)return;
   setAim(e);holding=true;drop();holdT=.26;try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{if(holding||e.pointerType==='mouse')setAim(e)});
