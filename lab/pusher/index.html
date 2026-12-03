@@ -39,7 +39,7 @@ function proj(fx,fy){
   return{x:SW/2+(fx-FW/2)*k,y:FL_Y+iy*FL_SY,k:k}
 }
 /* ===== 素材読み込み ===== */
-const IMG={},NAMES=['cab.jpg','floor.png','coin_obl.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','btn_shop.png','btn_item.png','dog_colon.png','dog_moon.png'];
+const IMG={},NAMES=['cab.jpg','floor.png','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','btn_shop.png','btn_item.png','dog_colon.png','dog_moon.png'];
 let loaded=0,ready=false;
 NAMES.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{if(++loaded===NAMES.length)ready=true};im.src='assets/'+n;IMG[n.split('.')[0]]=im});
 /* ===== 状態 ===== */
@@ -224,6 +224,7 @@ function drawCoin(c,sq){
   drawCoinBody(c,p,rx,ry);ctx.restore();
 }
 function drawCoinBody(c,p,rx,ry){
+  if(c.t==='c'&&c.tilt&&IMG.coin_tilt.complete){const im=IMG.coin_tilt,dh=rx*2.2,dw=dh*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,p.x-dw/2,p.y-dh*.5,dw,dh);return}
   if(c.t==='c'){const im=IMG.coin_obl;if(!im.complete)return;const dw=rx*2.15,dh=dw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,p.x-dw/2,p.y-dh*.42,dw,dh)}
   else{const T=TYPE[c.t],key=c.t==='d'?(c.v?'pz_moon':'pz_colon'):T.img,im=IMG[key];if(!im.complete)return;
     const th=Math.max(2,5*p.k);ctx.fillStyle='#b8860b';ctx.beginPath();ctx.ellipse(p.x,p.y+th,rx*1.02,ry*1.02,0,0,6.283);ctx.fill();ctx.fillRect(p.x-rx*1.02,p.y,rx*2.04,th);
@@ -249,7 +250,7 @@ function drawField(){
   ctx.font='14px sans-serif';particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.6);ctx.fillText(p.e,p.x,p.y)});ctx.globalAlpha=1;
   // 手前の受け口と応援ワンコ
   const by=FL_Y+1024*FL_SY;let g=ctx.createLinearGradient(0,by-20,0,SH);g.addColorStop(0,'#2a1a14');g.addColorStop(1,'#120a1f');ctx.fillStyle=g;ctx.fillRect(0,by-8,SW,SH-by+8);
-  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z},sq)});
+  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq)});
   const jump=dogUp>0?-10:0;
   [['dog_colon',8],['dog_moon',SW-8-96]].forEach(d=>{const im=IMG[d[0]];if(im.complete)ctx.drawImage(im,d[1],SH-96+jump-2,96,96*im.naturalHeight/im.naturalWidth)});
   ctx.fillStyle='#ffd27a';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('▼ ここに落とすとゲット ▼',SW/2,by+14);
