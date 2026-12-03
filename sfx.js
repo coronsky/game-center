@@ -1,6 +1,7 @@
 /**
  * コロン＆ムーンのゲームセンター - Web Audio API 効果音エンジン (ES2017)
  * 外部ファイル・ライブラリ不要 / iOS Safari 対応 / 自動ノード切断設計
+ * 拡張版：ボードゲーム・パズル・ブロック・アクション・進行システム共通SE搭載
  */
 const SFX = (() => {
   'use strict';
@@ -196,6 +197,10 @@ const SFX = (() => {
 
   // 各効果音の定義
   const SOUNDS = {
+    // =========================================================================
+    // 【既存23音（変更禁止）】
+    // =========================================================================
+
     // 普通のボタン。短くやわらかい「ポッ」
     ui_tap() {
       playTone({ type: 'sine', freq: 520, endFreq: 640, expFreq: true, duration: 0.065, attack: 0.004, gain: 0.38 });
@@ -242,14 +247,12 @@ const SFX = (() => {
 
     // クリア。短いファンファーレ（約2秒、長調・ハ長調）
     win() {
-      // タ・タ・タ・ターン♪（C5 - E5 - G5 - C6）＋ハープ分散和音
       playMarimba(523.25, 0.22, 0.00, 0.42); // C5
       playMarimba(659.25, 0.22, 0.14, 0.42); // E5
       playMarimba(783.99, 0.24, 0.28, 0.44); // G5
       playBell(1046.50, 0.85, 0.44, 0.45);   // C6
       playMarimba(523.25, 0.75, 0.44, 0.30); // C5 和音支え
 
-      // 後半のハープのきらめき（約1.95秒で完結）
       const harp = [659.25, 783.99, 1046.50, 1318.51, 1567.98];
       harp.forEach((f, idx) => {
         playBell(f, 0.65, 0.85 + idx * 0.09, 0.24);
@@ -258,7 +261,6 @@ const SFX = (() => {
 
     // 失敗。やさしい下降音（暗くしない）
     lose() {
-      // F4 -> E4 -> D4 -> C4 の穏やかなマリンバ下降
       playMarimba(349.23, 0.26, 0.00, 0.36); // F4
       playMarimba(329.63, 0.26, 0.20, 0.34); // E4
       playMarimba(293.66, 0.28, 0.40, 0.32); // D4
@@ -319,7 +321,6 @@ const SFX = (() => {
       const gain = c.createGain();
 
       osc.type = 'sine';
-      // ゆるくたわむピッチカーブ
       osc.frequency.setValueAtTime(340, now);
       osc.frequency.exponentialRampToValueAtTime(210, now + 0.09);
       osc.frequency.exponentialRampToValueAtTime(290, now + 0.18);
@@ -354,12 +355,10 @@ const SFX = (() => {
 
       const osc = c.createOscillator();
       osc.type = 'triangle';
-      // 声帯の立ち上がりと落ち込み（ワン！）
       osc.frequency.setValueAtTime(380, now);
       osc.frequency.exponentialRampToValueAtTime(640, now + 0.045);
       osc.frequency.exponentialRampToValueAtTime(410, now + dur);
 
-      // 子犬の口腔共鳴（フォルマント F1: ~850Hz, F2: ~1850Hz）
       const f1 = c.createBiquadFilter();
       f1.type = 'bandpass';
       f1.frequency.setValueAtTime(850, now);
@@ -433,6 +432,404 @@ const SFX = (() => {
       playBell(659.25, 0.45, 0.00, 0.25);
       playMarimba(880.00, 0.65, 0.24, 0.44); // A5
       playBell(880.00, 0.75, 0.24, 0.30);
+    },
+
+    // =========================================================================
+    // 【新規追加：盤上の駒・石・牌】
+    // =========================================================================
+
+    // 駒を持ち上げる。軽い「コッ」（短く高め）
+    piece_pick() {
+      playTone({ type: 'sine', freq: 580, endFreq: 740, expFreq: true, duration: 0.055, attack: 0.003, gain: 0.34 });
+      playNoise({ filterType: 'bandpass', filterFreq: 1900, filterQ: 4.5, duration: 0.02, attack: 0.001, gain: 0.14 });
+    },
+
+    // 駒を盤に置く。木の「パチッ」（将棋盤の音）
+    piece_place() {
+      playTone({ type: 'triangle', freq: 760, endFreq: 260, expFreq: true, duration: 0.075, attack: 0.002, gain: 0.48, filterFreq: 1800 });
+      playTone({ type: 'sine', freq: 220, endFreq: 140, expFreq: true, duration: 0.085, attack: 0.003, gain: 0.35 });
+      playNoise({ filterType: 'bandpass', filterFreq: 2400, filterQ: 3.5, duration: 0.03, attack: 0.001, gain: 0.36 });
+    },
+
+    // 石・オセロ駒を置く。やや丸い「カッ」
+    stone_place() {
+      playTone({ type: 'sine', freq: 860, endFreq: 380, expFreq: true, duration: 0.06, attack: 0.002, gain: 0.44 });
+      playNoise({ filterType: 'bandpass', filterFreq: 2800, filterQ: 5.0, duration: 0.022, attack: 0.001, gain: 0.28 });
+    },
+
+    // 駒を取る・オセロでひっくり返す。「パチパチッ」（引数で枚数を渡すと連続回数が増える）
+    piece_capture(count = 2) {
+      const n = Math.max(1, Math.min(8, Math.floor(Number(count) || 2)));
+      const step = n > 4 ? 0.055 : 0.07;
+      for (let i = 0; i < n; i++) {
+        const d = i * step;
+        const pitchBoost = 1 + i * 0.05;
+        playTone({
+          type: 'triangle',
+          freq: 680 * pitchBoost,
+          endFreq: 280 * pitchBoost,
+          expFreq: true,
+          duration: 0.055,
+          delay: d,
+          attack: 0.002,
+          gain: 0.38,
+          filterFreq: 1700
+        });
+        playNoise({
+          filterType: 'bandpass',
+          filterFreq: 2200 * pitchBoost,
+          filterQ: 4.0,
+          duration: 0.025,
+          delay: d,
+          attack: 0.001,
+          gain: 0.24
+        });
+      }
+    },
+
+    // 駒やタイルをすべらせる。短い「スッ」
+    piece_slide() {
+      playNoise({ filterType: 'bandpass', filterFreq: 950, endFilterFreq: 1550, filterQ: 2.2, duration: 0.085, attack: 0.01, gain: 0.28 });
+      playTone({ type: 'sine', freq: 290, endFreq: 360, expFreq: true, duration: 0.07, attack: 0.01, gain: 0.14 });
+    },
+
+    // 同じ牌・カードが揃った。明るい「ピンッ」
+    tile_pair() {
+      playBell(1046.50, 0.24, 0.00, 0.38); // C6
+      playBell(1567.98, 0.32, 0.03, 0.26); // G6
+    },
+
+    // 揃わなかった。やわらかい「ポッ」（下降）
+    tile_mismatch() {
+      playTone({ type: 'sine', freq: 440, endFreq: 310, expFreq: true, duration: 0.12, attack: 0.005, gain: 0.34 });
+    },
+
+    // =========================================================================
+    // 【新規追加：カード・めくり系】
+    // =========================================================================
+
+    // カードをめくる。短い紙の「パッ」
+    card_flip() {
+      playNoise({ filterType: 'bandpass', filterFreq: 1500, endFilterFreq: 2700, filterQ: 1.8, duration: 0.065, attack: 0.004, gain: 0.32 });
+      playTone({ type: 'sine', freq: 420, endFreq: 560, expFreq: true, duration: 0.05, attack: 0.004, gain: 0.16 });
+    },
+
+    // カードを配る。「シュッ」を軽く連続（引数で枚数）
+    card_deal(count = 3) {
+      const n = Math.max(1, Math.min(10, Math.floor(Number(count) || 3)));
+      const interval = n > 5 ? 0.065 : 0.085;
+      for (let i = 0; i < n; i++) {
+        const d = i * interval;
+        playNoise({
+          filterType: 'bandpass',
+          filterFreq: 1700 + (i % 3) * 180,
+          endFilterFreq: 2600,
+          filterQ: 2.0,
+          duration: 0.055,
+          delay: d,
+          attack: 0.005,
+          gain: 0.28
+        });
+      }
+    },
+
+    // 同じ絵が揃った。きらっと明るく短い音
+    card_match() {
+      playBell(783.99, 0.16, 0.00, 0.36);  // G5
+      playBell(1046.50, 0.22, 0.05, 0.38); // C6
+      playBell(1318.51, 0.30, 0.10, 0.34); // E6
+    },
+
+    // =========================================================================
+    // 【新規追加：パズル・ブロック系】
+    // =========================================================================
+
+    // ブロックや駒が1マス動く。極小の「ツッ」（0.04秒、連打OK）
+    block_move() {
+      playTone({ type: 'sine', freq: 460, endFreq: 540, expFreq: true, duration: 0.04, attack: 0.003, gain: 0.26 });
+    },
+
+    // 回転。軽い「クルッ」
+    block_rotate() {
+      playTone({ type: 'sine', freq: 420, endFreq: 680, expFreq: true, duration: 0.075, attack: 0.004, gain: 0.32 });
+      playTone({ type: 'triangle', freq: 680, endFreq: 560, expFreq: true, duration: 0.05, delay: 0.04, attack: 0.003, gain: 0.18, filterFreq: 1200 });
+    },
+
+    // 着地。やわらかい「トンッ」
+    block_land() {
+      playTone({ type: 'sine', freq: 240, endFreq: 135, expFreq: true, duration: 0.095, attack: 0.003, gain: 0.42 });
+      playNoise({ filterType: 'lowpass', filterFreq: 650, duration: 0.04, attack: 0.002, gain: 0.20 });
+    },
+
+    // ラインが消える。きらめく上昇音（引数で消した行数1〜4、数が多いほど豪華に）
+    line_clear(lines = 1) {
+      const lv = Math.max(1, Math.min(4, Math.floor(Number(lines) || 1)));
+      const scales = [
+        [523.25, 659.25, 783.99],                             // 1行: C5-E5-G5
+        [523.25, 659.25, 783.99, 1046.50],                    // 2行: +C6
+        [587.33, 739.99, 880.00, 1174.66, 1479.98],           // 3行: Dメジャー上昇
+        [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]   // 4行: フルハープきらめき
+      ];
+      const notes = scales[lv - 1];
+      notes.forEach((f, idx) => {
+        playBell(f, 0.28 + lv * 0.06, idx * 0.05, 0.30 + idx * 0.02);
+      });
+      if (lv >= 3) {
+        playMarimba(notes[0] * 0.5, 0.45, 0.02, 0.30);
+      }
+    },
+
+    // コンボ。引数 n（1〜8）で音程が上がるマリンバ音
+    combo(n = 1) {
+      const idx = Math.max(1, Math.min(8, Math.floor(Number(n) || 1))) - 1;
+      // Cメジャーペンタトニック上昇（耳に刺さらない心地よい音階）
+      const penta = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+      const freq = penta[idx];
+      playMarimba(freq, 0.24, 0.00, 0.40);
+      if (idx >= 2) {
+        playBell(freq * 1.5, 0.28, 0.04, 0.24 + idx * 0.02);
+      }
+    },
+
+    // 同じ色を消す・破裂。ぷるんと可愛い「ポンッ」
+    tile_pop() {
+      playTone({ type: 'sine', freq: 360, endFreq: 760, expFreq: true, duration: 0.095, attack: 0.004, gain: 0.40 });
+      playBell(1046.50, 0.14, 0.04, 0.22);
+    },
+
+    // スイッチ・ライトON。小さな「カチッ」（高め）
+    toggle_on() {
+      playTone({ type: 'triangle', freq: 820, endFreq: 1080, expFreq: true, duration: 0.05, attack: 0.002, gain: 0.34, filterFreq: 1900 });
+      playNoise({ filterType: 'bandpass', filterFreq: 2600, filterQ: 4.5, duration: 0.02, attack: 0.001, gain: 0.20 });
+    },
+
+    // スイッチ・ライトOFF。小さな「カチッ」（低め）
+    toggle_off() {
+      playTone({ type: 'triangle', freq: 620, endFreq: 420, expFreq: true, duration: 0.05, attack: 0.002, gain: 0.34, filterFreq: 1400 });
+      playNoise({ filterType: 'bandpass', filterFreq: 1900, filterQ: 4.5, duration: 0.02, attack: 0.001, gain: 0.18 });
+    },
+
+    // 数字を入れる。木の「コツッ」
+    num_input() {
+      playMarimba(659.25, 0.08, 0.00, 0.36);
+      playNoise({ filterType: 'bandpass', filterFreq: 1700, filterQ: 4.0, duration: 0.022, attack: 0.001, gain: 0.18 });
+    },
+
+    // 数字を消す。軽い「スッ」
+    num_erase() {
+      playNoise({ filterType: 'bandpass', filterFreq: 1400, endFilterFreq: 900, filterQ: 2.0, duration: 0.075, attack: 0.006, gain: 0.26 });
+      playTone({ type: 'sine', freq: 440, endFreq: 320, expFreq: true, duration: 0.06, attack: 0.004, gain: 0.18 });
+    },
+
+    // メモ書き。細い「サッ」
+    pencil_memo() {
+      playNoise({ filterType: 'bandpass', filterFreq: 2500, endFilterFreq: 3200, filterQ: 3.2, duration: 0.055, attack: 0.005, gain: 0.24 });
+    },
+
+    // 線やパイプがつながった。「ピロッ」と上昇
+    connect_ok() {
+      playMarimba(587.33, 0.10, 0.00, 0.36); // D5
+      playBell(880.00, 0.18, 0.045, 0.36);   // A5
+    },
+
+    // 迷路・ソコバンで1歩進む。極小「ポッ」（連打OK）
+    path_step() {
+      playTone({ type: 'sine', freq: 390, endFreq: 450, expFreq: true, duration: 0.045, attack: 0.003, gain: 0.28 });
+    },
+
+    // 箱を押す。木の「ゴトッ」
+    box_push() {
+      playTone({ type: 'triangle', freq: 210, endFreq: 145, expFreq: true, duration: 0.11, attack: 0.005, gain: 0.42, filterFreq: 520 });
+      playNoise({ filterType: 'bandpass', filterFreq: 750, filterQ: 2.5, duration: 0.07, attack: 0.004, gain: 0.26 });
+    },
+
+    // 並べ替え・シャッフル。軽いノイズ交じりの「シャラッ」
+    shuffle() {
+      for (let i = 0; i < 4; i++) {
+        playNoise({
+          filterType: 'bandpass',
+          filterFreq: 1400 + i * 320,
+          filterQ: 2.2,
+          duration: 0.06,
+          delay: i * 0.045,
+          attack: 0.005,
+          gain: 0.26
+        });
+      }
+      playBell(880, 0.18, 0.16, 0.18);
+    },
+
+    // =========================================================================
+    // 【新規追加：アクション・ミニゲーム】
+    // =========================================================================
+
+    // ボールがはずむ。「ポヨッ」
+    ball_bounce() {
+      playTone({ type: 'sine', freq: 330, endFreq: 580, expFreq: true, duration: 0.085, attack: 0.004, gain: 0.36 });
+    },
+
+    // パドル・マレットで打つ。木の「コンッ」（引数で強さ0〜1）
+    paddle_hit(power = 0.7) {
+      const p = power === undefined || power === null
+        ? 0.7
+        : Math.max(0.1, Math.min(1.0, Number(power)));
+      const freq = 420 + p * 220;
+      playMarimba(freq, 0.09, 0.00, 0.25 + p * 0.23);
+      playNoise({ filterType: 'bandpass', filterFreq: 1500 + p * 600, filterQ: 3.5, duration: 0.025, attack: 0.001, gain: 0.12 + p * 0.18 });
+    },
+
+    // 壁に当たる。小さく低い「トッ」
+    wall_hit() {
+      playTone({ type: 'sine', freq: 280, endFreq: 210, expFreq: true, duration: 0.055, attack: 0.003, gain: 0.30 });
+    },
+
+    // ブロック崩しで壊す。「パリッ」＋軽いベル
+    brick_break() {
+      playNoise({ filterType: 'bandpass', filterFreq: 2300, endFilterFreq: 1400, filterQ: 2.5, duration: 0.065, attack: 0.002, gain: 0.28 });
+      playBell(987.77, 0.16, 0.015, 0.30); // B5
+    },
+
+    // ゴール・得点。短い明るいジングル（約1秒）
+    goal() {
+      playMarimba(523.25, 0.18, 0.00, 0.38); // C5
+      playMarimba(659.25, 0.18, 0.11, 0.38); // E5
+      playMarimba(783.99, 0.20, 0.22, 0.40); // G5
+      playBell(1046.50, 0.65, 0.34, 0.42);   // C6
+      playBell(1318.51, 0.55, 0.42, 0.26);   // E6
+    },
+
+    // アイテム取得。小さな「チャリン」（コインより柔らかく）
+    item_get() {
+      playBell(987.77, 0.14, 0.00, 0.32);  // B5
+      playBell(1318.51, 0.26, 0.045, 0.34); // E6
+    },
+
+    // パワーアップ。上昇する3音
+    power_up() {
+      playMarimba(523.25, 0.16, 0.00, 0.36); // C5
+      playMarimba(659.25, 0.16, 0.09, 0.38); // E5
+      playBell(1046.50, 0.42, 0.18, 0.40);   // C6
+    },
+
+    // ミス・ダメージ。やさしい「ポコッ」＋下降（怖くしない）
+    damage() {
+      playTone({ type: 'sine', freq: 320, endFreq: 210, expFreq: true, duration: 0.12, attack: 0.004, gain: 0.38 });
+      playTone({ type: 'sine', freq: 250, endFreq: 175, expFreq: true, duration: 0.16, delay: 0.09, attack: 0.005, gain: 0.34 });
+    },
+
+    // ジャンプ・飛ぶ。軽い上昇の「ピョン」
+    jump() {
+      playTone({ type: 'sine', freq: 340, endFreq: 720, expFreq: true, duration: 0.13, attack: 0.006, gain: 0.34 });
+    },
+
+    // =========================================================================
+    // 【新規追加：進行・システム】
+    // =========================================================================
+
+    // ゲーム開始。短い2音の元気なジングル
+    game_start() {
+      playMarimba(523.25, 0.18, 0.00, 0.40); // C5
+      playMarimba(783.99, 0.34, 0.12, 0.42); // G5
+      playBell(783.99, 0.38, 0.12, 0.24);
+    },
+
+    // カウントダウン 3・2・1。ウッドブロック「コッ」
+    countdown_tick() {
+      playTone({ type: 'triangle', freq: 680, endFreq: 520, expFreq: true, duration: 0.075, attack: 0.002, gain: 0.40, filterFreq: 1300 });
+    },
+
+    // カウントダウンのGO。明るい「ポーン」
+    countdown_go() {
+      playMarimba(783.99, 0.32, 0.00, 0.42); // G5
+      playBell(1046.50, 0.52, 0.02, 0.38);   // C6
+    },
+
+    // 残り時間わずか。やさしい「ピッ」（うるさくしない）
+    timer_warning() {
+      playBell(880.00, 0.11, 0.00, 0.28); // A5
+    },
+
+    // 時間切れ。下降する2音
+    time_up() {
+      playMarimba(440.00, 0.24, 0.00, 0.36); // A4
+      playMarimba(329.63, 0.42, 0.18, 0.36); // E4
+    },
+
+    // 手番交代。小さな「ポンッ」
+    turn_change() {
+      playMarimba(587.33, 0.15, 0.00, 0.32); // D5
+    },
+
+    // 王手・チェック・リーチなどの注意。短く目立つが優しい2音
+    check_alert() {
+      playBell(783.99, 0.14, 0.00, 0.34); // G5
+      playBell(987.77, 0.24, 0.10, 0.36); // B5
+    },
+
+    // 置けない・反則。鈍い「ブッ」ではなく柔らかい「ポコ」2回
+    invalid_move() {
+      playTone({ type: 'sine', freq: 240, endFreq: 195, expFreq: true, duration: 0.08, attack: 0.004, gain: 0.36 });
+      playTone({ type: 'sine', freq: 225, endFreq: 180, expFreq: true, duration: 0.09, delay: 0.085, attack: 0.004, gain: 0.34 });
+    },
+
+    // 一手戻す。逆再生っぽい下降「シュッ」
+    undo() {
+      playTone({ type: 'sine', freq: 620, endFreq: 310, expFreq: true, duration: 0.12, attack: 0.015, gain: 0.32 });
+      playNoise({ filterType: 'bandpass', filterFreq: 1800, endFilterFreq: 900, filterQ: 2.0, duration: 0.10, attack: 0.01, gain: 0.18 });
+    },
+
+    // 引き分け。穏やかな2音
+    draw_game() {
+      playMarimba(440.00, 0.26, 0.00, 0.34); // A4
+      playMarimba(440.00, 0.38, 0.22, 0.32); // A4
+    },
+
+    // パズル完成（winより短くて控えめ）。約1.2秒のきらめき
+    puzzle_complete() {
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+      notes.forEach((f, idx) => {
+        playBell(f, 0.45 + idx * 0.06, idx * 0.11, 0.32);
+      });
+      playMarimba(523.25, 0.55, 0.44, 0.28);
+    },
+
+    // 新記録。winより華やか。約2.5秒（ハープ上昇＋ベル）
+    new_record() {
+      // 前半：明るいハープの分散上昇（Cメジャー9th）
+      const harpUp = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+      harpUp.forEach((f, idx) => {
+        playBell(f, 0.55, idx * 0.085, 0.28 + idx * 0.012);
+      });
+
+      // 中盤：ファンファーレの決め（0.65s〜）
+      playMarimba(783.99, 0.22, 0.68, 0.40);  // G5
+      playMarimba(1046.50, 0.24, 0.84, 0.42); // C6
+      playBell(1318.51, 0.95, 1.02, 0.44);    // E6
+      playMarimba(523.25, 0.85, 1.02, 0.30);  // C5 支え
+
+      // 後半：余韻のきらめきベル（〜約2.45秒で減衰完了）
+      const sparkle = [1046.50, 1318.51, 1567.98, 2093.00];
+      sparkle.forEach((f, idx) => {
+        playBell(f, 0.70, 1.38 + idx * 0.10, 0.22);
+      });
+    },
+
+    // ゲームオーバー（loseより短くやさしい）。約1秒
+    game_over() {
+      playMarimba(392.00, 0.24, 0.00, 0.34); // G4
+      playMarimba(349.23, 0.24, 0.19, 0.32); // F4
+      playMarimba(329.63, 0.48, 0.38, 0.30); // E4
+    },
+
+    // スライダー・設定の目盛り。極小「ティッ」
+    slider_tick() {
+      playTone({ type: 'sine', freq: 920, endFreq: 1050, expFreq: true, duration: 0.032, attack: 0.002, gain: 0.20 });
+    },
+
+    // お知らせ。小さな2音のチャイム
+    notify() {
+      playBell(783.99, 0.20, 0.00, 0.32);  // G5
+      playBell(1046.50, 0.34, 0.11, 0.34); // C6
     }
   };
 
@@ -461,6 +858,10 @@ const SFX = (() => {
 
     isMuted() {
       return isMuted;
+    },
+
+    names() {
+      return Object.keys(SOUNDS);
     }
   };
 })();
