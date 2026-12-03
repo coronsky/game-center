@@ -158,9 +158,9 @@ function drawSlotUnit(){
   if(IMG.slot2.complete)ctx.drawImage(IMG.slot2,SLOT.x,SLOT.y,SLOT.w,SLOT.h);
   ctx.textBaseline='middle';
   // COIN / STOCK 表示（クリーム色の帯）
-  const b=SLOT.bar;ctx.fillStyle='#7a3b0c';ctx.textAlign='left';ctx.font='bold 10px sans-serif';ctx.fillText('COIN',b[0]+6,b[1]+b[3]/2+1);
-  ctx.textAlign='right';ctx.font='bold 14px "Courier New",monospace';ctx.fillText(String(hand),b[0]+b[2]*.5,b[1]+b[3]/2+1);
-  ctx.textAlign='left';ctx.font='bold 9px sans-serif';ctx.fillText('STOCK '+slotStock,b[0]+b[2]*.56,b[1]+b[3]/2+1);
+  const b=SLOT.bar;ctx.fillStyle='#7a3b0c';ctx.textAlign='left';ctx.font='bold 8px sans-serif';ctx.fillText('COIN',b[0]+3,b[1]+b[3]/2+1);
+  ctx.textAlign='right';ctx.font='bold 13px "Courier New",monospace';ctx.fillText(String(hand),b[0]+b[2]*.54,b[1]+b[3]/2+1);
+  ctx.textAlign='left';ctx.font='bold 9px sans-serif';ctx.fillText('STOCK '+slotStock,b[0]+b[2]*.6,b[1]+b[3]/2+1);
   // スロット窓（3リール）
   SLOT.reels.forEach((rg,i)=>{
     const r=reels[i],x0=rg[0],w=rg[2],y0=rg[1],h=rg[3],cy=y0+h/2;
