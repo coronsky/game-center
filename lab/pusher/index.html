@@ -43,7 +43,7 @@ NAMES.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{if(++loaded===N
 /* ===== 状態 ===== */
 const TYPE={c:{r:14,m:1,pay:1},b:{r:17,m:1.3,pay:2,e:'🦴',img:'pz_bone'},d:{r:21,m:2,pay:5,e:'🐶',img:'pz_colon'},s:{r:19,m:1.5,pay:6,e:'⭐',img:'pz_star'}};
 let coins=[],hand=30,got=0,combo=0,comboT=0,t=0,fever=0,sinceDrop=0,shower=0,aimX=FW/2,holding=false,holdT=0,soundOn=true;
-let drops=[],gaugeAcc=0,falling=[],fallers=[],particles=[],items=2,gauge=0;const GMAX=15;
+let drops=[],flyers=[],trayFlash=0,gaugeAcc=0,falling=[],fallers=[],particles=[],items=2,gauge=0;const GMAX=15;
 let lamp=0,dogUp=0,jackpotT=0,slotWinT=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function add(type,x,y){coins.push({t:type,x:x,y:y,z:0,lift:false,vx:0,vy:0,r:TYPE[type].r,m:TYPE[type].m,v:Math.random()<.5?0:1})}
@@ -136,13 +136,15 @@ function step(dt){
   for(const c of coins){const zt=c.lift?4:0;c.z+=(zt-c.z)*Math.min(1,dt*14)}
   coins=coins.filter(c=>{if(c.y>FH){drops.push({t:c.t,v:c.v,x:c.x,y:c.y,vy:Math.max(c.vy,40),z:Math.max(0,c.z),vz:0,ang:rnd(0,6),r:c.r});return false}return true});
   drops.forEach(d=>{d.y+=d.vy*dt;d.vy*=.985;d.vz+=900*dt;d.z+=d.vz*dt;d.ang+=dt*9});
-  drops=drops.filter(d=>{if(d.z>=34){gain(d);return false}return true});
+  drops=drops.filter(d=>{if(d.z>=46){gain(d);return false}return true});
   fallers.forEach(f=>{f.vy+=900*dt;f.y+=f.vy*dt;f.life-=dt});fallers=fallers.filter(f=>f.life>0);
+  trayFlash=Math.max(0,trayFlash-dt);flyers.forEach(f=>f.t+=dt);flyers=flyers.filter(f=>f.t<.6);
   particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
   updateSlot(dt);
 }
 function gain(c){
   const ty=TYPE[c.t],p=proj(c.x,FH);got+=ty.pay;hand+=ty.pay;combo++;comboT=1.6;lamp=.3;dogUp=.18;
+  trayFlash=.3;flyers.push({x:p.x,y:G.Yf+14+27,t:0});
   fallers.push({x:p.x,y:p.y,vy:80,e:c.t==='c'?'🪙':ty.e,life:.6,k:p.k});
   for(let i=0;i<5;i++)particles.push({x:p.x,y:p.y,vx:rnd(-80,80),vy:rnd(-200,-90),life:.6,e:'✨'});
   sfx.fall(Math.min(combo,12));
@@ -223,9 +225,11 @@ function drawField(){
   const am=proj(aimX,0);ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.moveTo(am.x-7,G.Yb-14);ctx.lineTo(am.x+7,G.Yb-14);ctx.lineTo(am.x,G.Yb-2);ctx.fill();
   const arr=coins.slice().sort((a,b)=>(a.y+a.z*3)-(b.y+b.z*3));for(const c of arr)drawCoin(c);drawFalling();
   // 壁・柱・受け皿（手前）
-  const TY=G.Yf-4,TH=344*IMG.tray2.naturalHeight/Math.max(1,IMG.tray2.naturalWidth);
+    drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));ctx.globalAlpha=1;drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq);ctx.globalAlpha=1});
+  const TY=G.Yf+14,TH=344*IMG.tray2.naturalHeight/Math.max(1,IMG.tray2.naturalWidth);
   if(IMG.tray2.complete)ctx.drawImage(IMG.tray2,8,TY,344,TH);
-  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));ctx.globalAlpha=Math.max(0,1-Math.pow(d.z/34,2)*.85);drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq);ctx.globalAlpha=1});
+  if(trayFlash>0){const gx=SW/2,gy=TY+TH*.52,gr=ctx.createRadialGradient(gx,gy,4,gx,gy,150);gr.addColorStop(0,'rgba(255,225,110,'+(trayFlash*2.2)+')');gr.addColorStop(1,'rgba(255,200,60,0)');ctx.fillStyle=gr;ctx.fillRect(0,TY-30,SW,TH+60)}
+  flyers.forEach(f=>{const u=Math.min(1,f.t/.6),e=u*u*(3-2*u),tx=SLOT.bar[0]+22,ty=SLOT.bar[1]+SLOT.bar[3]/2,x=f.x+(tx-f.x)*e,y=f.y+(ty-f.y)*e-Math.sin(u*3.14)*26,sz=20*(1-.35*u),im=IMG.coin_obl;if(im.complete){ctx.globalAlpha=Math.min(1,(1-u)*3+.2);ctx.drawImage(im,x-sz/2,y-sz*.4,sz,sz*im.naturalHeight/im.naturalWidth);ctx.globalAlpha=1}});
   drawSlotUnit();
   // 落下エフェクト／パーティクル
   ctx.textAlign='center';ctx.textBaseline='middle';
