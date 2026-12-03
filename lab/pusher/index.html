@@ -97,8 +97,8 @@ function slotPay(res){
 }
 function addCoins(n){hand+=n;got+=n}
 /* ===== 投入・プッシャー ===== */
-const pushY=()=>100+65*Math.sin(t*(fever>0?2.1:1.4));
-const pushV=()=>65*Math.cos(t*(fever>0?2.1:1.4))*(fever>0?2.1:1.4);
+const pushY=()=>92+34*Math.sin(t*(fever>0?1.8:1.2));
+const pushV=()=>34*Math.cos(t*(fever>0?1.8:1.2))*(fever>0?1.8:1.2);
 // 上から降ってくるコイン（タッチしたx位置の真上から落ち、押し板の上に着地してから台へ）
 function dropFrom(type,fx,sp){falling.push({t:type,fx:fx,age:0,dur:.42,sp:sp||0,v:Math.random()<.5?0:1,rot:rnd(0,6)})}
 function drop(){
@@ -197,7 +197,7 @@ function drawCoin(c,sq){
   const p=proj(c.x,c.y),rx=c.r*p.k,ry=rx*.66;sq=sq||1;
   const ov=Math.max(0,Math.min(1,(c.y-(FH-c.r*.8))/(c.r*1.8))),zz=(c.z||0)*p.k;
   ctx.save();
-  if(zz>.3||c.zd){ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(p.x+1,p.y+ry*.5,rx*.95,ry*.7,0,0,6.283);ctx.fill()}
+  if(zz>.3){ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(p.x+1,p.y+ry*.5,rx*.95,ry*.7,0,0,6.283);ctx.fill()}
   ctx.translate(p.x,p.y-zz+(c.zd||0)*p.k);if(ov>0)ctx.rotate(ov*.35);if(sq!==1)ctx.scale(1,sq);ctx.translate(-p.x,-p.y);
   drawCoinBody(c,p,rx,ry);ctx.restore();
 }
@@ -222,12 +222,12 @@ function drawField(){
   drawFloor();drawPusher();
   const am=proj(aimX,0);ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.moveTo(am.x-7,G.Yb-26);ctx.lineTo(am.x+7,G.Yb-26);ctx.lineTo(am.x,G.Yb-14);ctx.fill();
   const arr=coins.slice().sort((a,b)=>(a.y+a.z*3)-(b.y+b.z*3));for(const c of arr)drawCoin(c);drawFalling();
-  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq)});
   // 壁・柱・受け皿（手前）
   if(IMG.walls2.complete)ctx.drawImage(IMG.walls2,0,0,SW,SH);
   if(IMG.pillars2.complete)ctx.drawImage(IMG.pillars2,0,0,SW,SH);
   const TY=474,TH=344*IMG.tray2.naturalHeight/Math.max(1,IMG.tray2.naturalWidth);
   if(IMG.tray2.complete)ctx.drawImage(IMG.tray2,8,TY,344,TH);
+  drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));ctx.globalAlpha=Math.max(0,1-Math.pow(d.z/34,2)*.85);drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq);ctx.globalAlpha=1});
   drawSlotUnit();
   // 落下エフェクト／パーティクル
   ctx.textAlign='center';ctx.textBaseline='middle';
