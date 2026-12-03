@@ -27,7 +27,7 @@ canvas{display:block;width:100%;touch-action:none}
 const SW=360,SH=640;                   // 画面（論理px）
 const FW=260,FH=290;                   // 物理フィールド（真上から見た座標）
 const SLOT={x:10,y:8,w:340,h:190.5,reels:[[100,90,45.8,60],[156.2,90.2,47.6,59.6],[214,90.2,46,59.8]],bar:[139.3,170.4,108.9,15.8],shop:[20.4,94.4,61.1,42.2],item:[279.3,94.4,61.1,42.2]};
-const G={Yb:315,Yf:513,XLb:74,XRb:286,XLf:30,XRf:330,PA:.1908,BY:196,BH:358}; // 台の幾何（画面座標）
+const G={Yb:323,Yf:508,XLb:70,XRb:290,XLf:24,XRf:336,PA:.1908,BY:208,BH:330}; // 台の幾何（画面座標）
 const CAB_H=206;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
 cv.width=SW*dpr;cv.height=SH*dpr;ctx.scale(dpr,dpr);
@@ -37,7 +37,7 @@ function proj(fx,fy){ // 真上座標→画面（台形・遠近）
   return{x:SW/2+(fx-FW/2)*k,y:G.Yb+(G.Yf-G.Yb)*(u*(kb+(kf-kb)*u/2)/((kb+kf)/2)),k:k}
 }
 /* ===== 素材読み込み ===== */
-const IMG={},NAMES=['bg2.jpg','base2.webp','tray2.webp','plate2.webp','slot2.webp','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','dog_colon.png','dog_moon.png'];
+const IMG={},NAMES=['bg2.jpg','base3.webp','tray2.webp','plate2.webp','slot2.webp','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','dog_colon.png','dog_moon.png'];
 let loaded=0,ready=false;
 NAMES.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{if(++loaded===NAMES.length)ready=true};im.src='assets/'+n;IMG[n.split('.')[0]]=im});
 /* ===== 状態 ===== */
@@ -185,7 +185,7 @@ function drawSlotUnit(){
 }
 function drawCabinet(){ctx.fillStyle='#120a1f';ctx.fillRect(0,0,SW,SH);if(IMG.bg2.complete)ctx.drawImage(IMG.bg2,0,0,SW,SH)}
 /* ===== 描画：台 ===== */
-function drawFloor(){if(IMG.base2.complete)ctx.drawImage(IMG.base2,0,G.BY,SW,G.BH)}
+function drawFloor(){if(IMG.base3.complete)ctx.drawImage(IMG.base3,0,G.BY,SW,G.BH)}
 function drawPusher(){
   const im=IMG.plate2;if(!im.complete)return;
   const p=proj(FW/2,pushY()),dw=FW*p.k*1.0,dh=dw*G.PA;
