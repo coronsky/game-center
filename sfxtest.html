@@ -60,7 +60,7 @@
     btn.onclick = () => SFX.play(item.name, item.arg);
     grid.appendChild(btn);
   });
-  const ARGS={piece_capture:[2,5],card_deal:[3,8],line_clear:[1,2,3,4],combo:[1,4,8],paddle_hit:[0.3,1]};
+  const ARGS={piece_capture:[2,5],card_deal:[3,8],line_clear:[1,2,3,4],combo:[1,4,8],paddle_hit:[0.3,1],retro_blip:[1,6,12],retro_combo:[1,4,8],neon_charge:[0.5,1.5],neon_combo:[1,4,8],fx_drum_roll:[1,2.5]};
   const known=new Set(TEST_LIST.map(t=>t.name));
   SFX.names().filter(n=>!known.has(n)).forEach(n=>{(ARGS[n]||[undefined]).forEach(a=>{
     const btn=document.createElement('button');btn.innerHTML=`${n}<small>${a===undefined?n:n+'('+a+')'}</small>`;
