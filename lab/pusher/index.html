@@ -225,7 +225,7 @@ function drawField(){
   const am=proj(aimX,0);ctx.fillStyle='#ffe36a';ctx.beginPath();ctx.moveTo(am.x-7,G.Yb-14);ctx.lineTo(am.x+7,G.Yb-14);ctx.lineTo(am.x,G.Yb-2);ctx.fill();
   const arr=coins.slice().sort((a,b)=>(a.y+a.z*3)-(b.y+b.z*3));for(const c of arr)drawCoin(c);drawFalling();
   // 壁・柱・受け皿（手前）
-    drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));ctx.globalAlpha=1;drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:sq<.75&&sq>.3},sq<.75?1:sq);ctx.globalAlpha=1});
+    drops.forEach(d=>{const sq=Math.max(.25,Math.abs(Math.cos(d.ang)));ctx.globalAlpha=1;drawCoin({t:d.t,v:d.v,x:d.x,y:Math.min(d.y,FH+6),r:d.r,z:0,zd:d.z,tilt:false},sq);ctx.globalAlpha=1});
   const TY=G.Yf+14,TH=344*IMG.tray2.naturalHeight/Math.max(1,IMG.tray2.naturalWidth);
   if(IMG.tray2.complete)ctx.drawImage(IMG.tray2,8,TY,344,TH);
   if(trayFlash>0){const gx=SW/2,gy=TY+TH*.52,gr=ctx.createRadialGradient(gx,gy,4,gx,gy,150);gr.addColorStop(0,'rgba(255,225,110,'+(trayFlash*2.2)+')');gr.addColorStop(1,'rgba(255,200,60,0)');ctx.fillStyle=gr;ctx.fillRect(0,TY-30,SW,TH+60)}
