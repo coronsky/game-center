@@ -37,7 +37,7 @@ function proj(fx,fy){ // 真上座標→画面（台形・遠近）
   return{x:SW/2+(fx-FW/2)*k,y:G.Yb+(G.Yf-G.Yb)*(u*(kb+(kf-kb)*u/2)/((kb+kf)/2)),k:k}
 }
 /* ===== 素材読み込み ===== */
-const IMG={},NAMES=['bg2.jpg','base4.webp','tray2.webp','plate2.webp','slot2.webp','coin_obl.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','dog_colon.png','dog_moon.png'];
+const IMG={},NAMES=['bg2.jpg','base4.webp','tray2.webp','plate2.webp','slot2.webp','coin_obl.png','coin_top.png','coin_tilt.png','pz_bone.png','pz_colon.png','pz_moon.png','pz_star.png','sy_paw.png','sy_bone.png','sy_colon.png','sy_moon.png','sy_star.png','sy_meat.png','dog_colon.png','dog_moon.png'];
 let loaded=0,ready=false;
 NAMES.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{if(++loaded===NAMES.length)ready=true};im.src='assets/'+n;IMG[n.split('.')[0]]=im});
 /* ===== 状態 ===== */
@@ -46,7 +46,7 @@ let coins=[],hand=30,got=0,combo=0,comboT=0,t=0,fever=0,sinceDrop=0,shower=0,aim
 let drops=[],flyers=[],trayFlash=0,gaugeAcc=0,falling=[],fallers=[],particles=[],items=2,gauge=0;const GMAX=15;
 let lamp=0,dogUp=0,jackpotT=0,slotWinT=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function add(type,x,y){coins.push({t:type,x:x,y:y,z:0,lift:false,vx:0,vy:0,r:TYPE[type].r,m:TYPE[type].m,v:Math.random()<.5?0:1})}
+function add(type,x,y){coins.push({t:type,x:x,y:y,z:0,yaw:Math.random()*6.283,lift:false,vx:0,vy:0,r:TYPE[type].r,m:TYPE[type].m,v:Math.random()<.5?0:1})}
 (function init(){let n=0,tr=0;
   while(n<30&&tr<4000){tr++;const x=rnd(20,FW-20),y=rnd(120,FH-20);if(coins.every(c=>Math.hypot(c.x-x,c.y-y)>29)){add('c',x,y);n++}}
   [['b',60,180],['d',190,160],['b',120,230],['s',210,245]].forEach(p=>{coins=coins.filter(c=>Math.hypot(c.x-p[1],c.y-p[2])>34);add(p[0],p[1],p[2])})})();
@@ -119,21 +119,18 @@ function step(dt){
     if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.3}if(c.x>FW-c.r){c.x=FW-c.r;c.vx=-Math.abs(c.vx)*.3}
     if(c.y-c.r<py){c.y=py+c.r;c.vy=Math.max(c.vy,pv)}
     if(c.y>FH-c.r*.6)c.vy+=260*dt*(c.y-(FH-c.r*.6))/c.r; // 縁から身を乗り出すと前に傾いて滑る
-    c.lift=false;
+    c.yaw+=(c.vx*.012-c.vy*.004)*dt*6;
   }
-  for(let it=0;it<8;it++){
+  for(let it=0;it<14;it++){
     for(let i=0;i<coins.length;i++){const a=coins[i];
-      for(let j=i+1;j<coins.length;j++){const b=coins[j],dx=b.x-a.x,dy=b.y-a.y,mn=a.r+b.r;
+      for(let j=i+1;j<coins.length;j++){const b=coins[j],dx=b.x-a.x,dy=b.y-a.y,mn=(a.r+b.r)*1.04;
         if(dx>mn||dx<-mn||dy>mn||dy<-mn)continue;const d2=dx*dx+dy*dy;if(d2>=mn*mn||d2===0)continue;
-        const d=Math.sqrt(d2),ov=mn-d,nx=dx/d,ny=dy/d,tm=a.m+b.m,dz=a.z-b.z;
-        if(dz>2.5||dz<-2.5){if(ov>.15*mn){if(dz>0)a.lift=true;else b.lift=true}continue}   // 別の段：当たらない（乗っている）
-        if(ov>.5*mn&&a.z<1&&b.z<1){const up=a.y<b.y?a:b;up.lift=true;continue}            // 強く押されたら後ろのコインが乗り上げる
+        const d=Math.sqrt(d2),ov=mn-d,nx=dx/d,ny=dy/d,tm=a.m+b.m;
         a.x-=nx*ov*b.m/tm;a.y-=ny*ov*b.m/tm;b.x+=nx*ov*a.m/tm;b.y+=ny*ov*a.m/tm;
         const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
         if(rv<0){const imp=-rv*1.2/(1/a.m+1/b.m);a.vx-=imp*nx/a.m;a.vy-=imp*ny/a.m;b.vx+=imp*nx/b.m;b.vy+=imp*ny/b.m}}}
     for(const c of coins){if(c.y-c.r<py)c.y=py+c.r;if(c.x<c.r)c.x=c.r;if(c.x>FW-c.r)c.x=FW-c.r}
   }
-  for(const c of coins){const zt=c.lift?4:0;c.z+=(zt-c.z)*Math.min(1,dt*14)}
   coins=coins.filter(c=>{if(c.y>FH){drops.push({t:c.t,v:c.v,x:c.x,y:c.y,vy:Math.max(c.vy,40),z:Math.max(0,c.z),vz:0,ang:rnd(0,6),r:c.r});return false}return true});
   drops.forEach(d=>{d.y+=d.vy*dt;d.vy*=.985;d.vz+=900*dt;d.z+=d.vz*dt;d.ang+=dt*9});
   drops=drops.filter(d=>{if(d.z>=46){gain(d);return false}return true});
@@ -203,9 +200,16 @@ function drawCoin(c,sq){
   ctx.translate(p.x,p.y-zz+(c.zd||0)*p.k);if(ov>0)ctx.rotate(ov*.35);if(sq!==1)ctx.scale(1,sq);ctx.translate(-p.x,-p.y);
   drawCoinBody(c,p,rx,ry);ctx.restore();
 }
+function coinFace(x,y,rx,ry,yaw,k){ // 上面画像を回転→楕円につぶす＋側面の厚み
+  const im=IMG.coin_top;if(!im.complete)return;
+  const th=Math.max(2,4.2*k),R=rx*1.04,Y=ry*1.04;
+  ctx.fillStyle='#9a6208';ctx.beginPath();ctx.ellipse(x,y+th,R,Y,0,0,6.283);ctx.fill();ctx.fillRect(x-R,y,R*2,th);
+  const g=ctx.createLinearGradient(0,y,0,y+th);g.addColorStop(0,'#f0b92a');g.addColorStop(1,'#a8690a');ctx.fillStyle=g;ctx.fillRect(x-R,y,R*2,th+.5);
+  ctx.save();ctx.translate(x,y);ctx.scale(1,Y/R);ctx.rotate(yaw);ctx.drawImage(im,-R,-R,R*2,R*2);ctx.restore();
+}
 function drawCoinBody(c,p,rx,ry){
   if(c.t==='c'&&c.tilt&&IMG.coin_tilt.complete){const im=IMG.coin_tilt,dh=rx*2.2,dw=dh*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,p.x-dw/2,p.y-dh*.5,dw,dh);return}
-  if(c.t==='c'){const im=IMG.coin_obl;if(!im.complete)return;const dw=rx*2.15,dh=dw*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,p.x-dw/2,p.y-dh*.42,dw,dh)}
+  if(c.t==='c'){coinFace(p.x,p.y,rx,ry,c.yaw||0,p.k)}
   else{const T=TYPE[c.t],key=c.t==='d'?(c.v?'pz_moon':'pz_colon'):T.img,im=IMG[key];if(!im.complete)return;
     const th=Math.max(2,5*p.k);ctx.fillStyle='#b8860b';ctx.beginPath();ctx.ellipse(p.x,p.y+th,rx*1.02,ry*1.02,0,0,6.283);ctx.fill();ctx.fillRect(p.x-rx*1.02,p.y,rx*2.04,th);
     ctx.drawImage(im,p.x-rx*1.05,p.y-ry*1.05,rx*2.1,ry*2.1)}
@@ -216,7 +220,7 @@ function drawFalling(){
     const u=Math.min(1,f.age/f.dur),lp=proj(f.fx,py-10),sy=CAB_H;
     const y=sy+(lp.y-sy)*u*u,flip=Math.max(.25,Math.abs(Math.cos(f.age*16+f.rot)));
     const T=TYPE[f.t],r=T.r*lp.k;
-    if(f.t==='c'){const im=IMG.coin_obl;if(!im.complete)continue;const dw=r*2.15,dh=dw*im.naturalHeight/im.naturalWidth*flip;ctx.drawImage(im,lp.x-dw/2,y-dh*.45,dw,dh)}
+    if(f.t==='c'){coinFace(lp.x,y,r,r*.66*flip,f.rot+f.age*3,lp.k)}
     else{const im=IMG[f.t==='d'?(f.v?'pz_moon':'pz_colon'):T.img];if(!im.complete)continue;ctx.drawImage(im,lp.x-r*1.05,y-r*1.05*flip,r*2.1,r*2.1*flip)}
   }
 }
@@ -254,7 +258,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{if(holding||e.pointerType==='mouse')setAim(e)});
 ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,()=>{holding=false}));
-window.WankoPusher={sim:n=>{const h0=hand;let sp=0;for(let i=0;i<n;i++){if(hand<=0)hand+=20;sp++;drop();for(let j=0;j<20;j++)step(1/60)}return{spent:sp,ret:hand-h0+sp,ratio:+((hand-h0+sp)/sp).toFixed(2),pile:coins.length,bad:coins.some(c=>!isFinite(c.x+c.y+c.z)),lifted:coins.filter(c=>c.z>1).length,drops:drops.length}},state:()=>({coins:coins.length,hand,got,gauge,slotStock}),drop,setAim:x=>aimX=x};
+window.WankoPusher={sim:n=>{const h0=hand;let sp=0;for(let i=0;i<n;i++){if(hand<=0)hand+=20;sp++;drop();for(let j=0;j<20;j++)step(1/60)}return{spent:sp,ret:hand-h0+sp,ratio:+((hand-h0+sp)/sp).toFixed(2),pile:coins.length,over:(()=>{let m=0;for(let i=0;i<coins.length;i++)for(let j=i+1;j<coins.length;j++){const a=coins[i],b=coins[j],d=Math.hypot(a.x-b.x,a.y-b.y),o=(a.r+b.r-d)/(a.r+b.r);if(o>m)m=o}return +m.toFixed(3)})(),bad:coins.some(c=>!isFinite(c.x+c.y+c.z)),lifted:coins.filter(c=>c.z>1).length,drops:drops.length}},state:()=>({coins:coins.length,hand,got,gauge,slotStock}),drop,setAim:x=>aimX=x};
 </script>
 <script>(function(){var L=['natural','retro','neon'],b=document.body;function g(){try{var v=localStorage.getItem('mc_vt');if(L.indexOf(v)>=0)return v}catch(e){}return 'natural'}
 b.dataset.vt=g();document.getElementById('mcVt').onclick=function(e){e.stopPropagation();var n=L[(L.indexOf(b.dataset.vt)+1)%3];b.dataset.vt=n;try{localStorage.setItem('mc_vt',n)}catch(x){}}})();</script>
