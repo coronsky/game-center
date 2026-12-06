@@ -560,13 +560,13 @@ const SFX = (() => {
       playNoise({ filterType: 'bandpass', filterFreq: 2400, filterQ: 3.5, duration: 0.03, attack: 0.001, gain: 0.36 });
     },
 
-    // 石・オセロ駒を置く。やや丸い「カッ」
+    // 石・リバーシの駒を置く。やや丸い「カッ」
     stone_place() {
       playTone({ type: 'sine', freq: 860, endFreq: 380, expFreq: true, duration: 0.06, attack: 0.002, gain: 0.44 });
       playNoise({ filterType: 'bandpass', filterFreq: 2800, filterQ: 5.0, duration: 0.022, attack: 0.001, gain: 0.28 });
     },
 
-    // 駒を取る・オセロでひっくり返す。「パチパチッ」（引数で枚数を渡すと連続回数が増える）
+    // 駒を取る・リバーシでひっくり返す。「パチパチッ」（引数で枚数を渡すと連続回数が増える）
     piece_capture(count = 2) {
       const n = Math.max(1, Math.min(8, Math.floor(Number(count) || 2)));
       const step = n > 4 ? 0.055 : 0.07;
