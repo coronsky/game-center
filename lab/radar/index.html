@@ -121,6 +121,20 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 .dog.sad{animation:none;filter:saturate(.8)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30%)}}
+/* ドラッグ配置 */
+#scGame.setup #eSec{display:none}
+#scGame.setup .bw.mini{max-width:330px}
+#scGame.setup #pGrid{touch-action:none}
+#scGame.setup #pGrid .shp{pointer-events:auto;cursor:grab}
+#pGrid .cell.ok{box-shadow:inset 0 0 0 40px rgba(86,170,90,.55)}
+#pGrid .cell.ng{box-shadow:inset 0 0 0 40px rgba(229,72,77,.5)}
+.tray{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;min-height:10px;touch-action:none}
+#scGame.setup .tray{display:flex}
+.tray .ti{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:bold;color:var(--sub);cursor:grab}
+.tray .ti .shp{position:relative;height:26px;margin:0;pointer-events:none}
+.ghost{position:fixed;z-index:200;pointer-events:none;opacity:.85;margin:0!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 /* 結果 */
 #mRes{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
 #mRes.show{display:flex}
@@ -201,10 +215,11 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
   <div class="sec">
    <div class="hd"><b>🛡️ 味方の海域</b><div class="pills" id="pStat"></div></div>
    <div class="bw mini"><div class="grid mini" id="pGrid"></div></div>
-   <div class="hint" id="setupHint">※マスをタップすると1隻ずつ手動で配置できます</div>
+   <div class="tray" id="tray"></div>
+   <div class="hint" id="setupHint">艦をドラッグして置こう。置いた艦をタップすると タテ⇔ヨコ が回転するよ</div>
   </div>
   <div class="ctl" id="setupCtl">
-   <button class="b" id="rotBtn">向き: ヨコ ➡</button>
+   <button class="b" id="clrBtn">🧺 ぜんぶもどす</button>
    <button class="b" id="rndBtn">🎲 ランダム配置</button>
    <button class="b pri" id="startBtn">🚀 出撃開始！</button>
   </div>
@@ -324,7 +339,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
   $('statReset').onclick = () => { if (!confirm('せいせきをけしますか？（ステージの★はのこります）')) return; SAVE.st = {}; save(); drawStats(); };
 
   // ===== ゲーム状態 =====
-  let G = null, phase = 'menu', horiz = true, manualIdx = 0, armed = null;
+  let G = null, phase = 'menu', armed = null;
   const emptyBoard = n => Array.from({length:n}, () => Array.from({length:n}, () => ({ shipId:null, shot:false })));
   function canPlace(b, r, c, len, h) {
     const n = b.length;
@@ -354,34 +369,116 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, shots:0, hits:0, aiQueue:[], scans:[] };
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
-    phase = 'setup'; manualIdx = 0; armed = null;
+    phase = 'setup'; armed = null;
     [$('eGrid'), $('pGrid')].forEach(g => { g.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`; g.style.gridTemplateRows = `repeat(${size},minmax(0,1fr))`; });
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
     $('gGoal').innerHTML = st ? `★3：${st.s3}回以内　★2：${st.s2}回以内` : '';
     $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
-    $('eSec').style.opacity = '.55';
-    setStatus('艦隊を配置して「出撃開始！」を押してね');
+    $('scGame').classList.add('setup');
+    setStatus('艦をドラッグして置いてね（タップで回転）');
     go('game');
     render();
   }
 
   function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
-  function setupTap(r, c) {
-    if (phase !== 'setup') return;
-    if (manualIdx === 0) { G.pBoard = emptyBoard(G.size); G.pShips = []; }
-    const d = G.defs[manualIdx];
-    if (!canPlace(G.pBoard, r, c, d.len, horiz)) { S('invalid_move'); setStatus(`ここには「${d.name}(${d.len}マス)」を置けないよ`, 'enemy'); return; }
-    Snd.place();
-    G.pShips.push(place(G.pBoard, d, r, c, horiz)); manualIdx++;
-    if (manualIdx < G.defs.length) { const n = G.defs[manualIdx]; setStatus(`つぎ：「${n.name}(${n.len}マス)」を置いてね`); }
-    else { manualIdx = 0; setStatus('全艦配置完了！「出撃開始！」を押してね', 'your'); }
-    render();
+  // ===== ドラッグ＆ドロップで艦を置く =====
+  const defIdx = id => G.defs.findIndex(d => d.id === id);
+  function sortShips() { G.pShips.sort((a, b) => defIdx(a.id) - defIdx(b.id)); }
+  function removeShip(id) {
+    const s = G.pShips.find(x => x.id === id); if (!s) return null;
+    s.cells.forEach(p => G.pBoard[p.r][p.c].shipId = null);
+    G.pShips = G.pShips.filter(x => x.id !== id); return s;
   }
+  const isH = s => s.cells.length < 2 || s.cells[0].r === s.cells[1].r;
+  function drawTray() {
+    const t = $('tray'); t.innerHTML = '';
+    G.defs.filter(d => !G.pShips.some(s => s.id === d.id)).forEach(d => {
+      const it = document.createElement('div'); it.className = 'ti'; it.dataset.id = d.id;
+      it.innerHTML = `<div class="shp s${d.len}h" style="width:${d.len*26}px"></div>${d.name}`;
+      it.addEventListener('pointerdown', ev => dragStart(ev, d, true, null, Math.min(d.len-1, Math.floor((ev.clientX - it.getBoundingClientRect().left) / 26)), it));
+      t.appendChild(it);
+    });
+    const left = G.defs.length - G.pShips.length;
+    if (phase === 'setup') setStatus(left ? `あと ${left} 隻。艦をドラッグして置いてね（タップで回転）` : '全艦配置完了！「出撃開始！」を押してね', left ? '' : 'your');
+  }
+  function cellAt(x, y) {
+    for (const el of document.elementsFromPoint(x, y)) if (el.classList && el.classList.contains('cell') && el.parentNode === $('pGrid')) return { r:+el.dataset.r, c:+el.dataset.c };
+    return null;
+  }
+  let drag = null;
+  function dragStart(ev, def, h, from, grab, srcEl) {
+    if (phase !== 'setup' || drag) return;
+    ev.preventDefault();
+    drag = { def, h, from, grab, x0:ev.clientX, y0:ev.clientY, moved:false, srcEl, id:ev.pointerId };
+    window.addEventListener('pointermove', dragMove); window.addEventListener('pointerup', dragEnd); window.addEventListener('pointercancel', dragEnd);
+  }
+  function cellSize() { const c = $('pGrid').querySelector('.cell'), g = $('pGrid'); const r = c.getBoundingClientRect(); return { w:r.width, gap:parseFloat(getComputedStyle(g).columnGap) || 2 }; }
+  function anchor(cell) { return drag.h ? { r:cell.r, c:cell.c - drag.grab } : { r:cell.r - drag.grab, c:cell.c }; }
+  function clearMarks() { $('pGrid').querySelectorAll('.cell.ok,.cell.ng').forEach(c => c.classList.remove('ok', 'ng')); }
+  function dragMove(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) < 7) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      if (drag.from) { removeShip(drag.def.id); render(); }
+      const { w, gap } = cellSize(), L = drag.def.len, g = document.createElement('div');
+      g.className = `shp ghost s${L}${drag.h ? 'h' : 'v'}`;
+      g.style.width = (drag.h ? L*w + (L-1)*gap : w) + 'px'; g.style.height = (drag.h ? w : L*w + (L-1)*gap) + 'px';
+      document.body.appendChild(g); drag.ghost = g; drag.cw = w + gap; drag.w = w;
+      if (drag.srcEl) drag.srcEl.style.opacity = '.3';
+    }
+    const off = drag.grab*drag.cw + drag.w/2;
+    drag.ghost.style.left = (ev.clientX - (drag.h ? off : drag.w/2)) + 'px';
+    drag.ghost.style.top = (ev.clientY - (drag.h ? drag.w/2 : off)) + 'px';
+    clearMarks();
+    const cell = cellAt(ev.clientX, ev.clientY); drag.target = null;
+    if (!cell) return;
+    const a = anchor(cell), ok = canPlace(G.pBoard, a.r, a.c, drag.def.len, drag.h) && a.r >= 0 && a.c >= 0;
+    for (let i = 0; i < drag.def.len; i++) {
+      const r = drag.h ? a.r : a.r+i, c = drag.h ? a.c+i : a.c;
+      const el = $('pGrid').querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); if (el) el.classList.add(ok ? 'ok' : 'ng');
+    }
+    if (ok) drag.target = a;
+  }
+  function dragEnd(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    window.removeEventListener('pointermove', dragMove); window.removeEventListener('pointerup', dragEnd); window.removeEventListener('pointercancel', dragEnd);
+    const d = drag; drag = null; clearMarks();
+    if (d.ghost) d.ghost.remove();
+    if (!d.moved) { if (d.from) rotateShip(d.def.id); return; }
+    if (d.target) { G.pShips.push(place(G.pBoard, d.def, d.target.r, d.target.c, d.h)); Snd.place(); }
+    else if (d.from) { // もとの場所にもどす
+      if (canPlace(G.pBoard, d.from.r, d.from.c, d.def.len, d.h)) G.pShips.push(place(G.pBoard, d.def, d.from.r, d.from.c, d.h));
+      S('invalid_move');
+    } else S('ui_cancel');
+    sortShips(); render();
+  }
+  function rotateShip(id) {
+    const s = G.pShips.find(x => x.id === id); if (!s) return;
+    const h = isH(s), o = s.cells[0], def = G.defs.find(d => d.id === id);
+    removeShip(id);
+    // まず同じ場所で回転、だめなら近くで回転できる場所をさがす
+    const tries = [[0,0]]; for (let k = 1; k < def.len; k++) tries.push(h ? [-k,0] : [0,-k]);
+    for (const [dr, dc] of tries) {
+      if (canPlace(G.pBoard, o.r+dr, o.c+dc, def.len, !h) && o.r+dr >= 0 && o.c+dc >= 0) { G.pShips.push(place(G.pBoard, def, o.r+dr, o.c+dc, !h)); sortShips(); S('block_rotate'); render(); return; }
+    }
+    G.pShips.push(place(G.pBoard, def, o.r, o.c, h)); sortShips(); S('invalid_move'); render();
+    const el = $('pGrid').querySelector(`.shp[data-id="${id}"]`); if (el) el.classList.add('shake');
+  }
+  $('pGrid').addEventListener('pointerdown', ev => {
+    if (phase !== 'setup') return;
+    const el = ev.target.closest('.shp'); if (!el) return;
+    const s = G.pShips.find(x => x.id === el.dataset.id); if (!s) return;
+    const h = isH(s), cell = cellAt(ev.clientX, ev.clientY) || s.cells[0];
+    const grab = Math.max(0, Math.min(s.len-1, h ? cell.c - s.cells[0].c : cell.r - s.cells[0].r));
+    dragStart(ev, G.defs.find(d => d.id === s.id), h, { r:s.cells[0].r, c:s.cells[0].c }, grab, null);
+  });
+
   function startBattle() {
     if (G.pShips.length < G.defs.length) { S('invalid_move'); setStatus('すべての艦を置いてから出撃してね！', 'enemy'); return; }
     phase = 'player';
-    $('setupCtl').style.display = 'none'; $('setupHint').style.display = 'none'; $('eSec').style.opacity = '1';
+    $('setupCtl').style.display = 'none'; $('setupHint').style.display = 'none'; $('scGame').classList.remove('setup');
     S('game_start');
     setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
     render();
@@ -551,7 +648,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
   DOGS.forEach(w => ['normal','waveA','waveB','wow','sad'].forEach(f => { const i = new Image(); i.src = DIMG(w+'_'+f); }));
   const DS = { colon:{ wave:0, wow:0 }, moon:{ wave:0, wow:0 } };
   let wTick = 0;
-  function dogShip(who) { return G && G.pShips[DOGS.indexOf(who)]; }
+  function dogShip(who) { return G && G.pShips.find(s => s.id === (G.defs[DOGS.indexOf(who)] || {}).id); }
   function dogFrame(x) {
     const who = x.dataset.who, d = DS[who], now = Date.now(), s = dogShip(who);
     let f = 'normal';
@@ -577,7 +674,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     el.classList.toggle('aiming', isEnemy && !!armed);
     const pos = (x, r, c, h, w) => { x.style.gridRow = (r+1) + ' / span ' + (h||1); x.style.gridColumn = (c+1) + ' / span ' + (w||1); };
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-      const d = b[r][c], ce = document.createElement('div'); ce.className = 'cell'; pos(ce, r, c);
+      const d = b[r][c], ce = document.createElement('div'); ce.className = 'cell'; pos(ce, r, c); ce.dataset.r = r; ce.dataset.c = c;
       const ship = d.shipId ? ships.find(s => s.id === d.shipId) : null;
       if (d.shot) ce.classList.add(ship ? (ship.sunk ? 'sunkc' : 'hit') : 'miss');
       else {
@@ -585,20 +682,20 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
         if (isEnemy && scanSet.has(r*n+c)) ce.classList.add('scan');
       }
       if (isEnemy && nums[r*n+c] != null && !d.shot) ce.innerHTML = `<span class="num">${nums[r*n+c]}</span>`;
-      ce.addEventListener('click', () => isEnemy ? enemyTap(r, c) : setupTap(r, c));
+      if (isEnemy) ce.addEventListener('click', () => enemyTap(r, c));
       el.appendChild(ce);
     }
     // 艦（味方はいつも、敵は沈んだ艦とゲーム終了後）
     ships.forEach(s => {
       if (isEnemy && !s.sunk && phase !== 'gameover') return;
       const h = s.cells.length < 2 || s.cells[0].r === s.cells[1].r, x = document.createElement('div');
-      x.className = `shp s${s.len}${h ? 'h' : 'v'}` + (s.sunk ? ' sunk' : '');
+      x.className = `shp s${s.len}${h ? 'h' : 'v'}` + (s.sunk ? ' sunk' : ''); x.dataset.id = s.id;
       pos(x, s.cells[0].r, s.cells[0].c, h ? 1 : s.len, h ? s.len : 1);
       el.appendChild(x);
     });
     // コロンとムーン（味方の大きい艦2隻に乗る）
     if (!isEnemy) DOGS.forEach((who, i) => {
-      const s = ships[i]; if (!s) return;
+      const s = dogShip(who); if (!s) return;
       const h = s.cells[0].r === s.cells[1].r, mid = s.cells[h ? Math.floor((s.len-1)/2) : 0];
       const w = document.createElement('div'); w.className = 'dw' + (h ? '' : ' v'); pos(w, mid.r, mid.c);
       const x = document.createElement('div'); x.className = 'dog'; x.dataset.who = who;
@@ -621,11 +718,12 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     $('skCn').textContent = `のこり ${G.radar} 回（ターンそのまま）`;
     $('skMn').textContent = `のこり ${G.cannon} 回（十字5マス）`;
     $('skills').style.display = phase === 'setup' ? 'none' : 'flex';
+    if (phase === 'setup') drawTray();
   }
 
   // ===== ボタン =====
-  $('rotBtn').onclick = e => { horiz = !horiz; e.currentTarget.textContent = horiz ? '向き: ヨコ ➡' : '向き: タテ ⬇'; Snd.tap(); };
-  $('rndBtn').onclick = () => { manualIdx = 0; const p = randomFleet(G.size, G.defs); G.pBoard = p.board; G.pShips = p.ships; S('shuffle'); setStatus('ランダムに配置したよ。「出撃開始！」でスタート！', 'your'); render(); };
+  $('clrBtn').onclick = () => { G.pBoard = emptyBoard(G.size); G.pShips = []; S('ui_back'); render(); };
+  $('rndBtn').onclick = () => { const p = randomFleet(G.size, G.defs); G.pBoard = p.board; G.pShips = p.ships; S('shuffle'); render(); };
   $('startBtn').onclick = startBattle;
   $('resetBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('この対戦をやりなおしますか？')) return; S('ui_back'); startGame(G.stage != null ? { stage:G.stage } : { free:true }); };
   $('menuBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('対戦をやめてメニューにもどりますか？')) return; S('ui_back'); go(G.stage != null ? 'stage' : 'title'); };
