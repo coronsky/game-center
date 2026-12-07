@@ -248,7 +248,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
    <div class="hd"><b>🛡️ 味方の海域</b><div class="pills" id="pStat"></div></div>
    <div class="bw mini"><div class="grid mini" id="pGrid"></div></div>
    <div class="tray" id="tray"></div>
-   <div class="hint" id="setupHint">艦をドラッグして置こう。置いた艦をタップすると タテ⇔ヨコ が回転するよ</div>
+   <div class="hint" id="setupHint">下の艦をタップすると海に置けるよ。ドラッグで移動、置いた艦をタップで タテ⇔ヨコ 回転</div>
   </div>
   <div class="ctl" id="setupCtl">
    <button class="b" id="clrBtn">🧺 ぜんぶもどす</button>
@@ -415,6 +415,11 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
   }
 
   function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
+  // fit.js の拡大(zoom)があっても、見た目の位置に正しく置くための係数
+  function zk() {
+    const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:100px;top:0;width:100px;height:1px;visibility:hidden';
+    document.body.appendChild(t); const k = t.getBoundingClientRect().width / 100; t.remove(); return k || 1;
+  }
   // ===== ドラッグ＆ドロップで艦を置く =====
   const defIdx = id => G.defs.findIndex(d => d.id === id);
   function sortShips() { G.pShips.sort((a, b) => defIdx(a.id) - defIdx(b.id)); }
@@ -429,7 +434,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     G.defs.filter(d => !G.pShips.some(s => s.id === d.id)).forEach(d => {
       const it = document.createElement('div'); it.className = 'ti'; it.dataset.id = d.id;
       it.innerHTML = `<div class="shp s${d.len}h" style="width:${d.len*26}px"></div>${d.name}`;
-      it.addEventListener('pointerdown', ev => dragStart(ev, d, true, null, Math.min(d.len-1, Math.floor((ev.clientX - it.getBoundingClientRect().left) / 26)), it));
+      it.addEventListener('pointerdown', ev => dragStart(ev, d, true, null, Math.max(0, Math.min(d.len-1, Math.floor((ev.clientX - it.firstChild.getBoundingClientRect().left) / (it.firstChild.getBoundingClientRect().width / d.len)))), it));
       t.appendChild(it);
     });
     const left = G.defs.length - G.pShips.length;
@@ -446,7 +451,10 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     drag = { def, h, from, grab, x0:ev.clientX, y0:ev.clientY, moved:false, srcEl, id:ev.pointerId };
     window.addEventListener('pointermove', dragMove); window.addEventListener('pointerup', dragEnd); window.addEventListener('pointercancel', dragEnd);
   }
-  function cellSize() { const c = $('pGrid').querySelector('.cell'), g = $('pGrid'); const r = c.getBoundingClientRect(); return { w:r.width, gap:parseFloat(getComputedStyle(g).columnGap) || 2 }; }
+  function cellSize() {
+    const a = $('pGrid').querySelector('.cell[data-r="0"][data-c="0"]').getBoundingClientRect(), b = $('pGrid').querySelector('.cell[data-r="0"][data-c="1"]').getBoundingClientRect();
+    return { w:a.width, gap:b.left - a.right };
+  }
   function anchor(cell) { return drag.h ? { r:cell.r, c:cell.c - drag.grab } : { r:cell.r - drag.grab, c:cell.c }; }
   function clearMarks() { $('pGrid').querySelectorAll('.cell.ok,.cell.ng').forEach(c => c.classList.remove('ok', 'ng')); }
   function dragMove(ev) {
@@ -457,16 +465,17 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
       if (drag.from) { removeShip(drag.def.id); render(); }
       const { w, gap } = cellSize(), L = drag.def.len, g = document.createElement('div');
       g.className = `shp ghost s${L}${drag.h ? 'h' : 'v'}`;
-      g.style.width = (drag.h ? L*w + (L-1)*gap : w) + 'px'; g.style.height = (drag.h ? w : L*w + (L-1)*gap) + 'px';
-      document.body.appendChild(g); drag.ghost = g; drag.cw = w + gap; drag.w = w;
+      drag.k = zk(); const k = drag.k, gv = gap;
+      g.style.width = ((drag.h ? L*w + (L-1)*gv : w) / k) + 'px'; g.style.height = ((drag.h ? w : L*w + (L-1)*gv) / k) + 'px';
+      document.body.appendChild(g); drag.ghost = g; drag.cw = w + gv; drag.w = w;
       if (drag.srcEl) drag.srcEl.style.opacity = '.3';
     }
     const off = drag.grab*drag.cw + drag.w/2;
     // タッチは指で隠れないよう、艦を指の少し上に出し、艦の位置で判定する
     const lift = ev.pointerType === 'mouse' ? 0 : drag.w*1.1 + 24;
     const px = ev.clientX, py = ev.clientY - lift;
-    drag.ghost.style.left = (px - (drag.h ? off : drag.w/2)) + 'px';
-    drag.ghost.style.top = (py - (drag.h ? drag.w/2 : off)) + 'px';
+    drag.ghost.style.left = ((px - (drag.h ? off : drag.w/2)) / drag.k) + 'px';
+    drag.ghost.style.top = ((py - (drag.h ? drag.w/2 : off)) / drag.k) + 'px';
     clearMarks();
     const cell = cellAt(px, py); drag.target = null;
     if (!cell) return;
@@ -482,13 +491,25 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     window.removeEventListener('pointermove', dragMove); window.removeEventListener('pointerup', dragEnd); window.removeEventListener('pointercancel', dragEnd);
     const d = drag; drag = null; clearMarks();
     if (d.ghost) d.ghost.remove();
-    if (!d.moved) { if (d.from) rotateShip(d.def.id); return; }
+    if (!d.moved) { if (d.from) rotateShip(d.def.id); else autoPlace(d.def); return; }
     if (d.target) { G.pShips.push(place(G.pBoard, d.def, d.target.r, d.target.c, d.h)); Snd.place(); }
     else if (d.from) { // もとの場所にもどす
       if (canPlace(G.pBoard, d.from.r, d.from.c, d.def.len, d.h)) G.pShips.push(place(G.pBoard, d.def, d.from.r, d.from.c, d.h));
       S('invalid_move');
     } else S('ui_cancel');
     sortShips(); render();
+  }
+  // トレイの艦をタップ → 海のあいている場所にすぐ置く（あとでドラッグで調整）
+  function autoPlace(def) {
+    const n = G.size, m = (n-1)/2, spots = [];
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) for (const h of [true, false]) {
+      const cr = h ? r : r + (def.len-1)/2, cc = h ? c + (def.len-1)/2 : c;
+      spots.push({ r, c, h, d: Math.hypot(cr-m, cc-m) + (h ? 0 : .3) + Math.random()*.8 });
+    }
+    spots.sort((a, b) => a.d - b.d);
+    const sp = spots.find(x => canPlace(G.pBoard, x.r, x.c, def.len, x.h));
+    if (!sp) { S('invalid_move'); setStatus('あいている場所がないよ。ほかの艦を動かしてね', 'enemy'); return; }
+    G.pShips.push(place(G.pBoard, def, sp.r, sp.c, sp.h)); sortShips(); Snd.place(); render();
   }
   function rotateShip(id) {
     const s = G.pShips.find(x => x.id === id); if (!s) return;
@@ -707,7 +728,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
   function sprite(cls, img, x, y, size) {
     const e = document.createElement('div'); e.className = 'spr ' + cls;
     if (img && nat()) e.style.backgroundImage = `url(${IMG(img)})`;
-    e.style.width = e.style.height = size + 'px'; e.style.left = (x - size/2) + 'px'; e.style.top = (y - size/2) + 'px';
+    const k = zk(); e.style.width = e.style.height = (size/k) + 'px'; e.style.left = ((x - size/2)/k) + 'px'; e.style.top = ((y - size/2)/k) + 'px';
     document.body.appendChild(e); return e;
   }
   // 照準をしぼる → 弾が弧をえがいて飛ぶ
@@ -726,7 +747,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     setTimeout(() => puff.remove(), 520);
     S(vt()==='neon' ? 'neon_laser' : vt()==='retro' ? 'retro_laser' : 'fx_whoosh');
     const sz = Math.max(26, cs*0.9), ball = sprite('ball ' + (you ? 'you' : 'foe'), you ? 'shot_you' : 'shot_foe', from.x, from.y, sz);
-    const dx = tx - from.x, dy = ty - from.y, hgt = Math.min(160, Math.abs(dy)*0.35 + 60), K = [];
+    const kz = zk(), dx = (tx - from.x)/kz, dy = (ty - from.y)/kz, hgt = Math.min(160, Math.abs(dy)*0.35 + 60), K = [];
     for (let i = 0; i <= 12; i++) { const t = i/12; K.push({ transform:`translate(${dx*t}px,${dy*t - hgt*4*t*(1-t)}px) rotate(${(you ? 540 : 200)*t}deg) scale(${1.15 - .45*t})` }); }
     await ball.animate(K, { duration:560, easing:'linear', fill:'forwards' }).finished.catch(() => {});
     ball.remove();
