@@ -103,14 +103,14 @@ body[data-vt=natural] .mk.hit::after,body[data-vt=natural] .mk.sunk::after{conte
 body[data-vt=natural] .mk.sunk::after{background-image:url(../../img/rd/natural_sunk.webp?v=3)}
 body[data-vt=natural] .mk.hit{animation:pop .25s ease-out}
 body[data-vt=natural] .shp{margin:0;border:0;border-radius:0;background:center/100% 100% no-repeat}
-body[data-vt=natural] .shp.s2h{background-image:url(../../img/rd/natural_ship2h.webp?v=3)}
-body[data-vt=natural] .shp.s2v{background-image:url(../../img/rd/natural_ship2v.webp?v=3)}
-body[data-vt=natural] .shp.s3h{background-image:url(../../img/rd/natural_ship3h.webp?v=3)}
-body[data-vt=natural] .shp.s3v{background-image:url(../../img/rd/natural_ship3v.webp?v=3)}
-body[data-vt=natural] .shp.s4h{background-image:url(../../img/rd/natural_ship4h.webp?v=3)}
-body[data-vt=natural] .shp.s4v{background-image:url(../../img/rd/natural_ship4v.webp?v=3)}
-body[data-vt=natural] .shp.s5h{background-image:url(../../img/rd/natural_ship5h.webp?v=3)}
-body[data-vt=natural] .shp.s5v{background-image:url(../../img/rd/natural_ship5v.webp?v=3)}
+body[data-vt=natural] .shp.s2h{background-image:url(../../img/rd/pirate_ship2h.webp?v=5)}
+body[data-vt=natural] .shp.s2v{background-image:url(../../img/rd/pirate_ship2v.webp?v=5)}
+body[data-vt=natural] .shp.s3h{background-image:url(../../img/rd/pirate_ship3h.webp?v=5)}
+body[data-vt=natural] .shp.s3v{background-image:url(../../img/rd/pirate_ship3v.webp?v=5)}
+body[data-vt=natural] .shp.s4h{background-image:url(../../img/rd/pirate_ship4h.webp?v=5)}
+body[data-vt=natural] .shp.s4v{background-image:url(../../img/rd/pirate_ship4v.webp?v=5)}
+body[data-vt=natural] .shp.s5h{background-image:url(../../img/rd/pirate_ship5h.webp?v=5)}
+body[data-vt=natural] .shp.s5v{background-image:url(../../img/rd/pirate_ship5v.webp?v=5)}
 body[data-vt=natural] .cell.scan{box-shadow:inset 0 0 0 40px rgba(122,184,64,.35)}
 body[data-vt=natural] .cell .num{background:url(../../img/rd/natural_radar.webp?v=3) center/86% no-repeat;color:#2f5512;text-shadow:0 0 3px #fff,0 0 3px #fff}
 body[data-vt=natural] #scTitle{position:relative;aspect-ratio:9/16;max-height:calc(100vh - 60px);margin:0 auto;width:100%;border-radius:18px;overflow:hidden;background:url(../../img/rd/natural_title.webp?v=3) center top/cover;justify-content:flex-end;padding:0 0 9%;box-shadow:0 4px 14px rgba(90,61,43,.25)}
@@ -797,7 +797,7 @@ body[data-vt=natural] #mRes button.b{color:#fff}
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // ===== コロンとムーン =====
-  const DOGS = ['colon', 'moon'], DIMG = n => `../../img/rd/dog_${n}.webp?v=3`;
+  const DOGS = ['colon', 'moon'], DIMG = n => `../../img/rd/pdog_${n}.webp?v=5`;
   DOGS.forEach(w => ['normal','waveA','waveB','wow','sad'].forEach(f => { const i = new Image(); i.src = DIMG(w+'_'+f); }));
   const DS = { colon:{ wave:0, wow:0 }, moon:{ wave:0, wow:0 } };
   let wTick = 0;
