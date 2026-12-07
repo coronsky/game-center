@@ -288,6 +288,15 @@ body.nodots .q.tg::after{display:none}
 .vseg button{flex:1 1 30%;font-size:13px;padding:8px 2px;line-height:1.3}
 .vdesc{font-size:12px;line-height:1.5;margin-top:8px;padding:7px 9px;background:rgba(255,255,255,.5);border-radius:10px;font-weight:700}
 body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff}
+
+.mdIntro{font-size:13px;line-height:1.55;font-weight:700;margin:0 0 6px}
+.mdBtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:9px;padding:11px 12px;border:2.5px solid #e2cfb2;background:#fffaf1;border-radius:16px;font:inherit;cursor:pointer;color:#5a3d2b}
+.mdBtn .e{font-size:30px;flex:none}.mdBtn b{display:block;font-size:16px}.mdBtn small{display:block;font-size:11.5px;line-height:1.45;font-weight:700;opacity:.8;margin-top:2px}
+.card.help,.card.mode{max-height:88vh;overflow:auto}
+.pcRow{display:flex;gap:10px;align-items:center;margin:7px 0}.pcRow svg{width:44px;height:44px;flex:none;background:#f3e3c3;border-radius:9px}.pcRow div{font-size:12.5px;line-height:1.45}
+.pzGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}
+.pzGrid button{border:2px solid #e2cfb2;background:#fff;border-radius:12px;padding:8px 0;font:inherit;font-weight:900;font-size:17px;color:#5a3d2b;cursor:pointer;line-height:1.1}
+.pzGrid button small{display:block;font-size:10px;color:#e0a800;min-height:12px;margin-top:2px}.pzGrid button.ok{background:#eef5e6;border-color:#9dbb8c}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="pc-P" viewBox="0 0 45 45"><path class="pf" d="M14.5 35c.3-6 3-9.5 5-11.5h6c2 2 4.7 5.5 5 11.5z"/><path class="pd" d="M9.5 41h26v-3c0-1.7-1.3-3-3-3h-20c-1.7 0-3 1.3-3 3z"/><rect class="pf" x="15.3" y="21" width="14.4" height="3.6" rx="1.8"/><circle class="pf" cx="22.5" cy="14" r="6.3"/><ellipse class="pl" cx="20.4" cy="11.8" rx="2.3" ry="1.7"/></symbol>
@@ -313,7 +322,7 @@ body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff
 
   <div class="status" id="status"><span>🐾</span><span class="txt" id="statusTxt"></span></div>
   <div class="btns gbtns"><button class="btn g" id="bHint">💡ヒント</button><button class="btn c" id="bUndo">↩︎待った</button><button class="btn c" id="bNew">⟳最初から</button><button class="btn g" id="bSet">⚙︎設定</button></div>
-  <div class="btns" style="grid-template-columns:1fr;margin:10px 12px 0"><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr;margin:10px 12px 0"><button class="btn c" id="bMode">🎮モード選択</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
 </div>
 <div class="modal" id="mSet"><div class="card">
   <h2>🐾 あそびかた設定</h2>
@@ -326,12 +335,24 @@ body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff
   <div class="acts"><button class="btn c" id="bHelp">あそびかた</button><button class="btn g" id="bStart">この設定ではじめる</button></div>
   <div class="acts"><button class="btn c" data-close="mSet">とじる</button></div>
 </div></div>
-<div class="modal" id="mHelp"><div class="card help"><h2>📖 チェス</h2>
-<p><b>コロン（白）</b>が先手、<b>ムーン（黒）</b>が後手。相手のキングを逃げられない形（チェックメイト）にしたら勝ち！</p>
-<p>👆 駒をタップすると、動ける場所に●（取れる駒は○）が出ます。行き先をタップで移動。キャスリング・アンパッサン・成りにも対応。</p>
-<p>💡「ヒント」でおすすめの手が光ります。↩︎「待った」で1手ずつ戻せます。</p>
-<p><b>あそびモード</b>：チェス960（駒の並びがランダム）／クレイジーハウス（とった駒を打てる）／スリーチェック（3回チェックで勝ち）／キングヒル（キングが真ん中に着いたら勝ち）。設定から選べます。</p>
+<div class="modal" id="mHelp"><div class="card help"><h2>📖 チェスのルール</h2>
+<p><b>ゴール</b>：相手のキングを「にげられない王手（チェックメイト）」にしたら勝ち！ 将棋と同じで、王さまを追いつめるゲームだよ。駒は取っても持ち駒にはならないよ。</p>
+<div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-K"/></svg><div><b>キング</b><br>どの方向にも1マス。いちばん大事な駒。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-Q"/></svg><div><b>クイーン</b><br>たて・よこ・ななめに何マスでも。いちばん強い！</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-R"/></svg><div><b>ルーク</b><br>たて・よこに何マスでも。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-B"/></svg><div><b>ビショップ</b><br>ななめに何マスでも。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-N"/></svg><div><b>ナイト</b><br>「L字」にジャンプ（2マス＋1マス）。ほかの駒をとびこえられる。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-P"/></svg><div><b>ポーン</b><br>前に1マス（最初だけ2マスもOK）。取るのはななめ前。いちばん奥まで行くと、好きな駒に変身（成り）！</div></div>
+<p>・<b>チェック</b>＝キングが狙われている状態。かならず防ぐ手を指します。<br>・<b>ステイルメイト</b>＝王手じゃないのに動ける手がない → 引き分け。<br>・キャスリング／アンパッサンの特別ルールもあります（動かせるマスは●で出るよ）。</p>
+<p>👆 駒をタップ → ●のマスをタップで動かします。💡ヒントで、おすすめの手が光ります。</p>
   <div class="acts"><button class="btn g" data-close="mHelp">わかった！</button></div></div></div>
+<div class="modal" id="mMode"><div class="card mode"><h2>♟ チェスで あそぼう！</h2>
+<p class="mdIntro">チェスは世界中で遊ばれている、2人で戦うボードゲーム。将棋によく似ていて、相手のキングを追いつめたら勝ちだよ。はじめてでも大丈夫！</p>
+<button class="mdBtn" id="mdPlay"><span class="e">🐾</span><span><b>CPUとたいせん</b><small>つよさ3段階・ヒントつき。ふつうのチェスのほか、ちょっと変わった「あそびモード」も選べるよ</small></span></button>
+<button class="mdBtn" id="mdPuz"><span class="e">🧩</span><span><b>チェスパズル（詰めチェス）</b><small>白が先に動いて、決まった手数で相手のキングを詰ませよう。将棋の詰将棋みたいなパズル（2手詰め・3手詰め）</small></span></button>
+<button class="mdBtn" id="mdTwo"><span class="e">👥</span><span><b>ふたりでたいせん</b><small>1台のスマホを交代で使って遊ぶよ</small></span></button>
+<button class="mdBtn" id="mdHelp"><span class="e">📖</span><span><b>チェスのルールを見る</b><small>駒の動き方をやさしく説明</small></span></button>
+<div class="acts"><button class="btn c" id="mdHome">🏠 ホームへ戻る</button></div></div></div>
+<div class="modal" id="mPuz"><div class="card"><h2>🧩 チェスパズル</h2>
+<p class="mdIntro">白（あなた）が先に動いて、決められた手数でチェックメイトしよう。黒はいちばんにげる手で応えるよ。まちがえてもやり直せるし、💡ヒントもあるよ。</p>
+<div class="seg" id="pzTabs"><button data-n="2">2手詰め</button><button data-n="3">3手詰め</button></div>
+<div class="pzGrid" id="pzGrid"></div>
+<div class="acts"><button class="btn c" id="pzBack">もどる</button></div></div></div>
 <div class="modal" id="mPro"><div class="card"><h2>どれに成る？</h2><div class="prm" id="prm"></div></div></div>
 <div class="modal" id="mRes"><div class="card result">
   <h2 id="resTitle"></h2>
@@ -540,15 +561,16 @@ const VDESC={normal:'ふつうのチェスです。',
  '3c':'相手のキングに3回チェックをかけたら勝ち！ チェックメイトでも勝ち。',
  koth:'自分のキングが盤の真ん中4マス（金色）に着いたら勝ち！'};
 const NAME={1:'コロン',2:'ムーン'};
+let MODE='play', PZ=null;
 let G=null, sel=-1, selDrop=0, hintM=0, over=false, busy=false, flip=false, gen0=0, cpuT=0, LM=[];
 const pcSvg=(p,cls)=>`<svg class="pcs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
-const isCpu=()=>S.mode==='cpu';
+const isCpu=()=>MODE==='play'&&S.mode==='cpu';
 const humanC=()=>isCpu()?(S.side==='b'?-1:1):0;
 const isHuman=()=>!isCpu()||G.cur.s===humanC();
 const colName=c=>c>0?'コロン（白）':'ムーン（黒）';
 function turnText(){ const X=G.cur; if(!isCpu()) return colName(X.s)+'の番だよ';
   return X.s===humanC()?'あなたの番だよ（'+(X.s>0?'白':'黒')+'）':colName(X.s)+'が考え中…'; }
-function newGame(){ gen0++; clearTimeout(cpuT); busy=false; over=false; sel=-1; selDrop=0; hintM=0;
+function newGame(){ MODE='play'; PZ=null; $('bAgain').textContent='もう一回！'; gen0++; clearTimeout(cpuT); busy=false; over=false; sel=-1; selDrop=0; hintM=0;
   const X=startState(S.variant); G={cur:X,hist:[],keys:[keyOf(X)],last:null};
   if(!isCpu()) S.side='w'; flip=isCpu()&&S.side==='b';
   const mk=c=>isCpu()?(c===humanC()?'あなた':'CPU'):(c>0?'先手':'後手');
@@ -557,9 +579,9 @@ function newGame(){ gen0++; clearTimeout(cpuT); busy=false; over=false; sel=-1; 
   draw(); setStatus(turnText(),!isHuman());
   setTimeout(()=>{sayText(1,'よろしくワン！');setTimeout(()=>sayText(2,'まけないよ♪'),500)},300);
   if(!isHuman()) scheduleCpu(); }
-function infoText(){ const X=G.cur; let t='あそび：'+VNAME[X.v]; if(isCpu()) t+='　CPU：'+['','やさしい','ふつう','つよい'][+S.level];
+function infoText(){ if(MODE==='puz') return 'チェスパズル　'+PZ.n+'手詰め　第'+(PZ.idx+1)+'問'; const X=G.cur; let t='あそび：'+VNAME[X.v]; if(isCpu()) t+='　CPU：'+['','やさしい','ふつう','つよい'][+S.level];
   if(X.ck) t+='　チェック 白'+X.ck[0]+'/3・黒'+X.ck[1]+'/3'; return t; }
-function tray(col){ const X=G.cur;
+function tray(col){ if(MODE==='puz') return ''; const X=G.cur;
   if(X.h){ const hd=X.h[col>0?0:1]; let h=''; for(let ty=5;ty>=1;ty--) if(hd[ty]) h+=`<button class="hp ${selDrop===ty&&X.s===col?'on':''}" data-t="${ty}" data-c="${col}">${pcSvg(col*ty)}<i>${hd[ty]}</i></button>`;
     return h||'<span class="hnt">もちごま：なし</span>'; }
   const init={1:8,2:2,3:2,4:2,5:1}, now={}; X.b.forEach(p=>{ if(p&&p*col<0){ const a=p<0?-p:p; now[a]=(now[a]||0)+1; } });
@@ -586,7 +608,7 @@ function tap(i){ if(over||busy||!isHuman()) return; actx(); const X=G.cur;
   else { sel=-1; selDrop=0; } draw(); }
 function askPromo(ms){ const col=G.cur.s; $('prm').innerHTML=ms.map(m=>`<button data-m="${m}">${pcSvg(col*((m>>12)&7))}</button>`).join('');
   $('prm').querySelectorAll('button').forEach(b=>b.onclick=()=>{ closeM('mPro'); doMove(+b.dataset.m); }); openM('mPro'); }
-function doMove(m){ hintM=0; const X=G.cur, dr=!!((m>>15)&16), t=(m>>6)&63, f=dr?-1:m&63; const cap=!dr&&(X.b[t]||((m>>15)&1));
+function doMove(m){ if(MODE==='puz') return puzMove(m); hintM=0; const X=G.cur, dr=!!((m>>15)&16), t=(m>>6)&63, f=dr?-1:m&63; const cap=!dr&&(X.b[t]||((m>>15)&1));
   G.hist.push({X,last:G.last}); G.cur=make(X,m); G.last={f,t}; G.keys.push(keyOf(G.cur)); sel=-1; selDrop=0; cap?SFX.put():SFX.tap();
   draw(); if(cap){ const e=document.querySelector(`#bd .q[data-i="${t}"]`); if(e) burstEl(e,['🐾','✨'],6); }
   if(cap&&isCpu()&&Math.random()<.35) sayText(humanC()>0?2:1,pickOf(X.s===humanC()?['あっ、とられた〜','やるね！']:['えへへ、いただき！','わふっ♪']),true);
@@ -608,13 +630,58 @@ function finish(r){ over=true; draw(); const hw=isCpu()?(r.w===(humanC()>0?1:2))
   try{window.MC&&MC.report(GID,!isCpu()?'play':(!r.w?'draw':hw?'win':'lose'),{lv:+S.level})}catch(e){} }
 function scheduleCpu(){ busy=true; setStatus(turnText(),true); const g=gen0;
   cpuT=setTimeout(()=>{ if(g!==gen0) return; const m=think(G.cur,+S.level,false,G.hist.length); if(g!==gen0) return; busy=false; if(m) doMove(m); },380); }
-function hint(){ if(over||busy||!isHuman()) return; actx(); busy=true; setStatus('いい手を考え中…',true); const g=gen0;
+function hint(){ if(MODE==='puz') return puzHint(); if(over||busy||!isHuman()) return; actx(); busy=true; setStatus('いい手を考え中…',true); const g=gen0;
   setTimeout(()=>{ if(g!==gen0) return; const m=think(G.cur,3,true,99); if(g!==gen0) return; busy=false; hintM=m; sel=-1; selDrop=0; setStatus(turnText());
     draw(); toast(m&&((m>>15)&16)?'💡 もちごまを打つと◎':'💡 光っている駒を動かしてみて！'); SFX.tap(); },60); }
-function undo(){ if(!G.hist.length) return; actx(); gen0++; clearTimeout(cpuT); busy=false; over=false;
+function undo(){ if(MODE==='puz') return puzUndo(); if(!G.hist.length) return; actx(); gen0++; clearTimeout(cpuT); busy=false; over=false;
   let e=G.hist.pop(); G.cur=e.X; G.last=e.last; G.keys.pop();
   if(isCpu()&&G.cur.s!==humanC()&&G.hist.length){ e=G.hist.pop(); G.cur=e.X; G.last=e.last; G.keys.pop(); }
   sel=-1; selDrop=0; hintM=0; SFX.tap(); toast('待った！'); draw(); setStatus(turnText(),!isHuman()); if(!isHuman()) scheduleCpu(); }
+
+const PUZ={"2":[".....Q..................................p...........K..........k","............K..........kB.....................Q.................","...........R..............................K..R................k.",".......Q........................KB..............k...............","..................N.K..................k..R.....................","...........RK..........................R..................k.....","........k..................KB.....R.............................","...............k.................R.....................K..R.....","...............................k..Q....p.K................B.....",".........................B.R...........k..............K.n......."],"3":["..................Q...K................k......p.................","..............k.Q.............N...............................K.","B.....................................K...............Q..k......","R..........p...k............................R.............K.....",".................K..........NQ..........................k.n.....","..k.............N......................Q..........K.p...........",".Q.............N.......k...p......................K.............","..........R.....P..P...............K....k.......................","k..K..........................R.................n.B.............","............p.k...............................K....R.R.........."]};
+
+/* ===== チェスパズル（詰めチェス） ===== */
+function wm(X,n){ for(const m of legalMoves(X)){ if(okAfter(make(X,m),n)) return true; } return false; }
+function okAfter(N,n){ const R=legalMoves(N); if(!R.length) return kAtt(N,N.s); if(n<=1) return false; for(const r of R){ if(!wm(make(N,r),n-1)) return false; } return true; }
+function parsePuz(str){ const X=startState('normal'); X.b.fill(0); X.cs=0; X.ep=-1; X.s=1; const mp={P:1,N:2,B:3,R:4,Q:5,K:6};
+  for(let i=0;i<64;i++){ const ch=str[i]; if(ch!=='.'){ const l=ch.toUpperCase(); X.b[i]=(ch===l?1:-1)*mp[l]; } } return X; }
+const pst=mkStore('mc_chess_puz_');
+const puzStars=(n,i)=>(pst.get('done',{})[n+'-'+i]||0);
+function puzText(){ return '白（あなた）の番。あと'+PZ.left+'手でチェックメイト！'; }
+function startPuz(n,idx){ MODE='puz'; gen0++; clearTimeout(cpuT); busy=false; over=false; sel=-1; selDrop=0; hintM=0; flip=false; closeM('mPuz'); closeM('mMode'); closeM('mRes');
+  const X=parsePuz(PUZ[n][idx]); G={cur:X,hist:[],keys:[keyOf(X)],last:null}; PZ={n,idx,left:n,wrong:0,hint:0,snaps:[]};
+  $('bAgain').textContent='次の問題へ'; $('scW').querySelector('small').textContent='白・あなた'; $('scB').querySelector('small').textContent='黒・CPU';
+  document.body.classList.toggle('nodots',!S.dots); draw(); setStatus(puzText()); sayText(1,n+'手で詰ませるよ！'); }
+function puzMove(m){ const X=G.cur, t=(m>>6)&63, f=m&63, N=make(X,m);
+  if(!okAfter(N,PZ.left)){ PZ.wrong++; SFX.ng(); toast('その手だと詰まないよ…もう一度！',true); sayText(2,'ざんねん〜',true); sel=-1; draw(); return; }
+  PZ.snaps.push({X,last:G.last,left:PZ.left}); G.hist.push({X,last:G.last}); G.cur=N; G.last={f,t}; sel=-1; hintM=0; X.b[t]?SFX.put():SFX.tap(); draw();
+  const R=legalMoves(N); if(!R.length) return puzDone();
+  PZ.left--; busy=true; setStatus('黒（CPU）が考え中…',true); const g=gen0;
+  cpuT=setTimeout(()=>{ if(g!==gen0) return; let best=-1,pool=[];
+    for(const r of R){ const NN=make(N,r); let k=1; while(k<=PZ.left&&!wm(NN,k)) k++; if(k>best){best=k;pool=[r];} else if(k===best) pool.push(r); }
+    const r=pool[rnd(pool.length)]; G.cur=make(N,r); G.last={f:r&63,t:(r>>6)&63}; busy=false; SFX.tap(); draw(); setStatus(puzText()); },650); }
+function puzDone(){ over=true; draw(); const stars=PZ.wrong===0&&!PZ.hint?3:PZ.wrong<=2?2:1, d=pst.get('done',{}), key=PZ.n+'-'+PZ.idx, first=!d[key]; if(!d[key]||d[key]<stars) d[key]=stars; pst.set('done',d);
+  SFX.win(); confetti(['♛','🐾','✨']); setStatus('チェックメイト！'); sayText(1,'やったね！',true);
+  showResult({winner:1,title:'🎉 せいかい！',score:'★'.repeat(stars),msg:PZ.n+'手詰め 第'+(PZ.idx+1)+'問クリア'+(stars<3?'（ノーミス＆ヒントなしで★3）':'！')});
+  if(first) report('clear',{stars}); }
+function puzHint(){ if(over||busy||!PZ) return; actx(); for(const m of legalMoves(G.cur)){ if(okAfter(make(G.cur,m),PZ.left)){ hintM=m; PZ.hint=1; sel=-1; draw(); toast('💡 光っている駒を動かしてみて！'); SFX.tap(); return; } } }
+function puzUndo(){ if(!PZ||!PZ.snaps.length) return; actx(); gen0++; clearTimeout(cpuT); busy=false; over=false; const s=PZ.snaps.pop(); G.cur=s.X; G.last=s.last; PZ.left=s.left; G.hist.pop(); sel=-1; hintM=0; SFX.tap(); toast('もどしたよ'); draw(); setStatus(puzText()); }
+function nextPuz(){ if(PZ.idx+1<PUZ[PZ.n].length) startPuz(PZ.n,PZ.idx+1); else { toast('この級は全部おわり！'); openPuzList(PZ.n); } }
+let pzTab=2;
+function openPuzList(n){ if(n) pzTab=n; document.querySelectorAll('#pzTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.n===pzTab));
+  $('pzGrid').innerHTML=PUZ[pzTab].map((_,i)=>{ const st=puzStars(pzTab,i); return `<button data-i="${i}" class="${st?'ok':''}">${i+1}<small>${st?'★'.repeat(st):'　'}</small></button>`; }).join('');
+  $('pzGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{ actx(); SFX.tap(); startPuz(pzTab,+b.dataset.i); });
+  closeM('mMode'); openM('mPuz'); }
+document.querySelectorAll('#pzTabs button').forEach(b=>b.onclick=()=>{ actx(); SFX.tap(); openPuzList(+b.dataset.n); });
+$('pzBack').onclick=()=>{ closeM('mPuz'); openM('mMode'); };
+/* モード選択 */
+$('mMode').addEventListener('click',e=>{ if(e.target===$('mMode')) e.stopImmediatePropagation(); },true);
+$('mdPlay').onclick=()=>{ actx(); SFX.tap(); S.mode='cpu'; store.set('settings',S); closeM('mMode'); PICK(); };
+$('mdTwo').onclick=()=>{ actx(); SFX.tap(); S.mode='pvp'; store.set('settings',S); closeM('mMode'); PICK(); };
+$('mdPuz').onclick=()=>{ actx(); SFX.tap(); openPuzList(); };
+$('mdHelp').onclick=()=>{ actx(); SFX.tap(); openM('mHelp'); };
+$('mdHome').onclick=()=>{ location.href=$('homeBtn').href; };
+$('bMode').onclick=()=>{ actx(); SFX.tap(); gen0++; clearTimeout(cpuT); busy=false; openM('mMode'); };
 
 /* 設定・はじめる */
 const pend=Object.assign({},S);
@@ -625,9 +692,9 @@ function PICK(){ gen0++; clearTimeout(cpuT); busy=false; if(S.mode!=='cpu'){ new
   askPick(d=>{ S.dog=d; S.side=d==='moon'?'b':'w'; store.set('settings',S); newGame(); },{dog:S.dog,noOrder:true}); }
 $('bSet').onclick=openSet; $('bHelp').onclick=()=>openM('mHelp');
 $('bStart').onclick=()=>{ Object.assign(S,pend); store.set('settings',S); closeM('mSet'); PICK(); };
-$('bNew').onclick=()=>{ actx(); SFX.tap(); PICK(); }; $('bAgain').onclick=()=>{ closeM('mRes'); PICK(); };
+$('bNew').onclick=()=>{ actx(); SFX.tap(); if(MODE==='puz') startPuz(PZ.n,PZ.idx); else PICK(); }; $('bAgain').onclick=()=>{ closeM('mRes'); if(MODE==='puz') nextPuz(); else PICK(); };
 $('bUndo').onclick=undo; $('bHint').onclick=hint;
-newGame(); PICK();
+newGame(); openM('mMode');
 
 
 
