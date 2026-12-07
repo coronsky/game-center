@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>わんわんメダルプッシャー（コインプッシャー2）</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1a1625;
+    color: #fff;
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #game-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 100vh;
+    max-height: 820px;
+    background: linear-gradient(180deg, #2b2140 0%, #181326 100%);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    border-left: 2px solid #48386b;
+    border-right: 2px solid #48386b;
+  }
+
+  /* 上部スロット＆ステータスエリア */
+  #top-panel {
+    padding: 48px 12px 8px;
+    background: linear-gradient(180deg, #3c2a5e 0%, #261b3d 100%);
+    border-bottom: 3px solid #f5b041;
+    z-index: 10;
+  }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .title-badge {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd54f;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .controls-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .medal-counter {
+    background: #120d1d;
+    border: 2px solid #f5b041;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffe082;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #sound-btn {
+    background: #4a3770;
+    border: 1px solid #8e74c4;
+    color: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* スロット筐体 */
+  #slot-machine {
+    background: #140e21;
+    border: 3px solid #ffca28;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: inset 0 0 12px rgba(255, 202, 40, 0.3);
+    position: relative;
+  }
+  #slot-machine.fever {
+    border-color: #ff4081;
+    box-shadow: 0 0 18px #ff4081, inset 0 0 15px #ff4081;
+    animation: pulseBorder 0.4s infinite alternate;
+  }
+  @keyframes pulseBorder {
+    from { border-color: #ffca28; }
+    to { border-color: #ff4081; }
+  }
+  .reels-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    background: #fffdf7;
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .reel {
+    flex: 1;
+    height: 62px;
+    background: linear-gradient(180deg, #e0e0e0 0%, #ffffff 25%, #ffffff 75%, #d6d6d6 100%);
+    border: 2px solid #bcaaa4;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .reel-label {
+    font-size: 9px;
+    font-weight: bold;
+    color: #5d4037;
+    margin-top: -2px;
+  }
+  .slot-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #d1c4e9;
+  }
+  .stock-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #33274d;
+    border: 1px solid #7e57c2;
+  }
+  .dot.active {
+    background: #00e676;
+    box-shadow: 0 0 6px #00e676;
+    border-color: #fff;
+  }
+
+  /* メインのプッシャーフィールド */
+  #canvas-container {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* メッセージポップアップ */
+  #banner-overlay {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(20, 12, 36, 0.92);
+    border: 3px solid #ffd54f;
+    border-radius: 16px;
+    padding: 12px 24px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20;
+    white-space: nowrap;
+  }
+  #banner-overlay.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  #banner-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffd54f;
+    text-shadow: 0 2px 6px rgba(255, 193, 7, 0.6);
+  }
+  #banner-sub {
+    font-size: 14px;
+    color: #fff;
+    margin-top: 4px;
+  }
+
+  /* 下部操作ガイド＆補充ボタン */
+  #bottom-bar {
+    padding: 8px 12px;
+    background: #140f21;
+    border-top: 2px solid #3c2a5e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #b39ddb;
+  }
+  #refill-btn {
+    background: linear-gradient(180deg, #ffca28 0%, #ff8f00 100%);
+    color: #211500;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+  #refill-btn:active {
+    transform: translateY(1px);
+  }
+</style>
+</head>
+<body>
+
+<div id="game-wrapper">
+  <!-- 上部：スロット＆コイン表示 -->
+  <div id="top-panel">
+    <div class="header-row">
+      <div class="title-badge">🐾 わんわんメダルプッシャー</div>
+      <div class="controls-right">
+        <div class="medal-counter">🪙 <span id="medal-count">50</span></div>
+        <button id="sound-btn" title="サウンド切替">🔊</button>
+      </div>
+    </div>
+
+    <div id="slot-machine">
+      <div class="reels-container">
+        <div class="reel" id="reel-0"><span>🐩</span><div class="reel-label">ムーン</div></div>
+        <div class="reel" id="reel-1"><span>🐶</span><div class="reel-label">コロン</div></div>
+        <div class="reel" id="reel-2"><span>🐾</span><div class="reel-label">にくきゅう</div></div>
+      </div>
+      <div class="slot-footer">
+        <div>チャッカー入賞でスロット回転！</div>
+        <div class="stock-dots" id="stock-dots">
+          <span>保留:</span>
+          <div class="dot" id="dot-0"></div>
+          <div class="dot" id="dot-1"></div>
+          <div class="dot" id="dot-2"></div>
+          <div class="dot" id="dot-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中央：プッシャーフィールド -->
+  <div id="canvas-container">
+    <canvas id="pusher-canvas"></canvas>
+    <div id="banner-overlay">
+      <div id="banner-title">MOON JACKPOT!</div>
+      <div id="banner-sub">+100 メダル！</div>
+    </div>
+  </div>
+
+  <!-- 下部：ガイド＆救済補充 -->
+  <div id="bottom-bar">
+    <span>👆 画面タップ（長押し連射）でメダル投入</span>
+    <button id="refill-btn">+30枚 補充</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ==========================================
+  // 1. サウンド管理（既存の SFX エンジンと差し替え可能）
+  // ==========================================
+  const GameAudio = {
+    enabled: true,
+    ctx: null,
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    },
+    playTone(freq, type, duration, vol = 0.12, delay = 0) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    },
+    // ※既存の SFX がある場合はここを SFX.play('...') 等に書き換えてください
+    drop() {
+      this.playTone(980, 'sine', 0.08, 0.1);
+      this.playTone(1320, 'triangle', 0.1, 0.08, 0.04);
+    },
+    get() {
+      this.playTone(1046.5, 'sine', 0.12, 0.15);
+      this.playTone(1318.5, 'sine', 0.15, 0.15, 0.06);
+    },
+    chacker() {
+      this.playTone(880, 'triangle', 0.1, 0.15);
+      this.playTone(1174.66, 'triangle', 0.1, 0.15, 0.07);
+      this.playTone(1760, 'sine', 0.2, 0.15, 0.14);
+    },
+    reelStop() {
+      this.playTone(320, 'square', 0.06, 0.08);
+    },
+    win(isJackpot = false) {
+      const notes = isJackpot
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98]
+        : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        this.playTone(f, 'triangle', 0.22, 0.18, i * 0.08);
+      });
+    }
+  };
+
+  // ==========================================
+  // 2. ゲーム定数・状態管理
+  // ==========================================
+  const canvas = document.getElementById('pusher-canvas');
+  const ctx = canvas.getContext('2d');
+  const medalCountEl = document.getElementById('medal-count');
+  const slotMachineEl = document.getElementById('slot-machine');
+  const bannerEl = document.getElementById('banner-overlay');
+  const bannerTitleEl = document.getElementById('banner-title');
+  const bannerSubEl = document.getElementById('banner-sub');
+
+  let width = 360;
+  let height = 560;
+
+  let medals = 50;
+  let coins = [];        // フィールド上のメダル配列
+  let fallingDrops = []; // 上から降ってくる演出用メダル
+  let particles = [];    // 獲得時のキラキラ演出
+  let floatingTexts = [];
+
+  // プッシャー（可動テーブル）の状態
+  const pusher = {
+    baseY: 0,
+    minY: 0,
+    maxY: 0,
+    y: 0,
+    prevY: 0,
+    phase: 0,
+    speed: 0.042
+  };
+
+  // フィールド寸法（リサイズ時に更新）
+  const field = {
+    left: 24,
+    right: 336,
+    top: 30,
+    edgeY: 470,      // 手前の落下ライン
+    gutterWidth: 26, // 左右の横落ちゾーン幅
+    coinRadius: 15
+  };
+
+  // チャッカー（中央の入賞ゲート）
+  const chacker = {
+    x: 180,
+    width: 68,
+    flash: 0
+  };
+
+  // ==========================================
+  // 3. スロットロジック
+  // ==========================================
+  const SYMBOLS = [
+    { icon: '🐩', name: 'ムーン', payout: 100, weight: 12, jackpot: true },
+    { icon: '🐶', name: 'コロン', payout: 50,  weight: 22, jackpot: false },
+    { icon: '🦴', name: 'ホネ',   payout: 30,  weight: 30, jackpot: false },
+    { icon: '🐾', name: 'にくきゅう', payout: 15, weight: 36, jackpot: false }
+  ];
+
+  const slot = {
+    stock: 0,
+    maxStock: 4,
+    spinning: false,
+    reels: [0, 1, 3],
+    targetReels: [0, 0, 0],
+    reelSpinning: [false, false, false],
+    spinTimer: 0
+  };
+
+  function updateStockUI() {
+    for (let i = 0; i < slot.maxStock; i++) {
+      const dot = document.getElementById(`dot-${i}`);
+      if (dot) dot.classList.toggle('active', i < slot.stock);
+    }
+  }
+
+  function addSlotStock() {
+    GameAudio.chacker();
+    chacker.flash = 1.0;
+    if (slot.stock < slot.maxStock) {
+      slot.stock++;
+      updateStockUI();
+    }
+    if (!slot.spinning) {
+      startSlotSpin();
+    }
+  }
+
+  function pickWeightedSymbol() {
+    const total = SYMBOLS.reduce((s, item) => s + item.weight, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < SYMBOLS.length; i++) {
+      r -= SYMBOLS[i].weight;
+      if (r <= 0) return i;
+    }
+    return SYMBOLS.length - 1;
+  }
+
+  function startSlotSpin() {
+    if (slot.stock <= 0) {
+      slot.spinning = false;
+      return;
+    }
+    slot.stock--;
+    updateStockUI();
+    slot.spinning = true;
+    slot.reelSpinning = [true, true, true];
+    slot.spinTimer = 0;
+
+    // 当たり確率 約45%（プロトタイプ向けに楽しさ重視で高めに設定）
+    const isWin = Math.random() < 0.45;
+    if (isWin) {
+      const winIdx = pickWeightedSymbol();
+      slot.targetReels = [winIdx, winIdx, winIdx];
+    } else {
+      const r0 = pickWeightedSymbol();
+      const r1 = pickWeightedSymbol();
+      let r2 = pickWeightedSymbol();
+      if (r0 === r1 && r1 === r2) {
+        r2 = (r2 + 1) % SYMBOLS.length;
+      }
+      slot.targetReels = [r0, r1, r2];
+    }
+  }
+
+  function updateSlot() {
+    if (!slot.spinning) return;
+    slot.spinTimer++;
+
+    // 高速回転表示
+    for (let i = 0; i < 3; i++) {
+      if (slot.reelSpinning[i]) {
+        if (slot.spinTimer % 3 === 0) {
+          slot.reels[i] = (slot.reels[i] + 1) % SYMBOLS.length;
+          renderReel(i, slot.reels[i]);
+        }
+      }
+    }
+
+    // 順番にリール停止
+    if (slot.spinTimer === 35) stopReel(0);
+    if (slot.spinTimer === 60) stopReel(1);
+    if (slot.spinTimer === 90) {
+      stopReel(2);
+      finishSlotSpin();
+    }
+  }
+
+  function stopReel(idx) {
+    slot.reelSpinning[idx] = false;
+    slot.reels[idx] = slot.targetReels[idx];
+    renderReel(idx, slot.reels[idx]);
+    GameAudio.reelStop();
+  }
+
+  function renderReel(idx, symIdx) {
+    const el = document.getElementById(`reel-${idx}`);
+    const sym = SYMBOLS[symIdx];
+    el.innerHTML = `<span>${sym.icon}</span><div class="reel-label">${sym.name}</div>`;
+  }
+
+  function finishSlotSpin() {
+    const [a, b, c] = slot.targetReels;
+    if (a === b && b === c) {
+      const sym = SYMBOLS[a];
+      GameAudio.win(sym.jackpot);
+      slotMachineEl.classList.add('fever');
+      showBanner(
+        sym.jackpot ? '🐩 MOON JACKPOT!!' : `${sym.icon} ${sym.name}揃い！`,
+        `フィールドに +${sym.payout}枚 払い出し！`
+      );
+      showerMedals(sym.payout);
+      setTimeout(() => slotMachineEl.classList.remove('fever'), 2500);
+    }
+
+    setTimeout(() => {
+      if (slot.stock > 0) {
+        startSlotSpin();
+      } else {
+        slot.spinning = false;
+      }
+    }, 800);
+  }
+
+  function showBanner(title, sub) {
+    bannerTitleEl.textContent = title;
+    bannerSubEl.textContent = sub;
+    bannerEl.classList.add('show');
+    setTimeout(() => bannerEl.classList.remove('show'), 2200);
+  }
+
+  // ==========================================
+  // 4. メダル物理＆フィールド初期化
+  // ==========================================
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    field.left = Math.max(16, width * 0.06);
+    field.right = width - field.left;
+    field.top = 24;
+    field.edgeY = height - 68;
+    field.gutterWidth = Math.max(18, (field.right - field.left) * 0.085);
+    field.coinRadius = Math.max(13, Math.min(17, (field.right - field.left) * 0.044));
+
+    pusher.minY = field.top + 85;
+    pusher.maxY = field.top + 175;
+    if (pusher.y === 0) pusher.y = pusher.minY;
+
+    chacker.x = width / 2;
+    chacker.width = Math.max(58, (field.right - field.left) * 0.22);
+  }
+
+  function initFieldCoins() {
+    coins = [];
+    const r = field.coinRadius;
+    const innerLeft = field.left + field.gutterWidth + r;
+    const innerRight = field.right - field.gutterWidth - r;
+
+    // 初期配置のメダルを敷き詰める
+    for (let y = pusher.minY + 15; y < field.edgeY - r; y += r * 1.65) {
+      const offset = (Math.floor(y) % 2 === 0) ? r * 0.5 : 0;
+      for (let x = innerLeft + offset; x <= innerRight; x += r * 2.05) {
+        coins.push({
+          x: x + (Math.random() - 0.5) * 4,
+          y: y + (Math.random() - 0.5) * 3,
+          vx: 0,
+          vy: 0,
+          type: Math.random() < 0.08 ? 'special' : 'normal'
+        });
+      }
+    }
+  }
+
+  function updateMedalDisplay() {
+    medalCountEl.textContent = medals;
+  }
+
+  // プレイヤーがメダルを1枚投入
+  function dropPlayerMedal(targetX) {
+    if (medals <= 0) {
+      showBanner('メダル不足！', '下の「+30枚 補充」を押してね');
+      return;
+    }
+    medals--;
+    updateMedalDisplay();
+    GameAudio.drop();
+
+    const r = field.coinRadius;
+    const minX = field.left + r + 4;
+    const maxX = field.right - r - 4;
+    const clampedX = Math.max(minX, Math.min(maxX, targetX));
+
+    // プッシャー奥の着地点へ落下アニメーション
+    const landY = pusher.minY - r * 0.4 + Math.random() * 8;
+    fallingDrops.push({
+      x: clampedX,
+      y: 0,
+      targetY: landY,
+      vy: 9,
+      type: 'normal'
+    });
+  }
+
+  // スロット当たり時のメダルシャワー
+  function showerMedals(count) {
+    const r = field.coinRadius;
+    const minX = field.left + field.gutterWidth + r;
+    const maxX = field.right - field.gutterWidth - r;
+
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const rx = minX + Math.random() * (maxX - minX);
+        const ry = pusher.minY + Math.random() * 55;
+        fallingDrops.push({
+          x: rx,
+          y: -20,
+          targetY: ry,
+          vy: 10 + Math.random() * 4,
+          type: i % 5 === 0 ? 'special' : 'normal'
+        });
+      }, i * 35);
+    }
+  }
+
+  function spawnFloatingText(x, y, text, color = '#ffd54f') {
+    floatingTexts.push({ x, y, text, color, alpha: 1.0, vy: -1.3 });
+  }
+
+  function spawnParticles(x, y, color) {
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+      const spd = 1.5 + Math.random() * 2.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1.0,
+        color
+      });
+    }
+  }
+
+  // ==========================================
+  // 5. メイン物理ループ
+  // ==========================================
+  function updatePhysics() {
+    // プッシャーの前後往復運動
+    pusher.prevY = pusher.y;
+    pusher.phase += pusher.speed;
+    const t = (Math.sin(pusher.phase) + 1) / 2; // 0 〜 1
+    pusher.y = pusher.minY + t * (pusher.maxY - pusher.minY);
+    const pusherDeltaY = pusher.y - pusher.prevY;
+
+    // 落下中メダルの着地処理
+    for (let i = fallingDrops.length - 1; i >= 0; i--) {
+      const d = fallingDrops[i];
+      d.y += d.vy;
+      if (d.y >= d.targetY) {
+        coins.push({
+          x: d.x,
+          y: d.targetY,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: 0.8,
+          type: d.type
+        });
+        fallingDrops.splice(i, 1);
+      }
+    }
+
+    const r = field.coinRadius;
+    const minDist = r * 1.92;
+
+    // プッシャー板による押し出し
+    for (const c of coins) {
+      // プッシャーの上に載っているコインは一緒に動く
+      if (c.y < pusher.y - r * 0.3) {
+        if (pusherDeltaY > 0) {
+          c.y += pusherDeltaY * 0.92;
+        }
+      }
+      // プッシャー先端に押されるコイン
+      if (pusherDeltaY > 0 && Math.abs(c.y - pusher.y) < r * 1.1) {
+        c.y = Math.max(c.y, pusher.y + r * 0.85);
+        c.vy = Math.max(c.vy, pusherDeltaY * 1.15);
+      }
+
+      c.x += c.vx;
+      c.y += c.vy;
+      c.vx *= 0.82;
+      c.vy *= 0.82;
+
+      // 左右の壁バウンド
+      if (c.x < field.left + r) {
+        c.x = field.left + r;
+        c.vx = Math.abs(c.vx) * 0.5;
+      } else if (c.x > field.right - r) {
+        c.x = field.right - r;
+        c.vx = -Math.abs(c.vx) * 0.5;
+      }
+      if (c.y < field.top + r) {
+        c.y = field.top + r;
+      }
+    }
+
+    // コイン同士の反発（複数回反復で押し出しの連鎖を安定させる）
+    for (let iter = 0; iter < 3; iter++) {
+      for (let i = 0; i < coins.length; i++) {
+        for (let j = i + 1; j < coins.length; j++) {
+          const a = coins[i];
+          const b = coins[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0.001 && distSq < minDist * minDist) {
+            const dist = Math.sqrt(distSq);
+            const overlap = (minDist - dist) * 0.52;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+          }
+        }
+      }
+    }
+
+    // 落下判定（手前GET vs 左右ガター落ち）
+    for (let i = coins.length - 1; i >= 0; i--) {
+      const c = coins[i];
+
+      // 左右の横穴（ガター）に落ちた場合（ハズレ）
+      const inLeftGutter = c.x < field.left + field.gutterWidth && c.y > pusher.maxY + 20;
+      const inRightGutter = c.x > field.right - field.gutterWidth && c.y > pusher.maxY + 20;
+
+      if (inLeftGutter || inRightGutter) {
+        spawnFloatingText(c.x, c.y, 'OUT', '#9e9e9e');
+        coins.splice(i, 1);
+        continue;
+      }
+
+      // 手前のエッジを越えてGET！
+      if (c.y > field.edgeY + r * 0.4) {
+        const gain = c.type === 'special' ? 3 : 1;
+        medals += gain;
+        updateMedalDisplay();
+        GameAudio.get();
+        spawnParticles(c.x, field.edgeY, c.type === 'special' ? '#ff4081' : '#ffd54f');
+        spawnFloatingText(c.x, field.edgeY - 10, `+${gain}`, c.type === 'special' ? '#ff80ab' : '#ffd54f');
+
+        // 中央のチャッカーを通過したらスロット保留追加
+        if (Math.abs(c.x - chacker.x) <= chacker.width * 0.55) {
+          addSlotStock();
+          spawnFloatingText(chacker.x, field.edgeY + 22, 'START!', '#00e676');
+        }
+
+        coins.splice(i, 1);
+      }
+    }
+
+    // エフェクト更新
+    if (chacker.flash > 0) chacker.flash = Math.max(0, chacker.flash - 0.05);
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y += ft.vy;
+      ft.alpha -= 0.025;
+      if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.04;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  // ==========================================
+  // 6. 描画処理
+  // ==========================================
+  function drawCoin(x, y, r, type, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    // 影
+    ctx.beginPath();
+    ctx.arc(0, 3, r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.fill();
+
+    // コイン本体
+    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+    if (type === 'special') {
+      grad.addColorStop(0, '#ff80ab');
+      grad.addColorStop(0.7, '#f50057');
+      grad.addColorStop(1, '#880e4f');
+    } else {
+      grad.addColorStop(0, '#fff59d');
+      grad.addColorStop(0.65, '#ffca28');
+      grad.addColorStop(1, '#e65100');
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // 内側リング
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.74, 0, Math.PI * 2);
+    ctx.strokeStyle = type === 'special' ? '#fce4ec' : '#fff8e1';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // 中央の肉球マーク
+    ctx.fillStyle = type === 'special' ? '#fff' : '#bf360c';
+    ctx.font = `${Math.floor(r * 0.95)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(type === 'special' ? '★' : '🐾', 0, 1);
+
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // 1. フィールド床面
+    const tableGrad = ctx.createLinearGradient(0, field.top, 0, field.edgeY);
+    tableGrad.addColorStop(0, '#31254a');
+    tableGrad.addColorStop(1, '#453566');
+    ctx.fillStyle = tableGrad;
+    ctx.fillRect(field.left, field.top, field.right - field.left, field.edgeY - field.top);
+
+    // 2. 左右のガター（横落ちゾーン）表示
+    ctx.fillStyle = 'rgba(10, 6, 18, 0.55)';
+    ctx.fillRect(field.left, pusher.maxY + 15, field.gutterWidth, field.edgeY - (pusher.maxY + 15));
+    ctx.fillRect(field.right - field.gutterWidth, pusher.maxY + 15, field.gutterWidth, field.edgeY - (pusher.maxY + 15));
+
+    // 3. プッシャーテーブル（可動部）
+    const pGrad = ctx.createLinearGradient(0, field.top, 0, pusher.y);
+    pGrad.addColorStop(0, '#5e478a');
+    pGrad.addColorStop(1, '#7e60b5');
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(field.left + 2, field.top, field.right - field.left - 4, pusher.y - field.top);
+
+    // プッシャー先端の立体エッジ
+    ctx.fillStyle = '#d1c4e9';
+    ctx.fillRect(field.left + 2, pusher.y - 6, field.right - field.left - 4, 6);
+    ctx.fillStyle = '#311b92';
+    ctx.fillRect(field.left + 2, pusher.y, field.right - field.left - 4, 4);
+
+    // 4. 手前の落下エッジライン
+    ctx.fillStyle = '#ffca28';
+    ctx.fillRect(field.left, field.edgeY, field.right - field.left, 5);
+
+    // 5. チャッカー（中央の入賞ポケット）
+    const cx = chacker.x - chacker.width / 2;
+    const cy = field.edgeY + 10;
+    ctx.fillStyle = chacker.flash > 0
+      ? `rgba(0, 230, 118, ${0.4 + chacker.flash * 0.6})`
+      : '#261b3d';
+    ctx.strokeStyle = '#00e676';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(cx, cy, chacker.width, 34, 8); else ctx.rect(cx, cy, chacker.width, 34);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#00e676';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('▼ SLOT IN ▼', chacker.x, cy + 21);
+
+    // 6. フィールド上のコイン描画（Y座標順にソートして重なりを自然に）
+    const sortedCoins = [...coins].sort((a, b) => a.y - b.y);
+    for (const c of sortedCoins) {
+      drawCoin(c.x, c.y, field.coinRadius, c.type);
+    }
+
+    // 7. 落下中コインの描画（少し大きく描いて遠近感を出す）
+    for (const d of fallingDrops) {
+      const progress = Math.min(1, d.y / Math.max(1, d.targetY));
+      const scale = 1.45 - progress * 0.45;
+      drawCoin(d.x, d.y, field.coinRadius, d.type, scale);
+    }
+
+    // 8. パーティクル＆フローティングテキスト
+    for (const p of particles) {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    for (const ft of floatingTexts) {
+      ctx.globalAlpha = Math.max(0, ft.alpha);
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#000';
+      ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    updateSlot();
+    updatePhysics();
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // ==========================================
+  // 7. 入力イベント（タップ＆長押し連射）
+  // ==========================================
+  let holdInterval = null;
+  let pointerX = width / 2;
+
+  function getEventX(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    return clientX - rect.left;
+  }
+
+  function startDropping(e) {
+    if (e.cancelable) e.preventDefault();
+    pointerX = getEventX(e);
+    dropPlayerMedal(pointerX);
+
+    clearInterval(holdInterval);
+    holdInterval = setInterval(() => {
+      dropPlayerMedal(pointerX);
+    }, 220);
+  }
+
+  function moveDropping(e) {
+    if (!holdInterval) return;
+    pointerX = getEventX(e);
+  }
+
+  function stopDropping() {
+    clearInterval(holdInterval);
+    holdInterval = null;
+  }
+
+  canvas.addEventListener('mousedown', startDropping);
+  canvas.addEventListener('mousemove', moveDropping);
+  window.addEventListener('mouseup', stopDropping);
+
+  canvas.addEventListener('touchstart', startDropping, { passive: false });
+  canvas.addEventListener('touchmove', moveDropping, { passive: false });
+  window.addEventListener('touchend', stopDropping);
+
+  document.getElementById('sound-btn').addEventListener('click', (e) => {
+    GameAudio.enabled = !GameAudio.enabled;
+    e.currentTarget.textContent = GameAudio.enabled ? '🔊' : '🔇';
+    if (GameAudio.enabled) GameAudio.init();
+  });
+
+  document.getElementById('refill-btn').addEventListener('click', () => {
+    medals += 30;
+    updateMedalDisplay();
+    GameAudio.get();
+    showBanner('メダル補充！', '+30枚 追加しました');
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+
+  // 起動
+  resizeCanvas();
+  initFieldCoins();
+  updateMedalDisplay();
+  loop();
+})();
+</script>
+<script src="../../home.js"></script><script src="../../fit.js"></script><script src="../../bgm.js" data-mount="#game-wrapper"></script>
+</body>
+</html>
