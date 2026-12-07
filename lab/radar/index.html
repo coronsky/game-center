@@ -748,7 +748,7 @@ body[data-vt=natural] #mRes button.b{color:#fff}
   // ===== 描画 =====
   const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}">${s.name}(${s.len})</span>`).join('');
   // ===== 演出：ターン表示・照準・波紋 =====
-  const IMG = n => `../../img/rd/natural_${n}.webp?v=3`;
+  const IMG = n => ['aim_you','aim_foe','shot_you','shot_foe'].includes(n) ? `../../img/rd/pirate_${n}.webp?v=5` : `../../img/rd/natural_${n}.webp?v=3`;
   ['aim_you','aim_foe','shot_you','shot_foe','puff','lock','ban_you','ban_foe'].forEach(n => { const i = new Image(); i.src = IMG(n); });
   const nat = () => vt() === 'natural';
   function banner(you) {
