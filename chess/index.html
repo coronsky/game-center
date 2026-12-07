@@ -115,8 +115,8 @@ body[data-vt=neon] .pad button{background:rgba(20,8,55,.85);color:#3ff0ff;border
 .q.l{background:#f3e3c3}.q.d{background:#b9885a}
 .q.sel{box-shadow:inset 0 0 0 3px #ffd23a}.q.last{background-image:linear-gradient(rgba(255,210,60,.35),rgba(255,210,60,.35))}
 .q.chk{background-image:radial-gradient(rgba(230,60,40,.75),rgba(230,60,40,0) 70%)}
-.q.tg::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(40,110,40,.55)}
-.q.tg.cap::after{width:84%;height:84%;background:none;border:4px solid rgba(40,110,40,.55)}
+.q.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(40,110,40,.55)}
+.q.tgt.cap::after{width:84%;height:84%;background:none;border:4px solid rgba(40,110,40,.55)}
 .pc{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols2",serif}
 .pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px rgba(0,0,0,.6)}
 .pc.b{color:#1d1410;text-shadow:0 0 2px rgba(255,255,255,.6)}
@@ -275,7 +275,7 @@ body[data-vt=neon] .pcs.w{--pf:#bdf8ff;--pd:#6fd8ee;--ps:#0b3a5a}body[data-vt=ne
 .q.hf{box-shadow:inset 0 0 0 4px #ffb300;animation:hintGlow 1s ease-in-out infinite}
 .q.ht{box-shadow:inset 0 0 0 4px #ffb300,inset 0 0 14px rgba(255,200,0,.9);animation:hintGlow 1s ease-in-out infinite}
 @keyframes hintGlow{50%{filter:brightness(1.25)}}
-body.nodots .q.tg::after{display:none}
+body.nodots .q.tgt::after{display:none}
 .cap{display:flex;align-items:center;flex-wrap:wrap;gap:2px;min-height:34px;margin:4px 14px 0;font-size:11px;letter-spacing:0}
 .cap svg.mini{width:22px;height:22px;margin-right:-5px}
 .hp{position:relative;width:40px;height:40px;border:2px solid #e2cfb2;background:#fffaf1;border-radius:11px;padding:1px;margin-right:6px;cursor:pointer}
@@ -297,6 +297,16 @@ body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff
 .pzGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}
 .pzGrid button{border:2px solid #e2cfb2;background:#fff;border-radius:12px;padding:8px 0;font:inherit;font-weight:900;font-size:17px;color:#5a3d2b;cursor:pointer;line-height:1.1}
 .pzGrid button small{display:block;font-size:10px;color:#e0a800;min-height:12px;margin-top:2px}.pzGrid button.ok{background:#eef5e6;border-color:#9dbb8c}
+.pci{display:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
+body[data-vt=natural] .pci{display:block}
+body[data-vt=natural] svg.pcs.gs{display:none}
+.q .pci{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1.5px rgba(50,25,8,.35))}
+.q .pci.mv{animation:pcPop .28s ease-out}
+.cap .pci.mini{width:24px;height:24px;margin-right:-6px;flex:none}
+.hp .pci{width:100%;height:100%}
+.prm .pci{width:56px;height:56px}
+body[data-vt=natural] #bd{background:url(img/board.webp) center/100% 100% no-repeat}
+body[data-vt=natural] .q.l,body[data-vt=natural] .q.d{background-color:transparent}
 html,body,.app,#bd{touch-action:manipulation}
 .toast{top:23%!important}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
@@ -565,7 +575,7 @@ const VDESC={normal:'ふつうのチェスです。',
 const NAME={1:'コロン',2:'ムーン'};
 let MODE='play', PZ=null, animT=-1;
 let G=null, sel=-1, selDrop=0, hintM=0, over=false, busy=false, flip=false, gen0=0, cpuT=0, LM=[];
-const pcSvg=(p,cls)=>`<svg class="pcs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
+const pcSvg=(p,cls)=>`<img class="pci ${cls||''}" src="img/pc_${p>0?'w':'b'}${TL[p<0?-p:p]}.webp" alt="" draggable="false"><svg class="pcs gs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
 const isCpu=()=>MODE==='play'&&S.mode==='cpu';
 const humanC=()=>isCpu()?(S.side==='b'?-1:1):0;
 const isHuman=()=>!isCpu()||G.cur.s===humanC();
@@ -594,7 +604,7 @@ function draw(){ const X=G.cur; LM=over?[]:legalMoves(X); const tg=new Set();
   const hf=hintM&&!((hintM>>15)&16)?hintM&63:-1, ht=hintM?(hintM>>6)&63:-1, L=G.last;
   const el=$('bd'); el.innerHTML=''; el.classList.toggle('koth',X.v==='koth');
   for(let k=0;k<64;k++){ const i=flip?63-k:k, r=i>>3, c=i&7, p=X.b[i]; const d=document.createElement('div');
-    d.className='q '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(L&&(i===L.t||i===L.f)?' last':'')+(i===chk?' chk':'')+(tg.has(i)?' tg'+(p?' cap':''):'')+(i===hf?' hf':'')+(i===ht?' ht':'')+(X.v==='koth'&&HILL.includes(i)?' hill':'');
+    d.className='q '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(L&&(i===L.t||i===L.f)?' last':'')+(i===chk?' chk':'')+(tg.has(i)?' tgt'+(p?' cap':''):'')+(i===hf?' hf':'')+(i===ht?' ht':'')+(X.v==='koth'&&HILL.includes(i)?' hill':'');
     d.dataset.i=i; let h=p?pcSvg(p,i===animT?'mv':''):'';
     if((k&7)===0) h+=`<b class="rk">${8-r}</b>`; if((k>>3)===7) h+=`<b class="fl">${FILES[c]}</b>`;
     d.innerHTML=h; d.onclick=()=>tap(i); el.appendChild(d); }
