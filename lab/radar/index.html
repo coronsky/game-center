@@ -7,81 +7,183 @@
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* ===== スキン（ナチュラル／レトロ／ネオン） ===== */
-body{--bg:#f3ead9;--panel:#fffaf1;--line:#e2cfb2;--ink:#5a3d2b;--sub:#8a6a4f;--acc:#3f8fc4;--sea:#cfe6f3;--sea2:#b6d8ec;--seaHover:#9fcbe6;--ship:#8a7562;--shipLine:#6b5644;--hit:#e5484d;--sunk:#9b2c2c;--miss:#3f8fc4;--ok:#56705a;--warn:#c98a1b;--btn:#fff;--pri1:#7fb36a;--pri2:#56705a;--priInk:#fff;--font:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Yu Gothic",sans-serif}
-body[data-vt=retro]{--bg:#2b1d14;--panel:#3a2a1e;--line:#7a5a3a;--ink:#f6e3c2;--sub:#d9b98a;--acc:#f0a23a;--sea:#1f3a4a;--sea2:#18303d;--seaHover:#2d5368;--ship:#8c6b4a;--shipLine:#c99a62;--hit:#ff6b3d;--sunk:#8a2a12;--miss:#7fd3ff;--ok:#9fd36a;--warn:#ffcf4a;--btn:#4a3626;--pri1:#f0a23a;--pri2:#c8761d;--priInk:#2b1d14;--font:"DotGothic16","Hiragino Maru Gothic ProN",monospace}
-body[data-vt=neon]{--bg:#0b1320;--panel:#0d1b2a;--line:#1e3a5f;--ink:#e0f2fe;--sub:#7dd3fc;--acc:#38bdf8;--sea:#11263c;--sea2:#071019;--seaHover:#1d4268;--ship:#334155;--shipLine:#64748b;--hit:#ef4444;--sunk:#7f1d1d;--miss:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--btn:#162b45;--pri1:#22c55e;--pri2:#16a34a;--priInk:#052e16}
+body{--bg:#f3ead9;--panel:#fffaf1;--line:#e2cfb2;--ink:#5a3d2b;--sub:#8a6a4f;--acc:#3f8fc4;--sea:#cfe6f3;--sea2:#b6d8ec;--seaHover:#9fcbe6;--ship:#8a7562;--shipLine:#6b5644;--hit:#e5484d;--sunk:#9b2c2c;--miss:#3f8fc4;--ok:#56705a;--warn:#c98a1b;--btn:#fff;--pri1:#7fb36a;--pri2:#56705a;--priInk:#fff;--scan:rgba(240,195,90,.45);--font:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Yu Gothic",sans-serif;--ic:natural}
+body[data-vt=retro]{--bg:#2b1d14;--panel:#3a2a1e;--line:#7a5a3a;--ink:#f6e3c2;--sub:#d9b98a;--acc:#f0a23a;--sea:#1f3a4a;--sea2:#18303d;--seaHover:#2d5368;--ship:#8c6b4a;--shipLine:#c99a62;--hit:#ff6b3d;--sunk:#8a2a12;--miss:#7fd3ff;--ok:#9fd36a;--warn:#ffcf4a;--btn:#4a3626;--pri1:#f0a23a;--pri2:#c8761d;--priInk:#2b1d14;--scan:rgba(255,207,74,.35);--font:"DotGothic16","Hiragino Maru Gothic ProN",monospace}
+body[data-vt=neon]{--bg:#0b1320;--panel:#0d1b2a;--line:#1e3a5f;--ink:#e0f2fe;--sub:#7dd3fc;--acc:#38bdf8;--sea:#11263c;--sea2:#071019;--seaHover:#1d4268;--ship:#334155;--shipLine:#64748b;--hit:#ef4444;--sunk:#7f1d1d;--miss:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--btn:#162b45;--pri1:#22c55e;--pri2:#16a34a;--priInk:#052e16;--scan:rgba(56,189,248,.3)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;justify-content:center;min-height:100vh;transition:background .2s}
-#app{position:relative;width:100%;max-width:440px;padding:46px 12px 16px;display:flex;flex-direction:column;gap:10px}
+#app{position:relative;width:100%;max-width:440px;padding:46px 12px 16px}
 #mcVt{position:absolute;right:-6px;top:6px;z-index:31;width:90px;height:30px;border:0;padding:0;background:url(../../img/ui/natural_skin.webp?v=2) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));cursor:pointer}
 body[data-vt=retro] #mcVt{background-image:url(../../img/ui/retro_skin.webp?v=2)}body[data-vt=neon] #mcVt{background-image:url(../../img/ui/neon_skin.webp?v=2)}#mcVt:active{transform:scale(.92)}
+.sc{display:none;flex-direction:column;gap:10px}.sc.on{display:flex}
 h1{margin:0;text-align:center;font-size:18px;color:var(--acc);letter-spacing:.5px}
-#status{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;font-size:13px;font-weight:bold;min-height:40px;display:flex;align-items:center;justify-content:center}
-#status.your{border-color:var(--ok);color:var(--ok)}
-#status.enemy{border-color:var(--warn);color:var(--warn)}
+h2.t{margin:0;text-align:center;font-size:17px;color:var(--acc)}
 .sec{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px}
+button.b{background:var(--btn);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer}
+button.b:active{transform:translateY(1px)}
+button.b.pri{background:linear-gradient(180deg,var(--pri1),var(--pri2));border-color:var(--pri2);color:var(--priInk)}
+button.b.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+button.b:disabled{opacity:.4}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* タイトル */
+#scTitle .logo{text-align:center;padding:26px 0 8px}
+#scTitle .logo .big{font-size:54px;line-height:1}
+#scTitle .logo b{display:block;font-size:24px;color:var(--acc);margin-top:8px}
+#scTitle .logo small{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.menu{display:flex;flex-direction:column;gap:10px;width:min(100%,300px);margin:6px auto 0}
+.menu button.b{padding:13px;font-size:16px}
+.menu button.b small{display:block;font-size:11px;font-weight:normal;opacity:.8;margin-top:2px}
+.dogs{display:flex;justify-content:center;gap:18px;margin-top:6px}
+.dogs i{width:62px;height:62px;border-radius:50%;background:center/cover;border:3px solid var(--line);box-shadow:0 3px 8px rgba(0,0,0,.15)}
+/* ステージ選択 */
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.sgrid button{aspect-ratio:1/1.08;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--ink);font:inherit;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:2px}
+.sgrid button.done{border-color:var(--ok)}
+.sgrid button .st{font-size:9px;line-height:1;white-space:nowrap}
+.sgrid button.lock{opacity:.5}
+.sgrid button.lock .lk{width:22px;height:22px;background-position:center;background-size:contain;background-repeat:no-repeat}
+body .lk{background-image:url(../../img/ico/natural_lock.webp)}body[data-vt=retro] .lk{background-image:url(../../img/ico/retro_lock.webp)}body[data-vt=neon] .lk{background-image:url(../../img/ico/neon_lock.webp)}
+.chap{font-size:12px;font-weight:bold;color:var(--sub);margin:6px 2px 4px}
+.tot{text-align:center;font-size:13px;font-weight:bold}
+/* 設定・成績・説明 */
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;font-size:13px;font-weight:bold}
+.row .ctl{justify-content:flex-end;gap:6px}.row .ctl button.b{padding:6px 10px;font-size:12px}
+table.stat{width:100%;border-collapse:collapse;font-size:13px}
+table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td:last-child{text-align:right;font-weight:900}
+.help p{margin:0 0 8px;font-size:13px;line-height:1.7}.help b{color:var(--acc)}
+/* ゲーム */
+#status{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;font-size:13px;font-weight:bold;min-height:40px;display:flex;align-items:center;justify-content:center}
+#status.your{border-color:var(--ok);color:var(--ok)}#status.enemy{border-color:var(--warn);color:var(--warn)}#status.aim{border-color:var(--acc);color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:bold;gap:6px}
+.top .goal{font-size:11px;color:var(--sub);text-align:right}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;gap:6px}
 .hd b{color:var(--sub);white-space:nowrap}
 .pills{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;font-size:10px}
 .pill{background:var(--btn);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
 .pill.sunk{text-decoration:line-through;opacity:.45;border-color:var(--hit)}
-.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;max-width:310px;margin:0 auto;aspect-ratio:1/1;background:var(--sea2);padding:4px;border-radius:8px}
-.grid.mini{max-width:230px}
-.cell{background:var(--sea);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;position:relative;transition:background .15s,transform .1s}
+.grid{display:grid;gap:3px;width:100%;max-width:320px;margin:0 auto;aspect-ratio:1/1;background:var(--sea2);padding:4px;border-radius:8px}
+.grid.mini{max-width:220px;gap:2px}
+.cell{background:var(--sea);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;position:relative;transition:background .15s,transform .1s}
 #eGrid .cell.click{cursor:pointer}#eGrid .cell.click:hover{background:var(--seaHover)}#eGrid .cell.click:active{transform:scale(.9)}
+.cell.scan{box-shadow:inset 0 0 0 40px var(--scan)}
+.cell .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:var(--ink);text-shadow:0 0 3px var(--panel)}
 .cell.ship{background:var(--ship);border:1px solid var(--shipLine)}
 .cell.miss::after{content:"";width:28%;height:28%;border-radius:50%;background:var(--miss);opacity:.8}
-.cell.hit{background:var(--hit);animation:pop .25s ease-out}.cell.hit::after{content:"💥";font-size:13px}
-.cell.sunkc{background:var(--sunk)}.cell.sunkc::after{content:"🔥";font-size:13px}
+.cell.hit{background:var(--hit);animation:pop .25s ease-out}.cell.hit::after{content:"💥";font-size:.85em}
+.cell.sunkc{background:var(--sunk)}.cell.sunkc::after{content:"🔥";font-size:.85em}
+.grid.aiming .cell.click{outline:2px dashed var(--acc);outline-offset:-3px}
 @keyframes pop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
-.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-button.b{background:var(--btn);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer}
-button.b:active{transform:translateY(1px)}
-button.b.pri{background:linear-gradient(180deg,var(--pri1),var(--pri2));border-color:var(--pri2);color:var(--priInk)}
+.skills{display:flex;gap:8px}
+.sk{flex:1;display:flex;align-items:center;gap:8px;background:var(--btn);border:2px solid var(--line);border-radius:14px;padding:6px 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.sk i{flex:none;width:40px;height:40px;border-radius:50%;background:center/cover;border:2px solid var(--line)}
+.sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
+.sk.armed{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.sk:disabled{opacity:.4}
 .hint{text-align:center;font-size:11px;color:var(--sub);margin-top:4px}
 /* 結果 */
 #mRes{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
 #mRes.show{display:flex}
-#mRes .box{background:#fffaf1;color:#5a3d2b;border:3px solid #e2cfb2;border-radius:18px;padding:16px 18px;width:min(86vw,320px);text-align:center;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
-#mRes h2{margin:0 0 4px;font-size:20px}#mRes p{margin:0 0 10px;font-size:13px}
+#mRes .box{background:#fffaf1;color:#5a3d2b;border:3px solid #e2cfb2;border-radius:18px;padding:16px 18px;width:min(88vw,330px);text-align:center;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+#mRes h2{margin:0 0 4px;font-size:20px}#mRes p{margin:0 0 8px;font-size:13px;line-height:1.6}
+#mRes .stars{font-size:28px;margin:2px 0 4px}
 #mRes .avs{--colon:url(../../img/colon.webp);--moon:url(../../img/moon.webp);min-height:10px}
 #mRes button.b{background:#fff;color:#5a3d2b;border-color:#e2cfb2}
+#mRes button.b.pri{background:linear-gradient(180deg,#7fb36a,#56705a);color:#fff;border-color:#56705a}
 </style>
 </head>
 <body>
 <div id="app">
  <button id="mcVt" type="button" aria-label="スキン切り替え"></button>
- <h1>⚓ レーダー海戦バトル</h1>
- <div id="status">艦隊を配置して「出撃開始！」を押してね</div>
 
- <div class="sec" id="eSec">
-  <div class="hd"><b>🎯 敵の海域（タップで砲撃）</b><div class="pills" id="eStat"></div></div>
-  <div class="grid" id="eGrid"></div>
+ <!-- タイトル -->
+ <div class="sc on" id="scTitle">
+  <div class="logo"><div class="big">⚓</div><b>レーダー海戦バトル</b><small>てきの艦隊をさがして、ぜんぶ撃沈しよう！</small></div>
+  <div class="dogs"><i style="background-image:url(../../img/colon.webp)"></i><i style="background-image:url(../../img/moon.webp)"></i></div>
+  <div class="menu">
+   <button class="b pri" data-go="stage">🗺️ ステージ<small id="tStage">30ステージ</small></button>
+   <button class="b" data-go="free">⚔️ フリー対戦<small>CPUの強さと盤の大きさをえらぶ</small></button>
+   <button class="b" data-go="stats">📊 せいせき</button>
+   <button class="b" data-go="help">📖 あそびかた</button>
+  </div>
  </div>
 
- <div class="sec">
-  <div class="hd"><b>🛡️ 味方の海域</b><div class="pills" id="pStat"></div></div>
-  <div class="grid mini" id="pGrid"></div>
-  <div class="hint" id="setupHint">※マスをタップすると1隻ずつ手動で配置できます</div>
+ <!-- ステージ選択 -->
+ <div class="sc" id="scStage">
+  <h2 class="t">ステージをえらぶ</h2>
+  <div class="tot" id="stTot"></div>
+  <div class="sec" id="stList"></div>
+  <div class="ctl"><button class="b" data-go="title">◀ もどる</button></div>
  </div>
 
- <div class="ctl" id="setupCtl">
-  <button class="b" id="rotBtn">向き: ヨコ ➡</button>
-  <button class="b" id="rndBtn">🎲 ランダム配置</button>
-  <button class="b pri" id="startBtn">🚀 出撃開始！</button>
+ <!-- フリー対戦 -->
+ <div class="sc" id="scFree">
+  <h2 class="t">フリー対戦</h2>
+  <div class="sec">
+   <div class="row">CPUの強さ<div class="ctl" id="fLv"><button class="b" data-v="0">よわい</button><button class="b" data-v="1">ふつう</button><button class="b" data-v="2">つよい</button></div></div>
+   <div class="row">盤の大きさ<div class="ctl" id="fSz"><button class="b" data-v="6">6×6</button><button class="b" data-v="8">8×8</button><button class="b" data-v="10">10×10</button></div></div>
+   <div class="row" style="font-weight:normal;font-size:11px;color:var(--sub)" id="fFleet"></div>
+  </div>
+  <div class="ctl"><button class="b" data-go="title">◀ もどる</button><button class="b pri" id="fStart">⚔️ はじめる</button></div>
  </div>
- <div class="ctl" id="battleCtl" style="display:none"><button class="b" id="resetBtn">🔄 さいしょから</button></div>
+
+ <!-- せいせき -->
+ <div class="sc" id="scStats">
+  <h2 class="t">せいせき</h2>
+  <div class="sec"><table class="stat" id="statTbl"></table></div>
+  <div class="ctl"><button class="b" data-go="title">◀ もどる</button><button class="b" id="statReset">けす</button></div>
+ </div>
+
+ <!-- あそびかた -->
+ <div class="sc" id="scHelp">
+  <h2 class="t">あそびかた</h2>
+  <div class="sec help">
+   <p><b>① 艦をならべる</b><br>「ランダム配置」か、味方の海域をタップして1隻ずつ置こう。向きボタンでタテ／ヨコを切りかえ。</p>
+   <p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は💥、艦がまるごと沈むと🔥になるよ。敵と1回ずつ交代で撃ちあうよ。</p>
+   <p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。</p>
+   <p><b>④ ステージ</b><br>勝てば★1、砲撃回数が少ないほど★2・★3。前のステージに勝つと次がひらくよ。</p>
+  </div>
+  <div class="ctl"><button class="b" data-go="title">◀ もどる</button></div>
+ </div>
+
+ <!-- ゲーム -->
+ <div class="sc" id="scGame">
+  <div class="top"><span id="gTitle"></span><span class="goal" id="gGoal"></span></div>
+  <div id="status"></div>
+  <div class="sec" id="eSec">
+   <div class="hd"><b>🎯 敵の海域</b><div class="pills" id="eStat"></div></div>
+   <div class="grid" id="eGrid"></div>
+  </div>
+  <div class="skills" id="skills">
+   <button class="sk" id="skC"><i style="background-image:url(../../img/colon.webp)"></i><span><b>くんくんレーダー</b><small id="skCn"></small></span></button>
+   <button class="sk" id="skM"><i style="background-image:url(../../img/moon.webp)"></i><span><b>どーん砲</b><small id="skMn"></small></span></button>
+  </div>
+  <div class="sec">
+   <div class="hd"><b>🛡️ 味方の海域</b><div class="pills" id="pStat"></div></div>
+   <div class="grid mini" id="pGrid"></div>
+   <div class="hint" id="setupHint">※マスをタップすると1隻ずつ手動で配置できます</div>
+  </div>
+  <div class="ctl" id="setupCtl">
+   <button class="b" id="rotBtn">向き: ヨコ ➡</button>
+   <button class="b" id="rndBtn">🎲 ランダム配置</button>
+   <button class="b pri" id="startBtn">🚀 出撃開始！</button>
+  </div>
+  <div class="ctl"><button class="b" id="menuBtn">🏠 メニュー</button><button class="b" id="resetBtn">🔄 やりなおす</button></div>
+ </div>
 </div>
 
 <div id="mRes" class="result"><div class="box">
- <h2 id="rTitle"></h2><div class="avs"></div><p id="rMsg"></p>
- <button class="b" id="againBtn">もういちど</button>
+ <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><div class="avs"></div><p id="rMsg"></p>
+ <div class="ctl" id="rBtns"></div>
 </div></div>
 
 <script src="../../sfx.js"></script>
+<script src="../../coins.js"></script>
 <script src="../../result-bubble.js"></script>
 <script>
 (() => {
   'use strict';
+  const $ = id => document.getElementById(id);
+  const rnd = n => Math.floor(Math.random()*n);
+
   // ===== 効果音（共通 sfx.js） =====
   const vt = () => document.body.dataset.vt || 'natural';
   const S = n => { try { SFX.play(n); } catch (e) {} };
@@ -90,78 +192,154 @@ button.b.pri{background:linear-gradient(180deg,var(--pri1),var(--pri2));border-c
     miss:  () => S('fx_pop_bubble'),
     hit:   () => S(vt()==='retro' ? 'retro_hit' : vt()==='neon' ? 'neon_hit' : 'damage'),
     sunk:  () => S('retro_explosion'),
-    scan:  () => { if (vt()==='neon') S('neon_scan'); },
-    win:   () => S('win'),
-    lose:  () => S('lose')
+    scan:  () => S(vt()==='neon' ? 'neon_scan' : 'reveal_near'),
+    skill: () => S(vt()==='neon' ? 'neon_charge' : 'power_up'),
+    tap:   () => S('ui_tap')
   };
 
-  // ===== 定数・状態 =====
-  const SIZE = 8;
-  const SHIPS = [
-    { id:'s4',  name:'旗艦',   len:4 },
-    { id:'s3',  name:'巡洋艦', len:3 },
-    { id:'s2a', name:'駆逐艦', len:2 },
-    { id:'s2b', name:'哨戒艇', len:2 }
-  ];
-  let phase = 'setup', horiz = true, manualIdx = 0;
-  let pBoard = [], eBoard = [], pShips = [], eShips = [], aiQueue = [];
-  const $ = id => document.getElementById(id);
+  // ===== 保存データ =====
+  const KEY = 'mc_radar';
+  const load = () => { try { return Object.assign({ stars:{}, lv:1, sz:8, st:{} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stars:{}, lv:1, sz:8, st:{} }; } };
+  let SAVE = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} };
 
-  // ===== 盤面 =====
-  const emptyBoard = () => Array.from({length:SIZE}, () => Array.from({length:SIZE}, () => ({ shipId:null, shot:false })));
+  // ===== 艦隊・ステージ =====
+  const NAMES = { 5:'空母', 4:'旗艦', 3:'巡洋艦', 2:'駆逐艦' };
+  const FLEETS = { 6:[3,2,2], 8:[4,3,2,2], 10:[5,4,3,3,2] };
+  const mkFleet = lens => { const seen = {}; return lens.map((l, i) => { seen[l] = (seen[l]||0) + 1; return { id:'s'+i, len:l, name: l===2 && seen[l] > 1 ? '哨戒艇' : (l===3 && seen[l] > 1 ? '護衛艦' : NAMES[l]) }; }); };
+  const LV = ['よわい', 'ふつう', 'つよい'];
+  // [サイズ, CPU, レーダー回数, どーん砲回数, 艦隊(省略=標準)]
+  const STAGE_DEF = [
+    [6,0,2,2],[6,0,1,1],[6,0,1,1],[6,1,1,1],[6,1,1,1],[6,1,1,0],[6,1,0,1],[6,2,1,1],[6,2,1,1],[6,2,0,0],
+    [8,0,2,2],[8,0,1,1],[8,1,1,1],[8,1,1,1],[8,1,1,0],[8,1,0,1],[8,2,2,1],[8,2,1,1],[8,2,1,1],[8,2,0,0,[4,3,3,2,2]],
+    [10,0,2,2],[10,1,2,2],[10,1,1,1],[10,1,1,1],[10,2,2,2],[10,2,1,1],[10,2,1,1],[10,2,1,0],[10,2,0,1],[10,2,0,0,[5,4,4,3,3,2]]
+  ];
+  const STAGES = STAGE_DEF.map((d, i) => {
+    const lens = d[4] || FLEETS[d[0]], cells = lens.reduce((a, b) => a+b, 0), N = d[0]*d[0];
+    // ★3・★2の砲撃回数（盤の広さと艦のマス数から）
+    const s3 = Math.round(cells + (N-cells)*0.38), s2 = Math.round(cells + (N-cells)*0.6);
+    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], lens, s3, s2 };
+  });
+  const CHAPTERS = [[0,'🏝️ 1〜10　小さな入り江（6×6）'],[10,'🌊 11〜20　ひろい海（8×8）'],[20,'🌀 21〜30　大海原（10×10）']];
+  const unlocked = i => i === 0 || (SAVE.stars[i] || 0) > 0 || (SAVE.stars[i-1] || 0) > 0;
+
+  // ===== 画面切り替え =====
+  const SC = { title:'scTitle', stage:'scStage', free:'scFree', stats:'scStats', help:'scHelp', game:'scGame' };
+  function go(name) {
+    if (name !== 'game') phase = 'menu';
+    Object.values(SC).forEach(id => $(id).classList.toggle('on', id === SC[name]));
+    if (name === 'stage') drawStages();
+    if (name === 'free') drawFree();
+    if (name === 'stats') drawStats();
+    if (name === 'title') { const t = Object.values(SAVE.stars).reduce((a, b) => a+b, 0); $('tStage').textContent = `30ステージ　★ ${t} / 90`; }
+    $('mRes').classList.remove('show');
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { S(b.dataset.go === 'title' ? 'ui_back' : 'ui_ok'); go(b.dataset.go); }));
+
+  function drawStages() {
+    const t = Object.values(SAVE.stars).reduce((a, b) => a+b, 0);
+    $('stTot').textContent = `あつめた★ ${t} / 90`;
+    let h = '';
+    CHAPTERS.forEach(([from, title], ci) => {
+      h += `<div class="chap">${title}</div><div class="sgrid">`;
+      for (let i = from; i < from+10; i++) {
+        const s = SAVE.stars[i] || 0;
+        if (!unlocked(i)) h += `<button class="lock" disabled><span class="lk"></span></button>`;
+        else h += `<button class="${s ? 'done' : ''}" data-i="${i}">${i+1}<span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`;
+      }
+      h += '</div>';
+    });
+    $('stList').innerHTML = h;
+    $('stList').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { S('ui_ok'); startGame({ stage:+b.dataset.i }); });
+  }
+  function drawFree() {
+    [['fLv', SAVE.lv], ['fSz', SAVE.sz]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.v === v)));
+    $('fFleet').textContent = '艦隊：' + mkFleet(FLEETS[SAVE.sz]).map(s => `${s.name}(${s.len})`).join('・') + '　とくぎ：各1回';
+  }
+  $('fLv').onclick = e => { const b = e.target.closest('button'); if (!b) return; SAVE.lv = +b.dataset.v; save(); Snd.tap(); drawFree(); };
+  $('fSz').onclick = e => { const b = e.target.closest('button'); if (!b) return; SAVE.sz = +b.dataset.v; save(); Snd.tap(); drawFree(); };
+  $('fStart').onclick = () => { S('ui_ok'); startGame({ free:true }); };
+
+  // ===== せいせき =====
+  function drawStats() {
+    const s = SAVE.st, pct = (a, b) => b ? Math.round(a/b*100) + '%' : '-';
+    const rows = [
+      ['あそんだ回数', (s.plays||0) + '回'],
+      ['勝った回数', (s.wins||0) + '回（勝率 ' + pct(s.wins||0, s.plays||0) + '）'],
+      ['よわい／ふつう／つよい に勝利', `${s.w0||0} ／ ${s.w1||0} ／ ${s.w2||0}`],
+      ['命中率', pct(s.hits||0, s.shots||0)],
+      ['撃沈した敵艦', (s.sunk||0) + '隻'],
+      ['いまの連勝', (s.streak||0) + '連勝'],
+      ['さいこう連勝', (s.best||0) + '連勝'],
+      ['最少砲撃で勝利（6×6）', s.min6 ? s.min6 + '回' : '-'],
+      ['最少砲撃で勝利（8×8）', s.min8 ? s.min8 + '回' : '-'],
+      ['最少砲撃で勝利（10×10）', s.min10 ? s.min10 + '回' : '-'],
+      ['ステージの★', Object.values(SAVE.stars).reduce((a, b) => a+b, 0) + ' / 90']
+    ];
+    $('statTbl').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  }
+  $('statReset').onclick = () => { if (!confirm('せいせきをけしますか？（ステージの★はのこります）')) return; SAVE.st = {}; save(); drawStats(); };
+
+  // ===== ゲーム状態 =====
+  let G = null, phase = 'menu', horiz = true, manualIdx = 0, armed = null;
+  const emptyBoard = n => Array.from({length:n}, () => Array.from({length:n}, () => ({ shipId:null, shot:false })));
   function canPlace(b, r, c, len, h) {
-    for (let i = 0; i < len; i++) {
-      const nr = h ? r : r+i, nc = h ? c+i : c;
-      if (nr >= SIZE || nc >= SIZE || b[nr][nc].shipId) return false;
-    }
+    const n = b.length;
+    for (let i = 0; i < len; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; if (nr >= n || nc >= n || b[nr][nc].shipId) return false; }
     return true;
   }
   function place(b, def, r, c, h) {
     const cells = [];
-    for (let i = 0; i < def.len; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; b[nr][nc].shipId = def.id; cells.push({r:nr, c:nc}); }
+    for (let i = 0; i < def.len; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; b[nr][nc].shipId = def.id; cells.push({ r:nr, c:nc }); }
     return { ...def, cells, sunk:false };
   }
-  function randomFleet() {
+  function randomFleet(n, defs) {
     for (;;) {
-      const board = emptyBoard(), ships = [];
-      for (const d of SHIPS) {
-        for (let g = 0; g < 300; g++) {
-          const h = Math.random() < .5, r = Math.floor(Math.random()*SIZE), c = Math.floor(Math.random()*SIZE);
-          if (canPlace(board, r, c, d.len, h)) { ships.push(place(board, d, r, c, h)); break; }
-        }
+      const board = emptyBoard(n), ships = [];
+      for (const d of defs) for (let g = 0; g < 400; g++) {
+        const h = Math.random() < .5, r = rnd(n), c = rnd(n);
+        if (canPlace(board, r, c, d.len, h)) { ships.push(place(board, d, r, c, h)); break; }
       }
-      if (ships.length === SHIPS.length) return { board, ships };
+      if (ships.length === defs.length) return { board, ships };
     }
   }
 
-  // ===== 進行 =====
-  function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
-  function initGame() {
-    phase = 'setup'; manualIdx = 0; aiQueue = [];
-    ({ board:pBoard, ships:pShips } = randomFleet());
-    ({ board:eBoard, ships:eShips } = randomFleet());
-    $('setupCtl').style.display = 'flex'; $('battleCtl').style.display = 'none';
-    $('setupHint').style.display = 'block'; $('eSec').style.opacity = '.55';
-    $('mRes').classList.remove('show');
+  function startGame(opt) {
+    const st = opt.stage != null ? STAGES[opt.stage] : null;
+    const size = st ? st.size : SAVE.sz, lv = st ? st.lv : SAVE.lv;
+    const defs = mkFleet(st ? st.lens : FLEETS[size]);
+    G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, shots:0, hits:0, aiQueue:[], scans:[] };
+    const p = randomFleet(size, defs), e = randomFleet(size, defs);
+    G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
+    phase = 'setup'; manualIdx = 0; armed = null;
+    [$('eGrid'), $('pGrid')].forEach(g => g.style.gridTemplateColumns = `repeat(${size},1fr)`);
+    $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
+    $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
+    $('gGoal').innerHTML = st ? `★3：${st.s3}回以内　★2：${st.s2}回以内` : '';
+    $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
+    $('eSec').style.opacity = '.55';
     setStatus('艦隊を配置して「出撃開始！」を押してね');
+    go('game');
     render();
   }
+
+  function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
   function setupTap(r, c) {
     if (phase !== 'setup') return;
-    if (manualIdx === 0) { pBoard = emptyBoard(); pShips = []; }
-    const d = SHIPS[manualIdx];
-    if (!canPlace(pBoard, r, c, d.len, horiz)) { S('invalid_move'); setStatus(`ここには「${d.name}(${d.len}マス)」を置けないよ`, 'enemy'); return; }
+    if (manualIdx === 0) { G.pBoard = emptyBoard(G.size); G.pShips = []; }
+    const d = G.defs[manualIdx];
+    if (!canPlace(G.pBoard, r, c, d.len, horiz)) { S('invalid_move'); setStatus(`ここには「${d.name}(${d.len}マス)」を置けないよ`, 'enemy'); return; }
     Snd.place();
-    pShips.push(place(pBoard, d, r, c, horiz)); manualIdx++;
-    if (manualIdx < SHIPS.length) { const n = SHIPS[manualIdx]; setStatus(`つぎ：「${n.name}(${n.len}マス)」を置いてね`); }
+    G.pShips.push(place(G.pBoard, d, r, c, horiz)); manualIdx++;
+    if (manualIdx < G.defs.length) { const n = G.defs[manualIdx]; setStatus(`つぎ：「${n.name}(${n.len}マス)」を置いてね`); }
     else { manualIdx = 0; setStatus('全艦配置完了！「出撃開始！」を押してね', 'your'); }
     render();
   }
   function startBattle() {
-    if (pShips.length < SHIPS.length) { S('invalid_move'); setStatus('すべての艦を置いてから出撃してね！', 'enemy'); return; }
+    if (G.pShips.length < G.defs.length) { S('invalid_move'); setStatus('すべての艦を置いてから出撃してね！', 'enemy'); return; }
     phase = 'player';
-    $('setupCtl').style.display = 'none'; $('battleCtl').style.display = 'flex';
-    $('setupHint').style.display = 'none'; $('eSec').style.opacity = '1';
+    $('setupCtl').style.display = 'none'; $('setupHint').style.display = 'none'; $('eSec').style.opacity = '1';
     S('game_start');
     setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
     render();
@@ -175,86 +353,207 @@ button.b.pri{background:linear-gradient(180deg,var(--pri1),var(--pri2));border-c
     if (ship.cells.every(p => b[p.r][p.c].shot)) { ship.sunk = true; return { result:'sunk', ship }; }
     return { result:'hit', ship };
   }
+
+  // ===== ワンコのとくぎ =====
+  function arm(kind) {
+    if (phase !== 'player') return;
+    if (G[kind] <= 0) return;
+    armed = armed === kind ? null : kind;
+    if (armed) { Snd.skill(); setStatus(kind === 'radar' ? '🐶 コロン：しらべたいマスをタップしてね（まわり3×3）' : '🐶 ムーン：ねらうマスをタップ！（十字に5マス）', 'aim'); }
+    else { Snd.tap(); setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your'); }
+    render();
+  }
+  $('skC').onclick = () => arm('radar');
+  $('skM').onclick = () => arm('cannon');
+
+  function useRadar(r, c) {
+    let n = 0; const area = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const nr = r+dr, nc = c+dc;
+      if (nr < 0 || nc < 0 || nr >= G.size || nc >= G.size) continue;
+      area.push(nr*G.size+nc);
+      const x = G.eBoard[nr][nc]; if (x.shipId && !x.shot) n++;
+    }
+    G.scans.push({ r, c, n, area }); G.radar--; armed = null;
+    Snd.scan();
+    setStatus(n ? `🐶 くんくん… このあたりに艦のマスが ${n}つ あるよ！` : '🐶 くんくん… このあたりには なにもないよ', 'your');
+    render();
+  }
+
   function enemyTap(r, c) {
     if (phase !== 'player') return;
-    const o = fire(eBoard, eShips, r, c);
-    if (!o) return;
-    if (o.result === 'miss') { Snd.miss(); setStatus('ハズレ！ 水しぶきが上がった…'); }
-    else if (o.result === 'hit') { Snd.hit(); setStatus('命中！ 敵艦にダメージ！', 'your'); }
-    else { Snd.sunk(); setStatus(`撃沈！！ 敵の「${o.ship.name}」を沈めた！`, 'your'); }
+    if (armed === 'radar') return useRadar(r, c);
+    let outs;
+    if (armed === 'cannon') {
+      const pts = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
+      outs = pts.map(([a,b]) => fire(G.eBoard, G.eShips, a, b)).filter(Boolean);
+      if (!outs.length) return;
+      G.cannon--; armed = null; Snd.skill();
+    } else {
+      const o = fire(G.eBoard, G.eShips, r, c);
+      if (!o) return;
+      outs = [o];
+    }
+    G.shots++;
+    const hits = outs.filter(o => o.result !== 'miss'), sunk = outs.filter(o => o.result === 'sunk');
+    G.hits += hits.length; G.tries = (G.tries||0) + outs.length;
+    if (sunk.length) { Snd.sunk(); setStatus(`撃沈！！ 敵の「${sunk.map(o => o.ship.name).join('」「')}」を沈めた！`, 'your'); }
+    else if (hits.length) { Snd.hit(); setStatus(outs.length > 1 ? `どーん！ ${hits.length}マス命中！` : '命中！ 敵艦にダメージ！', 'your'); }
+    else { Snd.miss(); setStatus(outs.length > 1 ? 'どーん！… ぜんぶハズレ' : 'ハズレ！ 水しぶきが上がった…'); }
     render();
-    if (eShips.every(s => s.sunk)) return end(true);
-    phase = 'enemy';
-    setTimeout(() => { if (phase === 'enemy') { Snd.scan(); setStatus('敵のターン：レーダー索敵中…', 'enemy'); } }, 550);
+    if (G.eShips.every(s => s.sunk)) return end(true);
+    phase = 'enemy'; render();
+    setTimeout(() => { if (phase === 'enemy') { S(vt()==='neon' ? 'neon_scan' : 'turn_change'); setStatus('敵のターン：レーダー索敵中…', 'enemy'); } }, 550);
     setTimeout(enemyTurn, 1150);
+  }
+
+  // ===== CPU =====
+  function pickEasy() {
+    if (G.aiQueue.length && Math.random() < .4) { const t = takeQueue(); if (t) return t; }
+    const all = unshot(); return all[rnd(all.length)];
+  }
+  function takeQueue() {
+    while (G.aiQueue.length) {
+      const q = G.aiQueue.shift();
+      if (q.r >= 0 && q.r < G.size && q.c >= 0 && q.c < G.size && !G.pBoard[q.r][q.c].shot) return q;
+    }
+    return null;
+  }
+  function unshot() { const a = []; for (let r = 0; r < G.size; r++) for (let c = 0; c < G.size; c++) if (!G.pBoard[r][c].shot) a.push({ r, c }); return a; }
+  function pickNormal() {
+    const t = takeQueue(); if (t) return t;
+    const all = unshot(), par = all.filter(x => (x.r+x.c)%2 === 0), pool = par.length ? par : all;
+    return pool[rnd(pool.length)];
+  }
+  // つよい：のこりの艦が置ける並べ方を数えて、いちばん可能性の高いマスを撃つ
+  function pickHard() {
+    const n = G.size, B = G.pBoard;
+    const st = (r, c) => { const x = B[r][c]; if (!x.shot) return 0; if (!x.shipId) return 1; return G.pShips.find(s => s.id === x.shipId).sunk ? 1 : 2; }; // 0未,1ふさがり,2命中中
+    let openHit = false;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (st(r, c) === 2) openHit = true;
+    const score = Array.from({length:n}, () => new Array(n).fill(0));
+    const lens = G.pShips.filter(s => !s.sunk).map(s => s.len);
+    for (const L of lens) for (let h = 0; h < 2; h++) for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const cells = []; let ok = true, k = 0;
+      for (let i = 0; i < L; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; if (nr >= n || nc >= n) { ok = false; break; } const s = st(nr, nc); if (s === 1) { ok = false; break; } if (s === 2) k++; cells.push([nr, nc]); }
+      if (!ok || (openHit && !k)) continue;
+      const w = openHit ? Math.pow(30, k) : 1;
+      for (const [a, b] of cells) if (st(a, b) === 0) score[a][b] += w;
+    }
+    let best = -1, list = [];
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!B[r][c].shot) {
+      const v = score[r][c] + (!openHit && (r+c)%2 === 0 ? .5 : 0);
+      if (v > best) { best = v; list = [{ r, c }]; } else if (v === best) list.push({ r, c });
+    }
+    return list[rnd(list.length)];
   }
   function enemyTurn() {
     if (phase !== 'enemy') return;
-    let t = null;
-    while (aiQueue.length) {
-      const q = aiQueue.shift();
-      if (q.r >= 0 && q.r < SIZE && q.c >= 0 && q.c < SIZE && !pBoard[q.r][q.c].shot) { t = q; break; }
-    }
-    if (!t) {
-      const all = [];
-      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (!pBoard[r][c].shot) all.push({ r, c, p:(r+c)%2===0 });
-      const par = all.filter(x => x.p), pool = par.length ? par : all;
-      t = pool[Math.floor(Math.random()*pool.length)];
-    }
-    const o = fire(pBoard, pShips, t.r, t.c);
+    const t = [pickEasy, pickNormal, pickHard][G.lv]();
+    const o = fire(G.pBoard, G.pShips, t.r, t.c);
     if (o.result === 'miss') { Snd.miss(); setStatus('敵の砲撃はハズレ！ あなたのターン', 'your'); }
     else if (o.result === 'hit') {
       Snd.hit(); setStatus(`警告！ 味方の「${o.ship.name}」が被弾！`, 'enemy');
-      [[-1,0],[1,0],[0,-1],[0,1]].sort(() => Math.random()-.5).forEach(([dr,dc]) => aiQueue.push({ r:t.r+dr, c:t.c+dc }));
-    } else { Snd.sunk(); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); aiQueue = []; }
+      [[-1,0],[1,0],[0,-1],[0,1]].sort(() => Math.random()-.5).forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc }));
+    } else { Snd.sunk(); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); G.aiQueue = []; }
     render();
-    if (pShips.every(s => s.sunk)) return end(false);
+    if (G.pShips.every(s => s.sunk)) return end(false);
     phase = 'player';
-    setTimeout(() => { if (phase === 'player') { setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your'); render(); } }, 900);
+    render();
+    setTimeout(() => { if (phase === 'player' && !armed) setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your'); }, 900);
   }
+
+  // ===== 結果 =====
   function end(win) {
-    phase = 'gameover'; render();
-    const shots = eBoard.flat().filter(c => c.shot).length;
-    setTimeout(() => {
-      win ? Snd.win() : Snd.lose();
-      $('rTitle').textContent = win ? '🎉 勝利！' : '💀 まけちゃった…';
-      $('rMsg').textContent = win ? `敵艦隊をすべて撃沈！（砲撃 ${shots} 回）` : 'ざんねん、味方艦隊が全滅…';
-      $('mRes').classList.add('show');
-      if (window.soloAvatar) window.soloAvatar({ title:$('rTitle').textContent, msg:$('rMsg').textContent });
-    }, 700);
+    phase = 'gameover'; armed = null; render();
+    const s = SAVE.st;
+    s.plays = (s.plays||0) + 1; s.shots = (s.shots||0) + (G.tries||0); s.hits = (s.hits||0) + G.hits;
+    s.sunk = (s.sunk||0) + G.eShips.filter(x => x.sunk).length;
+    if (win) {
+      s.wins = (s.wins||0) + 1; s['w'+G.lv] = (s['w'+G.lv]||0) + 1;
+      s.streak = (s.streak||0) + 1; s.best = Math.max(s.best||0, s.streak);
+      const mk = 'min' + G.size; if (!s[mk] || G.shots < s[mk]) { s[mk] = G.shots; G.rec = true; }
+    } else s.streak = 0;
+    let stars = 0;
+    const st = G.stage != null ? STAGES[G.stage] : null;
+    if (st && win) {
+      stars = G.shots <= st.s3 ? 3 : G.shots <= st.s2 ? 2 : 1;
+      SAVE.stars[G.stage] = Math.max(SAVE.stars[G.stage] || 0, stars);
+    }
+    save();
+    try { if (window.MC) st ? MC.report('radar', win ? 'clear' : 'play', { stars }) : MC.report('radar', win ? 'win' : 'play', { lv:G.lv+1 }); } catch (e) {}
     setStatus(win ? '🎉 勝利！ 敵艦隊をすべて撃沈！' : '💀 敗北… 味方艦隊が全滅', win ? 'your' : 'enemy');
+    setTimeout(() => {
+      S(win ? (stars === 3 ? 'puzzle_complete' : 'win') : 'lose');
+      $('rTitle').textContent = win ? (st ? `🎉 ステージ ${st.no} クリア！` : '🎉 勝利！') : '💀 まけちゃった…';
+      $('rStars').textContent = st && win ? '★'.repeat(stars) + '☆'.repeat(3-stars) : '';
+      const acc = G.tries ? Math.round(G.hits/G.tries*100) : 0;
+      $('rMsg').innerHTML = win
+        ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>✨ じこベスト更新！' : '') + (st && stars < 3 ? `<br>★3は ${st.s3} 回以内だよ` : '')
+        : 'ざんねん、味方艦隊が全滅…<br>もういちど挑戦しよう！';
+      const btns = [];
+      if (st && win && G.stage < STAGES.length-1) btns.push(['pri', 'つぎのステージ ▶', () => startGame({ stage:G.stage+1 })]);
+      btns.push([win && st ? '' : 'pri', 'もういちど', () => startGame(st ? { stage:G.stage } : { free:true })]);
+      btns.push(['', st ? 'ステージ一覧' : 'メニュー', () => go(st ? 'stage' : 'title')]);
+      $('rBtns').innerHTML = '';
+      btns.forEach(([cls, t, fn]) => { const b = document.createElement('button'); b.className = 'b ' + cls; b.textContent = t; b.onclick = () => { S('ui_ok'); fn(); }; $('rBtns').appendChild(b); });
+      $('mRes').classList.add('show');
+      if (window.soloAvatar) window.soloAvatar({ title:$('rTitle').textContent, msg:$('rStars').textContent + ' ' + $('rMsg').textContent });
+    }, 700);
   }
 
   // ===== 描画 =====
-  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk?'sunk':''}">${s.name}(${s.len})</span>`).join('');
+  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}">${s.name}(${s.len})</span>`).join('');
   function drawBoard(el, b, ships, isEnemy) {
     el.innerHTML = '';
-    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+    const n = b.length, scanSet = new Set(), nums = {};
+    if (isEnemy) G.scans.forEach(s => { s.area.forEach(k => scanSet.add(k)); nums[s.r*n+s.c] = s.n; });
+    el.classList.toggle('aiming', isEnemy && !!armed);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
       const d = b[r][c], ce = document.createElement('div'); ce.className = 'cell';
       const ship = d.shipId ? ships.find(s => s.id === d.shipId) : null;
       if (d.shot) ce.classList.add(ship ? (ship.sunk ? 'sunkc' : 'hit') : 'miss');
       else {
         if (ship && (!isEnemy || phase === 'gameover')) ce.classList.add('ship');
         if (isEnemy && phase === 'player') ce.classList.add('click');
+        if (isEnemy && scanSet.has(r*n+c)) ce.classList.add('scan');
       }
+      if (isEnemy && nums[r*n+c] != null && !d.shot) ce.innerHTML = `<span class="num">${nums[r*n+c]}</span>`;
+      if (isEnemy && armed === 'radar' && d.shot && phase === 'player') ce.classList.add('click');
       ce.addEventListener('click', () => isEnemy ? enemyTap(r, c) : setupTap(r, c));
       el.appendChild(ce);
     }
   }
-  function render() { pills($('eStat'), eShips); pills($('pStat'), pShips); drawBoard($('eGrid'), eBoard, eShips, true); drawBoard($('pGrid'), pBoard, pShips, false); }
+  function render() {
+    if (!G) return;
+    pills($('eStat'), G.eShips); pills($('pStat'), G.pShips);
+    drawBoard($('eGrid'), G.eBoard, G.eShips, true); drawBoard($('pGrid'), G.pBoard, G.pShips, false);
+    const can = phase === 'player';
+    $('skC').disabled = !can || G.radar <= 0; $('skM').disabled = !can || G.cannon <= 0;
+    $('skC').classList.toggle('armed', armed === 'radar'); $('skM').classList.toggle('armed', armed === 'cannon');
+    $('skCn').textContent = `のこり ${G.radar} 回（ターンそのまま）`;
+    $('skMn').textContent = `のこり ${G.cannon} 回（十字5マス）`;
+    $('skills').style.display = phase === 'setup' ? 'none' : 'flex';
+  }
 
   // ===== ボタン =====
-  $('rotBtn').onclick = e => { horiz = !horiz; e.currentTarget.textContent = horiz ? '向き: ヨコ ➡' : '向き: タテ ⬇'; S('ui_tap'); };
-  $('rndBtn').onclick = () => { manualIdx = 0; ({ board:pBoard, ships:pShips } = randomFleet()); S('shuffle'); setStatus('ランダムに配置したよ。「出撃開始！」でスタート！', 'your'); render(); };
+  $('rotBtn').onclick = e => { horiz = !horiz; e.currentTarget.textContent = horiz ? '向き: ヨコ ➡' : '向き: タテ ⬇'; Snd.tap(); };
+  $('rndBtn').onclick = () => { manualIdx = 0; const p = randomFleet(G.size, G.defs); G.pBoard = p.board; G.pShips = p.ships; S('shuffle'); setStatus('ランダムに配置したよ。「出撃開始！」でスタート！', 'your'); render(); };
   $('startBtn').onclick = startBattle;
-  $('resetBtn').onclick = () => { S('ui_back'); initGame(); };
-  $('againBtn').onclick = () => { S('ui_ok'); initGame(); };
+  $('resetBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('この対戦をやりなおしますか？')) return; S('ui_back'); startGame(G.stage != null ? { stage:G.stage } : { free:true }); };
+  $('menuBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('対戦をやめてメニューにもどりますか？')) return; S('ui_back'); go(G.stage != null ? 'stage' : 'title'); };
 
-  initGame();
+  window.Radar = { state: () => ({ phase, G }), startGame, go,
+    sim(lv, size) { startGame({ free:true }); G.lv = lv; const f = randomFleet(size, mkFleet(FLEETS[size])); G.size = size; G.pBoard = f.board; G.pShips = f.ships; G.aiQueue = []; let n = 0;
+      while (!G.pShips.every(s => s.sunk) && n < 200) { const t = [pickEasy, pickNormal, pickHard][lv](); const o = fire(G.pBoard, G.pShips, t.r, t.c); n++;
+        if (o.result === 'hit') [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc })); else if (o.result === 'sunk') G.aiQueue = []; }
+      go('title'); return n; } };
+  go('title');
 })();
 </script>
 <script>(function(){var L=['natural','retro','neon'],b=document.body;function g(){try{var v=localStorage.getItem('mc_vt');if(L.indexOf(v)>=0)return v}catch(e){}return 'natural'}
 b.dataset.vt=g();document.getElementById('mcVt').onclick=function(e){e.stopPropagation();var n=L[(L.indexOf(b.dataset.vt)+1)%3];b.dataset.vt=n;try{localStorage.setItem('mc_vt',n)}catch(x){}}})();</script>
+<script src="../../stars.js"></script>
 <script src="../../home.js"></script><script src="../../fit.js"></script><script src="../../bgm.js" data-mount="#app"></script>
 </body>
 </html>
