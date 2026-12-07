@@ -173,7 +173,35 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natural] .spr.puff{border:0;background-color:transparent}
 .spr.lock{border:0}
 #turnBan img{width:min(88vw,380px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+/* ===== 大海原テーマ（このゲーム専用デザイン） ===== */
+body[data-vt=natural]{background:#3b2414 url(../../img/rd/deck.webp?v=4) center top/cover fixed;--ink:#3b2a1a;--sub:#6b4a2b}
+body[data-vt=natural] h1,body[data-vt=natural] h2.t{color:#fff;text-shadow:0 2px 0 #3b2414,0 0 8px rgba(0,0,0,.6)}
+body[data-vt=natural] .top{color:#fff;text-shadow:0 1px 3px #000}body[data-vt=natural] .top .goal{color:#ffe4a8}
+body[data-vt=natural] button.b{background:none;border:0;border-image:url(../../img/rd/btn.webp?v=4) 40 fill / 11px stretch;color:#fff;text-shadow:0 1px 2px #000;padding:9px 16px;border-radius:0}
+body[data-vt=natural] button.b.pri,body[data-vt=natural] button.b.sel{background:none;border-image-source:url(../../img/rd/btn_red.webp?v=4);box-shadow:none}
+body[data-vt=natural] .sec{background:none;border:0;border-image:url(../../img/rd/panel.webp?v=4) 46 fill / 16px stretch;padding:14px 12px;color:var(--ink)}
+body[data-vt=natural] #status{background:none;border:0;border-image:url(../../img/rd/btn.webp?v=4) 40 fill / 11px stretch;color:#fff;text-shadow:0 1px 2px #000;box-shadow:none;padding:10px 14px}
+body[data-vt=natural] #status.your{color:#b9f5a6}body[data-vt=natural] #status.enemy{color:#ffd27a}body[data-vt=natural] #status.aim{color:#9fe3ff}
+body[data-vt=natural] .pill{background:rgba(255,250,235,.7);border-color:#8a6a4a;color:#3b2a1a}
+body[data-vt=natural] .sk{background:none;border:0;border-image:url(../../img/rd/btn.webp?v=4) 40 fill / 11px stretch;color:#fff;text-shadow:0 1px 2px #000}
+body[data-vt=natural] .sk.armed{border-image-source:url(../../img/rd/btn_red.webp?v=4);box-shadow:none}
+body[data-vt=natural] .sk i{border-color:#c9a45a}
+/* タイトル */
+body[data-vt=natural] #scTitle{background:url(../../img/rd/title2.webp?v=4) center top/cover;padding:0 0 7%}
+body[data-vt=natural] #scTitle .menu button.b{background:none}
+body[data-vt=natural] #scTitle .menu button.b small{color:#ffe4a8}
+body[data-vt=natural] #scTitle .menu button.b.pri{background:none}
+/* ステージ札 */
+body[data-vt=natural] .sgrid button{background:url(../../img/rd/medal.webp?v=4) center/contain no-repeat;border:0;aspect-ratio:1/1;color:#3b2410;text-shadow:0 1px 0 rgba(255,230,170,.7);font-size:19px;position:relative;gap:0}
+body[data-vt=natural] .sgrid button .st{font-size:8px;margin-top:-2px}
+body[data-vt=natural] .sgrid button.lock{background-image:url(../../img/rd/medal_lock.webp?v=4);opacity:.85}
+body[data-vt=natural] .sgrid button.lock .lk{display:none}
+body[data-vt=natural] .sgrid button.perfect::after{content:"";position:absolute;right:-4%;top:-4%;width:36%;height:36%;background:url(../../img/rd/medal_anchor.webp?v=4) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+body[data-vt=natural] .chap{color:#5a3a1a}
+body[data-vt=natural] .tot{color:#fff;text-shadow:0 1px 3px #000}
 /* 結果 */
+body[data-vt=natural] #mRes .box{background:none;border:0;border-image:url(../../img/rd/panel.webp?v=4) 46 fill / 18px stretch;padding:20px 18px}
+body[data-vt=natural] #mRes button.b{color:#fff}
 #mRes{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
 #mRes.show{display:flex}
 #mRes .box{background:#fffaf1;color:#5a3d2b;border:3px solid #e2cfb2;border-radius:18px;padding:16px 18px;width:min(88vw,330px);text-align:center;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
@@ -341,7 +369,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
       for (let i = from; i < from+10; i++) {
         const s = SAVE.stars[i] || 0;
         if (!unlocked(i)) h += `<button class="lock" disabled><span class="lk"></span></button>`;
-        else h += `<button class="${s ? 'done' : ''}" data-i="${i}">${i+1}<span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`;
+        else h += `<button class="${s ? 'done' : ''}${s === 3 ? ' perfect' : ''}" data-i="${i}">${i+1}<span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`;
       }
       h += '</div>';
     });
