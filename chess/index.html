@@ -339,7 +339,7 @@ html,body,.app,#bd{touch-action:manipulation}
 
   <div class="status" id="status"><span>🐾</span><span class="txt" id="statusTxt"></span></div>
   <div class="btns gbtns"><button class="btn g" id="bHint">💡ヒント</button><button class="btn c" id="bUndo">↩︎待った</button><button class="btn c" id="bNew">⟳最初から</button><button class="btn g" id="bSet">⚙︎設定</button></div>
-  <div class="btns" style="grid-template-columns:1fr 1fr;margin:10px 12px 0"><button class="btn c" id="bMode">🎮モード選択</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr;margin:10px 12px 0"><button class="btn c" id="bMode">🎮タイトルへ戻る</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
 </div>
 <div class="modal" id="mSet"><div class="card">
   <h2>🐾 あそびかた設定</h2>
@@ -378,6 +378,7 @@ html,body,.app,#bd{touch-action:manipulation}
   <div class="big" id="resScore"></div><div class="msg" id="resMsg"></div><div id="resExtra"></div><div class="rec" id="resRec"></div>
   <div class="acts"><button class="btn c" data-close="mRes">盤面を見る</button><button class="btn g" id="bAgain">もう一回！</button></div>
 </div></div>
+<div class="modal" id="mTitleQ"><div class="card"><h2>🎮 タイトルに戻る？</h2><div style="text-align:center;font-weight:700;line-height:1.7">いまの対戦（パズル）は<br>はじめからになるよ。<br>本当にタイトル画面に戻る？</div><div class="acts"><button class="btn c" data-close="mTitleQ">つづける</button><button class="btn g" id="bTitleYes">タイトルへ戻る</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>(()=>{
 const PK={dog:'colon',order:'first'};
@@ -698,7 +699,8 @@ $('mdTwo').onclick=()=>{ actx(); SFX.tap(); S.mode='pvp'; store.set('settings',S
 $('mdPuz').onclick=()=>{ actx(); SFX.tap(); openPuzList(); };
 $('mdHelp').onclick=()=>{ actx(); SFX.tap(); openM('mHelp'); };
 $('mdHome').onclick=()=>{ location.href=$('homeBtn').href; };
-$('bMode').onclick=()=>{ actx(); SFX.tap(); gen0++; clearTimeout(cpuT); busy=false; openM('mMode'); };
+$('bMode').onclick=()=>{ actx(); SFX.tap(); openM('mTitleQ'); };
+$('bTitleYes').onclick=()=>{ actx(); SFX.tap(); closeM('mTitleQ'); gen0++; clearTimeout(cpuT); busy=false; openM('mMode'); };
 
 /* 設定・はじめる */
 const pend=Object.assign({},S);
