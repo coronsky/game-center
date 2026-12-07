@@ -301,6 +301,8 @@ body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff
 body[data-vt=natural] .pci{display:block}
 body[data-vt=natural] svg.pcs.gs{display:none}
 .q .pci{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1.5px rgba(50,25,8,.35))}
+.q .pci.pb{filter:brightness(.6) saturate(1.15) contrast(1.1) drop-shadow(0 0 1px rgba(255,246,228,.95)) drop-shadow(0 0 2.5px rgba(255,246,228,.75)) drop-shadow(0 2px 1.5px rgba(40,20,5,.3))}
+.q .pci.pw{filter:brightness(1.06) drop-shadow(0 0 1px rgba(70,38,14,.85)) drop-shadow(0 2px 1.5px rgba(50,25,8,.4))}
 .q .pci.mv{animation:pcPop .28s ease-out}
 .cap .pci.mini{width:24px;height:24px;margin-right:-6px;flex:none}
 .hp .pci{width:100%;height:100%}
@@ -575,7 +577,7 @@ const VDESC={normal:'ふつうのチェスです。',
 const NAME={1:'コロン',2:'ムーン'};
 let MODE='play', PZ=null, animT=-1;
 let G=null, sel=-1, selDrop=0, hintM=0, over=false, busy=false, flip=false, gen0=0, cpuT=0, LM=[];
-const pcSvg=(p,cls)=>`<img class="pci ${cls||''}" src="img/pc_${p>0?'w':'b'}${TL[p<0?-p:p]}.webp" alt="" draggable="false"><svg class="pcs gs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
+const pcSvg=(p,cls)=>`<img class="pci ${p>0?'pw':'pb'} ${cls||''}" src="img/pc_${p>0?'w':'b'}${TL[p<0?-p:p]}.webp" alt="" draggable="false"><svg class="pcs gs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
 const isCpu=()=>MODE==='play'&&S.mode==='cpu';
 const humanC=()=>isCpu()?(S.side==='b'?-1:1):0;
 const isHuman=()=>!isCpu()||G.cur.s===humanC();
