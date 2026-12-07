@@ -290,6 +290,20 @@ body.nodots .q.tgt::after{display:none}
 body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff}
 
 .mdIntro{font-size:13px;line-height:1.55;font-weight:700;margin:0 0 6px}
+#mHelp{z-index:70}
+.hlp h3{margin:0 0 8px;text-align:center;font-size:19px;font-weight:900}
+.hlp p{margin:6px 2px;line-height:1.7;font-size:14px;font-weight:700}
+.hlp .big{display:flex;justify-content:center;margin:6px 0}.hlp .big img{width:84px;height:84px}
+.hlp .dg{display:grid;grid-template-columns:repeat(7,1fr);width:238px;margin:8px auto;border:3px solid #7a5230;border-radius:6px;overflow:hidden;position:relative}
+.hlp .dg i{aspect-ratio:1;display:block;position:relative}.hlp .dg i:nth-child(odd){background:#f0dcb0}.hlp .dg i:nth-child(even){background:#c9985a}
+.hlp .dg i.m::after{content:"";position:absolute;inset:32%;border-radius:50%;background:rgba(40,150,70,.85)}
+.hlp .dg i.x::after{content:"";position:absolute;inset:14%;border-radius:50%;border:4px solid rgba(215,50,40,.9)}
+.hlp .dg i.f::after{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(40,150,70,.45)}
+.hlp .dg img{position:absolute;width:14.28%;height:14.28%;object-fit:contain;pointer-events:none}
+.hlp .row{display:flex;gap:8px;align-items:center;margin:6px 0}.hlp .row img{width:46px;height:46px;flex:none}
+.hlp .tip{background:rgba(255,220,120,.35);border:2px dashed #d9a53a;border-radius:12px;padding:7px 10px;margin:8px 0;font-size:13px;font-weight:700;line-height:1.6}
+.hlpNav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}.hlpNav .btn{padding:8px 12px;font-size:14px}
+#hlpDots{display:flex;gap:4px;flex-wrap:nowrap;justify-content:center}#hlpDots b{width:7px;height:7px;border-radius:50%;background:rgba(150,120,90,.35)}#hlpDots b.on{background:#e0a800;transform:scale(1.3)}
 .mdBtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:9px;padding:11px 12px;border:2.5px solid #e2cfb2;background:#fffaf1;border-radius:16px;font:inherit;cursor:pointer;color:#5a3d2b}
 .mdBtn .e{font-size:30px;flex:none}
 body[data-vt=natural] .mdBtn .e{width:52px;height:52px;font-size:0;background:center/contain no-repeat}
@@ -363,12 +377,7 @@ html,body,.app,#bd{touch-action:manipulation}
   <div class="acts"><button class="btn c" id="bHelp">あそびかた</button><button class="btn g" id="bStart">この設定ではじめる</button></div>
   <div class="acts"><button class="btn c" data-close="mSet">とじる</button></div>
 </div></div>
-<div class="modal" id="mHelp"><div class="card help"><h2>📖 チェスのルール</h2>
-<p><b>ゴール</b>：相手のキングを「にげられない王手（チェックメイト）」にしたら勝ち！ 将棋と同じで、王さまを追いつめるゲームだよ。駒は取っても持ち駒にはならないよ。</p>
-<div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-K"/></svg><div><b>キング</b><br>どの方向にも1マス。いちばん大事な駒。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-Q"/></svg><div><b>クイーン</b><br>たて・よこ・ななめに何マスでも。いちばん強い！</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-R"/></svg><div><b>ルーク</b><br>たて・よこに何マスでも。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-B"/></svg><div><b>ビショップ</b><br>ななめに何マスでも。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-N"/></svg><div><b>ナイト</b><br>「L字」にジャンプ（2マス＋1マス）。ほかの駒をとびこえられる。</div></div><div class="pcRow"><svg class="pcs w" viewBox="5 1.5 35 40"><use href="#pc-P"/></svg><div><b>ポーン</b><br>前に1マス（最初だけ2マスもOK）。取るのはななめ前。いちばん奥まで行くと、好きな駒に変身（成り）！</div></div>
-<p>・<b>チェック</b>＝キングが狙われている状態。かならず防ぐ手を指します。<br>・<b>ステイルメイト</b>＝王手じゃないのに動ける手がない → 引き分け。<br>・キャスリング／アンパッサンの特別ルールもあります（動かせるマスは●で出るよ）。</p>
-<p>👆 駒をタップ → ●のマスをタップで動かします。💡ヒントで、おすすめの手が光ります。</p>
-  <div class="acts"><button class="btn g" data-close="mHelp">わかった！</button></div></div></div>
+<div class="modal" id="mHelp"><div class="card help"><div id="hlpBody"></div><div class="hlpNav"><button class="btn c" id="hlpPrev">◀ まえ</button><span id="hlpDots"></span><button class="btn g" id="hlpNext">つぎ ▶</button></div><div class="acts"><button class="btn c" data-close="mHelp">とじる</button></div></div></div>
 <div class="modal" id="mMode"><div class="card mode"><h2>♟ チェスで あそぼう！</h2>
 <p class="mdIntro">チェスは世界中で遊ばれている、2人で戦うボードゲーム。将棋によく似ていて、相手のキングを追いつめたら勝ちだよ。はじめてでも大丈夫！</p>
 <button class="mdBtn" id="mdPlay"><span class="e">🐾</span><span><b>CPUとたいせん</b><small>つよさ3段階・ヒントつき。ふつうのチェスのほか、ちょっと変わった「あそびモード」も選べるよ</small></span></button>
@@ -709,7 +718,39 @@ $('mMode').addEventListener('click',e=>{ if(e.target===$('mMode')) e.stopImmedia
 $('mdPlay').onclick=()=>{ actx(); SFX.tap(); S.mode='cpu'; store.set('settings',S); closeM('mMode'); PICK(); };
 $('mdTwo').onclick=()=>{ actx(); SFX.tap(); S.mode='pvp'; store.set('settings',S); closeM('mMode'); PICK(); };
 $('mdPuz').onclick=()=>{ actx(); SFX.tap(); openPuzList(); };
-$('mdHelp').onclick=()=>{ actx(); SFX.tap(); openM('mHelp'); };
+
+/* ルールブック */
+const HLP=(()=>{
+  const im=(t,c)=>`<img src="${pcDir()}pc_${c||'w'}${t}.webp" alt="">`;
+  const dg=(t,cells)=>{ let h='<div class="dg">'; for(let r=0;r<7;r++)for(let c=0;c<7;c++){ const k=cells[r*7+c]||''; h+=`<i class="${k==='P'?'':k}"></i>`; } return h+'</div>'; };
+  // 7x7図：piece at (pr,pc)。movesは [r,c,kind]
+  const diag=(t,pr,pc,mv)=>{ const cells={}; mv.forEach(([r,c,k])=>{ if(r>=0&&r<7&&c>=0&&c<7) cells[r*7+c]=k; });
+    let h='<div class="dg">'; for(let r=0;r<7;r++)for(let c=0;c<7;c++) h+=`<i class="${cells[r*7+c]||''}"></i>`;
+    return h+`<img style="left:${pc*100/7}%;top:${pr*100/7}%" src="${pcDir()}pc_w${t}.webp" alt=""></div>`; };
+  const lines=(pr,pc,dirs)=>{ const o=[]; dirs.forEach(([dr,dc])=>{ for(let k=1;k<7;k++){ const r=pr+dr*k,c=pc+dc*k; if(r<0||r>6||c<0||c>6) break; o.push([r,c,'m']); } }); return o; };
+  const O=[[-1,0],[1,0],[0,-1],[0,1]], D=[[-1,-1],[-1,1],[1,-1],[1,1]];
+  return [
+  ()=>`<h3>♟ チェスってなに？</h3><div class="big">${im('K')}${im('K','b')}</div><p>2人で交代に駒を動かして、<b>相手のキングを追いつめたら勝ち</b>のゲームだよ。将棋によく似ているね。</p><p>🤍 白（コロン）が先に動いて、🤎 黒（ムーン）があとから動くよ。</p><div class="tip">💡 むずかしそう？だいじょうぶ！動かせるマスは●で教えてくれるよ。</div>`,
+  ()=>`<h3>🏁 かちかた</h3><p>相手のキングに「王手（チェック）」をかけて、<b>どこにもにげられない</b>状態にすると<b>チェックメイト</b>！それで勝ちだよ。</p><p>将棋と違って、<b>取った駒は使えない</b>（もちごまにはならない）よ。</p><div class="tip">🐾 キングは取られる前に「チェック」で教えてもらえるよ。だから、キングを取られて負けることはないんだ。</div>`,
+  ()=>`<h3>📋 駒のならびかた</h3><p>はじめは、こんなふうにならんでいるよ。いちばん手前の列に強い駒、そのまえにポーン8こ。</p><div class="row">${im('R')}${im('N')}${im('B')}${im('Q')}${im('K')}${im('B')}${im('N')}${im('R')}</div><p style="text-align:center;font-size:12px">ルーク・ナイト・ビショップ・クイーン・キング…</p><div class="tip">💡 白のクイーンは白のマス、黒のクイーンは黒のマスから、キングは右どなりだよ。</div>`,
+  ()=>`<h3>${im('K').replace('<img','<img style="width:34px;vertical-align:middle"')} キング</h3>${diag('K',3,3,[[2,2,'m'],[2,3,'m'],[2,4,'m'],[3,2,'m'],[3,4,'m'],[4,2,'m'],[4,3,'m'],[4,4,'m']])}<p>どの方向にも<b>1マス</b>だけ進めるよ。いちばん大事な駒！取られそうなマス（相手が狙っているマス）には行けないよ。</p>`,
+  ()=>`<h3>${im('Q').replace('<img','<img style="width:34px;vertical-align:middle"')} クイーン</h3>${diag('Q',3,3,lines(3,3,[...O,...D]))}<p>たて・よこ・ななめに、<b>何マスでも</b>進めるよ。いちばん強い駒！</p><div class="tip">💡 まん中は特に強いよ。でも、とられないように気をつけてね。</div>`,
+  ()=>`<h3>${im('R').replace('<img','<img style="width:34px;vertical-align:middle"')} ルーク</h3>${diag('R',3,3,lines(3,3,O))}<p>たて・よこに<b>何マスでも</b>進めるよ。将棋の飛車みたいな駒。</p>`,
+  ()=>`<h3>${im('B').replace('<img','<img style="width:34px;vertical-align:middle"')} ビショップ</h3>${diag('B',3,3,lines(3,3,D))}<p>ななめに<b>何マスでも</b>進めるよ。将棋の角行みたいな駒。はじめに立った色のマスだけを動くよ。</p>`,
+  ()=>`<h3>${im('N').replace('<img','<img style="width:34px;vertical-align:middle"')} ナイト</h3>${diag('N',3,3,[[1,2,'m'],[1,4,'m'],[2,1,'m'],[2,5,'m'],[4,1,'m'],[4,5,'m'],[5,2,'m'],[5,4,'m']])}<p>「L字」に動くよ。<b>たてに2＋よこに1</b>（またはよこに2＋たてに1）。<b>ほかの駒を飛びこえられる</b>のはナイトだけ！</p>`,
+  ()=>`<h3>${im('P').replace('<img','<img style="width:34px;vertical-align:middle"')} ポーン</h3>${diag('P',5,3,[[4,3,'m'],[3,3,'f'],[4,2,'x'],[4,4,'x']])}<p>前に<b>1マス</b>進むよ。はじめだけ<b>2マス</b>もOK（薄い●）。</p><p>ななめ前に敵がいたら、<b>ななめに取れる</b>（赤い輪っか）。前に敵がいると進めないよ。</p><div class="tip">⭐ ポーンが向こうのはしまで行くと、クイーンなどに<b>成れる（プロモーション）</b>！</div>`,
+  ()=>`<h3>👑 チェック と ひきわけ</h3><p>・<b>チェック</b>＝キングが狙われている状態。<b>かならず</b>防ぐ手を指そう（キングを動かす／間に駒を置く／狙っている駒を取る）。</p><p>・<b>チェックメイト</b>＝防げない！→ 勝ち。</p><p>・<b>ステイルメイト</b>＝王手ではないのに、動かせる手が1つもない → <b>ひきわけ</b>。</p><div class="tip">💡 自分のキングが取られそうになる手は、指せないようになっているよ。</div>`,
+  ()=>`<h3>✨ とくべつなルール</h3><p>🏰 <b>キャスリング</b>：キングとルークが動いていなければ、キングを2マス横に動かして、ルークをその反対側に置ける。キングを守りながらルークも動かせる！（間に駒がなく、チェックされていないとき）</p><p>👻 <b>アンパッサン</b>：相手のポーンが2マス進んで自分のポーンの横に来たら、直後の1手だけ、通りすぎたマスに斜めに取れる。</p><div class="tip">💡 どちらも、できるときは●でマスが光るから、覚えなくて大丈夫！</div>`,
+  ()=>`<h3>⚖ 駒のねうち（目安）</h3><div class="row">${im('P')}<div><b>ポーン</b> 1点</div></div><div class="row">${im('N')}<div><b>ナイト</b> 3点　${'　'}</div>${im('B')}<div><b>ビショップ</b> 3点</div></div><div class="row">${im('R')}<div><b>ルーク</b> 5点</div>${im('Q')}<div><b>クイーン</b> 9点</div></div><p>点が高い駒ほど大事。小さい駒と大きい駒を交換するときは、損しないように考えよう。キングは取られたら終わりだから、点では数えないよ。</p>`,
+  ()=>`<h3>👆 あそびかた</h3><p>① 動かしたい<b>自分の駒をタップ</b>。<br>② 光る<b>●のマスをタップ</b>して動かす。<br>③ 取れる敵の駒は<b>赤い輪っか</b>で教えてくれるよ。</p><p>💡 <b>ヒント</b>ボタンで、おすすめの手が光るよ。<br>↩ <b>待った</b>で1手もどせるよ。</p><div class="tip">🧩 まずは「チェスパズル（1手詰め）」から遊ぶと、勝ちかたがつかめるよ！</div>`
+  ];
+})();
+let hlpI=0;
+function showHelp(i){ hlpI=Math.max(0,Math.min(HLP.length-1,i??hlpI)); $('hlpBody').innerHTML='<div class="hlp">'+HLP[hlpI]()+'</div>';
+  $('hlpDots').innerHTML=HLP.map((_,k)=>`<b class="${k===hlpI?'on':''}"></b>`).join(''); $('hlpPrev').style.visibility=hlpI?'visible':'hidden'; $('hlpNext').style.visibility=hlpI<HLP.length-1?'visible':'hidden'; $('mHelp').querySelector('.card').scrollTop=0; }
+const openHelp=()=>{ showHelp(0); openM('mHelp'); };
+$('hlpPrev').onclick=()=>{ SFX.tap(); showHelp(hlpI-1); }; $('hlpNext').onclick=()=>{ SFX.tap(); showHelp(hlpI+1); };
+$('mdHelp').onclick=()=>{ actx(); SFX.tap(); openHelp(); };
 $('mdHome').onclick=()=>{ location.href=$('homeBtn').href; };
 $('bMode').onclick=()=>{ actx(); SFX.tap(); openM('mTitleQ'); };
 $('bTitleYes').onclick=()=>{ actx(); SFX.tap(); closeM('mTitleQ'); gen0++; clearTimeout(cpuT); busy=false; openM('mMode'); };
@@ -721,7 +762,7 @@ const syncSet=bindSettings($('mSet'),pend,k=>{ if(['talk','sound','dots'].includ
 function openSet(){ actx(); Object.assign(pend,S); syncSet(); $('rowCpu').style.display=pend.mode==='cpu'?'':'none'; $('vdesc').textContent=VDESC[pend.variant]; openM('mSet'); }
 function PICK(){ gen0++; clearTimeout(cpuT); busy=false; if(S.mode!=='cpu'){ newGame(); return; }
   askPick(d=>{ S.dog=d; S.side=d==='moon'?'b':'w'; store.set('settings',S); newGame(); },{dog:S.dog,noOrder:true}); }
-$('bSet').onclick=openSet; $('bHelp').onclick=()=>openM('mHelp');
+$('bSet').onclick=openSet; $('bHelp').onclick=openHelp;
 $('bStart').onclick=()=>{ Object.assign(S,pend); store.set('settings',S); closeM('mSet'); PICK(); };
 $('bNew').onclick=()=>{ actx(); SFX.tap(); if(MODE==='puz') startPuz(PZ.n,PZ.idx); else PICK(); }; $('bAgain').onclick=()=>{ closeM('mRes'); if(MODE==='puz') nextPuz(); else PICK(); };
 $('bUndo').onclick=undo; $('bHint').onclick=hint;
