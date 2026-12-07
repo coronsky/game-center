@@ -115,12 +115,12 @@ body[data-vt=natural] #scTitle .menu button.b.pri{background:linear-gradient(180
 body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 /* 艦に乗るコロンとムーン */
 .dw{position:relative;min-width:0;min-height:0;pointer-events:none;z-index:3}
-.dog{position:absolute;inset:6% 0 8%;background:center bottom/contain no-repeat;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite}
+.dog{position:absolute;left:5%;right:5%;bottom:22%;height:74%;background:center bottom/contain no-repeat;transform-origin:50% 100%}
 
-.dog.wow{animation:jump .35s ease-out 2}
+.dog.wow{animation:jump .3s ease-out 1}
 .dog.sad{animation:none;filter:saturate(.8)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
-@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30%)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-12%)}}
 /* ドラッグ配置 */
 #scGame.setup #eSec{display:none}
 #scGame.setup .bw.mini{max-width:330px}
@@ -376,7 +376,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
   const emptyBoard = n => Array.from({length:n}, () => Array.from({length:n}, () => ({ shipId:null, shot:false })));
   function canPlace(b, r, c, len, h) {
     const n = b.length;
-    for (let i = 0; i < len; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; if (nr >= n || nc >= n || b[nr][nc].shipId) return false; }
+    for (let i = 0; i < len; i++) { const nr = h ? r : r+i, nc = h ? c+i : c; if (nr < 0 || nc < 0 || nr >= n || nc >= n || b[nr][nc].shipId) return false; }
     return true;
   }
   function place(b, def, r, c, h) {
@@ -818,7 +818,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     // コロンとムーン（味方の大きい艦2隻に乗る）
     if (!isEnemy) DOGS.forEach((who, i) => {
       const s = dogShip(who); if (!s) return;
-      const h = s.cells[0].r === s.cells[1].r, mid = s.cells[h ? Math.floor((s.len-1)/2) : 0];
+      const h = s.cells[0].r === s.cells[1].r, mid = s.cells[s.len === 2 ? 1 : s.len === 3 ? 1 : Math.floor((s.len-1)/2)]; // 2マス=うしろ、3マス=まんなか（cells[0]が船首）
       const w = document.createElement('div'); w.className = 'dw' + (h ? '' : ' v'); pos(w, mid.r, mid.c);
       const x = document.createElement('div'); x.className = 'dog'; x.dataset.who = who;
       w.appendChild(x); dogFrame(x); el.appendChild(w);
