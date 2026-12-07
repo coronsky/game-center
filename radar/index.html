@@ -225,6 +225,10 @@ body[data-vt=natural] #scTitle .menu button.b .mi{display:inline-block;width:38p
 body[data-vt=natural] .help .hp p{font-size:14.5px;font-weight:700;line-height:1.75;color:#3a2412}
 body[data-vt=natural] .help .hp p b{font-size:16px;font-weight:900;color:#1f5e8c;display:inline-block;margin-bottom:1px}
 body[data-vt=natural] .help .hp{margin-bottom:10px}
+body[data-vt=natural] #scTitle .menu button.b{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;column-gap:4px;text-align:center}
+body[data-vt=natural] #scTitle .menu button.b .mi{grid-column:1;margin:0;width:40px;height:40px;justify-self:center}
+body[data-vt=natural] #scTitle .menu button.b .tx{grid-column:2;display:block;min-width:0}
+body[data-vt=natural] #scTitle .menu button.b .tx small{display:block}
 </style>
 </head>
 <body data-vt="natural">
@@ -235,10 +239,10 @@ body[data-vt=natural] .help .hp{margin-bottom:10px}
   <div class="logo"><div class="big">⚓</div><b>レーダー海戦</b><small>てきの艦隊をさがして、ぜんぶ撃沈しよう！</small></div>
   <div class="dogs"><i style="background-image:url(../img/colon.webp)"></i><i style="background-image:url(../img/moon.webp)"></i></div>
   <div class="menu">
-   <button class="b pri" data-go="stage"><i class="mi" style="background-image:url(../img/rd/mi_stage.webp?v=10)"></i>ステージ<small id="tStage">30ステージ</small></button>
-   <button class="b" data-go="free"><i class="mi" style="background-image:url(../img/rd/mi_free.webp?v=10)"></i>フリー対戦<small>CPUの強さと盤の大きさをえらぶ</small></button>
-   <button class="b" data-go="stats"><i class="mi" style="background-image:url(../img/rd/mi_stats.webp?v=10)"></i>せいせき</button>
-   <button class="b" data-go="help"><i class="mi" style="background-image:url(../img/rd/mi_help.webp?v=10)"></i>あそびかた</button>
+   <button class="b pri" data-go="stage"><i class="mi" style="background-image:url(../img/rd/mi_stage.webp?v=10)"></i><span class="tx">ステージ<small id="tStage">30ステージ</small></span><span></span></button>
+   <button class="b" data-go="free"><i class="mi" style="background-image:url(../img/rd/mi_free.webp?v=10)"></i><span class="tx">フリー対戦<small>強さと盤の大きさをえらぶ</small></span><span></span></button>
+   <button class="b" data-go="stats"><i class="mi" style="background-image:url(../img/rd/mi_stats.webp?v=10)"></i><span class="tx">せいせき</span><span></span></button>
+   <button class="b" data-go="help"><i class="mi" style="background-image:url(../img/rd/mi_help.webp?v=10)"></i><span class="tx">あそびかた</span><span></span></button>
   </div>
  </div>
 
