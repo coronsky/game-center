@@ -741,7 +741,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
   async function shotAnim(you, r, c) {
     const grid = you ? $('eGrid') : $('pGrid'), tr = cellRect(grid, r, c); if (!tr) return;
     const tx = tr.left + tr.width/2, ty = tr.top + tr.height/2, cs = tr.width;
-    const aim = sprite('aim ' + (you ? 'you' : 'foe'), you ? 'aim_you' : 'aim_foe', tx, ty, cs*1.5);
+    const aim = sprite('aim ' + (you ? 'you' : 'foe'), you ? 'aim_you' : 'aim_foe', tx, ty, cs*2.3);
     aim.animate([{ transform:'scale(2.6) rotate(-90deg)', opacity:0 }, { transform:'scale(1) rotate(0)', opacity:1 }], { duration:380, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'forwards' });
     let lock = null;
     if (you) { lock = sprite('lock', 'lock', tx, ty, cs*1.25); lock.animate([{ transform:'scale(1.8)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:300, delay:120, fill:'both' }); }
