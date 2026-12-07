@@ -184,9 +184,8 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
 #mRes button.b.pri{background:linear-gradient(180deg,#7fb36a,#56705a);color:#fff;border-color:#56705a}
 </style>
 </head>
-<body>
+<body data-vt="natural">
 <div id="app">
- <button id="mcVt" type="button" aria-label="スキン切り替え"></button>
 
  <!-- タイトル -->
  <div class="sc on" id="scTitle">
@@ -870,8 +869,7 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
   go('title');
 })();
 </script>
-<script>(function(){var L=['natural','retro','neon'],b=document.body;function g(){try{var v=localStorage.getItem('mc_vt');if(L.indexOf(v)>=0)return v}catch(e){}return 'natural'}
-b.dataset.vt=g();document.getElementById('mcVt').onclick=function(e){e.stopPropagation();var n=L[(L.indexOf(b.dataset.vt)+1)%3];b.dataset.vt=n;try{localStorage.setItem('mc_vt',n)}catch(x){}}})();</script>
+<script>document.body.dataset.vt='natural';</script>
 <script src="../../stars.js"></script>
 <script src="../../home.js"></script><script src="../../fit.js"></script><script src="../../bgm.js" data-mount="#app"></script>
 </body>
