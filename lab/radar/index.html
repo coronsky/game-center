@@ -753,7 +753,7 @@ body[data-vt=natural] #mRes button.b{color:#fff}
   const nat = () => vt() === 'natural';
   function banner(you) {
     const b = $('turnBan'); b.className = you ? 'you' : 'foe';
-    b.innerHTML = nat() ? `<img src="${IMG(you ? 'ban_you' : 'ban_foe')}" alt="">` : `<span>${you ? '🐶 あなたのターン' : '⚓ てきのターン'}</span>`;
+    b.innerHTML = nat() ? `<img src="${you ? '../../img/rd/pirate_ban_you.webp?v=5' : IMG('ban_foe')}" alt="">` : `<span>${you ? '🐶 あなたのターン' : '⚓ てきのターン'}</span>`;
     void b.offsetWidth; b.classList.add('show');
   }
   function cellRect(grid, r, c) { const el = grid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); return el ? el.getBoundingClientRect() : null; }
