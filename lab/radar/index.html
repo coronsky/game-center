@@ -210,6 +210,17 @@ body[data-vt=natural] #mRes button.b{color:#fff}
 #mRes .avs{--colon:url(../../img/colon.webp);--moon:url(../../img/moon.webp);min-height:10px}
 #mRes button.b{background:#fff;color:#5a3d2b;border-color:#e2cfb2}
 #mRes button.b.pri{background:linear-gradient(180deg,#7fb36a,#56705a);color:#fff;border-color:#56705a}
+
+/* せいせき・あそびかたの海賊デザイン */
+body[data-vt=natural] #scStats h2.t,body[data-vt=natural] #scHelp h2.t{display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.08em;padding:0 22%;background:center/100% 100% no-repeat}
+body[data-vt=natural] #scStats h2.t{aspect-ratio:900/233;background-image:url(../../img/rd/stats_head.webp?v=7)}
+body[data-vt=natural] #scHelp h2.t{aspect-ratio:900/127;background-image:url(../../img/rd/help_head.webp?v=7)}
+body[data-vt=natural] #scStats .sec{background:url(../../img/rd/stats_book.webp?v=7) center/100% 100% no-repeat;border:0;box-shadow:none;border-image:none;padding:21% 17% 19% 18%;margin:2px 0;overflow:visible;color:#4a3320}
+body[data-vt=natural] #scStats table.stat td:last-child{white-space:nowrap;padding-left:6px}
+body[data-vt=natural] #scStats table.stat td{border-bottom:1px dashed rgba(120,84,44,.45);color:#4a3320;font-size:12.5px;padding:4px 3px}
+.hp{display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.hp>i{flex:0 0 58px;height:58px;background:center/contain no-repeat}
+.hp p{margin:0!important}
 </style>
 </head>
 <body data-vt="natural">
@@ -257,10 +268,10 @@ body[data-vt=natural] #mRes button.b{color:#fff}
  <div class="sc" id="scHelp">
   <h2 class="t">あそびかた</h2>
   <div class="sec help">
-   <p><b>① 艦をならべる</b><br>「ランダム配置」か、味方の海域をタップして1隻ずつ置こう。向きボタンでタテ／ヨコを切りかえ。</p>
-   <p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は💥、艦がまるごと沈むと🔥になるよ。敵と1回ずつ交代で撃ちあうよ。</p>
-   <p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。</p>
-   <p><b>④ ステージ</b><br>勝てば★1、砲撃回数が少ないほど★2・★3。前のステージに勝つと次がひらくよ。</p>
+   <div class="hp"><i style="background-image:url(../../img/rd/ic_ship.webp?v=7)"></i><p><b>① 艦をならべる</b><br>「ランダム配置」か、味方の海域をタップして1隻ずつ置こう。向きボタンでタテ／ヨコを切りかえ。</p></div>
+   <div class="hp"><i style="background-image:url(../../img/rd/ic_aim.webp?v=7)"></i><p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は💥、艦がまるごと沈むと🔥になるよ。敵と1回ずつ交代で撃ちあうよ。</p></div>
+   <div class="hp"><i style="background-image:url(../../img/rd/ic_paw.webp?v=7)"></i><p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。</p></div>
+   <div class="hp"><i style="background-image:url(../../img/rd/ic_chest.webp?v=7)"></i><p><b>④ ステージ</b><br>勝てば★1、砲撃回数が少ないほど★2・★3。前のステージに勝つと次がひらくよ。</p></div>
   </div>
   <div class="ctl"><button class="b" data-go="title">◀ もどる</button></div>
  </div>
