@@ -265,7 +265,7 @@ svg.pcs *{stroke:var(--ps);stroke-width:1.5;stroke-linejoin:round;stroke-linecap
 .pcs.w{--pf:#fff8e8;--pd:#e6d3ad;--ps:#5a3d2b;--pla:.55}.pcs.b{--pf:#6d4c3a;--pd:#4a3125;--ps:#2a1a12;--pla:.22}
 body[data-vt=retro] .pcs.w{--pf:#ffe7b0;--pd:#e0b060;--ps:#4a1408}body[data-vt=retro] .pcs.b{--pf:#b5382a;--pd:#7c1f14;--ps:#2a0a05}
 body[data-vt=neon] .pcs.w{--pf:#bdf8ff;--pd:#6fd8ee;--ps:#0b3a5a}body[data-vt=neon] .pcs.b{--pf:#ff9ae8;--pd:#d44fb8;--ps:#4a0a40}
-.q svg.pcs{width:94%;height:94%;display:block;pointer-events:none;filter:drop-shadow(0 1.5px 1px rgba(60,35,15,.3))}
+.q svg.pcs{position:absolute;left:3%;top:3%;width:94%;height:94%;display:block;pointer-events:none;filter:drop-shadow(0 1.5px 1px rgba(60,35,15,.3))}
 .q svg.pcs.mv{animation:pcPop .28s ease-out}
 @keyframes pcPop{0%{transform:translateY(-7px) scale(1.12)}100%{transform:none}}
 .q .rk,.q .fl{position:absolute;font-size:9px;font-weight:900;line-height:1;pointer-events:none;font-family:sans-serif;opacity:.75}
@@ -297,6 +297,8 @@ body[data-vt=retro] .vinfo{color:#e0b98a}body[data-vt=neon] .vinfo{color:#c9b8ff
 .pzGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}
 .pzGrid button{border:2px solid #e2cfb2;background:#fff;border-radius:12px;padding:8px 0;font:inherit;font-weight:900;font-size:17px;color:#5a3d2b;cursor:pointer;line-height:1.1}
 .pzGrid button small{display:block;font-size:10px;color:#e0a800;min-height:12px;margin-top:2px}.pzGrid button.ok{background:#eef5e6;border-color:#9dbb8c}
+html,body,.app,#bd{touch-action:manipulation}
+.toast{top:23%!important}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="pc-P" viewBox="0 0 45 45"><path class="pf" d="M14.5 35c.3-6 3-9.5 5-11.5h6c2 2 4.7 5.5 5 11.5z"/><path class="pd" d="M9.5 41h26v-3c0-1.7-1.3-3-3-3h-20c-1.7 0-3 1.3-3 3z"/><rect class="pf" x="15.3" y="21" width="14.4" height="3.6" rx="1.8"/><circle class="pf" cx="22.5" cy="14" r="6.3"/><ellipse class="pl" cx="20.4" cy="11.8" rx="2.3" ry="1.7"/></symbol>
@@ -561,7 +563,7 @@ const VDESC={normal:'ふつうのチェスです。',
  '3c':'相手のキングに3回チェックをかけたら勝ち！ チェックメイトでも勝ち。',
  koth:'自分のキングが盤の真ん中4マス（金色）に着いたら勝ち！'};
 const NAME={1:'コロン',2:'ムーン'};
-let MODE='play', PZ=null;
+let MODE='play', PZ=null, animT=-1;
 let G=null, sel=-1, selDrop=0, hintM=0, over=false, busy=false, flip=false, gen0=0, cpuT=0, LM=[];
 const pcSvg=(p,cls)=>`<svg class="pcs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
 const isCpu=()=>MODE==='play'&&S.mode==='cpu';
@@ -593,10 +595,10 @@ function draw(){ const X=G.cur; LM=over?[]:legalMoves(X); const tg=new Set();
   const el=$('bd'); el.innerHTML=''; el.classList.toggle('koth',X.v==='koth');
   for(let k=0;k<64;k++){ const i=flip?63-k:k, r=i>>3, c=i&7, p=X.b[i]; const d=document.createElement('div');
     d.className='q '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(L&&(i===L.t||i===L.f)?' last':'')+(i===chk?' chk':'')+(tg.has(i)?' tg'+(p?' cap':''):'')+(i===hf?' hf':'')+(i===ht?' ht':'')+(X.v==='koth'&&HILL.includes(i)?' hill':'');
-    d.dataset.i=i; let h=p?pcSvg(p,L&&i===L.t?'mv':''):'';
+    d.dataset.i=i; let h=p?pcSvg(p,i===animT?'mv':''):'';
     if((k&7)===0) h+=`<b class="rk">${8-r}</b>`; if((k>>3)===7) h+=`<b class="fl">${FILES[c]}</b>`;
     d.innerHTML=h; d.onclick=()=>tap(i); el.appendChild(d); }
-  const top=flip?1:-1; $('capB').innerHTML=tray(top); $('capW').innerHTML=tray(-top);
+  animT=-1; const top=flip?1:-1; $('capB').innerHTML=tray(top); $('capW').innerHTML=tray(-top);
   $('scW').classList.toggle('active',!over&&X.s===1); $('scB').classList.toggle('active',!over&&X.s===-1);
   $('bUndo').disabled=!G.hist.length; $('bHint').disabled=over; $('vinfo').textContent=infoText(); }
 $('capB').onclick=$('capW').onclick=e=>{ const b=e.target.closest('.hp'); if(!b) return; actx();
@@ -609,7 +611,7 @@ function tap(i){ if(over||busy||!isHuman()) return; actx(); const X=G.cur;
 function askPromo(ms){ const col=G.cur.s; $('prm').innerHTML=ms.map(m=>`<button data-m="${m}">${pcSvg(col*((m>>12)&7))}</button>`).join('');
   $('prm').querySelectorAll('button').forEach(b=>b.onclick=()=>{ closeM('mPro'); doMove(+b.dataset.m); }); openM('mPro'); }
 function doMove(m){ if(MODE==='puz') return puzMove(m); hintM=0; const X=G.cur, dr=!!((m>>15)&16), t=(m>>6)&63, f=dr?-1:m&63; const cap=!dr&&(X.b[t]||((m>>15)&1));
-  G.hist.push({X,last:G.last}); G.cur=make(X,m); G.last={f,t}; G.keys.push(keyOf(G.cur)); sel=-1; selDrop=0; cap?SFX.put():SFX.tap();
+  G.hist.push({X,last:G.last}); G.cur=make(X,m); G.last={f,t}; G.keys.push(keyOf(G.cur)); sel=-1; selDrop=0; animT=t; cap?SFX.put():SFX.tap();
   draw(); if(cap){ const e=document.querySelector(`#bd .q[data-i="${t}"]`); if(e) burstEl(e,['🐾','✨'],6); }
   if(cap&&isCpu()&&Math.random()<.35) sayText(humanC()>0?2:1,pickOf(X.s===humanC()?['あっ、とられた〜','やるね！']:['えへへ、いただき！','わふっ♪']),true);
   afterMove(); }
@@ -654,12 +656,12 @@ function startPuz(n,idx){ MODE='puz'; gen0++; clearTimeout(cpuT); busy=false; ov
   document.body.classList.toggle('nodots',!S.dots); draw(); setStatus(puzText()); sayText(1,n+'手で詰ませるよ！'); }
 function puzMove(m){ const X=G.cur, t=(m>>6)&63, f=m&63, N=make(X,m);
   if(!okAfter(N,PZ.left)){ PZ.wrong++; SFX.ng(); toast('その手だと詰まないよ…もう一度！',true); sayText(2,'ざんねん〜',true); sel=-1; draw(); return; }
-  PZ.snaps.push({X,last:G.last,left:PZ.left}); G.hist.push({X,last:G.last}); G.cur=N; G.last={f,t}; sel=-1; hintM=0; X.b[t]?SFX.put():SFX.tap(); draw();
+  PZ.snaps.push({X,last:G.last,left:PZ.left}); G.hist.push({X,last:G.last}); G.cur=N; G.last={f,t}; sel=-1; hintM=0; animT=t; X.b[t]?SFX.put():SFX.tap(); draw();
   const R=legalMoves(N); if(!R.length) return puzDone();
   PZ.left--; busy=true; setStatus('黒（CPU）が考え中…',true); const g=gen0;
   cpuT=setTimeout(()=>{ if(g!==gen0) return; let best=-1,pool=[];
     for(const r of R){ const NN=make(N,r); let k=1; while(k<=PZ.left&&!wm(NN,k)) k++; if(k>best){best=k;pool=[r];} else if(k===best) pool.push(r); }
-    const r=pool[rnd(pool.length)]; G.cur=make(N,r); G.last={f:r&63,t:(r>>6)&63}; busy=false; SFX.tap(); draw(); setStatus(puzText()); },650); }
+    const r=pool[rnd(pool.length)]; G.cur=make(N,r); G.last={f:r&63,t:(r>>6)&63}; busy=false; animT=(r>>6)&63; SFX.tap(); draw(); setStatus(puzText()); },650); }
 function puzDone(){ over=true; draw(); const stars=PZ.wrong===0&&!PZ.hint?3:PZ.wrong<=2?2:1, d=pst.get('done',{}), key=PZ.n+'-'+PZ.idx, first=!d[key]; if(!d[key]||d[key]<stars) d[key]=stars; pst.set('done',d);
   SFX.win(); confetti(['♛','🐾','✨']); setStatus('チェックメイト！'); sayText(1,'やったね！',true);
   showResult({winner:1,title:'🎉 せいかい！',score:'★'.repeat(stars),msg:PZ.n+'手詰め 第'+(PZ.idx+1)+'問クリア'+(stars<3?'（ノーミス＆ヒントなしで★3）':'！')});
@@ -694,6 +696,7 @@ $('bSet').onclick=openSet; $('bHelp').onclick=()=>openM('mHelp');
 $('bStart').onclick=()=>{ Object.assign(S,pend); store.set('settings',S); closeM('mSet'); PICK(); };
 $('bNew').onclick=()=>{ actx(); SFX.tap(); if(MODE==='puz') startPuz(PZ.n,PZ.idx); else PICK(); }; $('bAgain').onclick=()=>{ closeM('mRes'); if(MODE==='puz') nextPuz(); else PICK(); };
 $('bUndo').onclick=undo; $('bHint').onclick=hint;
+addEventListener('gesturestart',e=>e.preventDefault());
 newGame(); openM('mMode');
 
 
