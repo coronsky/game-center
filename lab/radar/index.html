@@ -113,6 +113,14 @@ body[data-vt=natural] #scTitle .menu{width:min(78%,290px);gap:9px}
 body[data-vt=natural] #scTitle .menu button.b{background:rgba(255,250,241,.93);box-shadow:0 2px 6px rgba(90,61,43,.2)}
 body[data-vt=natural] #scTitle .menu button.b.pri{background:linear-gradient(180deg,#7fb36a,#56705a)}
 body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
+/* 艦に乗るコロンとムーン */
+.dw{position:relative;min-width:0;min-height:0;pointer-events:none;z-index:3}
+.dog{position:absolute;left:-25%;bottom:30%;width:150%;aspect-ratio:300/430;background:center bottom/contain no-repeat;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite}
+.dw.v .dog{bottom:-20%}
+.dog.wow{animation:jump .35s ease-out 2}
+.dog.sad{animation:none;filter:saturate(.8)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30%)}}
 /* 結果 */
 #mRes{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
 #mRes.show{display:flex}
@@ -347,7 +355,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
     phase = 'setup'; manualIdx = 0; armed = null;
-    [$('eGrid'), $('pGrid')].forEach(g => g.style.gridTemplateColumns = `repeat(${size},1fr)`);
+    [$('eGrid'), $('pGrid')].forEach(g => { g.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`; g.style.gridTemplateRows = `repeat(${size},minmax(0,1fr))`; });
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
     $('gGoal').innerHTML = st ? `★3：${st.s3}回以内　★2：${st.s2}回以内` : '';
@@ -431,7 +439,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     G.shots++;
     const hits = outs.filter(o => o.result !== 'miss'), sunk = outs.filter(o => o.result === 'sunk');
     G.hits += hits.length; G.tries = (G.tries||0) + outs.length;
-    if (sunk.length) { Snd.sunk(); setStatus(`撃沈！！ 敵の「${sunk.map(o => o.ship.name).join('」「')}」を沈めた！`, 'your'); }
+    if (sunk.length) { Snd.sunk(); dogWave(null, 2000); setStatus(`撃沈！！ 敵の「${sunk.map(o => o.ship.name).join('」「')}」を沈めた！`, 'your'); }
     else if (hits.length) { Snd.hit(); setStatus(outs.length > 1 ? `どーん！ ${hits.length}マス命中！` : '命中！ 敵艦にダメージ！', 'your'); }
     else { Snd.miss(); setStatus(outs.length > 1 ? 'どーん！… ぜんぶハズレ' : 'ハズレ！ 水しぶきが上がった…'); }
     render();
@@ -487,9 +495,9 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     const o = fire(G.pBoard, G.pShips, t.r, t.c);
     if (o.result === 'miss') { Snd.miss(); setStatus('敵の砲撃はハズレ！ あなたのターン', 'your'); }
     else if (o.result === 'hit') {
-      Snd.hit(); setStatus(`警告！ 味方の「${o.ship.name}」が被弾！`, 'enemy');
+      Snd.hit(); dogWow(o.ship.id); setStatus(`警告！ 味方の「${o.ship.name}」が被弾！`, 'enemy');
       [[-1,0],[1,0],[0,-1],[0,1]].sort(() => Math.random()-.5).forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc }));
-    } else { Snd.sunk(); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); G.aiQueue = []; }
+    } else { Snd.sunk(); dogWow(o.ship.id); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); G.aiQueue = []; }
     render();
     if (G.pShips.every(s => s.sunk)) return end(false);
     phase = 'player';
@@ -499,7 +507,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 
   // ===== 結果 =====
   function end(win) {
-    phase = 'gameover'; armed = null; render();
+    phase = 'gameover'; armed = null; if (win) dogWave(null, 6000); render();
     const s = SAVE.st;
     s.plays = (s.plays||0) + 1; s.shots = (s.shots||0) + (G.tries||0); s.hits = (s.hits||0) + G.hits;
     s.sunk = (s.sunk||0) + G.eShips.filter(x => x.sunk).length;
@@ -538,6 +546,30 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 
   // ===== 描画 =====
   const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}">${s.name}(${s.len})</span>`).join('');
+  // ===== コロンとムーン =====
+  const DOGS = ['colon', 'moon'], DIMG = n => `../../img/rd/dog_${n}.webp`;
+  DOGS.forEach(w => ['normal','waveA','waveB','wow','sad'].forEach(f => { const i = new Image(); i.src = DIMG(w+'_'+f); }));
+  const DS = { colon:{ wave:0, wow:0 }, moon:{ wave:0, wow:0 } };
+  let wTick = 0;
+  function dogShip(who) { return G && G.pShips[DOGS.indexOf(who)]; }
+  function dogFrame(x) {
+    const who = x.dataset.who, d = DS[who], now = Date.now(), s = dogShip(who);
+    let f = 'normal';
+    if ((s && s.sunk) || (phase === 'gameover' && G.pShips.every(z => z.sunk))) f = 'sad';
+    else if (now < d.wow) f = 'wow';
+    else if (now < d.wave) f = wTick % 2 ? 'waveB' : 'waveA';
+    x.style.backgroundImage = `url(${DIMG(who+'_'+f)})`;
+    x.classList.toggle('sad', f === 'sad'); x.classList.toggle('wow', f === 'wow');
+  }
+  function dogsUpdate() { document.querySelectorAll('#pGrid .dog').forEach(dogFrame); }
+  function dogWave(who, ms) { (who ? [who] : DOGS).forEach(w => DS[w].wave = Date.now() + (ms || 1500)); dogsUpdate(); }
+  function dogWow(shipId) { DOGS.forEach(w => { const s = dogShip(w); if (s && s.id === shipId) DS[w].wow = Date.now() + 1400; }); }
+  setInterval(() => {
+    wTick++;
+    if (wTick % 4 === 0 && phase !== 'menu') DOGS.forEach(w => { if (Math.random() < .22 && Date.now() > DS[w].wave + 1500) DS[w].wave = Date.now() + 1300; });
+    dogsUpdate();
+  }, 260);
+
   function drawBoard(el, b, ships, isEnemy) {
     el.innerHTML = '';
     const n = b.length, scanSet = new Set(), nums = {};
@@ -563,6 +595,14 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
       x.className = `shp s${s.len}${h ? 'h' : 'v'}` + (s.sunk ? ' sunk' : '');
       pos(x, s.cells[0].r, s.cells[0].c, h ? 1 : s.len, h ? s.len : 1);
       el.appendChild(x);
+    });
+    // コロンとムーン（味方の大きい艦2隻に乗る）
+    if (!isEnemy) DOGS.forEach((who, i) => {
+      const s = ships[i]; if (!s) return;
+      const h = s.cells[0].r === s.cells[1].r, mid = s.cells[h ? Math.floor((s.len-1)/2) : 0];
+      const w = document.createElement('div'); w.className = 'dw' + (h ? '' : ' v'); pos(w, mid.r, mid.c);
+      const x = document.createElement('div'); x.className = 'dog'; x.dataset.who = who;
+      w.appendChild(x); dogFrame(x); el.appendChild(w);
     });
     // 命中・撃沈マーカー
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
