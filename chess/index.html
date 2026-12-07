@@ -301,8 +301,8 @@ body[data-vt=natural] .cap{background:url(img/tray.webp) center/100% 100% no-rep
 .pzGrid button{border:2px solid #e2cfb2;background:#fff;border-radius:12px;padding:8px 0;font:inherit;font-weight:900;font-size:17px;color:#5a3d2b;cursor:pointer;line-height:1.1}
 .pzGrid button small{display:block;font-size:10px;color:#e0a800;min-height:12px;margin-top:2px}.pzGrid button.ok{background:#eef5e6;border-color:#9dbb8c}
 .pci{display:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
-body[data-vt=natural] .pci{display:block}
-body[data-vt=natural] svg.pcs.gs{display:none}
+.pci{display:block}
+svg.pcs.gs{display:none}
 .q .pci{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1.5px rgba(50,25,8,.35))}
 .q .pci.pb{filter:brightness(.6) saturate(1.15) contrast(1.1) drop-shadow(0 0 1px rgba(255,246,228,.95)) drop-shadow(0 0 2.5px rgba(255,246,228,.75)) drop-shadow(0 2px 1.5px rgba(40,20,5,.3))}
 .q .pci.pw{filter:brightness(1.06) drop-shadow(0 0 1px rgba(70,38,14,.85)) drop-shadow(0 2px 1.5px rgba(50,25,8,.4))}
@@ -311,7 +311,18 @@ body[data-vt=natural] svg.pcs.gs{display:none}
 .hp .pci{width:100%;height:100%}
 .prm .pci{width:56px;height:56px}
 body[data-vt=natural] #bd{background:url(img/board.webp) center/100% 100% no-repeat}
-body[data-vt=natural] .q.l,body[data-vt=natural] .q.d{background-color:transparent}
+body[data-vt=retro] #bd{background:url(retro/board.webp) center/100% 100% no-repeat}
+body[data-vt=neon] #bd{background:url(neon/board.webp) center/100% 100% no-repeat}
+.q.l,.q.d{background-color:transparent!important}
+body[data-vt=retro] .q .pci.pb{filter:drop-shadow(0 0 1px rgba(255,236,190,.95)) drop-shadow(0 0 2.5px rgba(255,226,160,.8)) drop-shadow(0 2px 1.5px rgba(30,8,4,.4))}
+body[data-vt=retro] .q .pci.pw{filter:drop-shadow(0 2px 1.5px rgba(30,8,4,.5))}
+body[data-vt=neon] .q .pci.pb{filter:drop-shadow(0 0 3px rgba(255,79,216,.8)) drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}
+body[data-vt=neon] .q .pci.pw{filter:drop-shadow(0 0 3px rgba(111,216,238,.85)) drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}
+body[data-vt=retro] .cap{background:url(retro/tray.webp) center/100% 100% no-repeat}body[data-vt=neon] .cap{background:url(neon/tray.webp) center/100% 100% no-repeat}
+body[data-vt=retro] .cap,body[data-vt=neon] .cap{gap:0;min-height:46px;padding:0 16px;margin:4px 8px 0;box-sizing:border-box}
+body[data-vt=retro] .mdBtn .e,body[data-vt=neon] .mdBtn .e{width:52px;height:52px;font-size:0;background:center/contain no-repeat}
+body[data-vt=retro] #mdPlay .e{background-image:url(retro/mi_play.webp)}body[data-vt=retro] #mdPuz .e{background-image:url(retro/mi_puz.webp)}body[data-vt=retro] #mdTwo .e{background-image:url(retro/mi_two.webp)}body[data-vt=retro] #mdHelp .e{background-image:url(retro/mi_help.webp)}
+body[data-vt=neon] #mdPlay .e{background-image:url(neon/mi_play.webp)}body[data-vt=neon] #mdPuz .e{background-image:url(neon/mi_puz.webp)}body[data-vt=neon] #mdTwo .e{background-image:url(neon/mi_two.webp)}body[data-vt=neon] #mdHelp .e{background-image:url(neon/mi_help.webp)}
 html,body,.app,#bd{touch-action:manipulation}
 .toast{top:23%!important}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
@@ -581,7 +592,8 @@ const VDESC={normal:'ふつうのチェスです。',
 const NAME={1:'コロン',2:'ムーン'};
 let MODE='play', PZ=null, animT=-1;
 let G=null, sel=-1, selDrop=0, hintM=0, over=false, busy=false, flip=false, gen0=0, cpuT=0, LM=[];
-const pcSvg=(p,cls)=>`<img class="pci ${p>0?'pw':'pb'} ${cls||''}" src="img/pc_${p>0?'w':'b'}${TL[p<0?-p:p]}.webp" alt="" draggable="false"><svg class="pcs gs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
+const pcDir=()=>{const v=document.body.dataset.vt; return v==='retro'||v==='neon'?v+'/':'img/'};
+const pcSvg=(p,cls)=>`<img class="pci ${p>0?'pw':'pb'} ${cls||''}" src="${pcDir()}pc_${p>0?'w':'b'}${TL[p<0?-p:p]}.webp" alt="" draggable="false"><svg class="pcs gs ${p>0?'w':'b'} ${cls||''}" viewBox="5 1.5 35 40"><use href="#pc-${TL[p<0?-p:p]}"/></svg>`;
 const isCpu=()=>MODE==='play'&&S.mode==='cpu';
 const humanC=()=>isCpu()?(S.side==='b'?-1:1):0;
 const isHuman=()=>!isCpu()||G.cur.s===humanC();
@@ -724,6 +736,7 @@ newGame(); openM('mMode');
 const st={get(){try{return localStorage.getItem('mc_vt')}catch(e){return null}},set(v){try{localStorage.setItem('mc_vt',v)}catch(e){}}};
 function setVT(v,show){ if(!VTS.includes(v)) v='natural'; document.body.dataset.vt=v; st.set(v);
   const h=document.getElementById('homeBtn'); if(h) h.href='../#'+v;
+  try{ draw(); }catch(e){}
   try{ if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); }catch(e){}
    }
 const hv=(location.hash||'').slice(1); setVT(VTS.includes(hv)?hv:st.get());
