@@ -159,6 +159,14 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
 #turnBan.you span{background:linear-gradient(180deg,#5fbf6f,#2e9b4f)}#turnBan.foe span{background:linear-gradient(180deg,#f07a5a,#d6453b)}
 #turnBan.show{animation:ban 1s ease-out forwards}
 @keyframes ban{0%{opacity:0;transform:translateX(-40px)}18%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+/* 砲撃アニメ */
+.spr{position:fixed;z-index:150;pointer-events:none;background:center/contain no-repeat}
+.spr.aim.you{border:3px dashed #2e9b4f;border-radius:50%}.spr.aim.foe{border:3px dashed #e5484d;border-radius:50%}
+.spr.ball{border-radius:50%;background-color:#5a3d2b}.spr.ball.you{background-color:#2e9b4f}
+.spr.puff{border-radius:50%;background-color:rgba(255,255,255,.7)}
+body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natural] .spr.puff{border:0;background-color:transparent}
+.spr.lock{border:0}
+#turnBan img{width:min(88vw,380px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 /* 結果 */
 #mRes{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
 #mRes.show{display:flex}
@@ -547,9 +555,16 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     render();
   }
 
-  function enemyTap(r, c) {
+  async function enemyTap(r, c) {
     if (phase !== 'player') return;
     if (armed === 'radar') return useRadar(r, c);
+    // 撃てるマスか先に確認してから、照準 → 弾が飛ぶ演出
+    const cross = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
+    if (armed === 'cannon' ? !cross.some(([a,b]) => !G.eBoard[a][b].shot) : G.eBoard[r][c].shot) return;
+    phase = 'shooting'; render();
+    await shotAnim(true, r, c);
+    if (phase !== 'shooting') return;
+    phase = 'player';
     let outs;
     if (armed === 'cannon') {
       const pts = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
@@ -619,8 +634,7 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
     const t = [pickEasy, pickNormal, pickHard][G.lv]();
     // 照準 → 砲撃（味方の海域が赤く光る）
     $('pSec').classList.remove('alert'); void $('pSec').offsetWidth; $('pSec').classList.add('alert');
-    fx($('pGrid'), t.r, t.c, 'foe aim');
-    await wait(700);
+    await shotAnim(false, t.r, t.c);
     if (phase !== 'enemy') return;
     G.lastE = { r:t.r, c:t.c };
     const o = fire(G.pBoard, G.pShips, t.r, t.c);
@@ -680,10 +694,45 @@ body[data-vt=natural] .sec{background:rgba(255,250,241,.92)}
   // ===== 描画 =====
   const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}">${s.name}(${s.len})</span>`).join('');
   // ===== 演出：ターン表示・照準・波紋 =====
+  const IMG = n => `../../img/rd/natural_${n}.webp`;
+  ['aim_you','aim_foe','shot_you','shot_foe','puff','lock','ban_you','ban_foe'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  const nat = () => vt() === 'natural';
   function banner(you) {
     const b = $('turnBan'); b.className = you ? 'you' : 'foe';
-    b.firstChild.textContent = you ? '🐶 あなたのターン' : '⚓ てきのターン';
+    b.innerHTML = nat() ? `<img src="${IMG(you ? 'ban_you' : 'ban_foe')}" alt="">` : `<span>${you ? '🐶 あなたのターン' : '⚓ てきのターン'}</span>`;
     void b.offsetWidth; b.classList.add('show');
+  }
+  function cellRect(grid, r, c) { const el = grid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); return el ? el.getBoundingClientRect() : null; }
+  function clampPt(rect) { return { x: rect.left + rect.width/2, y: Math.max(40, Math.min(innerHeight - 40, rect.top + rect.height/2)) }; }
+  function sprite(cls, img, x, y, size) {
+    const e = document.createElement('div'); e.className = 'spr ' + cls;
+    if (img && nat()) e.style.backgroundImage = `url(${IMG(img)})`;
+    e.style.width = e.style.height = size + 'px'; e.style.left = (x - size/2) + 'px'; e.style.top = (y - size/2) + 'px';
+    document.body.appendChild(e); return e;
+  }
+  // 照準をしぼる → 弾が弧をえがいて飛ぶ
+  async function shotAnim(you, r, c) {
+    const grid = you ? $('eGrid') : $('pGrid'), tr = cellRect(grid, r, c); if (!tr) return;
+    const tx = tr.left + tr.width/2, ty = tr.top + tr.height/2, cs = tr.width;
+    const aim = sprite('aim ' + (you ? 'you' : 'foe'), you ? 'aim_you' : 'aim_foe', tx, ty, cs*1.5);
+    aim.animate([{ transform:'scale(2.6) rotate(-90deg)', opacity:0 }, { transform:'scale(1) rotate(0)', opacity:1 }], { duration:380, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'forwards' });
+    let lock = null;
+    if (you) { lock = sprite('lock', 'lock', tx, ty, cs*1.25); lock.animate([{ transform:'scale(1.8)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:300, delay:120, fill:'both' }); }
+    S(you ? 'ui_tap' : 'timer_warning');
+    await wait(you ? 380 : 520);
+    const from = clampPt((you ? $('pGrid') : $('eGrid')).getBoundingClientRect());
+    const puff = sprite('puff', 'puff', from.x, from.y, 46);
+    puff.animate([{ transform:'scale(.4)', opacity:1 }, { transform:'scale(1.4)', opacity:0 }], { duration:500, fill:'forwards' });
+    setTimeout(() => puff.remove(), 520);
+    S(vt()==='neon' ? 'neon_laser' : vt()==='retro' ? 'retro_laser' : 'fx_whoosh');
+    const sz = Math.max(26, cs*0.9), ball = sprite('ball ' + (you ? 'you' : 'foe'), you ? 'shot_you' : 'shot_foe', from.x, from.y, sz);
+    const dx = tx - from.x, dy = ty - from.y, hgt = Math.min(160, Math.abs(dy)*0.35 + 60), K = [];
+    for (let i = 0; i <= 12; i++) { const t = i/12; K.push({ transform:`translate(${dx*t}px,${dy*t - hgt*4*t*(1-t)}px) rotate(${(you ? 540 : 200)*t}deg) scale(${1.15 - .45*t})` }); }
+    await ball.animate(K, { duration:560, easing:'linear', fill:'forwards' }).finished.catch(() => {});
+    ball.remove();
+    aim.animate([{ opacity:1 }, { opacity:0, transform:'scale(.6)' }], { duration:220, fill:'forwards' });
+    if (lock) lock.animate([{ opacity:1 }, { opacity:0 }], { duration:220, fill:'forwards' });
+    setTimeout(() => { aim.remove(); if (lock) lock.remove(); }, 240);
   }
   function fx(grid, r, c, kind, label) {
     const f = document.createElement('div'); f.className = 'fx ' + kind;
