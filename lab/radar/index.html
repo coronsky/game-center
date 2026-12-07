@@ -750,6 +750,13 @@ body[data-vt=natural] #mRes button.b{color:#fff}
   // ===== 演出：ターン表示・照準・波紋 =====
   const IMG = n => ['aim_you','aim_foe','shot_you','shot_foe'].includes(n) ? `../../img/rd/pirate_${n}.webp?v=5` : `../../img/rd/natural_${n}.webp?v=3`;
   ['aim_you','aim_foe','shot_you','shot_foe','puff','lock','ban_you','ban_foe'].forEach(n => { const i = new Image(); i.src = IMG(n); });
+  const AP = (row, part) => `../../img/rd/aimp_${row}_${part}.webp?v=6`;
+  ['you','foe'].forEach(r => ['ring','tick','plus','lock','flash'].forEach(pt => { const i = new Image(); i.src = AP(r, pt); }));
+  function imgSprite(url, cx, cy, w, h) {
+    const e = document.createElement('div'); e.className = 'spr'; e.style.backgroundImage = `url(${url})`;
+    const k = zk(); e.style.width = (w/k) + 'px'; e.style.height = (h/k) + 'px'; e.style.left = ((cx - w/2)/k) + 'px'; e.style.top = ((cy - h/2)/k) + 'px';
+    document.body.appendChild(e); return e;
+  }
   const nat = () => vt() === 'natural';
   function banner(you) {
     const b = $('turnBan'); b.className = you ? 'you' : 'foe';
@@ -768,12 +775,30 @@ body[data-vt=natural] #mRes button.b{color:#fff}
   async function shotAnim(you, r, c) {
     const grid = you ? $('eGrid') : $('pGrid'), tr = cellRect(grid, r, c); if (!tr) return;
     const tx = tr.left + tr.width/2, ty = tr.top + tr.height/2, cs = tr.width;
-    const aim = sprite('aim ' + (you ? 'you' : 'foe'), you ? 'aim_you' : 'aim_foe', tx, ty, cs*2.3);
-    aim.animate([{ transform:'scale(2.6) rotate(-90deg)', opacity:0 }, { transform:'scale(1) rotate(0)', opacity:1 }], { duration:380, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'forwards' });
-    let lock = null;
-    if (you) { lock = sprite('lock', 'lock', tx, ty, cs*1.25); lock.animate([{ transform:'scale(1.8)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:300, delay:120, fill:'both' }); }
+    const row = you ? 'you' : 'foe', pir = nat(), kz0 = zk(), parts = [];
+    let aim, lock = null;
+    if (pir) {
+      // 輪がしぼみ、十字の線が四方からスライドして真ん中に合わさる
+      const D = cs*2.55; aim = imgSprite(AP(row, 'ring'), tx, ty, D, D);
+      aim.animate([{ transform:'scale(2.2) rotate(-60deg)', opacity:0 }, { transform:'scale(1) rotate(0)', opacity:1 }], { duration:420, easing:'cubic-bezier(.2,.8,.3,1.1)', fill:'forwards' });
+      const R = cs*0.7, tw = cs*0.17, th = cs*0.48;
+      [[0,-1,180],[1,0,-90],[0,1,0],[-1,0,90]].forEach(([ux,uy,rot]) => {
+        const t = imgSprite(AP(row, 'tick'), tx + ux*R, ty + uy*R, tw, th), off = cs*1.5/kz0;
+        t.animate([{ transform:`translate(${ux*off}px,${uy*off}px) rotate(${rot}deg)`, opacity:0 }, { transform:`translate(0,0) rotate(${rot}deg)`, opacity:1 }], { duration:420, easing:'cubic-bezier(.2,.8,.3,1)', fill:'both' });
+        parts.push(t);
+      });
+      const pl = imgSprite(AP(row, 'plus'), tx, ty, cs*0.36, cs*0.36);
+      pl.animate([{ transform:'scale(0) rotate(-90deg)', opacity:0 }, { transform:'scale(1.25) rotate(0)', opacity:1, offset:.6 }, { transform:'scale(1)', opacity:1 }], { duration:260, delay:380, fill:'both' });
+      lock = imgSprite(AP(row, 'lock'), tx, ty, D*0.95, D*0.95);
+      lock.animate([{ transform:'scale(.8)', opacity:0 }, { transform:'scale(1.05)', opacity:1, offset:.35 }, { transform:'scale(1.3)', opacity:0 }], { duration:420, delay:380, fill:'both' });
+      parts.push(pl);
+    } else {
+      aim = sprite('aim ' + (you ? 'you' : 'foe'), you ? 'aim_you' : 'aim_foe', tx, ty, cs*2.3);
+      aim.animate([{ transform:'scale(2.6) rotate(-90deg)', opacity:0 }, { transform:'scale(1) rotate(0)', opacity:1 }], { duration:380, easing:'cubic-bezier(.2,.8,.3,1.2)', fill:'forwards' });
+      if (you) { lock = sprite('lock', 'lock', tx, ty, cs*1.25); lock.animate([{ transform:'scale(1.8)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:300, delay:120, fill:'both' }); }
+    }
     S(you ? 'ui_tap' : 'timer_warning');
-    await wait(you ? 380 : 520);
+    await wait(pir ? 560 : you ? 380 : 520);
     const from = clampPt((you ? $('pGrid') : $('eGrid')).getBoundingClientRect());
     const puff = sprite('puff', 'puff', from.x, from.y, 46);
     puff.animate([{ transform:'scale(.4)', opacity:1 }, { transform:'scale(1.4)', opacity:0 }], { duration:500, fill:'forwards' });
@@ -784,9 +809,15 @@ body[data-vt=natural] #mRes button.b{color:#fff}
     for (let i = 0; i <= 12; i++) { const t = i/12; K.push({ transform:`translate(${dx*t}px,${dy*t - hgt*4*t*(1-t)}px) rotate(${(you ? 540 : 200)*t}deg) scale(${1.15 - .45*t})` }); }
     await ball.animate(K, { duration:560, easing:'linear', fill:'forwards' }).finished.catch(() => {});
     ball.remove();
+    if (pir) {
+      const F = imgSprite(AP(row, 'flash'), tx, ty, cs*2.4, cs*2.4);
+      F.animate([{ transform:'scale(.3)', opacity:1 }, { transform:'scale(1.05)', opacity:1, offset:.4 }, { transform:'scale(1.35)', opacity:0 }], { duration:480, easing:'ease-out', fill:'forwards' });
+      setTimeout(() => F.remove(), 500);
+      parts.forEach(e => e.animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards' }));
+    }
     aim.animate([{ opacity:1 }, { opacity:0, transform:'scale(.6)' }], { duration:220, fill:'forwards' });
     if (lock) lock.animate([{ opacity:1 }, { opacity:0 }], { duration:220, fill:'forwards' });
-    setTimeout(() => { aim.remove(); if (lock) lock.remove(); }, 240);
+    setTimeout(() => { aim.remove(); if (lock) lock.remove(); parts.forEach(e => e.remove()); }, 260);
   }
   function fx(grid, r, c, kind, label) {
     const f = document.createElement('div'); f.className = 'fx ' + kind;
