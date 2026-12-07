@@ -89,8 +89,14 @@ table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td
 .cell .num{z-index:3}
 body[data-vt=natural]{background:#f3ead9 url(../../img/rd/natural_bg.webp) center top/cover fixed}
 body[data-vt=natural] .bw{padding:5.8%;background:url(../../img/rd/natural_frame.webp) center/100% 100% no-repeat}
-body[data-vt=natural] .bw .grid{background:#a9d2e8;border-radius:3px}
-body[data-vt=natural] .cell.hit,body[data-vt=natural] .cell.sunkc{background:var(--sea)}
+body[data-vt=natural] .bw .grid{background:#1f6a86 url(../../img/rd/natural_sea.webp) 0 0/240px 240px repeat;border-radius:3px;animation:sea 60s linear infinite;position:relative;overflow:hidden}
+@keyframes sea{from{background-position:0 0}to{background-position:240px 120px}}
+body[data-vt=natural] .cell{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+body[data-vt=natural] #eGrid .cell.click:hover{background:rgba(255,255,255,.18)}
+body[data-vt=natural] .cell.miss{background:rgba(255,255,255,.3)}
+.wv{position:absolute;pointer-events:none;background:center/contain no-repeat;opacity:.8;animation:wv 5s ease-in-out infinite alternate}
+@keyframes wv{0%{transform:translateX(-8%) scale(.95);opacity:.4}100%{transform:translateX(8%) scale(1.05);opacity:.7}}
+body[data-vt=natural] .cell.hit,body[data-vt=natural] .cell.sunkc{background:rgba(229,72,77,.25)}
 body[data-vt=natural] .cell.hit::after,body[data-vt=natural] .cell.sunkc::after{content:none}
 body[data-vt=natural] .cell.miss::after{width:78%;height:78%;border-radius:0;opacity:1;background:url(../../img/rd/natural_miss.webp) center/contain no-repeat}
 body[data-vt=natural] .mk.hit::after,body[data-vt=natural] .mk.sunk::after{content:"";width:88%;height:88%;background:url(../../img/rd/natural_hit.webp) center/contain no-repeat}
@@ -792,6 +798,12 @@ body[data-vt=natural] .spr.aim,body[data-vt=natural] .spr.ball,body[data-vt=natu
     const n = b.length, scanSet = new Set(), nums = {};
     if (isEnemy) G.scans.forEach(s => { s.area.forEach(k => scanSet.add(k)); nums[s.r*n+s.c] = s.n; });
     el.classList.toggle('aiming', isEnemy && !!armed);
+    if (nat()) {
+      const key = isEnemy ? 'wvE' : 'wvP';
+      if (!G[key]) G[key] = Array.from({ length: 4 + (n >= 10 ? 2 : 0) }, (_, i) => ({ x: 4 + Math.random()*80, y: 4 + Math.random()*82, i: [1,2,4][i % 3], s: 11 + Math.random()*6, d: Math.random()*5 }));
+      const t = (Date.now() % 10000) / 1000;
+      G[key].forEach(w => { const e = document.createElement('div'); e.className = 'wv'; e.style.cssText = `left:${w.x}%;top:${w.y}%;width:${w.s}%;height:${w.s}%;background-image:url(${IMG('wave'+w.i)});animation-delay:-${(t + w.d).toFixed(2)}s`; el.appendChild(e); });
+    }
     const pos = (x, r, c, h, w) => { x.style.gridRow = (r+1) + ' / span ' + (h||1); x.style.gridColumn = (c+1) + ' / span ' + (w||1); };
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
       const d = b[r][c], ce = document.createElement('div'); ce.className = 'cell'; pos(ce, r, c); ce.dataset.r = r; ce.dataset.c = c;
