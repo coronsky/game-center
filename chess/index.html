@@ -116,7 +116,7 @@ body[data-vt=neon] .pad button{background:rgba(20,8,55,.85);color:#3ff0ff;border
 .q.sel{box-shadow:inset 0 0 0 3px #ffd23a}.q.last{background-image:linear-gradient(rgba(255,210,60,.35),rgba(255,210,60,.35))}
 .q.chk{background-image:radial-gradient(rgba(230,60,40,.75),rgba(230,60,40,0) 70%)}
 .q.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(40,110,40,.55)}
-.q.tgt.cap::after{width:84%;height:84%;background:none;border:4px solid rgba(40,110,40,.55)}
+.q.tgt.cpt::after{width:84%;height:84%;background:none;border:4px solid rgba(40,110,40,.55)}
 .pc{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols2",serif}
 .pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px rgba(0,0,0,.6)}
 .pc.b{color:#1d1410;text-shadow:0 0 2px rgba(255,255,255,.6)}
@@ -606,7 +606,7 @@ function draw(){ const X=G.cur; LM=over?[]:legalMoves(X); const tg=new Set();
   const hf=hintM&&!((hintM>>15)&16)?hintM&63:-1, ht=hintM?(hintM>>6)&63:-1, L=G.last;
   const el=$('bd'); el.innerHTML=''; el.classList.toggle('koth',X.v==='koth');
   for(let k=0;k<64;k++){ const i=flip?63-k:k, r=i>>3, c=i&7, p=X.b[i]; const d=document.createElement('div');
-    d.className='q '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(L&&(i===L.t||i===L.f)?' last':'')+(i===chk?' chk':'')+(tg.has(i)?' tgt'+(p?' cap':''):'')+(i===hf?' hf':'')+(i===ht?' ht':'')+(X.v==='koth'&&HILL.includes(i)?' hill':'');
+    d.className='q '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(L&&(i===L.t||i===L.f)?' last':'')+(i===chk?' chk':'')+(tg.has(i)?' tgt'+(p?' cpt':''):'')+(i===hf?' hf':'')+(i===ht?' ht':'')+(X.v==='koth'&&HILL.includes(i)?' hill':'');
     d.dataset.i=i; let h=p?pcSvg(p,i===animT?'mv':''):'';
     if((k&7)===0) h+=`<b class="rk">${8-r}</b>`; if((k>>3)===7) h+=`<b class="fl">${FILES[c]}</b>`;
     d.innerHTML=h; d.onclick=()=>tap(i); el.appendChild(d); }
