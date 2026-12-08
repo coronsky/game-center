@@ -238,6 +238,9 @@ body[data-vt=natural] #scTitle .menu button.b .tx small{white-space:nowrap}
 #mAsk .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 body[data-vt=natural] #mAsk .box{background:none;border:0;border-image:url(../img/rd/panel.webp?v=4) 46 fill / 18px stretch;padding:24px 20px}
 body[data-vt=natural] #mAsk button.b{color:#fff}
+body[data-vt=natural] .cell.miss{background:rgba(110,215,255,.34);box-shadow:inset 0 0 0 1.5px rgba(190,240,255,.85)}
+body[data-vt=natural] .cell.miss::after{filter:brightness(1.5) saturate(1.6) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #4fd0ff);animation:missPop .35s ease-out}
+@keyframes missPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body data-vt="natural">
