@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】わんこベースボール</title><link rel="stylesheet" href="../lab.css"><style>
+#c{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:16px;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;min-height:52px}
+#ctl .btn{padding:9px 10px;font-size:14px}
+#swing{width:100%;font-size:20px;padding:14px}
+.small{font-size:11px;text-align:center;opacity:.75;margin-top:6px;line-height:1.6}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>わんこベースボール <span class="tag">叩き台</span></h1></div>
+<canvas id="c" width="360" height="600"></canvas>
+<div id="ctl"></div>
+<div class="small">攻撃：タイミングよく「スイング」（画面タップでもOK）。早いと左、遅いと右へ飛ぶよ。<br>守備：球種をえらんで投げよう。消える魔球は1試合3回まで。3回までの勝負！</div>
+</div><script>
+'use strict';
+const cv=document.getElementById('c'),x=cv.getContext('2d'),ctl=document.getElementById('ctl'),W=360,H=600;
+const HOME={x:180,y:530},PIV={x:136,y:530},MOUND={x:180,y:330},BL=66,FENCE=320,FAIR=40*Math.PI/180;
+const NAME={out:'アウト',1:'ヒット',2:'2ベース',3:'3ベース'};
+// ポケット（角度°, 距離, 結果）
+const PK=[[0,150,'out'],[33,110,'out'],[-33,110,'out'],[14,195,'out'],[-14,195,'out'],[-26,268,'out'],[0,282,'out'],[26,268,'out'],
+ [24,160,'1'],[-24,160,'1'],[36,215,'1'],[-36,215,'1'],[9,240,'2'],[-9,240,'2'],[34,280,'2'],[-34,280,'2'],[15,305,'3'],[-15,305,'3']]
+ .map(p=>{const a=p[0]*Math.PI/180;return{x:HOME.x+p[1]*Math.sin(a),y:HOME.y-p[1]*Math.cos(a),t:p[2]}});
+const BASE=[{x:234,y:476},{x:180,y:422},{x:126,y:476}];
+const PITCH={st:{n:'ストレート',spd:400,aim:0,br:0},cv:{n:'カーブ',spd:300,aim:-34,br:46},sh:{n:'シュート',spd:330,aim:34,br:-46},sl:{n:'スロー',spd:200,aim:0,br:0},ms:{n:'消える魔球',spd:320,aim:0,br:0}};
+let G,ball,bat,phase,msgT=0,msgS='',msgC='#fff',cpuSwingAt=-1,tNow=0,waitT=0;
+/* ===== 音 ===== */
+let ac=null;function tone(f,d,ty,v,t0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t0||0);o.type=ty||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.07,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const SND={hit(){tone(1400,.06,'square',.08);tone(700,.12,'triangle',.08,.03)},miss(){tone(220,.15,'sawtooth',.04)},hr(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.09))},good(){[659,880].forEach((f,i)=>tone(f,.15,'triangle',.08,i*.08))},out(){tone(300,.2,'triangle',.07);tone(220,.25,'triangle',.07,.12)}};
+/* ===== 試合 ===== */
+function newGame(){G={inn:1,half:0,sc:[[0,0,0],[0,0,0]],b:0,s:0,o:0,run:[0,0,0],magic:3,over:false};toReady()}
+function total(h){return G.sc[h].reduce((a,b)=>a+b,0)}
+function toReady(){phase='ready';ball=null;bat={a:1.75,sw:false,t:0};cpuSwingAt=-1;
+ if(G.half===0){waitT=1.1;ctlBat()}else ctlPitch()}
+function show(s,c){msgS=s;msgC=c||'#fff';msgT=1.4}
+function ctlBat(){ctl.innerHTML='<button class="btn" id="swing">スイング！</button>';document.getElementById('swing').onpointerdown=e=>{e.preventDefault();swing()}}
+function ctlPitch(){ctl.innerHTML='';Object.keys(PITCH).forEach(k=>{const b=document.createElement('button');b.className='btn'+(k==='ms'?' sub':'');b.textContent=PITCH[k].n+(k==='ms'?'×'+G.magic:'');if(k==='ms'&&!G.magic)b.disabled=true;b.onclick=()=>{if(phase!=='ready')return;if(k==='ms')G.magic--;ctl.innerHTML='';startPitch(k)};ctl.appendChild(b)})}
+function ctlEnd(){ctl.innerHTML='<button class="btn" id="again">もう1試合</button>';document.getElementById('again').onclick=newGame}
+function startPitch(k){const p=PITCH[k],r=(Math.random()-.5);
+ ball={k:k,u:0,spd:p.spd*(1+r*.08),aim:p.aim+(Math.random()-.5)*36,br:p.br*(.8+Math.random()*.4),x:MOUND.x,y:MOUND.y,vis:true,roll:false};
+ phase='pitch';tone(500,.08,'square',.04);
+ if(G.half===1){// ムーンのスイング判断
+  const fx=MOUND.x+ball.aim+ball.br,inZ=Math.abs(fx-HOME.x)<=21,T=200/ball.spd;
+  const go=inZ?Math.random()<.85:Math.random()<.3;
+  if(go){let err=(Math.random()-.5)*.14;if(k==='ms')err=(Math.random()-.5)*.3;if(k==='sl')err-=.05+Math.random()*.06;cpuSwingAt=tNow+T-.085+err}}}
+function swing(){if(bat.sw||phase!=='pitch')return;bat.sw=true;bat.t=0;tone(180,.08,'triangle',.05)}
+cv.addEventListener('pointerdown',e=>{if(G.half===0)swing()});
+function ballPos(b){return{x:MOUND.x+b.aim*b.u+b.br*b.u*b.u,y:MOUND.y+200*b.u}}
+function judgePitch(){const inZ=Math.abs(ball.x-HOME.x)<=21;
+ if(bat.sw||inZ){G.s++;SND.miss();if(G.s>=3){show('三振！','#ffd84a');addOut()}else show(bat.sw?'空振り！':'ストライク！');}
+ else{G.b++;if(G.b>=4){show('フォアボール');walk()}else show('ボール')}
+ endPlay()}
+function endPlay(){phase='msg';ball&&(ball.vis=false)}
+function resetCount(){G.b=0;G.s=0}
+function addOut(){G.o++;resetCount();SND.out()}
+function scoreRuns(n){if(!n)return;G.sc[G.half][G.inn-1]+=n}
+function walk(){resetCount();const r=G.run;if(r[0]){if(r[1]){if(r[2])scoreRuns(1);r[2]=1}r[1]=1}r[0]=1}
+function advance(n){let sc=0;const r=[0,0,0];for(let i=2;i>=0;i--)if(G.run[i]){const p=i+n;if(p>=3)sc++;else r[p]=1}if(n>=4)sc++;else r[n-1]=1;G.run=r;scoreRuns(sc);resetCount();return sc}
+function result(t){if(t==='foul'){if(G.s<2)G.s++;show('ファウル');}
+ else if(t==='out'){show('アウト！','#ffd84a');addOut()}
+ else if(t==='hr'){const s=advance(4);show('ホームラン！ +'+s,'#ff7a59');SND.hr()}
+ else{const s=advance(+t);show(NAME[t]+(s?' +'+s+'点':''),'#7cf');SND.good()}
+ endPlay()}
+function afterMsg(){// 試合の流れ
+ if(G.inn===3&&G.half===1&&total(1)>total(0))return gameOver();
+ if(G.o>=3){G.o=0;G.run=[0,0,0];resetCount();
+  if(G.half===0){if(G.inn===3&&total(1)>total(0))return gameOver();G.half=1;show('攻守交代 → あなたが投げる番')}
+  else{if(G.inn>=3)return gameOver();G.half=0;G.inn++;show(G.inn+'回 あなたの攻撃')}}
+ toReady()}
+function gameOver(){G.over=true;phase='over';const a=total(0),b=total(1);show(a>b?'あなたの勝ち！🎉':a<b?'ムーンの勝ち…':'ひきわけ',a>b?'#ffd84a':'#fff');msgT=99;ctlEnd();if(a>b)SND.hr()}
+/* ===== 更新 ===== */
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;tNow+=dt;
+ if(phase==='ready'&&G.half===0){waitT-=dt;if(waitT<=0){const ks=['st','st','cv','sh','sl','ms'];let k=ks[Math.floor(Math.random()*ks.length)];if(k==='ms'&&Math.random()<.5)k='st';startPitch(k)}}
+ if(cpuSwingAt>0&&tNow>=cpuSwingAt){cpuSwingAt=-1;swing()}
+ const N=4,h=dt/N;
+ for(let i=0;i<N;i++){
+  let pa=bat.a;if(bat.sw&&bat.t<.2){bat.t+=h;bat.a=1.75-3.5*Math.min(1,bat.t/.17)}
+  if(phase==='pitch'){ball.u+=ball.spd*h/200;const p=ballPos(ball);ball.x=p.x;ball.y=p.y;
+   ball.vis=!(ball.k==='ms'&&ball.u>.3&&ball.u<.86);
+   if(bat.sw&&pa>bat.a){const dx=ball.x-PIV.x,dy=ball.y-PIV.y,r=Math.hypot(dx,dy),b=Math.atan2(dy,dx);
+    if(r>12&&r<BL+7&&b<=pa+.05&&b>=bat.a-.05){hitBall(b,r);break}}
+   if(ball.u>1.25){judgePitch();break}}
+  else if(phase==='roll')rollStep(h)}
+ if(bat.sw&&bat.t>=.2&&phase!=='pitch'){}
+ if(msgT>0&&msgT<99){msgT-=dt;if(msgT<=0&&phase==='msg')afterMsg()}
+ draw();requestAnimationFrame(loop)}
+function hitBall(b,r){const q=Math.max(.3,1-Math.abs(r-50)/38),a=b+(Math.random()-.5)*.12,sp=580*q*(.9+Math.random()*.2);
+ ball.vx=Math.sin(a)*sp;ball.vy=-Math.cos(a)*sp;ball.vis=true;ball.roll=true;phase='roll';SND.hit()}
+function rollStep(h){ball.x+=ball.vx*h;ball.y+=ball.vy*h;const k=Math.exp(-1.3*h);ball.vx*=k;ball.vy*=k;
+ const sp=Math.hypot(ball.vx,ball.vy),dx=ball.x-HOME.x,dy=HOME.y-ball.y,d=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
+ if(d>20&&(Math.abs(ang)>FAIR||dy<0||ball.x<0||ball.x>W))return result('foul');
+ if(d>=FENCE)return result('hr');
+ if(sp<330)for(const p of PK)if(Math.hypot(ball.x-p.x,ball.y-p.y)<12){ball.x=p.x;ball.y=p.y;return result(p.t)}
+ if(sp<22)return result(d<190?'out':'1')}
+/* ===== 描画 ===== */
+function dog(px,py,s,c){x.font=s+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c||'🐶',px,py)}
+function draw(){x.fillStyle='#2f6a3a';x.fillRect(0,0,W,H);
+ // 外野
+ x.save();x.beginPath();x.moveTo(HOME.x,HOME.y);x.arc(HOME.x,HOME.y,FENCE,-Math.PI/2-FAIR,-Math.PI/2+FAIR);x.closePath();x.fillStyle='#4f9a4c';x.fill();
+ x.clip();for(let i=0;i<9;i++){x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(0,0,0,.04)';x.beginPath();x.arc(HOME.x,HOME.y,FENCE-i*36,0,7);x.arc(HOME.x,HOME.y,FENCE-i*36-18,0,7,true);x.fill()}x.restore();
+ x.strokeStyle='#f6e7b0';x.lineWidth=5;x.beginPath();x.arc(HOME.x,HOME.y,FENCE,-Math.PI/2-FAIR,-Math.PI/2+FAIR);x.stroke();
+ x.fillStyle='#ffd84a';x.font='bold 11px sans-serif';x.textAlign='center';x.fillText('HOME RUN',HOME.x,HOME.y-FENCE-10);
+ // 内野
+ x.fillStyle='#c99a62';x.beginPath();x.moveTo(HOME.x,HOME.y+12);x.lineTo(BASE[0].x+18,BASE[0].y);x.lineTo(BASE[1].x,BASE[1].y-20);x.lineTo(BASE[2].x-18,BASE[2].y);x.closePath();x.fill();
+ x.fillStyle='#4f9a4c';x.beginPath();x.moveTo(HOME.x,HOME.y-22);x.lineTo(BASE[0].x-16,BASE[0].y);x.lineTo(BASE[1].x,BASE[1].y+18);x.lineTo(BASE[2].x+16,BASE[2].y);x.closePath();x.fill();
+ x.fillStyle='#c99a62';x.beginPath();x.arc(MOUND.x,MOUND.y,15,0,7);x.fill();
+ x.strokeStyle='#fff';x.lineWidth=2;[-FAIR,FAIR].forEach(a=>{x.beginPath();x.moveTo(HOME.x,HOME.y);x.lineTo(HOME.x+FENCE*Math.sin(a),HOME.y-FENCE*Math.cos(a));x.stroke()});
+ BASE.forEach((b,i)=>{x.fillStyle='#fff';x.fillRect(b.x-6,b.y-6,12,12);if(G.run[i])dog(b.x,b.y-10,20)});
+ x.fillStyle='#fff';x.beginPath();x.moveTo(HOME.x-9,HOME.y-6);x.lineTo(HOME.x+9,HOME.y-6);x.lineTo(HOME.x+9,HOME.y+2);x.lineTo(HOME.x,HOME.y+9);x.lineTo(HOME.x-9,HOME.y+2);x.fill();
+ // ストライクゾーン
+ x.strokeStyle='rgba(255,255,255,.35)';x.setLineDash([4,4]);x.strokeRect(HOME.x-21,HOME.y-14,42,28);x.setLineDash([]);
+ // ポケット
+ PK.forEach(p=>{x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.arc(p.x,p.y,12,0,7);x.fill();
+  x.strokeStyle=p.t==='out'?'#e5484d':p.t==='1'?'#7cf':p.t==='2'?'#ffd84a':'#ff7a59';x.lineWidth=2.5;x.stroke();
+  x.font='bold 9px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(p.t==='out'?'OUT':p.t==='1'?'H':p.t+'B',p.x,p.y+20);
+  if(p.t==='out')dog(p.x,p.y-1,15)});
+ // ピッチャー・バッター
+ dog(MOUND.x,MOUND.y-18,26,G.half===0?'🐕':'🧢');x.font='bold 10px sans-serif';x.fillStyle='#fff';x.fillText(G.half===0?'ムーン':'あなた',MOUND.x,MOUND.y+22);
+ dog(PIV.x-14,PIV.y+20,26,G.half===0?'🐶':'🐕');
+ // バット
+ x.save();x.translate(PIV.x,PIV.y);x.rotate(bat.a);x.fillStyle='#e7b36a';x.strokeStyle='#8a5a26';x.lineWidth=1.5;x.beginPath();x.moveTo(4,-3);x.lineTo(BL,-5.5);x.arc(BL,0,5.5,-Math.PI/2,Math.PI/2);x.lineTo(4,3);x.closePath();x.fill();x.stroke();x.restore();
+ // ボール
+ if(ball&&ball.vis){x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(ball.x+2,ball.y+3,6,3,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(ball.x,ball.y,6,0,7);x.fill();x.strokeStyle='#e5484d';x.lineWidth=1;x.beginPath();x.arc(ball.x-4,ball.y,4,-1,1);x.stroke();x.beginPath();x.arc(ball.x+4,ball.y,4,2.1,4.2);x.stroke()}
+ if(ball&&!ball.vis&&phase==='pitch'){x.fillStyle='rgba(255,255,255,.8)';x.font='bold 12px sans-serif';x.fillText('？',MOUND.x,MOUND.y+100)}
+ board();
+ if(msgT>0){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,250,W,70);x.font='900 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#3a2414';x.strokeText(msgS,W/2,285);x.fillStyle=msgC;x.fillText(msgS,W/2,285)}}
+function board(){x.fillStyle='#1d3b2a';x.fillRect(6,6,W-12,104);x.strokeStyle='#f6e7b0';x.lineWidth=2;x.strokeRect(6,6,W-12,104);
+ x.font='bold 12px sans-serif';x.textBaseline='middle';x.textAlign='center';x.fillStyle='#f6e7b0';
+ const cx=[150,190,230,285];['1','2','3','計'].forEach((t,i)=>x.fillText(t,cx[i],20));
+ [['あなた',0],['ムーン',1]].forEach(([n,h],r)=>{const y=40+r*22;x.textAlign='left';x.fillStyle='#fff';x.fillText(n,18,y);x.textAlign='center';
+  for(let i=0;i<3;i++){const played=i<G.inn-1||(i===G.inn-1&&(h<=G.half));x.fillText(played?G.sc[h][i]:'-',cx[i],y)}x.fillStyle='#ffd84a';x.fillText(total(h),cx[3],y)});
+ x.textAlign='left';x.fillStyle='#fff';x.fillText(G.inn+'回'+(G.half?'裏':'表')+' '+(G.half?'守備':'攻撃'),18,92);
+ [['B',G.b,3,'#5fd35f'],['S',G.s,2,'#ffd84a'],['O',G.o,2,'#e5484d']].forEach(([l,v,m,c],i)=>{const bx=150+i*68;x.fillStyle='#f6e7b0';x.fillText(l,bx,92);for(let j=0;j<m;j++){x.fillStyle=j<v?c:'rgba(255,255,255,.15)';x.beginPath();x.arc(bx+16+j*13,92,5,0,7);x.fill()}})}
+newGame();requestAnimationFrame(loop);
+</script></body></html>
