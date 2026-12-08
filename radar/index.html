@@ -257,6 +257,25 @@ body[data-vt=natural] .pill.sunk{background:rgba(70,55,45,.55);border-color:#9b2
 body[data-vt=natural] .pill.sunk i{filter:grayscale(1) brightness(.5)}
 body[data-vt=natural] .pill.sunk em{text-decoration:line-through;text-decoration-color:#ff6b6b}
 body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px;line-height:26px;font-weight:900;color:#ff3b3b;text-shadow:0 0 2px #fff,0 0 4px #fff}
+#mStage{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60}
+#mStage.on{display:flex}
+#mStage .box{width:min(90vw,340px);text-align:center;padding:22px 18px;color:#3a2412;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:#fffaf1;border:3px solid #e2cfb2;border-radius:18px}
+#mStage .aq{font-size:20px;font-weight:900}
+#mStage .as{font-size:12px;font-weight:700;opacity:.8;margin:2px 0 8px}
+#mStage .ab{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:10px}
+#mStage .ml{text-align:left}
+.mr{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px;font-weight:800;line-height:1.5}
+.mr b{flex:0 0 32px;color:#b46a00}
+.mr span{flex:1}
+.mr i{flex:0 0 18px;font-style:normal;color:#2e8b3d;font-weight:900;font-size:17px}
+.mr.ok span{color:#2e6b3a}
+.mr.gm b{color:#c0281e}.mr.gm span{color:#9b1c14}
+.mr.skr{font-size:12.5px;opacity:.9}
+body[data-vt=natural] #mStage .box{background:none;border:0;border-image:url(../img/rd/panel.webp?v=4) 46 fill / 18px stretch;padding:26px 22px}
+body[data-vt=natural] #mStage button.b{color:#fff}
+#gInfo{display:none;font-size:12px;font-weight:800;line-height:1.55;margin:2px 4px 4px;padding:5px 10px;border-radius:10px;background:rgba(255,250,235,.88);border:1.5px solid #8a6a4a;color:#3b2a1a}
+#gInfo .gm{color:#a3200f}
+.tot{line-height:1.5}.tot small{font-size:11px;opacity:.9}
 </style>
 </head>
 <body data-vt="natural">
@@ -315,6 +334,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
  <!-- ゲーム -->
  <div class="sc" id="scGame">
   <div class="top"><span id="gTitle"></span><span class="goal" id="gGoal"></span></div>
+  <div id="gInfo"></div>
   <div id="status"></div>
   <div class="sec" id="eSec">
    <div class="hd"><b>🎯 敵の海域</b><div class="pills" id="eStat"></div></div>
@@ -340,6 +360,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
 </div>
 
 <div id="turnBan"><span></span></div>
+<div id="mStage"><div class="box"><div class="aq" id="msT"></div><div class="as" id="msS"></div><div class="ml" id="msL"></div><div class="ab"><button class="b" id="msNo">とじる</button><button class="b pri" id="msGo">はじめる ▶</button></div></div></div>
 <div id="mAsk"><div class="box"><div class="aq" id="askQ"></div><div class="as" id="askS"></div><div class="ab"><button class="b" id="askNo">つづける</button><button class="b pri" id="askYes">もどる</button></div></div></div>
 <div id="mRes" class="result"><div class="box">
  <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><div class="avs"></div><p id="rMsg"></p>
@@ -370,7 +391,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
 
   // ===== 保存データ =====
   const KEY = 'mc_radar';
-  const load = () => { try { return Object.assign({ stars:{}, lv:1, sz:8, st:{} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stars:{}, lv:1, sz:8, st:{} }; } };
+  const load = () => { try { return Object.assign({ stars:{}, sm:{}, sp:{}, lv:1, sz:8, st:{} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stars:{}, sm:{}, sp:{}, lv:1, sz:8, st:{} }; } };
   let SAVE = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} };
 
@@ -389,9 +410,49 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     const lens = d[4] || FLEETS[d[0]], cells = lens.reduce((a, b) => a+b, 0), N = d[0]*d[0];
     // ★3・★2の砲撃回数（盤の広さと艦のマス数から）
     const s3 = Math.round(cells + (N-cells)*0.38), s2 = Math.round(cells + (N-cells)*0.6);
-    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], lens, s3, s2 };
+    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], lens, s3, s2, lim:Math.round(s2*1.25) };
   });
   const CHAPTERS = [[0,'🏝️ 1〜10　小さな入り江（6×6）'],[10,'🌊 11〜20　ひろい海（8×8）'],[20,'🌀 21〜30　大海原（10×10）']];
+  // ===== ミッション（★2の条件）・仕掛け・称号 =====
+  const MISSION = [
+    ['both'],['nosk'],['streak',2],['lose0'],['both'],['nosk'],['streak',3],['dmg',5],['both'],['lose1'],
+    ['both'],['lose0'],['big'],['nosk'],['dmg',6],['streak',3],['both'],['lose1'],['streak',4],['dmg',8],
+    ['both'],['lose0'],['big'],['nosk'],['both'],['streak',4],['lose1'],['dmg',9],['big'],['lose1']
+  ];
+  const GIM = { 5:'lim', 7:'dbl', 8:'drift', 9:'amb', 11:'lim', 13:'drift', 14:'dbl', 16:'amb', 17:'drift', 18:'dbl', 19:'dbl', 21:'lim', 22:'drift', 23:'dbl', 24:'amb', 25:'drift', 26:'dbl', 27:'lim', 28:'amb', 29:'dbl' };
+  const mLabel = m => ({
+    both:'くんくんレーダーとどーん砲を、両方使って勝つ',
+    nosk:'ワンコのとくぎを使わずに勝つ',
+    streak:`${m[1]}回れんぞくで命中させて勝つ`,
+    lose0:'味方の艦を1隻も沈められずに勝つ',
+    lose1:'味方の艦が沈むのは1隻までで勝つ',
+    dmg:`敵の命中を${m[1]}回までにおさえて勝つ`,
+    big:'いちばん大きい敵艦を、最初に沈めて勝つ'
+  })[m[0]];
+  const gLabel = (g, st) => ({
+    lim:`砲撃は${st.lim}回まで！ こえると負け`,
+    dbl:'敵が2連射してくる！',
+    amb:'奇襲！ 敵が先に3発撃ってくる',
+    drift:'海流！ 4ターンごとに、無傷の敵艦が1マス流される'
+  })[g];
+  const missionOK = () => {
+    const m = G.mission; if (!m) return false;
+    const pSunk = G.pShips.filter(x => x.sunk).length;
+    switch (m[0]) {
+      case 'both': return G.sk.radar > 0 && G.sk.cannon > 0;
+      case 'nosk': return G.sk.radar + G.sk.cannon === 0;
+      case 'streak': return G.maxStreak >= m[1];
+      case 'lose0': return pSunk === 0;
+      case 'lose1': return pSunk <= 1;
+      case 'dmg': return G.dmg <= m[1];
+      case 'big': return G.sunkOrder.length > 0 && G.sunkOrder[0] === Math.max(...G.eShips.map(x => x.len));
+    }
+    return false;
+  };
+  const RANKS = [[0,'見習い水夫'],[3,'水夫'],[8,'一等水夫'],[15,'航海士'],[24,'砲術長'],[34,'副船長'],[46,'船長'],[60,'艦長'],[75,'提督'],[88,'伝説の大海賊']];
+  const totalStars = () => Object.values(SAVE.stars).reduce((a, b) => a+b, 0);
+  const rankOf = t => { let i = 0; RANKS.forEach((r, k) => { if (t >= r[0]) i = k; }); const nx = RANKS[i+1]; return { lv:i+1, name:RANKS[i][1], need: nx ? nx[0]-t : 0, next: nx ? nx[1] : '' }; };
+  const rankHtml = t => { const r = rankOf(t); return `🎖️ 称号 <b>${r.name}</b>（Lv${r.lv}/10）` + (r.need ? `<br><small>次の「${r.next}」まで ★あと${r.need}</small>` : '<br><small>最高の称号です！</small>'); };
   const unlocked = i => i === 0 || (SAVE.stars[i] || 0) > 0 || (SAVE.stars[i-1] || 0) > 0;
 
   // ===== 画面切り替え =====
@@ -402,15 +463,15 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     if (name === 'stage') drawStages();
     if (name === 'free') drawFree();
     if (name === 'stats') drawStats();
-    if (name === 'title') { const t = Object.values(SAVE.stars).reduce((a, b) => a+b, 0); $('tStage').textContent = `30ステージ　★ ${t} / 90`; }
+    if (name === 'title') { const t = totalStars(); $('tStage').textContent = `${rankOf(t).name}　★ ${t} / 90`; }
     $('mRes').classList.remove('show');
     window.scrollTo(0, 0);
   }
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { S(b.dataset.go === 'title' ? 'ui_back' : 'ui_ok'); go(b.dataset.go); }));
 
   function drawStages() {
-    const t = Object.values(SAVE.stars).reduce((a, b) => a+b, 0);
-    $('stTot').textContent = `あつめた★ ${t} / 90`;
+    const t = totalStars();
+    $('stTot').innerHTML = `あつめた★ ${t} / 90<br>${rankHtml(t)}`;
     let h = '';
     CHAPTERS.forEach(([from, title], ci) => {
       h += `<div class="chap">${title}</div><div class="sgrid">`;
@@ -422,7 +483,22 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
       h += '</div>';
     });
     $('stList').innerHTML = h;
-    $('stList').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { S('ui_ok'); startGame({ stage:+b.dataset.i }); });
+    $('stList').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { S('ui_ok'); openStage(+b.dataset.i); });
+  }
+  // ステージをえらぶと、★の条件と仕掛けが見られる
+  function openStage(i) {
+    const st = STAGES[i], g = GIM[i], won = (SAVE.stars[i] || 0) > 0;
+    const row = (k, txt, ok, cls) => `<div class="mr ${ok ? 'ok' : ''} ${cls||''}"><b>${k}</b><span>${txt}</span><i>${ok ? '✓' : ''}</i></div>`;
+    $('msT').textContent = `ステージ ${st.no}`;
+    $('msS').textContent = `盤 ${st.size}×${st.size}　CPU：${LV[st.lv]}　艦 ${st.lens.length}隻`;
+    $('msL').innerHTML = row('★1', '敵の艦隊を、ぜんぶ沈めて勝つ', won)
+      + row('★2', mLabel(MISSION[i]), !!SAVE.sm[i])
+      + row('★3', `砲撃${st.s3}回以内で勝つ`, !!SAVE.sp[i])
+      + (g ? row('⚠', gLabel(g, st), false, 'gm') : '')
+      + `<div class="mr skr"><b>🐶</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回</span><i></i></div>`;
+    $('mStage').classList.add('on');
+    $('msNo').onclick = () => { $('mStage').classList.remove('on'); S('ui_back'); };
+    $('msGo').onclick = () => { $('mStage').classList.remove('on'); S('ui_ok'); startGame({ stage:i }); };
   }
   function drawFree() {
     [['fLv', SAVE.lv], ['fSz', SAVE.sz]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.v === v)));
@@ -446,7 +522,8 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
       ['最少砲撃で勝利（6×6）', s.min6 ? s.min6 + '回' : '-'],
       ['最少砲撃で勝利（8×8）', s.min8 ? s.min8 + '回' : '-'],
       ['最少砲撃で勝利（10×10）', s.min10 ? s.min10 + '回' : '-'],
-      ['ステージの★', Object.values(SAVE.stars).reduce((a, b) => a+b, 0) + ' / 90']
+      ['ステージの★', totalStars() + ' / 90'],
+      ['船長の称号', rankOf(totalStars()).name + '（Lv' + rankOf(totalStars()).lv + '/10）']
     ];
     $('statTbl').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   }
@@ -483,11 +560,15 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, shots:0, hits:0, aiQueue:[], scans:[] };
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
+    G.gim = st ? (GIM[opt.stage] || null) : null; G.mission = st ? MISSION[opt.stage] : null; G.lim = G.gim === 'lim' ? st.lim : 0;
+    G.sk = { radar:0, cannon:0 }; G.streak = 0; G.maxStreak = 0; G.dmg = 0; G.sunkOrder = []; G.turnNo = 0; G.nextShots = 0;
     phase = 'setup'; armed = null;
     [$('eGrid'), $('pGrid')].forEach(g => { g.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`; g.style.gridTemplateRows = `repeat(${size},minmax(0,1fr))`; });
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
-    $('gGoal').innerHTML = st ? `★3：${st.s3}回以内　★2：${st.s2}回以内` : '';
+    $('gGoal').innerHTML = '';
+    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') : '';
+    $('gInfo').style.display = st ? 'block' : 'none'; updLim();
     $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
     $('scGame').classList.add('setup');
     setStatus('艦をドラッグして置いてね（タップで回転）');
@@ -495,6 +576,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     render();
   }
 
+  function updLim() { const e = $('gLim'); if (e && G && G.lim) e.textContent = `（のこり ${Math.max(0, G.lim - G.shots)}回）`; }
   function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
   // fit.js の拡大(zoom)があっても、見た目の位置に正しく置くための係数
   function zk() {
@@ -617,7 +699,12 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     if (G.pShips.length < G.defs.length) { S('invalid_move'); setStatus('すべての艦を置いてから出撃してね！', 'enemy'); return; }
     phase = 'player';
     $('setupCtl').style.display = 'none'; $('setupHint').style.display = 'none'; $('scGame').classList.remove('setup');
-    S('game_start'); banner(true);
+    S('game_start');
+    if (G.gim === 'amb') {
+      phase = 'enemy'; G.nextShots = 3; banner(false); setStatus('奇襲！ 敵が先に3発撃ってくる！', 'enemy'); render();
+      setTimeout(enemyTurn, 1200); return;
+    }
+    banner(true);
     setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
     render();
   }
@@ -651,7 +738,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
       area.push(nr*G.size+nc);
       const x = G.eBoard[nr][nc]; if (x.shipId && !x.shot) n++;
     }
-    G.scans.push({ r, c, n, area }); G.radar--; armed = null;
+    G.scans.push({ r, c, n, area }); G.radar--; G.sk.radar++; armed = null;
     Snd.scan();
     setStatus(n ? `🐶 くんくん… このあたりに艦のマスが ${n}つ あるよ！` : '🐶 くんくん… このあたりには なにもないよ', 'your');
     render();
@@ -672,7 +759,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
       const pts = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
       outs = pts.map(([a,b]) => fire(G.eBoard, G.eShips, a, b)).filter(Boolean);
       if (!outs.length) return;
-      G.cannon--; armed = null; Snd.skill();
+      G.cannon--; G.sk.cannon++; armed = null; Snd.skill();
     } else {
       const o = fire(G.eBoard, G.eShips, r, c);
       if (!o) return;
@@ -681,11 +768,14 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     G.shots++; G.lastP = { r, c };
     const hits = outs.filter(o => o.result !== 'miss'), sunk = outs.filter(o => o.result === 'sunk');
     G.hits += hits.length; G.tries = (G.tries||0) + outs.length;
+    if (hits.length) { G.streak++; G.maxStreak = Math.max(G.maxStreak, G.streak); } else G.streak = 0;
+    sunk.forEach(o => G.sunkOrder.push(o.ship.len)); updLim();
     if (sunk.length) { Snd.sunk(); dogWave(null, 2000); setStatus(`撃沈！！ 敵の「${sunk.map(o => o.ship.name).join('」「')}」を沈めた！`, 'your'); }
     else if (hits.length) { Snd.hit(); setStatus(outs.length > 1 ? `どーん！ ${hits.length}マス命中！` : '命中！ 敵艦にダメージ！', 'your'); }
     else { Snd.miss(); setStatus(outs.length > 1 ? 'どーん！… ぜんぶハズレ' : 'ハズレ！ 水しぶきが上がった…'); }
     render();
     if (G.eShips.every(s => s.sunk)) return end(true);
+    if (G.lim && G.shots >= G.lim) { G.limOut = true; return end(false); }
     phase = 'enemy'; render(); fx($('eGrid'), r, c, 'you', 'あなた');
     setTimeout(() => { if (phase === 'enemy') { banner(false); S(vt()==='neon' ? 'neon_scan' : 'turn_change'); setStatus('敵のターン：レーダー索敵中…', 'enemy'); } }, 700);
     setTimeout(enemyTurn, 1500);
@@ -731,27 +821,51 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     }
     return list[rnd(list.length)];
   }
+  // 海流：無傷の敵艦が1マス流される
+  function drift() {
+    const n = G.size, dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+    const cand = G.eShips.filter(x => !x.sunk && x.cells.every(q => !G.eBoard[q.r][q.c].shot)).sort(() => Math.random()-.5);
+    for (const sh of cand) for (const [dr, dc] of dirs.slice().sort(() => Math.random()-.5)) {
+      const nc = sh.cells.map(q => ({ r:q.r+dr, c:q.c+dc }));
+      if (!nc.every(q => q.r >= 0 && q.c >= 0 && q.r < n && q.c < n && !G.eBoard[q.r][q.c].shot && (!G.eBoard[q.r][q.c].shipId || G.eBoard[q.r][q.c].shipId === sh.id))) continue;
+      sh.cells.forEach(q => { G.eBoard[q.r][q.c].shipId = null; });
+      nc.forEach(q => { G.eBoard[q.r][q.c].shipId = sh.id; });
+      sh.cells = nc; G.scans = [];
+      return true;
+    }
+    return false;
+  }
   async function enemyTurn() {
     if (phase !== 'enemy') return;
-    const t = [pickEasy, pickNormal, pickHard][G.lv]();
-    // 照準 → 砲撃（味方の海域が赤く光る）
-    $('pSec').classList.remove('alert'); void $('pSec').offsetWidth; $('pSec').classList.add('alert');
-    await shotAnim(false, t.r, t.c);
-    if (phase !== 'enemy') return;
-    G.lastE = { r:t.r, c:t.c };
-    const o = fire(G.pBoard, G.pShips, t.r, t.c);
-    if (o.result === 'miss') { Snd.miss(); setStatus('敵の砲撃はハズレ！ あなたのターン', 'your'); }
-    else if (o.result === 'hit') {
-      Snd.hit(); dogWow(o.ship.id); setStatus(`警告！ 味方の「${o.ship.name}」が被弾！`, 'enemy');
-      [[-1,0],[1,0],[0,-1],[0,1]].sort(() => Math.random()-.5).forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc }));
-    } else { Snd.sunk(); dogWow(o.ship.id); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); G.aiQueue = []; }
-    render(); fx($('pGrid'), t.r, t.c, 'foe', 'てき');
-    if (G.pShips.every(s => s.sunk)) return end(false);
+    const total = G.nextShots || (G.gim === 'dbl' ? 2 : 1); G.nextShots = 0;
+    for (let k = 0; k < total; k++) {
+      if (phase !== 'enemy') return;
+      const t = [pickEasy, pickNormal, pickHard][G.lv]();
+      // 照準 → 砲撃（味方の海域が赤く光る）
+      $('pSec').classList.remove('alert'); void $('pSec').offsetWidth; $('pSec').classList.add('alert');
+      await shotAnim(false, t.r, t.c);
+      if (phase !== 'enemy') return;
+      G.lastE = { r:t.r, c:t.c };
+      const o = fire(G.pBoard, G.pShips, t.r, t.c);
+      if (o.result === 'miss') { Snd.miss(); setStatus('敵の砲撃はハズレ！', 'your'); }
+      else if (o.result === 'hit') {
+        G.dmg++;
+        Snd.hit(); dogWow(o.ship.id); setStatus(`警告！ 味方の「${o.ship.name}」が被弾！`, 'enemy');
+        [[-1,0],[1,0],[0,-1],[0,1]].sort(() => Math.random()-.5).forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc }));
+      } else { G.dmg++; Snd.sunk(); dogWow(o.ship.id); setStatus(`緊急事態！ 味方の「${o.ship.name}」が撃沈された！`, 'enemy'); G.aiQueue = []; }
+      render(); fx($('pGrid'), t.r, t.c, 'foe', 'てき');
+      if (G.pShips.every(x => x.sunk)) return end(false);
+      if (k < total-1) await wait(800);
+    }
     await wait(900);
     if (phase !== 'enemy') return;
+    G.turnNo++;
+    let drifted = false;
+    if (G.gim === 'drift' && G.turnNo % 4 === 0) drifted = drift();
     phase = 'player';
     render(); banner(true);
-    if (!armed) setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
+    if (drifted) setStatus('🌊 海流で敵の艦が流された！（くんくんの記録は消えた）', 'your');
+    else if (!armed) setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
   }
 
   // ===== 結果 =====
@@ -768,20 +882,26 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     let stars = 0;
     const st = G.stage != null ? STAGES[G.stage] : null;
     if (st && win) {
-      stars = G.shots <= st.s3 ? 3 : G.shots <= st.s2 ? 2 : 1;
+      G.okM = missionOK(); G.okP = G.shots <= st.s3;
+      stars = 1 + (G.okM ? 1 : 0) + (G.okP ? 1 : 0);
+      G.before = totalStars();
       SAVE.stars[G.stage] = Math.max(SAVE.stars[G.stage] || 0, stars);
+      if (G.okM) SAVE.sm[G.stage] = true; if (G.okP) SAVE.sp[G.stage] = true;
+      G.rankUp = rankOf(totalStars()).lv > rankOf(G.before).lv ? rankOf(totalStars()).name : '';
     }
     save();
     try { if (window.MC) st ? MC.report('radar', win ? 'clear' : 'play', { stars }) : MC.report('radar', win ? 'win' : 'play', { lv:G.lv+1 }); } catch (e) {}
-    setStatus(win ? '🎉 勝利！ 敵艦隊をすべて撃沈！' : '💀 敗北… 味方艦隊が全滅', win ? 'your' : 'enemy');
+    setStatus(win ? '🎉 勝利！ 敵艦隊をすべて撃沈！' : (G.limOut ? '💀 敗北… 砲弾がつきた' : '💀 敗北… 味方艦隊が全滅'), win ? 'your' : 'enemy');
     setTimeout(() => {
-      S(win ? (stars === 3 ? 'puzzle_complete' : 'win') : 'lose');
+      S(win ? (stars === 3 || G.rankUp ? 'puzzle_complete' : 'win') : 'lose');
       $('rTitle').textContent = win ? (st ? `🎉 ステージ ${st.no} クリア！` : '🎉 勝利！') : '💀 まけちゃった…';
       $('rStars').textContent = st && win ? '★'.repeat(stars) + '☆'.repeat(3-stars) : '';
       const acc = G.tries ? Math.round(G.hits/G.tries*100) : 0;
       $('rMsg').innerHTML = win
-        ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>✨ じこベスト更新！' : '') + (st && stars < 3 ? `<br>★3は ${st.s3} 回以内だよ` : '')
-        : 'ざんねん、味方艦隊が全滅…<br>もういちど挑戦しよう！';
+        ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>✨ じこベスト更新！' : '')
+          + (st ? `<br>★1 勝利 ✓<br>★2 ${mLabel(G.mission)} ${G.okM ? '✓' : '✗'}<br>★3 砲撃${st.s3}回以内 ${G.okP ? '✓' : '✗'}` : '')
+          + (G.rankUp ? `<br>🎖️ 称号アップ！ 「${G.rankUp}」になった！` : '')
+        : (G.limOut ? 'ざんねん、砲弾がつきた…<br>砲撃回数の上限に達したよ' : 'ざんねん、味方艦隊が全滅…<br>もういちど挑戦しよう！');
       const btns = [];
       if (st && win && G.stage < STAGES.length-1) btns.push(['pri', 'つぎのステージ ▶', () => startGame({ stage:G.stage+1 })]);
       btns.push([win && st ? '' : 'pri', 'もういちど', () => startGame(st ? { stage:G.stage } : { free:true })]);
@@ -982,7 +1102,7 @@ body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%
     else ask('メニューにもどりますか？', phase === 'setup' ? 'ならべた艦は、もとにもどります' : '対戦はここでおわります<br>（成績にはのこりません）', back);
   };
 
-  window.Radar = { state: () => ({ phase, G }), startGame, go,
+  window.Radar = { state: () => ({ phase, G }), startGame, go, _t: { end, drift, missionOK, rankOf, SAVE: () => SAVE },
     sim(lv, size) { startGame({ free:true }); G.lv = lv; const f = randomFleet(size, mkFleet(FLEETS[size])); G.size = size; G.pBoard = f.board; G.pShips = f.ships; G.aiQueue = []; let n = 0;
       while (!G.pShips.every(s => s.sunk) && n < 200) { const t = [pickEasy, pickNormal, pickHard][lv](); const o = fire(G.pBoard, G.pShips, t.r, t.c); n++;
         if (o.result === 'hit') [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc]) => G.aiQueue.push({ r:t.r+dr, c:t.c+dc })); else if (o.result === 'sunk') G.aiQueue = []; }
