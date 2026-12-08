@@ -350,6 +350,7 @@ const GAMES=[
  {id:'lights',name:'ライツアウト',desc:'ライトを ぜんぶ 消そう',cat:'puzzle',badge:'new',who:'ひとり',emo:'💡',col:['#c79563','#8a5a2c'],dog:'colon',url:'./lights/'},
  {id:'mines',name:'マインスイーパー',desc:'ほねっこを よけて ひらこう',cat:'puzzle',badge:'new',who:'ひとり',emo:'🚩',col:['#c79563','#8a5a2c'],dog:'colon',url:'./mines/'},
 ];
+window.MC_GAMES=GAMES; // platform.js (MCP.registry) が参照する
 const BADGE={pop:'人気',rec:'おすすめ',new:'新作'};
 const TABS=[['all','すべて','tab_all','tb_all','🎮'],['pop','人気','tab_popular','tb_popular','👑'],['new','新作','tab_new','tb_new','⭐'],['fav','お気に入り','tab_fav','tb_fav','❤️'],['puzzle','パズル',null,'tb_puzzle','🧩'],['battle','対戦',null,'tb_battle','⚔️'],['action','アクション',null,'tb_action','🕹️']];
 const RANKS=[{n:'ルーキー',k:'rookie',c:0,e:'🐾',im:1},{n:'ブロンズ',k:'bronze',c:120,e:'🥉',im:1},{n:'シルバー',k:'silver',c:600,e:'🥈',im:1},{n:'ゴールド',k:'gold',c:1800,e:'🥇',im:1},{n:'プラチナ',k:'platinum',c:4800,e:'💎',im:1},{n:'ダイヤ',k:'diamond',c:9600,e:'💠',im:1},{n:'マスター',k:'master',c:18000,e:'👑',im:1}];
@@ -518,6 +519,6 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const Q
 render(); drawMis();
 })();
 </script>
-<script src="fit.js"></script><script src="bgm.js"></script><script src="backup.js"></script>
+<script src="fit.js"></script><script src="bgm.js"></script><script src="backup.js"></script><script src="platform.js" defer></script>
 </body>
 </html>
