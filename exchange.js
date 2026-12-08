@@ -181,11 +181,11 @@ const css=`
 .tc.SR .f{background:linear-gradient(135deg,#d99a00,#fff2a8 35%,#e0a800 60%,#fff2a8);box-shadow:0 0 14px #ffd34d,0 3px 10px rgba(0,0,0,.4)}
 .tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:6%;overflow:hidden;background:#222}
 .tc .art img{width:100%;height:100%;object-fit:cover;display:block}
-.tc .bar{flex:none;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#4a3a2a;padding:3% 2% 5%}
-.tc .nm{font-size:11px;font-size:8.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .bar{flex:none;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#4a3a2a;padding:3.5% 2% 8.5%;line-height:1.15}
+.tc .nm{min-width:0;font-size:11px;font-size:7.4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tc .rr{font-size:7cqw;letter-spacing:-1px;color:#a07000;flex:none;margin-left:2px}
 .tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#777}
-.tc .no{position:absolute;right:7%;bottom:3%;font:900 6.2cqw sans-serif;color:rgba(70,50,30,.55)}
+.tc .no{position:absolute;right:7%;bottom:2.2%;font:900 5cqw sans-serif;letter-spacing:.02em;color:rgba(70,50,30,.55)}
 .tc .sh{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
 .tc .art .sh{display:none}.tc.R .sh{opacity:.15}.tc.SR .sh{opacity:.3;animation:exSweep 3.2s ease-in-out infinite}.tc.tilt.SR .sh,.tc.tilt.R .sh{opacity:.5}
 .tc.tilt .sh{animation:none}
@@ -197,7 +197,7 @@ const css=`
 .tc .nw{position:absolute;top:6%;left:8%;background:#e74c3c;color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 6px;z-index:3}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}.ex .cards.c5 .f{padding:3%}
-.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.7;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
+.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
 @keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes exTw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
@@ -205,7 +205,7 @@ const css=`
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
 const player=document.getElementById('player');
-player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">🎁 こうかんじょ<small style="font-weight:700;opacity:.85">（ガチャ・図鑑・バッジ）</small><i>NEW</i></button>');
+if(/[?&]ex=1/.test(location.search)) player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">🎁 こうかんじょ<small style="font-weight:700;opacity:.85">（ガチャ・図鑑・バッジ）</small><i>NEW</i></button>');
 document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><h2>🎁 こうかんじょ</h2><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
 const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
@@ -243,12 +243,12 @@ function draw(){
     B.querySelectorAll('button[data-b]').forEach(e=>e.onclick=()=>{ const y=loadX(); y.title=y.title===e.dataset.b?'':e.dataset.b; saveX(y); H.drawPlayer(); draw(); });
   }
 }
-$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
+if($('exBtn'))$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
 
 // 称号（プレイヤー名の横に表示）
 const titleHtml=()=>{ const x=loadX(), b=BADGES.find(k=>k.id===x.title); return b&&x.badges[b.id]?`・<small>「${b.n}」</small>`:''; };
 // 「NEW」：コインでガチャ1回ぶん以上あるとき
-const refreshNew=()=>{ syncCoins(); $('exBtn').classList.toggle('new',H.P.coins>=PRODUCTS.gacha1.price); };
+const refreshNew=()=>{ syncCoins(); if(!$('exBtn')) return; $('exBtn').classList.toggle('new',H.P.coins>=PRODUCTS.gacha1.price); };
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ setTimeout(()=>{ refreshNew(); checkBadges(); },300); } });
 
 window.MCX={onLogin,titleHtml,products:PRODUCTS,badges:BADGES,cards:CARDS,refresh:refreshNew};
