@@ -187,8 +187,11 @@ function pull(n){ const key=n===10?'gacha10':'gacha1', price=PRODUCTS[key].price
 
 // ---- 画面 ----
 const css=`
-#exBtn{margin:10px 0 2px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
-#exBtn i{position:absolute;top:-4px;right:10px;background:#e74c3c;color:#fff;border-radius:10px;font:900 11px sans-serif;padding:2px 7px;font-style:normal;display:none}
+#exBtn{margin:10px 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;width:100%;border:0;box-shadow:none;background:url(img/ex/en_natural.webp) center/100% 100% no-repeat;aspect-ratio:1080/338;padding:0 6% 0 24%;font-weight:900;font-size:clamp(15px,5vw,20px);line-height:1.2;color:#6b4220;text-shadow:0 1px 0 #fff8;-webkit-tap-highlight-color:transparent}
+#exBtn:active{transform:scale(.98)}#exBtn small{font-size:.58em!important;opacity:.85}
+body[data-theme=retro] #exBtn{background-image:url(img/ex/en_retro.webp);aspect-ratio:1080/346;color:#ffe9b8;text-shadow:0 1px 2px #000a}
+body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ratio:1080/358;color:#fff;text-shadow:0 0 6px #ff4fd8,0 0 12px #ff4fd8}
+#exBtn i{position:absolute;top:-6px;right:8px;background:#e74c3c;color:#fff;border-radius:10px;font:900 11px sans-serif;padding:2px 7px;font-style:normal;display:none}
 #exBtn.new i{display:block}
 #mEx .card.ex{background:linear-gradient(rgba(18,10,58,.3),rgba(18,10,58,.5)),#1a1060 url(img/ex/bg.webp) center top/cover no-repeat;color:#fff;border:2px solid #a98aff;--ink:#fff;--sub:#d8ccff}
 .ex .exBn{background:url(img/ex/banner.webp) center/100% 100% no-repeat;aspect-ratio:3/1;margin:0 -6px 4px;display:flex;align-items:center;justify-content:center}
@@ -196,9 +199,17 @@ const css=`
 .ex .pack{width:42%;max-width:170px;display:block;margin:10px auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:exFloat 3s ease-in-out infinite}
 .ex .note,.ex .rates{color:var(--sub)}.ex .cinfo{background:rgba(255,255,255,.14)}
 @keyframes exFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
-.ex .cn{text-align:center;font-weight:900;font-size:14px;margin:2px 0 8px}
-.ex .tbs{display:flex;gap:6px;margin-bottom:10px}.ex .tbs button{flex:1;border:none;border-radius:14px;padding:8px 4px;font:inherit;font-weight:900;font-size:13px;background:rgba(127,127,127,.2);color:var(--ink)}
-.ex .tbs button.on{background:var(--main);color:#fff}
+.ex .cn{text-align:center;font-weight:900;font-size:14px;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;gap:4px}.ex .cn .ic{margin:0 2px 0 8px}.ex .cn .ic:first-child{margin-left:0}
+.ex .ic{height:1.3em;width:auto;vertical-align:middle;flex:none}
+.ex .tbs button .ic{height:26px;display:block;margin:0 auto 2px}
+.ex .bd .bi .ic{height:32px;width:auto}
+.ex .btn{background:url(img/ex/b_purple.webp) center/100% 100% no-repeat;border:0;box-shadow:none;color:#fff;text-shadow:0 1px 2px #3a0a70;padding:16px 12px;font-weight:900}
+.ex .gbtn .btn{background-image:url(img/ex/b_gold.webp);color:#5a2d00;text-shadow:0 1px 0 #fff6}
+.ex .btn:disabled{background-image:url(img/ex/b_grey.webp)!important;color:#eee;text-shadow:0 1px 1px #0008;opacity:1}
+.ex .gbtn .btn{padding:20px 22px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;font-size:14px;line-height:1.2}.ex .pr{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.ex .gbtn .btn small{flex-basis:100%;font-size:10px;text-align:center}.ex .gbtn .btn br{display:none}
+.ex .btn:active:not(:disabled){transform:scale(.97)}
+.ex .tbs{display:flex;gap:6px;margin-bottom:10px}.ex .tbs button{flex:1;border:none;border-radius:14px;padding:8px 2px;font:inherit;font-weight:900;font-size:12px;background:rgba(20,8,60,.55);color:#d8ccff;line-height:1.25}
+.ex .tbs button.on{background:url(img/ex/b_tab.webp) center/100% 100% no-repeat;color:#fff;text-shadow:0 1px 2px #3a0a70;padding:12px 6px}
 .ex .gbox{text-align:center;padding:6px 0}
 .ex .gbtn{display:flex;gap:8px}.ex .gbtn .btn{flex:1}.ex .btn:disabled{opacity:.45}
 .ex .rates{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:8px;text-align:center}
@@ -212,7 +223,7 @@ const css=`
 .ex .cd.lock{filter:grayscale(1) brightness(.5);border-color:#888}.ex .cd.lock::after{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 30px sans-serif;color:#fff}
 .ex .zoo{grid-template-columns:repeat(3,1fr)}
 .ex .bd{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(127,127,127,.25)}
-.ex .bd .bi{font-size:26px;width:34px;text-align:center}.ex .bd.lk .bi{filter:grayscale(1);opacity:.5}
+.ex .bd .bi{font-size:26px;width:34px;text-align:center}.ex .bd.lk .bi{opacity:.85}
 .ex .bd .bt{flex:1}.ex .bd .bt b{display:block;font-size:14px}.ex .bd .bt small{font-size:11.5px;color:var(--sub)}
 .ex .bd button{border:none;border-radius:12px;padding:6px 10px;font:inherit;font-weight:900;font-size:12px;background:rgba(127,127,127,.25);color:var(--ink)}
 .ex .bd button.on{background:var(--main);color:#fff}
@@ -270,8 +281,8 @@ function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.
   tc.addEventListener('pointermove',mv); tc.addEventListener('pointerdown',mv); tc.addEventListener('pointerup',out); tc.addEventListener('pointerleave',out); tc.addEventListener('pointercancel',out); tc.style.touchAction='none'; }
 function draw(){
   syncCoins(); const x=loadX(), n=owned(x), bn=BADGES.filter(b=>x.badges[b.id]).length;
-  $('exCoin').innerHTML=`🪙 ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`　🔥 ${streak()}日れんぞく`:'');
-  $('exTabs').innerHTML=[['gacha','🎰 ガチャ'],['zoo',`📖 図鑑 ${n}/${CARDS.length}`],['badge',`🏅 バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
+  $('exCoin').innerHTML=`<img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.5em"> ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`<img class="ic" src="img/ex/i_flame.webp" alt="" style="height:1.4em"> ${streak()}日れんぞく`:'');
+  $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
   if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
@@ -279,7 +290,7 @@ function draw(){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
     B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${TOTAL}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
       ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<img class="pack" src="img/ex/pack.webp" alt="">'}
-      <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　🪙${p1}</button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　🪙${p10}<br><small>レア以上1枚かくてい</small></button></div>
+      <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p1}</span></button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p10}</span><br><small>レア以上1枚かくてい</small></button></div>
       <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
     const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){} draw(); };
     $('g1').onclick=()=>go(1); $('g10').onclick=()=>go(10);
@@ -290,7 +301,7 @@ function draw(){
     B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。タップで「しょうごう」に設定！</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
-      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'🏅':'🔒'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span>${got?`<button data-b="${b.id}" class="${x.title===b.id?'on':''}">${x.title===b.id?'つけてる':'しょうごう'}</button>`:''}</div>`; }).join('');
+      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span>${got?`<button data-b="${b.id}" class="${x.title===b.id?'on':''}">${x.title===b.id?'つけてる':'しょうごう'}</button>`:''}</div>`; }).join('');
     B.querySelectorAll('button[data-b]').forEach(e=>e.onclick=()=>{ const y=loadX(); y.title=y.title===e.dataset.b?'':e.dataset.b; saveX(y); H.drawPlayer(); draw(); });
   }
 }
