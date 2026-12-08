@@ -18,10 +18,24 @@ const PRODUCTS={
 };
 const RATES={N:70,R:25,SR:5}, REFUND={N:10,R:20,SR:40}, RNAME={N:'ノーマル',R:'レア',SR:'スーパーレア'};
 
-// ---- 図鑑カード（スライドパズルの写真18枚を使用）----
-const NAMES=["夕やけベンチ","ピクニック","縁側のふたり","花かんむり","あじさい","雪の庭","コスモス","ボールだ！","縁側ごろん","雪あそび","雨の日","パンづくり","雪の窓辺","毛布ぐるぐる","公園さんぽ","夕やけ海","チューリップ","もみじ参道"];
-const SRI=[3,7,17], RI=[1,5,9,11,13,15];
-const CARDS=NAMES.map((n,i)=>({id:'c'+String(i+1).padStart(2,'0'),n,r:SRI.includes(i)?'SR':RI.includes(i)?'R':'N',img:'slide/pz/p'+String(i+1).padStart(2,'0')+'.webp',th:'slide/pz/t'+String(i+1).padStart(2,'0')+'.webp'}));
+// ---- 図鑑カード（cards/cNNN.webp。番号は固定。画像ができたものから追加していく）----
+// 追加するときは下の配列に1行足して、cards/cNNN.webp(768x960) と cards/tNNN.webp(320x400) を置くだけ。
+const TOTAL=100;
+const CARD_DEFS=[
+ ['091','王さまとお姫さま','SR','コロン＆ムーン','',   'コロンは王さま、ムーンはお姫さまにへんしん！お城のバルコニーでパチリ。'],
+ ['092','虹の橋のたもと','SR','コロン＆ムーン','',     'お花がいっぱいの虹の橋のたもとで、なかよくおすわり。'],
+ ['093','星空と流れ星','SR','コロン＆ムーン','',       '満天の星空。流れ星にどんなお願いごとをするのかな？'],
+ ['094','ひかりの輪','SR','コロン＆ムーン','',         'ひかりの輪とお花につつまれた、ふたりの特別なカード。'],
+ ['095','オーロラの雪原','SR','シベリアン・ハスキー','グレー＆ホワイト（ブルーアイ）','寒い地方でそりを引いてきた犬。青い目の子もいますが、目の色は一頭ずつちがいます。'],
+ ['096','光の白い森','SR','サモエド','ホワイト','ふわふわの白い毛と、口の端が上がった「サモエドスマイル」がトレードマーク。'],
+ ['097','夕やけの鳥居','SR','秋田犬','赤（白い毛が混ざる）','秋田県原産の大きな日本犬。くるんと巻いたしっぽが目印で、忠犬ハチ公も秋田犬です。'],
+ ['098','夕暮れの海辺','SR','ゴールデン・レトリバー','ゴールド','人なつっこくて穏やか。水辺で獲物を回収する猟犬として生まれ、いまは家庭犬や介助犬としても活躍しています。'],
+ ['099','雪の森のひかり','SR','ホワイト・スイス・シェパード','ホワイト','真っ白な毛のシェパード。賢くて穏やか、家族思いな犬です。'],
+ ['100','湖畔の朝','SR','ニューファンドランド','ブラック','カナダのニューファンドランド島の原産。泳ぎが得意な大型犬で、水難救助犬としても知られています。']
+];
+const CARDS=CARD_DEFS.map(d=>({id:'c'+d[0],n:d[1],r:d[2],breed:d[3],color:d[4],desc:d[5],img:'cards/c'+d[0]+'.webp',th:'cards/t'+d[0]+'.webp'}));
+// 出る確率：カードがあるレア度だけで割り直す（まだ無いレア度は出ない）
+const effRates=()=>{ const av=['N','R','SR'].filter(k=>CARDS.some(c=>c.r===k)); const t=av.reduce((a,k)=>a+RATES[k],0)||1; const o={N:0,R:0,SR:0}; av.forEach(k=>o[k]=RATES[k]/t*100); return o; };
 
 // ---- データ ----
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -48,8 +62,8 @@ const BADGES=[
   {id:'st3',    n:'3日つづけて',    d:'3日れんぞくでログイン',    v:x=>x.login.max,          g:3,   rw:20},
   {id:'st7',    n:'1しゅうかん',    d:'7日れんぞくでログイン',    v:x=>x.login.max,          g:7,   rw:50},
   {id:'st30',   n:'ゲームセンターの主', d:'30日れんぞくでログイン',v:x=>x.login.max,         g:30,  rw:150},
-  {id:'zoo9',   n:'図鑑はんぶん',   d:'図鑑を9枚あつめる',        v:x=>owned(x),             g:9,   rw:50},
-  {id:'zoo18',  n:'ワンコ博士',     d:'図鑑を18枚コンプリート',   v:x=>owned(x),             g:18,  rw:200},
+  {id:'zoo9',   n:'図鑑はんぶん',   d:'図鑑を半分あつめる',        v:x=>owned(x),             g:Math.ceil(CARDS.length/2),   rw:50},
+  {id:'zoo18',  n:'ワンコ博士',     d:'図鑑をコンプリート',   v:x=>owned(x),             g:CARDS.length,  rw:200},
   {id:'sr1',    n:'キラキラ発見',   d:'スーパーレアを引く',       v:x=>CARDS.filter(c=>c.r==='SR'&&x.cards[c.id]>0).length, g:1, rw:30},
   {id:'coin1k', n:'コインためびと', d:'コインを合計1,000ためる',  v:()=>life(),              g:1000,rw:50},
   {id:'coin5k', n:'コイン大富豪',   d:'コインを合計5,000ためる',  v:()=>life(),              g:5000,rw:150}
@@ -67,8 +81,10 @@ function onLogin(){ const x=loadX(), t=today(); if(x.login.last===t) return 0;
 const streak=()=>{ const x=loadX(); return (x.login.last===today()||x.login.last===yest())?x.login.streak:0; };
 
 // ---- ガチャ ----
-function roll(guaranteeR){ let r=Math.random()*100, rar=r<RATES.SR?'SR':r<RATES.SR+RATES.R?'R':'N';
-  if(guaranteeR&&rar==='N') rar='R'; const pool=CARDS.filter(c=>c.r===rar); return pool[Math.floor(Math.random()*pool.length)]; }
+function roll(guaranteeR){ const e=effRates(); let r=Math.random()*100, rar=r<e.SR?'SR':r<e.SR+e.R?'R':'N';
+  if(!CARDS.some(c=>c.r===rar)) rar=CARDS.some(c=>c.r==='R')?'R':'SR';
+  if(guaranteeR&&rar==='N') rar=CARDS.some(c=>c.r==='R')?'R':'SR';
+  const pool=CARDS.filter(c=>c.r===rar); return pool[Math.floor(Math.random()*pool.length)]; }
 function pull(n){ const key=n===10?'gacha10':'gacha1', price=PRODUCTS[key].price; syncCoins();
   if(H.P.coins<price) return {err:`コインが足りないよ（あと ${price-H.P.coins}）`};
   H.P.coins-=price; H.P.spent=(H.P.spent||0)+price;
@@ -124,7 +140,7 @@ const css=`
 .tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#777}
 .tc .no{position:absolute;right:7%;bottom:3%;font:900 6.2cqw sans-serif;color:rgba(70,50,30,.55)}
 .tc .sh{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
-.tc.R .sh{opacity:.35}.tc.SR .sh{opacity:.75;animation:exSweep 3.2s ease-in-out infinite}
+.tc .art .sh{display:none}.tc.R .sh{opacity:.15}.tc.SR .sh{opacity:.3;animation:exSweep 3.2s ease-in-out infinite}.tc.tilt.SR .sh,.tc.tilt.R .sh{opacity:.5}
 .tc.tilt .sh{animation:none}
 .tc .bk{background:radial-gradient(circle at 50% 50%,#7ba67f 0 16%,transparent 17%),repeating-linear-gradient(45deg,#56705A 0 8px,#6b8a6f 8px 16px);transform:rotateY(180deg);border:4px solid #f0e2c0;display:flex;align-items:center;justify-content:center;font-size:20cqw}
 .tc.burst::after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,240,150,.95),transparent 60%);border-radius:50%;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
@@ -134,7 +150,7 @@ const css=`
 .tc .nw{position:absolute;top:6%;left:8%;background:#e74c3c;color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 6px;z-index:3}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}.ex .cards.c5 .f{padding:3%}
-.ex .bigc{width:78%;margin:6px auto}
+.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.7;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
 @keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes exTw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
@@ -160,13 +176,13 @@ function draw(){
   $('exTabs').innerHTML=[['gacha','🎰 ガチャ'],['zoo',`📖 図鑑 ${n}/${CARDS.length}`],['badge',`🏅 バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
-  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
+  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
-    B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${CARDS.length}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
+    B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（いま${CARDS.length}種／全${TOTAL}種をじゅんび中）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
       ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<div style="font-size:54px;margin:10px 0">🎁</div>'}
       <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　🪙${p1}</button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　🪙${p10}<br><small>レア以上1枚かくてい</small></button></div>
-      <div class="rates">出る確率：ノーマル ${RATES.N}%・レア ${RATES.R}%・スーパーレア ${RATES.SR}%<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
+      <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
     const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){} draw(); };
     $('g1').onclick=()=>go(1); $('g10').onclick=()=>go(10);
     if(last&&last.fresh){ last.fresh=false; reveal($('exRes')); }
