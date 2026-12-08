@@ -14,6 +14,9 @@
 | `mc_vt` | テーマ ID（`natural` / `retro` / `neon`） |
 | `mc_size` | 画面の文字サイズ設定 |
 | `mc_schema` | データのバージョン番号（本ドキュメントで新設） |
+| `mcgc_x` | こうかんじょ用：図鑑カード(`cards`)、バッジ(`badges`)、称号(`title`)、統計(`st`:plays/wins/clears/games)、連続ログイン(`login`)、はじめてボーナス(`first`)。`coins.js` と `exchange.js` が書き込む |
+
+`mcgc_p` に `spent`（交換に使ったコインの累計）を追加。**ランクは「いまのコイン＋spent（ためた合計）」で判定**するので、コインを使ってもランクは下がらない。
 
 ## ゲーム別キー（接頭辞）
 | ゲームID | 接頭辞 | 備考 |

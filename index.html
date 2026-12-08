@@ -379,10 +379,10 @@ function rankIc(r){ return r.im?`<img src="img/${T()}/rank_${r.k}.webp" alt="">`
 // --- 描画 ---
 function drawHeader(){ $('heroImg').style.backgroundImage=`url("${HEADERS[T()][0]}")`; }
 function drawPlayer(){
-  const r=rankOf(P.coins), nm=P.name||'ゲスト';
+  const r=rankOf(P.coins+(P.spent||0)), nm=P.name||'ゲスト', ttl=window.MCX?MCX.titleHtml():'';
   $('av').innerHTML=ic('avatar_default');
   $('pName').textContent='プレイヤー：'+nm; $('pName2').textContent=nm;
-  $('pRank').innerHTML=`${rankIc(r)}ランク：${r.n}`; $('pRank2').innerHTML=`${rankIc(r)}${r.n}`;
+  $('pRank').innerHTML=`${rankIc(r)}ランク：${r.n}${ttl}`; $('pRank2').innerHTML=`${rankIc(r)}${r.n}${ttl}`;
   $('pRank2').querySelectorAll('img').forEach(i=>{i.style.width='16px';i.style.height='16px'});
   $('pCoins').innerHTML=`${ic('coin')}<span>${P.coins.toLocaleString()}</span>`; $('pCoins2').textContent=P.coins.toLocaleString();
   if(T()!=='retro'){ $('plProfImg').src=`img/${T()}/pl_profile.webp`; $('plCoinImg').src=`img/${T()}/pl_coin.webp`; }
@@ -448,8 +448,8 @@ function nav(k){
 function render(){ document.body.dataset.theme=T(); drawHeader(); drawPlayer(); drawTabs(); drawList(); drawNav(); }
 // --- コイン ---
 function addCoins(n,why){
-  const before=rankOf(P.coins); P.coins+=n; save(); drawPlayer();
-  const after=rankOf(P.coins);
+  const before=rankOf(P.coins+(P.spent||0)); P.coins+=n; save(); drawPlayer();
+  const after=rankOf(P.coins+(P.spent||0));
   if(after.c>before.c){ setTimeout(()=>showGift('ランクアップ！',T()==='retro'?rankIc(after):`<img src="img/${T()}/ac_rankup.webp" alt="">`,after.n+'になった！','つぎのランクも目指そう🐾'),400); SFX.fan(); }
 }
 function openGame(id){
@@ -459,14 +459,14 @@ function openGame(id){
 function showGift(title,icon,plus,note){ $('gTitle').textContent=title; $('gIc').innerHTML=icon; $('gPlus').textContent=plus; $('gNote').textContent=note; $('mGift').classList.add('show'); }
 $('giftBtn').onclick=e=>{ actx(); if(P.lastBonus===today()){ toast('きょうのボーナスはもらったよ。また明日！'); return; }
   P.lastBonus=today(); save(); const icon=T()==='retro'?ic('icon_gift'):`<img src="img/${T()}/ac_coins.webp" alt="">`;
-  showGift('ログインボーナス',icon,'+10 コイン','毎日もらえるよ🐾'); SFX.coin(); setTimeout(()=>addCoins(10),300);
+  const ex=window.MCX?MCX.onLogin():0; showGift('ログインボーナス',icon,'+'+(10+ex)+' コイン',ex?'れんぞくログインボーナス +'+ex+'！🐾':'毎日もらえるよ🐾'); SFX.coin(); setTimeout(()=>addCoins(10+ex),300);
   const r=e.currentTarget.getBoundingClientRect(); burst(r.left+20,r.top+20,['🪙','✨','🐾'],8,70); };
 // --- ランク画面 ---
 function openRank(){
-  const r=rankOf(P.coins), i=RANKS.indexOf(r), nx=RANKS[i+1];
-  $('rkNow').innerHTML=`いま：<b>${r.n}</b>（${P.coins}コイン）`;
-  $('rkBar').style.width=nx?((P.coins-r.c)/(nx.c-r.c)*100)+'%':'100%';
-  $('rkNext').textContent=nx?`${nx.n}まで あと${nx.c-P.coins}コイン`:'最高ランク！';
+  const LF=P.coins+(P.spent||0), r=rankOf(LF), i=RANKS.indexOf(r), nx=RANKS[i+1];
+  $('rkNow').innerHTML=`いま：<b>${r.n}</b>（ためたコイン ${LF}）`;
+  $('rkBar').style.width=nx?((LF-r.c)/(nx.c-r.c)*100)+'%':'100%';
+  $('rkNext').textContent=nx?`${nx.n}まで あと${nx.c-LF}コイン`:'最高ランク！';
   $('rkList').innerHTML=[...RANKS].reverse().map(x=>`<div class="rkRow ${x===r?'cur':''}"><span class="rm">${rankIc(x)}</span><b>${x.n}</b><span>${x.c}コイン〜</span></div>`).join('');
   $('mRank').classList.add('show');
 }
@@ -516,9 +516,10 @@ $('instX').onclick=()=>{P.instHide=true;save();$('instBar').classList.remove('sh
 if(isIOS()) showInstBar();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const Q=store.get('p',{}); if(Q.coins!=null&&Q.coins!==P.coins){P.coins=Q.coins;drawPlayer()} drawMis(); } });
+window.MC_HOST={P,save,addCoins,toast,drawPlayer,SFX,actx};
 render(); drawMis();
 })();
 </script>
-<script src="fit.js"></script><script src="bgm.js"></script><script src="backup.js"></script><script src="platform.js" defer></script>
+<script src="fit.js"></script><script src="bgm.js"></script><script src="backup.js"></script><script src="platform.js" defer></script><script src="exchange.js" defer></script>
 </body>
 </html>

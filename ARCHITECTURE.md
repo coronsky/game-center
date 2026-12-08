@@ -15,6 +15,7 @@
 | `stars.js` | ★の文字をスキン別の星画像に置換 |
 | `sfx.js` / `bgm.js` | 効果音／BGM |
 | `home.js` | ホーム戻り・テーマ引き継ぎ（一部ゲーム用） |
+| `exchange.js` | こうかんじょ（トップページ専用）：ワンコ図鑑ガチャ、バッジ、称号、連続ログイン。商品表（価格）はこのファイル先頭の `PRODUCTS` で管理。`enabled:false` の商品は非表示 |
 | `platform.js` | **将来のマネタイズ・アカウント対応の差し込み口（`window.MCP`）。現在は全機能OFF** |
 
 ## platform.js（`window.MCP`）

@@ -21,7 +21,7 @@ function state(){
   if(!m||m.d!==d||m.list.some(x=>x.g==='rings'||x.g==='wire')) { m={d,list:makeMissions(d),prog:{},done:{},kinds:[],earned:0,bonus:false}; put(MK,m); }
   return m;
 }
-function addCoins(n){ const P=get(PK,{}); const before=rankOf(P.coins||0); P.coins=(P.coins||0)+n; put(PK,P); return {coins:P.coins,up:rankOf(P.coins).c>before.c?rankOf(P.coins):null}; }
+function addCoins(n){ const P=get(PK,{}); const sp=P.spent||0; const before=rankOf((P.coins||0)+sp); P.coins=(P.coins||0)+n; put(PK,P); const after=rankOf(P.coins+sp); return {coins:P.coins,up:after.c>before.c?after:null}; }
 // ---- 画面にお知らせ ----
 let box=null;
 function note(html,big){
@@ -38,6 +38,11 @@ function report(game,type,ex){
   ex=ex||{}; const m=state(); const lv=Math.max(1,Math.min(4,+ex.lv||1));
   let n= type==='win'? 5+lv*3 : type==='clear'? 6+(ex.stars||0)*2 : type==='draw'? 3 : 1;
   n=Math.max(0,Math.min(n,CAP-m.earned)); m.earned+=n;
+  // 統計と「はじめてボーナス」（こうかんじょ用。保存先は mcgc_x）
+  let fb=0; try{ const X=get('mcgc_x',{}); X.st=X.st||{}; X.st.plays=(X.st.plays||0)+1; if(type==='win') X.st.wins=(X.st.wins||0)+1; if(type==='clear') X.st.clears=(X.st.clears||0)+1;
+    X.st.games=X.st.games||[]; if(!X.st.games.includes(game)) X.st.games.push(game);
+    X.first=X.first||{}; const fk=game+':'+type; if((type==='win'||type==='clear')&&!X.first[fk]){ X.first[fk]=1; fb=10; } put('mcgc_x',X); }catch(e){}
+  n+=fb;
   // ミッション
   if(!m.kinds.includes(game)) m.kinds.push(game);
   const hit=[];
@@ -56,7 +61,7 @@ function report(game,type,ex){
   put(MK,m);
   const res=addCoins(n+mc);
   setTimeout(()=>{
-    if(n) note(`🪙 +${n} コイン<small>${type==='win'?'勝利ボーナス':type==='clear'?'クリアボーナス':'あそんだボーナス'}・合計 ${res.coins}</small>`);
+    if(n) note(`🪙 +${n} コイン<small>${type==='win'?'勝利ボーナス':type==='clear'?'クリアボーナス':'あそんだボーナス'}${fb?'＋はじめてボーナス':''}・合計 ${res.coins}</small>`);
     hit.forEach((x,i)=>setTimeout(()=>note(`🎯 ミッション達成！ +${x.rw}<small>${x.t}</small>`,true),400+i*500));
     if(allBonus) setTimeout(()=>note('🏆 今日のミッション全部クリア！ +30',true),400+hit.length*500);
     if(res.up) setTimeout(()=>note(`🎉 ランクアップ！ ${res.up.n}になった`,true),900+hit.length*500);
