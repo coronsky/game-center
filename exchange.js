@@ -328,8 +328,8 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
 const player=document.getElementById('player');
-if(/[?&]ex=1/.test(location.search)) player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">🎁 こうかんじょ<small style="font-weight:700;opacity:.85">（ガチャ・図鑑・バッジ）</small><i>NEW</i></button>');
-document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>🎁 こうかんじょ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
+if(/[?&]ex=1/.test(location.search)) player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
+document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>ワンコ図鑑ガチャ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
 const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
