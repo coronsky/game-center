@@ -385,15 +385,14 @@ function draw(){
     $('exZf').onchange=e=>{ const y=loadX(); y.zf=e.target.checked; saveX(y); draw(); };
     B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
   } else {
-    B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。タップで「しょうごう」に設定！</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
-      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span>${got?`<button data-b="${b.id}" class="${x.title===b.id?'on':''}">${x.title===b.id?'つけてる':'しょうごう'}</button>`:''}</div>`; }).join('');
-    B.querySelectorAll('button[data-b]').forEach(e=>e.onclick=()=>{ const y=loadX(); y.title=y.title===e.dataset.b?'':e.dataset.b; saveX(y); H.drawPlayer(); draw(); });
+    B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
+      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span></div>`; }).join('');
   }
 }
 if($('exBtn'))$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} preload(); tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
 
 // 称号（プレイヤー名の横に表示）
-const titleHtml=()=>{ const x=loadX(), b=BADGES.find(k=>k.id===x.title); return b&&x.badges[b.id]?`・<small>「${b.n}」</small>`:''; };
+const titleHtml=()=>''; // 称号の表示はやめた（ランクだけ表示）
 // 「NEW」：コインでガチャ1回ぶん以上あるとき
 const refreshNew=()=>{ syncCoins(); if(!$('exBtn')) return; $('exBtn').classList.toggle('new',H.P.coins>=PRODUCTS.gacha1.price); };
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ setTimeout(()=>{ refreshNew(); checkBadges(); },300); } });
