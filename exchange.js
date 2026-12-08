@@ -106,6 +106,38 @@ const css=`
 .ex .bd button.on{background:var(--main);color:#fff}
 .ex .big{text-align:center}.ex .big img{width:100%;max-width:340px;border-radius:16px;border:3px solid #bbb}
 .ex .big.SR img{border-color:#ffd34d;box-shadow:0 0 16px #ffd34d}.ex .big.R img{border-color:#4da3ff}
+
+.tcw{container-type:inline-size;perspective:900px}
+.tc{position:relative;width:100%;aspect-ratio:5/7;font-size:11px;cursor:pointer;--rx:0deg;--ry:0deg;--mx:50%;--my:50%}
+.tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.tc.down .in{transform:rotateY(180deg)}
+.tc.tilt .in{transition:transform .08s linear;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.tc .f,.tc .bk{position:absolute;inset:0;border-radius:9% / 6.5%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.tc .f{display:flex;flex-direction:column;padding:4.5%;background:linear-gradient(135deg,#d9d9d9,#fafafa 40%,#bdbdbd);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tc.R .f{background:linear-gradient(135deg,#2f7be0,#bfe0ff 40%,#2a6ac0);box-shadow:0 3px 10px rgba(47,123,224,.6)}
+.tc.SR .f{background:linear-gradient(135deg,#d99a00,#fff2a8 35%,#e0a800 60%,#fff2a8);box-shadow:0 0 14px #ffd34d,0 3px 10px rgba(0,0,0,.4)}
+.tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:6%;overflow:hidden;background:#222}
+.tc .art img{width:100%;height:100%;object-fit:cover;display:block}
+.tc .bar{flex:none;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#4a3a2a;padding:3% 2% 5%}
+.tc .nm{font-size:11px;font-size:8.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .rr{font-size:7cqw;letter-spacing:-1px;color:#a07000;flex:none;margin-left:2px}
+.tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#777}
+.tc .no{position:absolute;right:7%;bottom:3%;font:900 6.2cqw sans-serif;color:rgba(70,50,30,.55)}
+.tc .sh{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
+.tc.R .sh{opacity:.35}.tc.SR .sh{opacity:.75;animation:exSweep 3.2s ease-in-out infinite}
+.tc.tilt .sh{animation:none}
+.tc .bk{background:radial-gradient(circle at 50% 50%,#7ba67f 0 16%,transparent 17%),repeating-linear-gradient(45deg,#56705A 0 8px,#6b8a6f 8px 16px);transform:rotateY(180deg);border:4px solid #f0e2c0;display:flex;align-items:center;justify-content:center;font-size:20cqw}
+.tc.burst::after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,240,150,.95),transparent 60%);border-radius:50%;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
+.tc.SR .art::after{content:"✨";position:absolute;top:6%;left:8%;font-size:9cqw;animation:exTw 1.6s infinite}
+.tc.lock .nm{visibility:hidden}.tc.lock .f{filter:grayscale(1) brightness(.45)}.tc.lock .art::before{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 24cqw sans-serif;color:#fff;z-index:2}
+.tc .ct{position:absolute;top:6%;right:8%;background:rgba(0,0,0,.65);color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 5px;z-index:3}
+.tc .nw{position:absolute;top:6%;left:8%;background:#e74c3c;color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 6px;z-index:3}
+.ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
+.ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}.ex .cards.c5 .f{padding:3%}
+.ex .bigc{width:78%;margin:6px auto}
+@keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
+@keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes exTw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes exPop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}`;
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
@@ -116,26 +148,32 @@ const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
 let tab='gacha', last=null, detail=null, msg='';
-const cardHtml=(c,extra)=>`<div class="cd ${c.r}" data-id="${c.id}" ${extra&&extra.d?`style="animation-delay:${extra.d}s"`:''}><img src="${c.th}" alt="${c.n}">${extra&&extra.nw?'<span class="nw">NEW</span>':''}<b>${c.r} ${c.n}</b></div>`;
+const STARS={N:'★',R:'★★',SR:'★★★'};
+const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.down?' down':''}${o.lock?' lock':''}" data-id="${c.id}"><div class="in"><div class="f"><div class="art"><img src="${o.big?c.img:c.th}" alt="${c.n}">${o.nw?'<span class="nw">NEW</span>':''}${o.ct?`<span class="ct">×${o.ct}</span>`:''}<div class="sh"></div></div><div class="bar"><span class="nm">${c.n}</span><span class="rr">${STARS[c.r]}</span></div><span class="no">No.${c.id.slice(1)}</span><div class="sh"></div></div><div class="bk">🐾</div></div></div></div>`; };
+function reveal(root,burstSR){ const cs=[...root.querySelectorAll('.tc.down')]; cs.forEach((el,i)=>setTimeout(()=>{ el.classList.remove('down'); if(el.classList.contains('SR')){ el.classList.add('burst'); try{H.SFX.fan()}catch(e){} } else { try{H.SFX.tap()}catch(e){} } },500+i*(cs.length>1?260:0))); cs.forEach(el=>el.onclick=()=>el.classList.remove('down')); }
+function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; tc.classList.add('tilt'); tc.style.setProperty('--ry',((x-.5)*26)+'deg'); tc.style.setProperty('--rx',((.5-y)*26)+'deg'); tc.style.setProperty('--mx',(x*100)+'%'); tc.style.setProperty('--my',(y*100)+'%'); };
+  const out=()=>{ tc.classList.remove('tilt'); tc.style.setProperty('--rx','0deg'); tc.style.setProperty('--ry','0deg'); };
+  tc.addEventListener('pointermove',mv); tc.addEventListener('pointerdown',mv); tc.addEventListener('pointerup',out); tc.addEventListener('pointerleave',out); tc.addEventListener('pointercancel',out); tc.style.touchAction='none'; }
 function draw(){
   syncCoins(); const x=loadX(), n=owned(x), bn=BADGES.filter(b=>x.badges[b.id]).length;
   $('exCoin').innerHTML=`🪙 ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`　🔥 ${streak()}日れんぞく`:'');
   $('exTabs').innerHTML=[['gacha','🎰 ガチャ'],['zoo',`📖 図鑑 ${n}/${CARDS.length}`],['badge',`🏅 バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
-  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big ${c.r}"><img src="${c.img}" alt="${c.n}"><div style="font-weight:900;margin:8px 0">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚</small></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; return; }
+  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
     B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${CARDS.length}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
-      ${last?`<div class="res">${last.res.map((r,i)=>cardHtml(r.c,{d:i*.12,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<div style="font-size:54px;margin:10px 0">🎁</div>'}
+      ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<div style="font-size:54px;margin:10px 0">🎁</div>'}
       <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　🪙${p1}</button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　🪙${p10}<br><small>レア以上1枚かくてい</small></button></div>
       <div class="rates">出る確率：ノーマル ${RATES.N}%・レア ${RATES.R}%・スーパーレア ${RATES.SR}%<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
-    const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; try{H.SFX.coin()}catch(e){} draw(); };
+    const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){} draw(); };
     $('g1').onclick=()=>go(1); $('g10').onclick=()=>go(10);
-    B.querySelectorAll('.cd').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
+    if(last&&last.fresh){ last.fresh=false; reveal($('exRes')); }
+    B.querySelectorAll('#exRes .tc').forEach(e=>e.addEventListener('dblclick',()=>{ detail=e.dataset.id; draw(); }));
   } else if(tab==='zoo'){
-    B.innerHTML=`<div class="note center">タップで大きく見られるよ</div><div class="res zoo">${CARDS.map(c=>x.cards[c.id]>0?`<div class="cd ${c.r}" data-id="${c.id}" style="animation:none"><img src="${c.th}" alt="${c.n}"><span class="ct">×${x.cards[c.id]}</span><b>${c.n}</b></div>`:`<div class="cd lock" style="animation:none"></div>`).join('')}</div>`;
-    B.querySelectorAll('.cd[data-id]').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
+    B.innerHTML=`<div class="note center">タップで大きく見られるよ</div><div class="cards c3">${CARDS.map(c=>x.cards[c.id]>0?tcard(c,{ct:x.cards[c.id]}):tcard(c,{lock:true})).join('')}</div>`;
+    B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。タップで「しょうごう」に設定！</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
       return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'🏅':'🔒'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span>${got?`<button data-b="${b.id}" class="${x.title===b.id?'on':''}">${x.title===b.id?'つけてる':'しょうごう'}</button>`:''}</div>`; }).join('');
