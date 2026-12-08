@@ -308,7 +308,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .bk{background:url(img/ex/back.webp) center/100% 100% no-repeat;transform:rotateY(180deg);font-size:0;color:transparent}
 .tc.burst::after{content:"";position:absolute;inset:-45%;background:url(img/ex/burst.webp) center/contain no-repeat;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
 .tc.SR .art::after{content:"✨";position:absolute;top:6%;left:8%;font-size:9cqw;animation:exTw 1.6s infinite}
-.tc.lock .nm{visibility:hidden}.tc.lock .f{filter:grayscale(1) brightness(.45)}.tc.lock .art::before{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 24cqw sans-serif;color:#fff;z-index:2}
+.tc.lock .f{background:url(img/ex/lock.webp) center/100% 100% no-repeat}.tc.lock .f>*,.tc.lock .f::after{display:none!important}.tc.lock .f::before{content:"？";position:absolute;left:0;right:0;top:34%;text-align:center;font:900 30cqw/1 sans-serif;color:#ffe08a;text-shadow:0 0 3cqw #ffb800,0 0 8cqw #c78a00;opacity:.9}
 .tc .ct{position:absolute;top:6%;right:8%;background:rgba(0,0,0,.65);color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 5px;z-index:3}
 .tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
