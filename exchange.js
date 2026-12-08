@@ -125,7 +125,47 @@ const CARD_DEFS=[
 ];
 // 表示順：ビション(087)は外して99枚に。コロン＆ムーンのカードは最後（No.88〜99）へ。IDは変えない（セーブ保護）
 const _D=CARD_DEFS.filter(d=>d[0]!=='087'); const _O=_D.filter(d=>d[3]!=='コロン＆ムーン').concat(_D.filter(d=>d[3]==='コロン＆ムーン'));
-const CARDS=_O.map((d,i)=>({no:String(i+1).padStart(3,'0'),id:'c'+d[0],n:d[1],r:d[2],breed:d[3],color:d[4],desc:d[5],img:'cards/c'+d[0]+'.webp',th:'cards/t'+d[0]+'.webp'}));
+const BREED_TV={
+"トイプードル": "ドイツ生まれとされ、フランスでは国犬として愛されてきました。名前は「水遊びする」という意味のドイツ語に由来するといわれ、もとは水鳥を拾ってくる猟犬でした。独特のカットは、泳ぎやすく体を守るためだったそうです。",
+"チワワ": "名前はメキシコのチワワ州から。世界でいちばん小さい犬種として知られています。",
+"ミニチュア・ダックスフンド": "ドイツ生まれ。「ダックス」はドイツ語でアナグマのこと。長い胴と短い足は、アナグマの巣穴にもぐりこむために生まれた体つきです。",
+"ポメラニアン": "名前はバルト海ぞいのポメラニア地方から。むかしはもっと大きな犬でしたが、小さい犬を好んだヴィクトリア女王の影響で小型化が進んだといわれます。",
+"柴犬": "日本原産の犬で、天然記念物です。名前の由来には、柴の茂みを走り回るから、毛色が枯れ柴に似ているから、など諸説あります。",
+"ミニチュア・シュナウザー": "ドイツ生まれ。「シュナウツ」はドイツ語で鼻まわり、つまりあのりっぱなヒゲのこと。農場でネズミを捕まえるのが得意でした。",
+"フレンチ・ブルドッグ": "名前はフランスですが、はじまりはイギリス。レース職人たちが小型のブルドッグを連れてフランスへ渡り、そこで人気になりました。コウモリのような立ち耳がトレードマークです。",
+"コーギー": "ウェールズ生まれの牧牛犬。牛のかかとをかんで追いかけるので、低い体が役立ちました。エリザベス女王が長年愛したことでも有名です。",
+"ビーグル": "イギリス生まれで、ウサギ狩りに使われた嗅覚のするどい猟犬です。スヌーピーのモデルとしても知られています。",
+"キャバリア": "正式名は「キャバリア・キング・チャールズ・スパニエル」。17世紀のイギリス王チャールズ2世が愛したことから、この名前がつきました。",
+"MIX犬（チワワ×トイプードル）": "チワワとトイプードルのミックスは「チワプー」とよばれます。ミックス犬の愛称は、犬種名を縮めてつなげるのが定番です。",
+"MIX犬（ミニチュア・ダックス×チワワ）": "ダックスとチワワのミックスは「チワックス」とよばれることがあります。犬種名を縮めてつなげた愛称です。",
+"MIX犬（マルチーズ×トイプードル）": "マルチーズとトイプードルのミックスは「マルプー」とよばれます。ふわふわの毛で人気のかけ合わせです。",
+"MIX犬（ポメラニアン×チワワ）": "ポメラニアンとチワワのミックスは「ポメチワ」などとよばれます。小さな体に、ふたつの犬種のいいとこどりです。",
+"MIX犬（柴犬MIX）": "柴犬と他の犬種のミックスは、柴犬ゆずりのきりっとした表情が出ることが多いといわれます。見た目も性格も一匹ずつちがうのがミックスの楽しさです。",
+"ヨークシャー・テリア": "イギリスのヨークシャー地方生まれ。もとは炭鉱や織物工場でネズミを捕まえていた働き者でしたが、のちに貴婦人たちの愛玩犬になりました。",
+"パピヨン": "フランス語で「蝶」のこと。ぴんと立った大きな耳が、蝶の羽のように見えるからです。耳がたれたタイプは「ファレーヌ（蛾）」とよばれます。",
+"シーズー": "名前は中国語で「獅子」から。チベットから中国の宮廷へ贈られた犬が祖先といわれ、ミニチュアのライオンとして大切にされました。",
+"ミニチュア・ピンシャー": "ドイツ生まれで、愛称は「ミニピン」。ドーベルマンの小型版と思われがちですが、じつはピンシャー系のほうが古い犬種といわれます。",
+"ジャック・ラッセル・テリア": "19世紀のイギリスの牧師、ジョン（愛称ジャック）・ラッセルが、キツネ狩りのために作り出した犬種です。名前は、その牧師さんから。",
+"パグ": "中国生まれ。ひたいのしわが漢字の「王」に見える、といわれます。ヨーロッパでは王家や貴族に愛されました。",
+"ボストン・テリア": "アメリカのボストン生まれで、アメリカ生まれの数少ない犬種のひとつ。きちんとした黒白の毛並みから「アメリカン・ジェントルマン」とよばれます。",
+"イタリアン・グレーハウンド": "愛称は「イタグレ」。古い時代から貴族に愛され、イタリアで人気になったことから名前がつきました。グレーハウンドの仲間でいちばん小さい犬種です。",
+"シェットランド・シープドッグ": "スコットランドのシェトランド諸島生まれの牧羊犬。小さな島で育った小型の犬で、コリーを小さくしたような姿から、むかしは「ミニチュア・コリー」とよばれたこともあります。",
+"ゴールデン・レトリバー": "19世紀のスコットランドで、水鳥を拾ってくる猟犬として作り出されました。やさしい性格で、盲導犬やセラピー犬としても活躍しています。",
+"ラブラドール・レトリバー": "カナダのニューファンドランド島生まれで、漁師の網や魚を拾ってくる仕事をしていました。泳ぎが得意で、日本の盲導犬にいちばん多い犬種です。",
+"ボーダー・コリー": "イギリスのイングランドとスコットランドの境（ボーダー）の地方で羊を追っていた犬。犬の中でもとくにかしこい犬種といわれます。",
+"ミニチュア・オーストラリアン・シェパード": "名前にオーストラリアとありますが、育てられたのはアメリカです。牧場で羊や牛を追う、元気いっぱいの牧羊犬の仲間です。",
+"シベリアン・ハスキー": "シベリアの北東部に住む人たちがそりを引かせていた犬。左右で目の色がちがう「オッドアイ」の子がいるのも特徴です。",
+"サモエド": "シベリアのサモエード族とくらしていた犬。口の両端が上がって、いつも笑っているように見えるので「サモエド・スマイル」とよばれます。",
+"秋田犬": "秋田県生まれの日本犬で、天然記念物です。渋谷駅で亡くなった飼い主を待ちつづけた「忠犬ハチ公」も秋田犬でした。",
+"スタンダード・プードル": "プードルの中でいちばん大きいサイズで、プードルの原型といわれます。もとは水鳥を拾ってくる猟犬でした。",
+"バーニーズ・マウンテン・ドッグ": "名前はスイスのベルン州から。農場で荷車を引いたり、家畜の番をしたりする働き者でした。",
+"ダルメシアン": "名前はクロアチアのダルマチア地方に由来するといわれます。生まれたときは真っ白で、黒いぶちは生後数週間ごろから出てきます。むかしは馬車に並んで走る犬でした。",
+"アメリカン・コッカー・スパニエル": "名前の「コッカー」は、ヤマシギ（ウッドコック）の猟をしたことから。イギリスのコッカーがアメリカで小型になって、別の犬種になりました。",
+"ブルドッグ": "イギリスを代表する犬。名前は、むかし牛（ブル）と戦わせる見世物があったことに由来しますが、いまはおだやかな性格で愛されています。",
+"ホワイト・スイス・シェパード": "白い毛のシェパードから育てられた犬種。アメリカやカナダで育てられ、のちにスイスの犬種として認められました。",
+"ニューファンドランド": "カナダのニューファンドランド島生まれの大型犬。足に水かきがあり、泳ぎが得意で、水難救助犬としても活躍してきました。"
+};
+const CARDS=_O.map((d,i)=>({no:String(i+1).padStart(3,'0'),id:'c'+d[0],n:d[1],r:d[2],breed:d[3],color:d[4],desc:d[5],tv:BREED_TV[d[3]]||'',img:'cards/c'+d[0]+'.webp',th:'cards/t'+d[0]+'.webp'}));
 // 出る確率：カードがあるレア度だけで割り直す（まだ無いレア度は出ない）
 const effRates=()=>{ const av=['N','R','SR'].filter(k=>CARDS.some(c=>c.r===k)); const t=av.reduce((a,k)=>a+RATES[k],0)||1; const o={N:0,R:0,SR:0}; av.forEach(k=>o[k]=RATES[k]/t*100); return o; };
 
@@ -272,7 +312,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
-.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
+.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
 @keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes exTw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
@@ -298,7 +338,7 @@ function draw(){
   $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
-  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
+  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
     B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${TOTAL}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
