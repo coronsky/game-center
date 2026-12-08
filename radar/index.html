@@ -70,6 +70,7 @@ table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td
 .cell.miss::after{content:"";width:28%;height:28%;border-radius:50%;background:var(--miss);opacity:.8}
 .cell.hit{background:var(--hit);animation:pop .25s ease-out}.cell.hit::after{content:"💥";font-size:.85em}
 .cell.sunkc{background:var(--sunk)}.cell.sunkc::after{content:"🔥";font-size:.85em}
+.grid .cell.cpv{background:rgba(255,60,40,.38)!important;box-shadow:0 0 0 2px #ff3b2e inset;animation:cpb .7s ease-in-out infinite alternate}.grid .cell.cpc{background:rgba(255,60,40,.6)!important}@keyframes cpb{to{filter:brightness(1.35)}}
 .grid.aiming .cell.click{outline:2px dashed var(--acc);outline-offset:-3px}
 @keyframes pop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
 .skills{display:flex;gap:8px;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:calc(94vw / var(--mcz,1));max-width:440px;box-sizing:border-box;z-index:40;padding:6px;border-radius:16px;background:rgba(30,20,12,.82);box-shadow:0 4px 14px rgba(0,0,0,.5)}
@@ -78,7 +79,7 @@ table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td
 #scGame:not(.setup) .sec{padding-top:8px;padding-bottom:8px}
 .sk{flex:1;display:flex;align-items:center;gap:8px;background:var(--btn);border:2px solid var(--line);border-radius:14px;padding:6px 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .sk i{flex:none;width:40px;height:40px;border-radius:50%;background:center/cover;border:2px solid var(--line)}
-.skills .sk{flex-direction:column;gap:2px;text-align:center;padding:5px 4px}.skills .sk i{width:34px;height:34px}.sk{min-width:0;padding:6px}.sk>span{min-width:0}.sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
+.skills .sk{flex-direction:row;gap:5px;text-align:left;padding:4px 6px;justify-content:center}.skills .sk i{width:24px;height:24px}.skills .sk b{font-size:11px;white-space:nowrap}.skills .sk small{font-size:11px;font-weight:900}#skTip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px / var(--mcz,1));width:calc(90vw / var(--mcz,1));max-width:400px;box-sizing:border-box;z-index:41;background:rgba(255,248,225,.97);color:#3b2a1a;border:2px solid #5a3b1e;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:bold;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.4);display:none}#skTip.on{display:block}#skTip b{display:block;font-size:13px}.sk{min-width:0;padding:6px}.sk>span{min-width:0}.sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
 .sk.armed{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .sk:disabled{opacity:.4}
 .hint{text-align:center;font-size:11px;color:var(--sub);margin-top:4px}
@@ -348,6 +349,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
    <div class="hd"><b>🎯 敵の海域</b><div class="pills" id="eStat"></div></div>
    <div class="bw"><div class="grid" id="eGrid"></div></div>
   </div>
+  <div id="skTip"></div>
   <div class="skills" id="skills">
    <button class="sk" id="skC"><i style="background-image:url(../img/rd/item_radar.svg?v=1)"></i><span><b>くんくんレーダー</b><small id="skCn"></small></span></button>
    <button class="sk" id="skR"><i style="background-image:url(../img/rd/item_rapid.svg?v=1)"></i><span><b>連射砲</b><small id="skRn"></small></span></button>
@@ -419,7 +421,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const lens = d[4] || FLEETS[d[0]], cells = lens.reduce((a, b) => a+b, 0), N = d[0]*d[0];
     // ★3・★2の砲撃回数（盤の広さと艦のマス数から）
     const s3 = Math.round(cells + (N-cells)*0.38), s2 = Math.round(cells + (N-cells)*0.6);
-    return { no:i+1, size:d[0], lv:d[1], radar:Math.max(d[2],2), cannon:Math.max(d[3],2), rapid:2, lens, s3, s2, lim:Math.round(s2*1.25) };
+    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], rapid:1, lens, s3, s2, lim:Math.round(s2*1.25) };
   });
   const CHAPTERS = [[0,'🏝️ 1〜10　小さな入り江（6×6）'],[10,'🌊 11〜20　ひろい海（8×8）'],[20,'🌀 21〜30　大海原（10×10）']];
   // ===== ミッション（★2の条件）・仕掛け・称号 =====
@@ -431,6 +433,15 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   const GIM = { 5:'lim', 7:'dbl', 8:'drift', 9:'amb', 11:'lim', 13:'drift', 14:'dbl', 16:'amb', 17:'drift', 18:'dbl', 19:'dbl', 21:'lim', 22:'drift', 23:'dbl', 24:'amb', 25:'drift', 26:'dbl', 27:'lim', 28:'amb', 29:'dbl' };
   // ボス戦：5の倍数のステージ。数字は「旗艦が修理するまでのターン数」（小さいほど手ごわい）
   const BOSS = { 4:6, 9:5, 14:5, 19:4, 24:4, 29:3 };
+  // アイテムの数：相手の強さ・ミッション・ボスに合わせて 0〜2回で変える（強い相手ほど多め）
+  STAGES.forEach((st, i) => {
+    const lv = st.lv, m = MISSION[i] && MISSION[i][0];
+    st.radar = lv === 2 ? 2 : lv === 1 ? 1 + (i % 2) : 1;
+    st.cannon = lv === 2 ? 2 : lv === 1 ? 1 + ((i+1) % 2) : 1;
+    st.rapid = lv === 2 ? (i % 2 ? 1 : 2) : lv === 1 ? 1 : (i % 2 ? 1 : 0);
+    if (BOSS[i]) { st.cannon = Math.max(st.cannon, 1); st.rapid = Math.max(st.rapid, 1); }
+    if (m === 'both') { st.radar = Math.max(st.radar, 1); st.cannon = Math.max(st.cannon, 1); }
+  });
   const mLabel = m => ({
     both:'くんくんレーダーとどーん砲を、両方使って勝つ',
     nosk:'ワンコのとくぎを使わずに勝つ',
@@ -514,7 +525,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   }
   function drawFree() {
     [['fLv', SAVE.lv], ['fSz', SAVE.sz]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.v === v)));
-    $('fFleet').textContent = '艦隊：' + mkFleet(FLEETS[SAVE.sz]).map(s => `${s.name}(${s.len})`).join('・') + '　とくぎ：各2回';
+    $('fFleet').textContent = '艦隊：' + mkFleet(FLEETS[SAVE.sz]).map(s => `${s.name}(${s.len})`).join('・') + '　とくぎ：各1回';
   }
   $('fLv').onclick = e => { const b = e.target.closest('button'); if (!b) return; SAVE.lv = +b.dataset.v; save(); Snd.tap(); drawFree(); };
   $('fSz').onclick = e => { const b = e.target.closest('button'); if (!b) return; SAVE.sz = +b.dataset.v; save(); Snd.tap(); drawFree(); };
@@ -569,7 +580,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const st = opt.stage != null ? STAGES[opt.stage] : null;
     const size = st ? st.size : SAVE.sz, lv = st ? st.lv : SAVE.lv;
     const defs = mkFleet(st ? st.lens : FLEETS[size]);
-    G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 2, cannon: st ? st.cannon : 2, rapid: st ? st.rapid : 2, rapidLeft:0, shots:0, hits:0, aiQueue:[], scans:[] };
+    G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, rapid: st ? st.rapid : 1, rapidLeft:0, shots:0, hits:0, aiQueue:[], scans:[] };
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
     G.gim = st ? (GIM[opt.stage] || null) : null; G.mission = st ? MISSION[opt.stage] : null; G.lim = G.gim === 'lim' ? st.lim : 0;
@@ -733,10 +744,14 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   }
 
   // ===== ワンコのとくぎ =====
+  const TIPS = { radar:['くんくんレーダー','選んだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わない。'], cannon:['どーん砲','マスを選ぶと攻撃範囲（十字5マス）が赤く出る。もう一度タップで発射。1回の砲撃として数える。'], rapid:['連射砲','1ターンで3発つづけて撃てる。1発ごとに撃つマスを選べる。'] };
+  let tipT = 0;
+  function tip(k) { const e = $('skTip'); clearTimeout(tipT); if (!k) { e.classList.remove('on'); return; } e.innerHTML = `<b>${TIPS[k][0]}</b>${TIPS[k][1]}`; e.classList.add('on'); tipT = setTimeout(() => e.classList.remove('on'), 5000); }
   function arm(kind) {
     if (phase !== 'player') return;
     if (G[kind] <= 0) return;
-    armed = armed === kind ? null : kind;
+    armed = armed === kind ? null : kind; G.caim = null;
+    tip(armed ? kind : null);
     if (armed) { Snd.skill(); setStatus(kind === 'rapid' ? '🔫 連射砲：ねらうマスをタップ！ つづけて3発撃てるよ' : kind === 'radar' ? '🐶 コロン：しらべたいマスをタップしてね（まわり3×3）' : '🐶 ムーン：ねらうマスをタップ！（十字に5マス）', 'aim'); }
     else { Snd.tap(); setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your'); }
     render();
@@ -761,6 +776,12 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   async function enemyTap(r, c) {
     if (phase !== 'player') return;
     if (armed === 'radar') return useRadar(r, c);
+    if (armed === 'cannon') {
+      const pv = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
+      if (!pv.some(([a,b]) => !G.eBoard[a][b].shot)) return;
+      if (!G.caim || G.caim.r !== r || G.caim.c !== c) { G.caim = { r, c }; Snd.tap(); setStatus('💣 どーん砲：赤いマスが攻撃範囲！ もう一度タップで発射 ／ 別のマスで置きなおし', 'aim'); render(); return; }
+      G.caim = null;
+    }
     // 撃てるマスか先に確認してから、照準 → 弾が飛ぶ演出
     const cross = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
     if (armed === 'cannon' ? !cross.some(([a,b]) => !G.eBoard[a][b].shot) : G.eBoard[r][c].shot) return;
@@ -773,7 +794,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       const pts = [[0,0],[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc]) => [r+dr, c+dc]).filter(([a,b]) => a >= 0 && b >= 0 && a < G.size && b < G.size);
       outs = pts.map(([a,b]) => fire(G.eBoard, G.eShips, a, b)).filter(Boolean);
       if (!outs.length) return;
-      G.cannon--; G.sk.cannon++; armed = null; Snd.skill();
+      G.cannon--; G.sk.cannon++; armed = null; G.caim = null; Snd.skill();
     } else {
       const o = fire(G.eBoard, G.eShips, r, c);
       if (!o) return;
@@ -1075,6 +1096,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       }
       if (isEnemy && nums[r*n+c] != null && !d.shot) ce.innerHTML = `<span class="num">${nums[r*n+c]}</span>`;
       if (isEnemy && G.lastP && G.lastP.r === r && G.lastP.c === c) ce.classList.add('lastP');
+      if (isEnemy && armed === 'cannon' && G.caim && Math.abs(G.caim.r - r) + Math.abs(G.caim.c - c) <= 1) { ce.classList.add('cpv'); if (G.caim.r === r && G.caim.c === c) ce.classList.add('cpc'); }
       if (!isEnemy && G.lastE && G.lastE.r === r && G.lastE.c === c) ce.classList.add('lastE');
       if (isEnemy) ce.addEventListener('click', () => enemyTap(r, c));
       el.appendChild(ce);
@@ -1104,6 +1126,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   }
   function render() {
     if (!G) return;
+    if (!armed) $('skTip').classList.remove('on');
     pills($('eStat'), G.eShips); pills($('pStat'), G.pShips);
     drawBoard($('eGrid'), G.eBoard, G.eShips, true); drawBoard($('pGrid'), G.pBoard, G.pShips, false);
     const can = phase === 'player';
