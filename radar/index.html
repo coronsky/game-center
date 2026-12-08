@@ -78,7 +78,7 @@ table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td
 #scGame:not(.setup) .sec{padding-top:8px;padding-bottom:8px}
 .sk{flex:1;display:flex;align-items:center;gap:8px;background:var(--btn);border:2px solid var(--line);border-radius:14px;padding:6px 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .sk i{flex:none;width:40px;height:40px;border-radius:50%;background:center/cover;border:2px solid var(--line)}
-.sk{min-width:0;padding:6px}.sk>span{min-width:0}.sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
+.skills .sk{flex-direction:column;gap:2px;text-align:center;padding:5px 4px}.skills .sk i{width:34px;height:34px}.sk{min-width:0;padding:6px}.sk>span{min-width:0}.sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
 .sk.armed{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .sk:disabled{opacity:.4}
 .hint{text-align:center;font-size:11px;color:var(--sub);margin-top:4px}
@@ -333,7 +333,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   <div class="sec help">
    <div class="hp"><i style="background-image:url(../img/rd/ic_ship.webp?v=7)"></i><p><b>① 艦をならべる</b><br>「ランダム配置」か、味方の海域をタップして1隻ずつ置こう。向きボタンでタテ／ヨコを切りかえ。</p></div>
    <div class="hp"><i style="background-image:url(../img/rd/ic_aim.webp?v=7)"></i><p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は💥、艦がまるごと沈むと🔥になるよ。敵と1回ずつ交代で撃ちあうよ。</p></div>
-   <div class="hp"><i style="background-image:url(../img/rd/ic_paw.webp?v=7)"></i><p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。</p></div>
+   <div class="hp"><i style="background-image:url(../img/rd/ic_paw.webp?v=7)"></i><p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。<br><b>連射砲</b>：1ターンで3発つづけて撃てる。1発ごとに撃つマスをえらべるよ。</p></div>
    <div class="hp"><i style="background-image:url(../img/rd/ic_chest.webp?v=7)"></i><p><b>④ ステージ</b><br>勝てば★1、砲撃回数が少ないほど★2・★3。前のステージに勝つと次がひらくよ。</p></div>
   </div>
   <div class="ctl"><button class="b" data-go="title">◀ もどる</button></div>
@@ -350,6 +350,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   </div>
   <div class="skills" id="skills">
    <button class="sk" id="skC"><i style="background-image:url(../img/rd/item_radar.svg?v=1)"></i><span><b>くんくんレーダー</b><small id="skCn"></small></span></button>
+   <button class="sk" id="skR"><i style="background-image:url(../img/rd/item_rapid.svg?v=1)"></i><span><b>連射砲</b><small id="skRn"></small></span></button>
    <button class="sk" id="skM"><i style="background-image:url(../img/rd/item_cannon.svg?v=1)"></i><span><b>どーん砲</b><small id="skMn"></small></span></button>
   </div>
   <div class="sec" id="pSec">
@@ -418,7 +419,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const lens = d[4] || FLEETS[d[0]], cells = lens.reduce((a, b) => a+b, 0), N = d[0]*d[0];
     // ★3・★2の砲撃回数（盤の広さと艦のマス数から）
     const s3 = Math.round(cells + (N-cells)*0.38), s2 = Math.round(cells + (N-cells)*0.6);
-    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], lens, s3, s2, lim:Math.round(s2*1.25) };
+    return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], rapid:(i+1>=15?2:1), lens, s3, s2, lim:Math.round(s2*1.25) };
   });
   const CHAPTERS = [[0,'🏝️ 1〜10　小さな入り江（6×6）'],[10,'🌊 11〜20　ひろい海（8×8）'],[20,'🌀 21〜30　大海原（10×10）']];
   // ===== ミッション（★2の条件）・仕掛け・称号 =====
@@ -450,7 +451,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const pSunk = G.pShips.filter(x => x.sunk).length;
     switch (m[0]) {
       case 'both': return G.sk.radar > 0 && G.sk.cannon > 0;
-      case 'nosk': return G.sk.radar + G.sk.cannon === 0;
+      case 'nosk': return G.sk.radar + G.sk.cannon + G.sk.rapid === 0;
       case 'streak': return G.maxStreak >= m[1];
       case 'lose0': return pSunk === 0;
       case 'lose1': return pSunk <= 1;
@@ -506,7 +507,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       + row('★3', `砲撃${st.s3}回以内で勝つ`, !!SAVE.sp[i])
       + (BOSS[i] ? row('👑', `ボス戦！ 旗艦「海賊王」は${BOSS[i]}ターンごとに、命中のマスが1つ回復する`, false, 'gm') : '')
       + (g ? row('⚠', gLabel(g, st), false, 'gm') : '')
-      + `<div class="mr skr"><b>🐶</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回</span><i></i></div>`;
+      + `<div class="mr skr"><b>🐶</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回／連射砲 ${st.rapid}回</span><i></i></div>`;
     $('mStage').classList.add('on');
     $('msNo').onclick = () => { $('mStage').classList.remove('on'); S('ui_back'); };
     $('msGo').onclick = () => { $('mStage').classList.remove('on'); S('ui_ok'); startGame({ stage:i }); };
@@ -568,13 +569,13 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const st = opt.stage != null ? STAGES[opt.stage] : null;
     const size = st ? st.size : SAVE.sz, lv = st ? st.lv : SAVE.lv;
     const defs = mkFleet(st ? st.lens : FLEETS[size]);
-    G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, shots:0, hits:0, aiQueue:[], scans:[] };
+    G = { stage: opt.stage, size, lv, defs, radar: st ? st.radar : 1, cannon: st ? st.cannon : 1, rapid: st ? st.rapid : 1, rapidLeft:0, shots:0, hits:0, aiQueue:[], scans:[] };
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
     G.gim = st ? (GIM[opt.stage] || null) : null; G.mission = st ? MISSION[opt.stage] : null; G.lim = G.gim === 'lim' ? st.lim : 0;
     G.boss = st ? (BOSS[opt.stage] || 0) : 0;
     if (G.boss) { const big = Math.max(...G.eShips.map(x => x.len)), bs = G.eShips.find(x => x.len === big); bs.boss = true; bs.name = '海賊王の旗艦'; }
-    G.sk = { radar:0, cannon:0 }; G.streak = 0; G.maxStreak = 0; G.dmg = 0; G.sunkOrder = []; G.turnNo = 0; G.nextShots = 0;
+    G.sk = { radar:0, cannon:0, rapid:0 }; G.streak = 0; G.maxStreak = 0; G.dmg = 0; G.sunkOrder = []; G.turnNo = 0; G.nextShots = 0;
     phase = 'setup'; armed = null;
     [$('eGrid'), $('pGrid')].forEach(g => { g.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`; g.style.gridTemplateRows = `repeat(${size},minmax(0,1fr))`; });
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
@@ -736,11 +737,11 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     if (phase !== 'player') return;
     if (G[kind] <= 0) return;
     armed = armed === kind ? null : kind;
-    if (armed) { Snd.skill(); setStatus(kind === 'radar' ? '🐶 コロン：しらべたいマスをタップしてね（まわり3×3）' : '🐶 ムーン：ねらうマスをタップ！（十字に5マス）', 'aim'); }
+    if (armed) { Snd.skill(); setStatus(kind === 'rapid' ? '🔫 連射砲：ねらうマスをタップ！ つづけて3発撃てるよ' : kind === 'radar' ? '🐶 コロン：しらべたいマスをタップしてね（まわり3×3）' : '🐶 ムーン：ねらうマスをタップ！（十字に5マス）', 'aim'); }
     else { Snd.tap(); setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your'); }
     render();
   }
-  $('skC').onclick = () => arm('radar');
+  $('skC').onclick = () => arm('radar'); $('skR').onclick = () => arm('rapid');
   $('skM').onclick = () => arm('cannon');
 
   function useRadar(r, c) {
@@ -776,6 +777,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     } else {
       const o = fire(G.eBoard, G.eShips, r, c);
       if (!o) return;
+      if (armed === 'rapid') { G.rapid--; G.sk.rapid++; G.rapidLeft = 3; armed = null; Snd.skill(); }
       outs = [o];
     }
     G.shots++; G.lastP = { r, c };
@@ -789,6 +791,10 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     render();
     if (G.eShips.every(s => s.sunk)) return end(true);
     if (G.lim && G.shots >= G.lim) { G.limOut = true; return end(false); }
+    if (G.rapidLeft > 0) {
+      G.rapidLeft--;
+      if (G.rapidLeft > 0) { phase = 'player'; render(); fx($('eGrid'), r, c, 'you', 'あなた'); setStatus(`🔫 連射中！ あと ${G.rapidLeft} 発（${hits.length ? '命中' : 'ハズレ'}）`, 'aim'); return; }
+    }
     phase = 'enemy'; render(); fx($('eGrid'), r, c, 'you', 'あなた');
     setTimeout(() => { if (phase === 'enemy') { banner(false); S(vt()==='neon' ? 'neon_scan' : 'turn_change'); setStatus('敵のターン：レーダー索敵中…', 'enemy'); } }, 700);
     setTimeout(enemyTurn, 1500);
@@ -1095,10 +1101,10 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     pills($('eStat'), G.eShips); pills($('pStat'), G.pShips);
     drawBoard($('eGrid'), G.eBoard, G.eShips, true); drawBoard($('pGrid'), G.pBoard, G.pShips, false);
     const can = phase === 'player';
-    $('skC').disabled = !can || G.radar <= 0; $('skM').disabled = !can || G.cannon <= 0;
+    const rl = G.rapidLeft > 0; $('skC').disabled = !can || rl || G.radar <= 0; $('skM').disabled = !can || rl || G.cannon <= 0; $('skR').disabled = !can || rl || G.rapid <= 0; $('skR').classList.toggle('armed', armed === 'rapid' || rl); $('skRn').textContent = rl ? `あと ${G.rapidLeft} 発` : `のこり ${G.rapid} 回`;
     $('skC').classList.toggle('armed', armed === 'radar'); $('skM').classList.toggle('armed', armed === 'cannon');
-    $('skCn').textContent = `のこり ${G.radar} 回（ターンそのまま）`;
-    $('skMn').textContent = `のこり ${G.cannon} 回（十字5マス）`;
+    $('skCn').textContent = `のこり ${G.radar} 回`;
+    $('skMn').textContent = `のこり ${G.cannon} 回`;
     $('skills').style.display = phase === 'setup' ? 'none' : 'flex';
     if (phase === 'setup') drawTray();
   }
