@@ -334,6 +334,11 @@ const preload=()=>{ if(_pd) return; _pd=true; _pre.forEach(n=>{ const i=new Imag
 const player=document.getElementById('player');
 player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
 document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>ワンコ図鑑ガチャ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
+// カード名が長くて切れるときは、文字を縮めて収める（最小は6割。それでも入らなければ…で省略）
+const fitNames=()=>{ document.querySelectorAll('#exBody .tc .nm').forEach(n=>{ if(!n.clientWidth) return; n.style.fontSize=''; if(n.scrollWidth<=n.clientWidth) return;
+  const f=parseFloat(getComputedStyle(n).fontSize), k=Math.max(.6,n.clientWidth/n.scrollWidth*.97); n.style.fontSize=(f*k)+'px'; }); };
+let _fr=0; const _sched=()=>{ cancelAnimationFrame(_fr); _fr=requestAnimationFrame(fitNames); };
+new MutationObserver(_sched).observe(document.getElementById('mEx'),{childList:true,subtree:true}); addEventListener('resize',_sched);
 const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
