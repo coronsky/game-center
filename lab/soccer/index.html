@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】わんこサッカーボード</title><link rel="stylesheet" href="../lab.css"><style>
+#c{display:block;width:100%;max-width:400px;margin:0 auto;border-radius:14px;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.small{font-size:11px;text-align:center;opacity:.75;margin-top:6px}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>わんこサッカーボード <span class="tag">叩き台</span></h1></div>
+<div class="info"><div>ムーンチーム<b id="cs">0</b></div><div>あなた（コロンチーム）<b id="ps">0</b></div></div>
+<canvas id="c" width="360" height="560"></canvas><div class="msg" id="m"></div>
+<div class="row" style="display:flex;justify-content:center"><button class="btn" id="re">はじめから</button></div>
+<div class="small">指を左右にすべらせて棒をうごかす。タップでキック！5点先取。</div>
+</div><script>
+'use strict';
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id),W=360,H=560,GL=128,GR=232,BR=8,PR=13;
+// 棒：y, 人数, 持ち主(0=あなた 1=CPU)
+const RODS=[{y:505,n:1,o:0},{y:420,n:2,o:0},{y:250,n:3,o:0},{y:55,n:1,o:1},{y:140,n:2,o:1},{y:310,n:3,o:1}].map(r=>Object.assign(r,{off:0,kick:0}));
+const BX={1:[180],2:[115,245],3:[80,180,280]};
+let ball,ps,cs,state,still=0,pOff=0;
+let ac=null;function tone(f,d,ty,v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime;o.type=ty||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.07,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function pieces(r){return BX[r.n].map(bx=>({x:bx+r.off,y:r.y}))}
+function reset(){ps=cs=0;upd();serve(Math.random()<.5?1:-1)}
+function upd(){$('ps').textContent=ps;$('cs').textContent=cs}
+function serve(d){ball={x:180,y:280,vx:(Math.random()-.5)*160,vy:d*60};state='play';$('m').textContent=''}
+let downX=0,downT=0;
+function px(e){const r=cv.getBoundingClientRect();return(e.clientX-r.left)*W/r.width}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);downX=px(e);downT=performance.now();kick(0)};
+cv.onpointermove=e=>{if(e.buttons||e.pointerType==='touch'){pOff=Math.max(-62,Math.min(62,(px(e)-180)*.75))}};
+function kick(o){RODS.forEach(r=>{if(r.o===o&&r.kick<=0)r.kick=.18});tone(o?300:420,.05,'square',.04)}
+let last=performance.now();
+function loop(now){const dt=Math.min(.03,(now-last)/1000);last=now;
+ RODS.forEach(r=>{if(r.kick>0)r.kick-=dt;
+  if(r.o===0){r.off+=Math.max(-500*dt,Math.min(500*dt,pOff-r.off))}
+  else{// CPU：ボールに一番近い人形を合わせる
+   const ps2=BX[r.n];let best=ps2[0];ps2.forEach(b=>{if(Math.abs(b+r.off-ball.x)<Math.abs(best+r.off-ball.x))best=b});
+   const tgt=Math.max(-62,Math.min(62,ball.x-best+(Math.sin(now/700+r.y)*6)));r.off+=Math.max(-170*dt,Math.min(170*dt,tgt-r.off));
+   if(r.kick<=0&&ball.y>r.y-4&&ball.y<r.y+30&&Math.abs(ball.x-(best+r.off))<20&&Math.random()<.5)r.kick=.18}});
+ if(state==='play')for(let i=0;i<3;i++)step(dt/3);
+ draw();requestAnimationFrame(loop)}
+function step(h){const b=ball;b.x+=b.vx*h;b.y+=b.vy*h;const f=Math.exp(-.35*h);b.vx*=f;b.vy*=f;
+ if(b.x<20+BR){b.x=20+BR;b.vx=Math.abs(b.vx)*.85}if(b.x>W-20-BR){b.x=W-20-BR;b.vx=-Math.abs(b.vx)*.85}
+ if(b.y<20+BR){if(b.x>GL&&b.x<GR){return goal(0)}b.y=20+BR;b.vy=Math.abs(b.vy)*.85}
+ if(b.y>H-20-BR){if(b.x>GL&&b.x<GR){return goal(1)}b.y=H-20-BR;b.vy=-Math.abs(b.vy)*.85}
+ RODS.forEach(r=>pieces(r).forEach(p=>{const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<BR+PR&&d>0){const nx=dx/d,ny=dy/d;b.x=p.x+nx*(BR+PR);b.y=p.y+ny*(BR+PR);
+  const dir=r.o===0?-1:1;
+  if(r.kick>0){b.vy=dir*(480+Math.random()*120);b.vx=nx*260+(Math.random()-.5)*80;tone(880,.06,'square',.06)}
+  else{const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.7*vn*nx;b.vy-=1.7*vn*ny}}}}));
+ const sp=Math.hypot(b.vx,b.vy);if(sp<18){still+=h;if(still>1.5){still=0;b.vx=(Math.random()-.5)*200;b.vy=(Math.random()-.5)*200}}else still=0}
+function goal(who){state='goal';if(who===0)ps++;else cs++;upd();[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.08),i*90));
+ if(ps>=5||cs>=5){$('m').textContent=ps>cs?'あなたの勝ち！🎉 '+ps+'-'+cs:'ムーンチームの勝ち… '+cs+'-'+ps;return}
+ $('m').textContent=who===0?'ゴール！⚽':'決められた…';setTimeout(()=>serve(who===0?-1:1),1200)}
+function draw(){x.fillStyle='#2f7a3a';x.fillRect(0,0,W,H);for(let i=0;i<8;i++){x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(0,0,0,.04)';x.fillRect(20,20+i*65,W-40,65)}
+ x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(20,20,W-40,H-40);x.beginPath();x.moveTo(20,H/2);x.lineTo(W-20,H/2);x.stroke();x.beginPath();x.arc(180,H/2,45,0,7);x.stroke();
+ x.strokeRect(100,20,160,60);x.strokeRect(100,H-80,160,60);
+ x.fillStyle='#ddd';x.fillRect(GL,6,GR-GL,14);x.fillRect(GL,H-20,GR-GL,14);x.fillStyle='#8a6a4a';x.fillRect(0,0,W,6);x.fillRect(0,H-6,W,6);
+ RODS.forEach(r=>{x.fillStyle='#bfc5cc';x.fillRect(0,r.y-3,W,6);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,r.y+3,W,2);
+  pieces(r).forEach(p=>{const k=r.kick>0?(r.o?6:-6):0;x.fillStyle=r.o?'#e5484d':'#3a7bd5';x.beginPath();x.arc(p.x,p.y+k,PR,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+   x.font='18px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(r.o?'🐩':'🐶',p.x,p.y+k)})});
+ x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(ball.x+2,ball.y+3,BR,BR*.6,0,0,7);x.fill();x.font='17px serif';x.fillText('⚽',ball.x,ball.y+1)}
+$('re').onclick=reset;reset();requestAnimationFrame(loop);
+</script></body></html>

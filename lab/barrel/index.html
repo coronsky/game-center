@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】ドキドキわんこダル</title><link rel="stylesheet" href="../lab.css"><style>
+#stage{position:relative;height:430px;margin:6px auto 0;max-width:360px}
+#dog{position:absolute;left:50%;top:70px;font-size:70px;transform:translateX(-50%);transition:none;z-index:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+#dog.fly{animation:fly 1.6s ease-out forwards}
+@keyframes fly{0%{top:70px;transform:translateX(-50%) rotate(0)}45%{top:-60px;transform:translateX(-50%) rotate(540deg) scale(1.2)}100%{top:10px;transform:translateX(-50%) rotate(720deg)}}
+#barrel{position:absolute;left:30px;right:30px;top:120px;height:290px;border-radius:46% 46% 40% 40%/18% 18% 14% 14%;background:repeating-linear-gradient(90deg,#b5743d 0 26px,#a5652f 26px 28px);box-shadow:inset 0 -20px 30px rgba(0,0,0,.25),0 6px 10px rgba(0,0,0,.25);z-index:2}
+#barrel:before,#barrel:after{content:"";position:absolute;left:-6px;right:-6px;height:16px;background:linear-gradient(#8d8d8d,#5d5d5d);border-radius:8px}
+#barrel:before{top:40px}#barrel:after{bottom:40px}
+#holes{position:absolute;left:18px;right:18px;top:68px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px 6px;z-index:3}
+.h{aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(#1a0d05 55%,#5a3418);box-shadow:inset 0 3px 4px #000;cursor:pointer;font-size:22px;padding:0;line-height:1}
+.h.used{background:radial-gradient(#6a3d1c 50%,#5a3418);cursor:default}
+#turn{display:flex;gap:6px;justify-content:center;margin:6px 0}#turn span{padding:4px 10px;border-radius:10px;background:#fffaf1;border:2px solid #e2cfb2;font-weight:900;font-size:13px}#turn span.on{background:#ffd84a;border-color:#d9961a}
+.row{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.small{font-size:11px;text-align:center;opacity:.75;margin-top:6px}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ドキドキわんこダル <span class="tag">叩き台</span></h1></div>
+<div id="turn"></div><div class="msg" id="m"></div>
+<div id="stage"><div id="dog">🐶</div><div id="barrel"><div id="holes"></div></div></div>
+<div class="row"><button class="btn" id="re">もういちど</button><button class="btn sub" id="rule"></button></div>
+<div class="small">順番にタルの穴へ「ほね🦴」をさしてね。ワンコが飛び出したら…？（ルールは右のボタンで切り替え）</div>
+</div><script>
+'use strict';
+const $=id=>document.getElementById(id),P=[{n:'あなた',cpu:0},{n:'コロン',cpu:1},{n:'ムーン',cpu:1}];
+let hit,cur,busy,over,winRule=true;
+let ac=null;function tone(f,d,ty,v,t0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t0||0);o.type=ty||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.07,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function ruleTxt(){$('rule').textContent=winRule?'飛び出したら勝ち':'飛び出したら負け'}
+$('rule').onclick=()=>{winRule=!winRule;ruleTxt();start()};
+function start(){hit=Math.floor(Math.random()*24);cur=Math.floor(Math.random()*3);busy=false;over=false;$('dog').className='';
+ const hs=$('holes');hs.innerHTML='';for(let i=0;i<24;i++){const b=document.createElement('button');b.className='h';b.onclick=()=>{if(!P[cur].cpu&&!busy)stab(i)};hs.appendChild(b)}
+ next(true)}
+function drawTurn(){$('turn').innerHTML=P.map((p,i)=>'<span class="'+(i===cur?'on':'')+'">'+p.n+'</span>').join('')}
+function next(first){if(over)return;if(!first)cur=(cur+1)%3;drawTurn();
+ $('m').textContent=P[cur].cpu?P[cur].n+'がえらんでいるよ…':'あなたの番！穴をタップ';
+ if(P[cur].cpu){busy=true;setTimeout(()=>{const free=[...$('holes').children].map((b,i)=>b.classList.contains('used')?-1:i).filter(i=>i>=0);stab(free[Math.floor(Math.random()*free.length)])},900)}}
+function stab(i){const b=$('holes').children[i];if(b.classList.contains('used')||over)return;busy=true;b.classList.add('used');b.textContent='🦴';tone(700+Math.random()*200,.06,'square',.05);
+ if(i===hit){over=true;setTimeout(()=>{$('dog').className='fly';[392,523,659,880].forEach((f,k)=>tone(f,.2,'triangle',.08,k*.06));
+  $('m').textContent='ポーン！'+P[cur].n+'が飛ばした！ → '+P[cur].n+'の'+(winRule?'勝ち🎉':'負け…');},250);return}
+ setTimeout(()=>{busy=false;next()},450)}
+ruleTxt();start();$('re').onclick=start;
+</script></body></html>

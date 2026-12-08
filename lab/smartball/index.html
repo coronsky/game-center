@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】わんこスマートボール</title><link rel="stylesheet" href="../lab.css"><style>
+#c{display:block;width:100%;max-width:400px;margin:0 auto;border-radius:16px;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#shot{width:100%;margin-top:8px;font-size:18px;padding:14px;touch-action:none}
+.small{font-size:11px;text-align:center;opacity:.75;margin-top:6px}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>わんこスマートボール <span class="tag">叩き台</span></h1></div>
+<div class="info"><div>のこり玉<b id="bl">15</b></div><div>うった玉<b id="sh">0</b></div><div>さいこう<b id="mx">15</b></div></div>
+<canvas id="c" width="360" height="600"></canvas>
+<button class="btn sub" id="shot">おしっぱなしで ひっぱる → はなして発射！</button><div class="msg" id="m"></div>
+<div class="small">穴に入ると数字の分だけ玉がもどってくるよ。玉がなくなるまで遊べます。</div>
+</div><script>
+'use strict';
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id),W=360,H=600;
+const C={x:175,y:190},R=158,BR=8,GV=520,LANE=338,SEP=318,BOT=575;
+const PINS=[],HOLES=[];
+[[150,[60,120,180,240,290]],[215,[35,95,150,205,260,305]],[290,[60,120,240,290]],[360,[35,95,150,205,260,305]],[430,[60,120,180,240,290]],[495,[95,150,205,260]]].forEach(([y,xs])=>xs.forEach(px=>PINS.push({x:px,y:y})));
+[[180,125,10],[90,185,3],[270,185,3],[180,250,5],[40,300,2],[150,300,1],[210,300,1],[300,300,2],[90,395,3],[180,395,10],[270,395,3],[40,470,1],[150,465,2],[210,465,2],[300,470,1],[180,540,5]].forEach(([hx,hy,v])=>HOLES.push({x:hx,y:hy,v:v,f:0}));
+const sb=$('shot');let balls,shots,mx,ball=null,pow=0,charging=false;
+let ac=null;function tone(f,d,ty,v,t0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t0||0);o.type=ty||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.07,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function newGame(){sb.textContent='おしっぱなしで ひっぱる → はなして発射！';balls=15;shots=0;mx=15;ball=null;upd();$('m').textContent='玉を打ち出そう！'}
+function upd(){$('bl').textContent=balls;$('sh').textContent=shots;$('mx').textContent=mx}
+sb.onpointerdown=e=>{e.preventDefault();if(balls<=0){newGame();return}if(ball)return;charging=true;pow=0};
+sb.onpointerup=sb.onpointerleave=sb.onpointercancel=()=>{if(!charging)return;charging=false;fire()};
+function fire(){if(ball||balls<=0)return;balls--;shots++;upd();ball={x:LANE,y:BOT-10,vx:0,vy:-(520+pow*560),lane:true};tone(300,.1,'square',.05)}
+let last=performance.now();
+function loop(now){const dt=Math.min(.03,(now-last)/1000);last=now;if(charging)pow=Math.min(1,pow+dt*.9);
+ HOLES.forEach(h=>{if(h.f>0)h.f-=dt});
+ if(ball)for(let i=0;i<4;i++){if(!ball)break;step(dt/4)}
+ draw();requestAnimationFrame(loop)}
+function step(h){const b=ball;b.vy+=GV*h;b.x+=b.vx*h;b.y+=b.vy*h;
+ if(b.lane){b.x=LANE;if(b.y<C.y){b.lane=false}else if(b.y>BOT-10){ball=null;balls++;upd();$('m').textContent='とどかなかった…（玉はもどったよ）';return}return}
+ // 上のアーチ
+ const dx=b.x-C.x,dy=b.y-C.y,d=Math.hypot(dx,dy);if(b.y<C.y&&d>R-BR){const nx=dx/d,ny=dy/d;b.x=C.x+nx*(R-BR);b.y=C.y+ny*(R-BR);const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.3*vn*nx;b.vy-=1.3*vn*ny}}
+ if(b.x<17+BR){b.x=17+BR;b.vx=Math.abs(b.vx)*.6}
+ const rw=b.y>C.y?SEP:LANE+10;if(b.x>rw-BR){b.x=rw-BR;b.vx=-Math.abs(b.vx)*.6}
+ for(const p of PINS){const ex=b.x-p.x,ey=b.y-p.y,e=Math.hypot(ex,ey);if(e<BR+3&&e>0){const nx=ex/e,ny=ey/e;b.x=p.x+nx*(BR+3);b.y=p.y+ny*(BR+3);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny;b.vx+=(Math.random()-.5)*20}if(Math.abs(vn)>60)tone(1500,.02,'square',.02)}}
+ const sp=Math.hypot(b.vx,b.vy);
+ for(const o of HOLES){const hd=Math.hypot(b.x-o.x,b.y-o.y);if(hd<11&&sp<330){ball=null;balls+=o.v;mx=Math.max(mx,balls);o.f=1;upd();$('m').textContent='ポン！ '+o.v+'こ もどってきた'+(o.v>=10?'🎉':'');for(let k=0;k<Math.min(o.v,6);k++)tone(900+k*120,.08,'triangle',.06,k*.05);return}
+  if(hd<16){b.vx+=(o.x-b.x)*2.2*h*60*.05;b.vy+=(o.y-b.y)*2.2*h*60*.05}}
+ if(b.y>BOT){ball=null;tone(160,.2,'sawtooth',.04);$('m').textContent=balls>0?'アウト…':'';if(balls<=0)over()}}
+function over(){$('m').textContent='玉がなくなった！ さいこう '+mx+'こ（うった玉 '+shots+'）';sb.textContent='もういちど'}
+function draw(){x.fillStyle='#6b3f1f';x.fillRect(0,0,W,H);
+ x.fillStyle='#1d5b8a';x.beginPath();x.arc(C.x,C.y,R,Math.PI,0);x.lineTo(LANE+10,BOT+15);x.lineTo(17,BOT+15);x.closePath();x.fill();
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(255,255,255,.15)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.08)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#8a5a26';x.fillRect(SEP,C.y,6,BOT-C.y);x.fillStyle='#e7c27a';x.fillRect(0,BOT,W,H-BOT);
+ x.fillStyle='#5a3d2b';x.font='bold 11px sans-serif';x.textAlign='center';x.fillText('ワンコ スマートボール',180,592);
+ // 発射レーン
+ x.fillStyle='rgba(255,255,255,.08)';x.fillRect(SEP+6,C.y,LANE+10-SEP-6,BOT-C.y);x.fillStyle='#bfc5cc';const pl=BOT-4+pow*20;x.fillRect(LANE-7,pl-6,14,40);
+ if(charging){x.fillStyle='#ffd84a';x.fillRect(LANE-3,BOT-120,6,-0);x.fillRect(SEP+8,BOT-10-pow*100,4,pow*100)}
+ PINS.forEach(p=>{x.fillStyle='#ddd';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()});
+ HOLES.forEach(o=>{x.fillStyle=o.f>0?'#ffd84a':'#0c2a44';x.beginPath();x.arc(o.x,o.y,12,0,7);x.fill();x.strokeStyle=o.v>=10?'#ff7a59':o.v>=5?'#ffd84a':'#7cf';x.lineWidth=3;x.stroke();
+  x.fillStyle='#fff';x.font='bold 10px sans-serif';x.textBaseline='middle';x.fillText(o.v,o.x,o.y+21);if(o.v>=10){x.font='13px serif';x.fillText('🐶',o.x,o.y)}});
+ if(!ball&&balls>0){bAt(LANE,BOT-10+pow*20)}if(ball)bAt(ball.x,ball.y)}
+function bAt(px,py){const g=x.createRadialGradient(px-3,py-3,1,px,py,BR);g.addColorStop(0,'#fff');g.addColorStop(1,'#a9c6d8');x.fillStyle=g;x.beginPath();x.arc(px,py,BR,0,7);x.fill()}
+newGame();requestAnimationFrame(loop);
+</script></body></html>

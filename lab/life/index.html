@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】わんこ人生すごろく</title><link rel="stylesheet" href="../lab.css"><style>
+#bd{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:6px 0}
+.c{position:relative;min-height:54px;border-radius:8px;background:#fffaf1;border:2px solid #e2cfb2;font-size:9px;line-height:1.2;text-align:center;padding:2px 1px 14px;font-weight:700}
+.c .e{display:block;font-size:16px}
+.c.pay{background:#fff3c4}.c.plus{background:#e3f5dc}.c.minus{background:#fde2de}.c.rest{background:#e4e6f7}.c.goal{background:#ffd84a}.c.start{background:#cfe8ff}
+.c .tk{position:absolute;left:0;right:0;bottom:0;font-size:12px;line-height:1}
+#rl{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0}
+#num{width:70px;height:70px;border-radius:50%;background:conic-gradient(#e5484d 0 10%,#ffd84a 0 20%,#5fd35f 0 30%,#7cf 0 40%,#b58cff 0 50%,#e5484d 0 60%,#ffd84a 0 70%,#5fd35f 0 80%,#7cf 0 90%,#b58cff 0);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#num.spin{animation:sp .15s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.small{font-size:11px;text-align:center;opacity:.75}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>わんこ人生すごろく <span class="tag">叩き台</span></h1></div>
+<div class="info" id="info"></div><div class="msg" id="m"></div>
+<div id="rl"><div id="num">?</div><button class="btn" id="go">ルーレットを回す</button></div>
+<div id="bd"></div>
+<div class="small">ほねポイントをいちばん多く集めた人の勝ち！ゴールした順にボーナスもあるよ。</div>
+</div><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const SQ=[['start','🏁','スタート'],['job','💼','お仕事をきめる'],['plus','🍖','おやつをもらう+5',5],['minus','💧','雨でびしょぬれ-3',-3],['pay','💰','給料日'],['plus','🎾','ボール遊びで大活躍+8',8],['rest','😴','おひるね 1回休み'],['minus','🩺','病院で注射-5',-5],['plus','📸','インスタでバズる+10',10],['pay','💰','給料日'],
+ ['gift','🎂','お誕生日！みんなから3'],['back','🐈','ネコに追われて3もどる'],['plus','🏞','ドッグランで友だち+6',6],['minus','👟','くつをかじった-6',-6],['pay','💰','給料日'],['plus','🏆','コンテストで優勝+15',15],['rest','🛁','シャンプー 1回休み'],['plus','🍰','わんこケーキ+7',7],['minus','🌧','おさんぽ中止-4',-4],['pay','💰','給料日'],
+ ['plus','🚗','ドライブ旅行+9',9],['back','🦴','ほねを埋めに2もどる'],['minus','✂️','トリミング代-5',-5],['plus','⭐','表彰される+12',12],['pay','💰','給料日'],['gift','🎄','クリスマス！みんなから4'],['minus','🧸','おもちゃこわれた-3',-3],['plus','🏖','海でおおはしゃぎ+10',10],['rest','🤧','かぜで1回休み'],['pay','💰','給料日'],['plus','🌸','お花見+6',6],['minus','🌀','台風で家修理-8',-8],['plus','💎','宝物をほりあてた+20',20],['pay','💰','大給料日'],['goal','🏠','ゴール！']];
+const JOB=[['ドッグトレーナー',10],['トリマー',8],['カフェ看板犬',6],['救助犬',14],['モデル犬',12]];
+let PL,cur,busy,goalN;
+function start(){PL=[{n:'あなた',e:'🐶',cpu:0},{n:'コロン',e:'🐕',cpu:1},{n:'ムーン',e:'🐩',cpu:1}].map(p=>Object.assign(p,{pos:0,pt:10,job:null,rest:0,done:false}));cur=0;busy=false;goalN=0;render();turn()}
+function render(){const bd=$('bd');bd.innerHTML='';const n=SQ.length,cols=6,rows=Math.ceil(n/cols);
+ const order=[];for(let r=0;r<rows;r++){const row=[];for(let c=0;c<cols;c++){const i=r*cols+c;row.push(i<n?i:-1)}if(r%2)row.reverse();order.push(...row)}
+ order.forEach(i=>{const d=document.createElement('div');if(i<0){d.style.visibility='hidden';bd.appendChild(d);return}const s=SQ[i];d.className='c '+s[0];
+  d.innerHTML='<span class="e">'+s[1]+'</span>'+s[2]+'<span class="tk">'+PL.filter(p=>p.pos===i).map(p=>p.e).join('')+'</span>';bd.appendChild(d)});
+ $('info').innerHTML=PL.map((p,i)=>'<div style="'+(i===cur?'border-color:#d9961a;background:#fff3c4':'')+'">'+p.e+p.n+'<b>'+p.pt+'</b><span style="font-size:9px">'+(p.job?p.job[0]:'無職')+'</span></div>').join('')}
+function say(t){$('m').textContent=t}
+function turn(){if(PL.every(p=>p.done))return end();let p=PL[cur];
+ if(p.done){cur=(cur+1)%3;return turn()}
+ if(p.rest){p.rest=0;say(p.n+'はお休み…');render();return setTimeout(nextP,1000)}
+ render();say(p.cpu?p.n+'の番':'あなたの番！ルーレットを回そう');$('go').disabled=!!p.cpu;if(p.cpu)setTimeout(spin,800)}
+function nextP(){cur=(cur+1)%3;busy=false;turn()}
+function spin(){if(busy)return;busy=true;$('go').disabled=true;const el=$('num');el.classList.add('spin');let k=0;const iv=setInterval(()=>{el.textContent=1+Math.floor(Math.random()*6);k++},70);
+ setTimeout(()=>{clearInterval(iv);el.classList.remove('spin');const v=1+Math.floor(Math.random()*6);el.textContent=v;move(PL[cur],v)},900)}
+function move(p,v){let s=0;const iv=setInterval(()=>{if(p.pos>=SQ.length-1||s>=v){clearInterval(iv);land(p);return}
+ p.pos++;s++;if(SQ[p.pos][0]==='job'&&!p.job)s=v;else if(SQ[p.pos][0]==='pay'&&s<v&&p.job){p.pt+=p.job[1];}render()},260)}
+function land(p){const s=SQ[p.pos];let t=p.n+'：'+s[2];
+ switch(s[0]){case'plus':case'minus':p.pt=Math.max(0,p.pt+s[3]);break;
+  case'pay':if(p.job){const g=p.job[1]*(s[2]==='大給料日'?2:1);p.pt+=g;t+=' +'+g}else t+='（お仕事なし）';break;
+  case'job':p.job=JOB[Math.floor(Math.random()*JOB.length)];t=p.n+'は「'+p.job[0]+'」になった！給料'+p.job[1];break;
+  case'rest':p.rest=1;break;
+  case'gift':{const a=s[2].includes('4')?4:3;PL.forEach(o=>{if(o!==p){const g=Math.min(a,o.pt);o.pt-=g;p.pt+=g}});break}
+  case'back':{const b=s[2].includes('3')?3:2;p.pos=Math.max(0,p.pos-b);break}
+  case'goal':p.done=true;goalN++;const bo=[30,20,10][goalN-1];p.pt+=bo;t=p.n+'が'+goalN+'番目にゴール！ボーナス+'+bo;break}
+ say(t);render();setTimeout(nextP,1300)}
+function end(){render();const s=[...PL].sort((a,b)=>b.pt-a.pt);say('結果：'+s.map((p,i)=>(i+1)+'位 '+p.n+' '+p.pt).join(' ／ ')+(s[0].cpu?'':' 🎉'));$('go').disabled=false;$('go').textContent='もういちど';$('go').onclick=()=>{$('go').textContent='ルーレットを回す';$('go').onclick=()=>{if(!PL[cur].cpu)spin()};start()}}
+$('go').onclick=()=>{if(!PL[cur].cpu)spin()};start();
+</script></body></html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】ころころアスレチック</title><link rel="stylesheet" href="../lab.css"><style>
+#c{display:block;width:100%;max-width:400px;margin:0 auto;border-radius:14px;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#ctl{display:flex;gap:8px;justify-content:center;margin-top:8px}#ctl .btn{flex:1;font-size:20px;padding:14px 0;touch-action:none}
+.small{font-size:11px;text-align:center;opacity:.75;margin-top:6px}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ころころアスレチック <span class="tag">叩き台</span></h1></div>
+<div class="info"><div>しかけ<b id="st">1/4</b></div><div>タイム<b id="tm">0.0</b></div><div>のこり<b id="lf">🐾🐾🐾</b></div></div>
+<canvas id="c" width="360" height="480"></canvas><div class="msg" id="m"></div>
+<div id="ctl"><button class="btn" id="L">◀</button><button class="btn sub" id="A">ボタン</button><button class="btn" id="R">▶</button></div>
+<div class="small">ボタンで しかけを動かして、ボールをゴールまで運ぼう！</div>
+</div><script>
+'use strict';
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id),W=360,H=480;
+const NAMES=['ぐらぐらシーソー','のぼってエレベーター','くるくる観覧車','ぶらんこジャンプ'];
+const HINT=['◀▶をおしっぱなしで かたむけて、右はしへ。まん中の穴は いきおいで飛びこえよう','エレベーターが右の台と同じ高さのとき「ボタン」','①かごが左に来たら「ボタン」でのせる ②かごが右上に来たら「ボタン」','右へふれて まん中に来る少し前に「ボタン」で手をはなしてカップへ'];
+let S,st,life,time,run,hold={L:0,R:0},fx,fxT=0;
+let ac=null;function tone(f,d,ty,v,t0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t0||0);o.type=ty||'triangle';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.07,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function newGame(){st=0;life=3;time=0;run=true;setup();ui()}
+function ui(){$('st').textContent=(st+1)+'/4';$('lf').textContent='🐾'.repeat(life)||'-';$('m').textContent=NAMES[st]+'：'+HINT[st];
+ $('L').style.visibility=$('R').style.visibility=st===0?'visible':'hidden';$('A').style.visibility=st===0?'hidden':'visible'}
+function setup(){fx=null;const k=st;
+ if(st===0)S={k:0,th:0,s:-120,v:0};
+ if(st===1)S={k:1,t:0,y:400,go:false,bx:80};
+ if(st===2)S={k:2,t:0,ph:0,bk:-1,ang:0};
+ if(st===3)S={k:3,t:0,a:0,held:true,bx:0,by:0,vx:0,vy:0}}
+function fail(t){tone(200,.3,'sawtooth',.05);life--;$('lf').textContent='🐾'.repeat(life)||'-';
+ if(life<=0){run=false;$('m').textContent='ざんねん！ボールがなくなった… もういちど？';$('A').style.visibility='visible';$('A').textContent='もういちど';return}
+ $('m').textContent=t+' もういちど！';setTimeout(()=>{setup();ui()},900);S.wait=true}
+function clear(){[523,659,784].forEach((f,i)=>tone(f,.15,'triangle',.08,i*.07));st++;
+ if(st>=4){run=false;$('m').textContent='ゴール！🎉 タイム '+time.toFixed(1)+'秒';$('A').style.visibility='visible';$('A').textContent='もういちど';return}
+ S.wait=true;setTimeout(()=>{setup();ui()},700)}
+function press(){if(!run){$('A').textContent='ボタン';newGame();return}if(S.wait)return;
+ if(st===1&&!S.go){S.go=true;tone(600,.06,'square',.05)}
+ else if(st===2){if(S.ph===0){// 左のかごにのせる
+   const b=nearBasket(Math.PI);if(b>=0){S.bk=b;S.ph=1;tone(600,.06,'square',.05)}else fail('かごに入らなかった…')}
+  else if(S.ph===1){const a=bAng(S.bk);const d=angDiff(a,-Math.PI/4);if(Math.abs(d)<.22){S.ph=2;tone(700,.06,'square',.05);setTimeout(clear,400)}else fail('タイミングがずれた…')}}
+ else if(st===3&&S.held){S.held=false;const L=210,w=S.w;S.bx=180+L*Math.sin(S.a);S.by=70+L*Math.cos(S.a);S.vx=w*L*Math.cos(S.a);S.vy=-w*L*Math.sin(S.a);tone(600,.06,'square',.05)}}
+function bAng(i){return S.ang+i*Math.PI/2}
+function angDiff(a,b){let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d}
+function nearBasket(t){for(let i=0;i<4;i++)if(Math.abs(angDiff(bAng(i),t))<.22)return i;return -1}
+['L','R'].forEach(k=>{const b=$(k);b.onpointerdown=e=>{e.preventDefault();hold[k]=1};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>hold[k]=0});
+$('A').onclick=press;cv.onpointerdown=()=>{if(st>0)press()};
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(run){time+=dt;$('tm').textContent=time.toFixed(1)}
+ if(run&&!S.wait)upd(dt);draw();requestAnimationFrame(loop)}
+function upd(dt){
+ if(st===0){S.th+=(hold.R-hold.L)*.9*dt;if(!hold.R&&!hold.L)S.th*=Math.exp(-.8*dt);S.th=Math.max(-.32,Math.min(.32,S.th));
+  S.v+=700*Math.sin(S.th)*dt;S.v*=Math.exp(-.2*dt);const p=S.s;S.s+=S.v*dt;
+  if((p<10&&S.s>=10||p>40&&S.s<=40||(S.s>10&&S.s<40))&&Math.abs(S.v)<150&&S.s>8&&S.s<42)return fail('穴に落ちた！');
+  if(S.s<-140)return fail('左から落ちた！');if(S.s>135)return clear()}
+ if(st===1){S.t+=dt;S.y=280+120*Math.sin(S.t*1.6);if(S.go){S.bx+=260*dt;if(S.bx>150){if(Math.abs(S.y-200)<14){S.bx=150;return clear()}return fail('高さがあわなかった！')}}}
+ if(st===2){S.ang+=.9*dt;S.t+=dt}
+ if(st===3){S.t+=dt;if(S.held){S.a=1.05*Math.sin(S.t*2.2);S.w=1.05*2.2*Math.cos(S.t*2.2)}
+  else{S.vy+=900*dt;S.bx+=S.vx*dt;S.by+=S.vy*dt;if(S.by>=440){if(S.bx>240&&S.bx<340)return clear();return fail('カップに入らなかった！')}if(S.bx<0||S.bx>W)return fail('とびすぎた！')}}}
+function ballAt(px,py){x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(px+2,py+3,9,0,7);x.fill();const g=x.createRadialGradient(px-3,py-3,1,px,py,9);g.addColorStop(0,'#fff');g.addColorStop(1,'#9aa4ad');x.fillStyle=g;x.beginPath();x.arc(px,py,9,0,7);x.fill()}
+function draw(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfe6ff');g.addColorStop(1,'#fdf3dc');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#8fcf7a';x.fillRect(0,450,W,30);x.font='bold 15px sans-serif';x.textAlign='center';x.fillStyle='#5a3d2b';x.fillText(NAMES[Math.min(st,3)],W/2,26);
+ x.lineCap='round';
+ if(S.k===0){x.save();x.translate(180,300);x.fillStyle='#8a5a26';x.beginPath();x.moveTo(-14,60);x.lineTo(14,60);x.lineTo(0,6);x.fill();x.rotate(S.th);
+  x.fillStyle='#e0a95a';x.fillRect(-145,-6,290,10);x.clearRect(10,-6,30,10);x.fillStyle='#bfe6ff';x.fillRect(10,-6,30,10);
+  x.fillStyle='#5a3d2b';x.font='10px sans-serif';x.fillText('あな',25,22);ballAt(S.s,-15);x.restore();
+  x.fillStyle='#e0a95a';x.fillRect(320,250,40,10);x.font='22px serif';x.fillText('🏁',340,240)}
+ if(S.k===1){x.fillStyle='#9aa4ad';x.fillRect(70,60,4,400);x.fillRect(126,60,4,400);x.fillStyle='#e0a95a';x.fillRect(60,S.y,80,10);
+  x.fillStyle='#e0a95a';x.fillRect(150,200,210,10);x.font='22px serif';x.fillText('🏁',330,190);ballAt(S.go?S.bx:100,(S.go?Math.min(S.y,S.y):S.y)-9);
+  x.strokeStyle='rgba(229,72,77,.5)';x.setLineDash([5,5]);x.beginPath();x.moveTo(60,205);x.lineTo(150,205);x.stroke();x.setLineDash([])}
+ if(S.k===2){x.strokeStyle='#c0392b';x.lineWidth=4;x.beginPath();x.arc(180,260,120,0,7);x.stroke();x.fillStyle='#5a3d2b';x.beginPath();x.arc(180,260,10,0,7);x.fill();
+  for(let i=0;i<4;i++){const a=bAng(i),bx=180+120*Math.cos(a),by=260+120*Math.sin(a);x.strokeStyle='#5a3d2b';x.lineWidth=2;x.beginPath();x.moveTo(180,260);x.lineTo(bx,by);x.stroke();
+   x.fillStyle='#ffd84a';x.beginPath();x.arc(bx,by+12,14,0,Math.PI);x.fill();x.fillRect(bx-14,by+8,28,4);if(S.ph>=1&&S.bk===i)ballAt(bx,by+10)}
+  x.fillStyle='#e0a95a';x.fillRect(0,252,48,8);if(S.ph===0)ballAt(40,243);
+  x.fillRect(262,158,98,8);x.font='22px serif';x.fillText('🏁',335,148);if(S.ph===2)ballAt(300,149)}
+ if(S.k===3){const L=210,a=S.a,ex=180+L*Math.sin(a),ey=70+L*Math.cos(a);x.strokeStyle='#5a3d2b';x.lineWidth=3;x.beginPath();x.moveTo(180,70);x.lineTo(ex,ey);x.stroke();
+  x.fillStyle='#5a3d2b';x.fillRect(120,62,120,8);x.font='26px serif';x.fillText('🐶',ex,ey+18);if(S.held)ballAt(ex,ey+2);else ballAt(S.bx,S.by);
+  x.fillStyle='#e5484d';x.fillRect(240,430,100,20);x.fillStyle='#fff';x.font='bold 10px sans-serif';x.fillText('GOAL',290,444)}}
+newGame();requestAnimationFrame(loop);
+</script></body></html>
