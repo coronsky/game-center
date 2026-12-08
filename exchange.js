@@ -295,6 +295,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc.R .f{--pt:10.6cqw;--pr:8cqw;--pb:11.4cqw;--pl:8.1cqw;background:#e4edf9;--bc:#1d3a6a}.tc.R .f::after{background-image:url(img/ex/fR.webp)}
 .tc.SR .f{--pt:10.8cqw;--pr:7.3cqw;--pb:13.6cqw;--pl:7.2cqw;background:#fbf0cc;--bc:#6b4a00}.tc.SR .f::after{background-image:url(img/ex/fSR.webp)}
 .tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:2%;overflow:hidden;background:#222}
+.tc img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .tc .art img{width:100%;height:100%;object-fit:cover;display:block}
 .tc .bar{flex:none;height:auto;overflow:visible;margin:0;background:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--bc);padding:1.5cqw 8.5cqw 3.8cqw;line-height:1.15}
 .tc .nm{min-width:0;font-size:11px;font-size:5.8cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -303,7 +304,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .no{position:absolute;left:calc(var(--pl) + 2cqw);bottom:calc(var(--pb) + 14.5cqw);font:900 4.6cqw sans-serif;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.45);border-radius:6cqw;padding:.3cqw 2.4cqw;z-index:3}
 .tc .sh{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
 .tc .art .sh{display:none}.tc.R .sh{opacity:.15}.tc.SR .sh{opacity:.3;animation:exSweep 3.2s ease-in-out infinite}.tc.tilt.SR .sh,.tc.tilt.R .sh{opacity:.5}
-.tc.tilt .sh{animation:none}
+.tc.tilt .sh{animation:none;opacity:.8!important}
 .tc .bk{background:url(img/ex/back.webp) center/100% 100% no-repeat;transform:rotateY(180deg);font-size:0;color:transparent}
 .tc.burst::after{content:"";position:absolute;inset:-45%;background:url(img/ex/burst.webp) center/contain no-repeat;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
 .tc.SR .art::after{content:"✨";position:absolute;top:6%;left:8%;font-size:9cqw;animation:exTw 1.6s infinite}
@@ -312,7 +313,12 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
-.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
+.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .zsw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-weight:900;font-size:13px;cursor:pointer}.ex .zsw input{display:none}
+.ex .zsw i{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.25);position:relative;flex:none;transition:background .2s}.ex .zsw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0006}
+.ex .zsw input:checked+i{background:#9b59ff}.ex .zsw input:checked+i::after{transform:translateX(20px)}
+.ex .exnav{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:900;font-size:13px;margin-bottom:4px}.ex .exnav button{border:0;border-radius:50%;width:38px;height:38px;background:rgba(255,255,255,.2);color:#fff;font-size:16px}.ex .exnav button:disabled{opacity:.3}
+.ex .big{touch-action:pan-y}
+.ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
 @keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes exTw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
@@ -331,14 +337,19 @@ const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.
 function reveal(root,burstSR){ const cs=[...root.querySelectorAll('.tc.down')]; cs.forEach((el,i)=>setTimeout(()=>{ el.classList.remove('down'); if(el.classList.contains('SR')){ el.classList.add('burst'); try{H.SFX.fan()}catch(e){} } else { try{H.SFX.tap()}catch(e){} } },500+i*(cs.length>1?260:0))); cs.forEach(el=>el.onclick=()=>el.classList.remove('down')); }
 function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; tc.classList.add('tilt'); tc.style.setProperty('--ry',((x-.5)*26)+'deg'); tc.style.setProperty('--rx',((.5-y)*26)+'deg'); tc.style.setProperty('--mx',(x*100)+'%'); tc.style.setProperty('--my',(y*100)+'%'); };
   const out=()=>{ tc.classList.remove('tilt'); tc.style.setProperty('--rx','0deg'); tc.style.setProperty('--ry','0deg'); };
-  tc.addEventListener('pointermove',mv); tc.addEventListener('pointerdown',mv); tc.addEventListener('pointerup',out); tc.addEventListener('pointerleave',out); tc.addEventListener('pointercancel',out); tc.style.touchAction='none'; }
+  tc.addEventListener('pointermove',mv); tc.addEventListener('pointerdown',e=>{ try{tc.setPointerCapture(e.pointerId)}catch(_){} mv(e); }); tc.addEventListener('pointerup',out); tc.addEventListener('pointerleave',out); tc.addEventListener('pointercancel',out); tc.style.touchAction='none'; }
 function draw(){
   syncCoins(); const x=loadX(), n=owned(x), bn=BADGES.filter(b=>x.badges[b.id]).length;
   $('exCoin').innerHTML=`<img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.5em"> ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`<img class="ic" src="img/ex/i_flame.webp" alt="" style="height:1.4em"> ${streak()}日れんぞく`:'');
   $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
-  if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
+  if(detail){ const c=CARDS.find(k=>k.id===detail), own=CARDS.filter(k=>x.cards[k.id]>0), ix=own.findIndex(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="exnav"><button id="exPv" ${own.length<2?'disabled':''}>◀</button><span>${ix+1} / ${own.length}</span><button id="exNx" ${own.length<2?'disabled':''}>▶</button></div><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc'));
+    const go=d=>{ if(own.length<2) return; detail=own[(ix+d+own.length)%own.length].id; try{H.SFX.tap()}catch(e){} draw(); };
+    $('exPv').onclick=()=>go(-1); $('exNx').onclick=()=>go(1);
+    const bg=B.querySelector('.big'); let sx=0,sy=0,st0=0; bg.addEventListener('pointerdown',e=>{ sx=e.clientX; sy=e.clientY; st0=Date.now(); });
+    bg.addEventListener('pointerup',e=>{ const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st0<900) go(dx<0?1:-1); });
+    return; }
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
     B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${TOTAL}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
@@ -357,7 +368,9 @@ function draw(){
     if(last&&last.fresh){ last.fresh=false; reveal($('exRes')); }
     B.querySelectorAll('#exRes .tc').forEach(e=>e.addEventListener('dblclick',()=>{ detail=e.dataset.id; draw(); }));
   } else if(tab==='zoo'){
-    B.innerHTML=`<div class="note center">タップで大きく見られるよ</div><div class="cards c3">${CARDS.map(c=>x.cards[c.id]>0?tcard(c,{ct:x.cards[c.id]}):tcard(c,{lock:true})).join('')}</div>`;
+    const zf=!!x.zf, list=zf?CARDS.filter(c=>x.cards[c.id]>0):CARDS;
+    B.innerHTML=`<label class="zsw"><input type="checkbox" id="exZf" ${zf?'checked':''}><i></i><span>持っているカードだけ見る</span></label><div class="note center">タップで大きく見られるよ${zf?'　（◀▶やスワイプで次のカードへ）':''}</div>${list.length?`<div class="cards c3">${list.map(c=>x.cards[c.id]>0?tcard(c,{ct:x.cards[c.id]}):tcard(c,{lock:true})).join('')}</div>`:'<div class="note center" style="margin:30px 0">まだカードがないよ。ガチャで引いてみよう！</div>'}`;
+    $('exZf').onchange=e=>{ const y=loadX(); y.zf=e.target.checked; saveX(y); draw(); };
     B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。タップで「しょうごう」に設定！</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
