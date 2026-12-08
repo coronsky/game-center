@@ -11,6 +11,7 @@ const PRODUCTS={
   gacha1 :{name:'ガチャ1回',  price:50,  enabled:true},
   gacha10:{name:'ガチャ10回', price:450, enabled:true},   // R以上1枚確定
   // 以下は将来用（素材や各ゲームへの組み込みが必要なため、いまは非表示）
+  jukeSong:{name:'ジュークの曲',price:80,enabled:true},   // ジュークボックスで曲を1つ解放
   hintTicket:{name:'ヒント券',price:30,enabled:false},
   bgmPack   :{name:'BGMパック',price:300,enabled:false},
   dressup   :{name:'きせかえ',price:200,enabled:false},
@@ -174,7 +175,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const loadX=()=>{ let x={}; try{ x=JSON.parse(localStorage.getItem(XK)||'{}')||{}; }catch(e){}
   x.v=1; x.cards=x.cards||{}; x.badges=x.badges||{}; x.title=x.title||''; x.st=x.st||{}; x.st.plays=x.st.plays||0; x.st.wins=x.st.wins||0; x.st.clears=x.st.clears||0; x.st.games=x.st.games||[];
-  x.login=x.login||{last:'',streak:0,max:0}; x.first=x.first||{}; return x; };
+  x.jk=Array.isArray(x.jk)?x.jk:[]; x.login=x.login||{last:'',streak:0,max:0}; x.first=x.first||{}; return x; };
 const saveX=x=>{ try{ localStorage.setItem(XK,JSON.stringify(x)); }catch(e){} };
 const syncCoins=()=>{ try{ const Q=JSON.parse(localStorage.getItem('mcgc_p')||'{}'); if(typeof Q.coins==='number') H.P.coins=Q.coins; }catch(e){} };
 const life=()=>H.P.coins+(H.P.spent||0);
@@ -314,7 +315,12 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,72%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
-.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .zsw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-weight:900;font-size:13px;cursor:pointer}.ex .zsw input{display:none}
+.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .jkI{display:block;font-size:22px;line-height:26px;height:26px}
+.ex .jkNow{background:rgba(0,0,0,.28);border:1px solid #e8c25a;border-radius:14px;padding:10px;text-align:center}.ex .jkTt{font-weight:900;font-size:15px;color:#ffe08a;margin-bottom:8px}
+.ex .jkCt{display:flex;justify-content:center;gap:10px}.ex .jkCt button{border:1.5px solid #e8c25a;background:rgba(30,12,80,.75);color:#ffe08a;border-radius:50%;width:42px;height:42px;font-size:17px}.ex .jkCt button.big{width:54px;height:54px;font-size:22px;background:#9b59ff;color:#fff}.ex .jkCt button.on{background:#e8c25a;color:#3a1a00}
+.ex .jkList{display:flex;flex-direction:column;gap:5px;margin-top:6px}.ex .jkRow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700}.ex .jkRow b{font:700 12px 'CinzelNo',Georgia,serif;color:#e8c25a}.ex .jkRow span{flex:1}.ex .jkRow i{font-style:normal;color:#ffe08a}.ex .jkRow.now{background:rgba(155,89,255,.5);box-shadow:0 0 0 1px #e8c25a inset}.ex .jkRow.lk{opacity:.85}.ex .jkRow.lk span{letter-spacing:.2em;color:#cbbcf5}
+.ex .jkRow button{border:0;border-radius:12px;padding:6px 10px;background:url(img/ex/b_gold.webp) center/100% 100% no-repeat;color:#5a2d00;font-weight:900;font-size:11px;white-space:nowrap}.ex .jkRow button:disabled{background-image:url(img/ex/b_grey.webp);color:#eee}
+.ex .zsw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-weight:900;font-size:13px;cursor:pointer}.ex .zsw input{display:none}
 .ex .zsw i{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.25);position:relative;flex:none;transition:background .2s}.ex .zsw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0006}
 .ex .zsw input:checked+i{background:#9b59ff}.ex .zsw input:checked+i::after{transform:translateX(20px)}
 .ex .hold{display:flex;align-items:center;justify-content:center;gap:4px}.ex .hold .bigc{margin:6px 0;flex:none;transition:transform .2s}.ex .hold:has(.tc.tilt) .bigc{transform:scale(1.06)}.ex .hold:has(.tc.tilt) .tcw{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
@@ -352,7 +358,7 @@ function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.
 function draw(){
   syncCoins(); const x=loadX(), n=owned(x), bn=BADGES.filter(b=>x.badges[b.id]).length;
   $('exCoin').innerHTML=`<img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.5em"> ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`<img class="ic" src="img/ex/i_flame.webp" alt="" style="height:1.4em"> ${streak()}日れんぞく`:'');
-  $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`]].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
+  $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`],['juke','<span class="jkI">🎵</span>ジューク']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
   if(detail){ const c=CARDS.find(k=>k.id===detail), own=CARDS.filter(k=>x.cards[k.id]>0), ix=own.findIndex(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="exnav"><span>${ix+1} / ${own.length}</span></div><div class="hold"><button class="arw" id="exPv" ${own.length<2?'disabled':''}>◀</button><div class="bigc">${tcard(c,{big:true})}</div><button class="arw" id="exNx" ${own.length<2?'disabled':''}>▶</button></div><div class="note">カードを指でもって、かたむけてみてね。まわりをスワイプか ◀▶ で次のカード</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc'));
@@ -384,11 +390,25 @@ function draw(){
     B.innerHTML=`<label class="zsw"><input type="checkbox" id="exZf" ${zf?'checked':''}><i></i><span>持っているカードだけ見る</span></label><div class="note center">タップで大きく見られるよ${zf?'　（◀▶やスワイプで次のカードへ）':''}</div>${list.length?`<div class="cards c3">${list.map(c=>x.cards[c.id]>0?tcard(c,{ct:x.cards[c.id]}):tcard(c,{lock:true})).join('')}</div>`:'<div class="note center" style="margin:30px 0">まだカードがないよ。ガチャで引いてみよう！</div>'}`;
     $('exZf').onchange=e=>{ const y=loadX(); y.zf=e.target.checked; saveX(y); draw(); };
     B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
+  } else if(tab==='juke'){
+    const M=window.MCBGM, FREE=[0,1,2], un=i=>FREE.includes(i)||x.jk.includes(i), tt=M?M.titles:[], pr=PRODUCTS.jukeSong.price;
+    if(!M){ B.innerHTML='<div class="note center">音楽プレイヤーを読み込み中…</div>'; return; }
+    const cur=M.cur(), pl=M.playing(), nu=tt.filter((_,i)=>un(i)).length;
+    B.innerHTML=`<div class="jkNow"><div class="jkTt">♪ ${tt[cur]||''}</div><div class="jkCt"><button id="jkPv">⏮</button><button id="jkPp" class="big">${pl?'⏸':'▶'}</button><button id="jkNx">⏭</button><button id="jkRp" class="${M.rep()?'on':''}">🔁</button></div></div>
+      <div class="note center">${nu} / ${tt.length} きょく解放ずみ${msg?'　'+msg:''}</div>
+      <div class="jkList">${tt.map((t,i)=>un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(i+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr} で解放</button></div>`).join('')}</div>`;
+    const ul=[]; for(let i=0;i<tt.length;i++) if(un(i)) ul.push(i);
+    const step=d=>{ const k=ul.indexOf(cur); M.playTrack(ul[((k<0?0:k)+d+ul.length)%ul.length]); };
+    $('jkPv').onclick=()=>step(-1); $('jkNx').onclick=()=>step(1); $('jkPp').onclick=()=>M.toggle(); $('jkRp').onclick=()=>{ M.setRep(!M.rep()); };
+    B.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{ try{H.SFX.tap()}catch(_){} M.playTrack(+e.dataset.p); });
+    B.querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{ const i=+e.dataset.u; syncCoins(); if(H.P.coins<pr){ msg='コインが足りないよ'; draw(); return; }
+      H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
       return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span></div>`; }).join('');
   }
 }
+if(window.MCBGM) MCBGM.on(()=>{ if(tab==='juke'&&$('mEx').classList.contains('show')) draw(); });
 if($('exBtn'))$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} preload(); tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
 
 // 称号（プレイヤー名の横に表示）

@@ -4,6 +4,7 @@
   const TT=["Sunny Paw Parade", "Biscuit Breeze", "Moonlight Ribbon", "Caramel Coin Rush", "Fluffy Tail Waltz", "Cocoa Arcade Lights", "Marshmallow Dreams", "Puppy Star Express", "Honey Bone Boogie", "Twin Paws Serenade", "Velvet Night Cruise", "Everyday Fantasy", "Cotton Cloud Holiday", "Starlit Treat Box", "Sweet Ending Lullaby", "별빛 아케이드 Starlight Arcade", "해피 해피 Happy Happy", "레벨 업! Level Up!"], N=TT.length, TITLE=i=>TT[i];
   const K='mc_bgm', ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
   const S=Object.assign({on:true,mute:false,shuffle:true,i:Math.floor(Math.random()*N),t:0},ld());
+  const LS=[];
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
   const au=new Audio(); au.preload='none'; au.volume=1; const VOL=0.06; let AC=null;
   function graph(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ au.volume=VOL; return; } AC=new C(); const g=AC.createGain(); g.gain.value=VOL; AC.createMediaElementSource(au).connect(g); g.connect(AC.destination); } if(AC.state!=='running') AC.resume(); }catch(e){ au.volume=VOL; } } au.muted=false; S.mute=false;
@@ -13,7 +14,7 @@
   function load(i,t){ S.i=i; au.src=src(i); if(t) au.addEventListener('loadedmetadata',()=>{ try{au.currentTime=Math.min(t,(au.duration||t)-1)}catch(e){} },{once:true}); save(); ui(); }
   function play(){ graph(); if(!au.src) load(S.i,S.t); const p=au.play(); started=true; if(p&&p.catch) p.catch(()=>{ started=false; }); ui(); }
   function stop(){ au.pause(); ui(); }
-  au.addEventListener('ended',()=>{ load(pick(),0); if(S.on) play(); });
+  au.addEventListener('ended',()=>{ if(S.rep){ load(S.i,0); play(); return; } load(pick(),0); if(S.on) play(); });
   addEventListener('pagehide',()=>{ S.t=au.currentTime||0; save(); });
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ S.t=au.currentTime||0; save(); au.pause(); } else if(S.on&&started) play(); });
   const first=()=>{ if(AC&&AC.state!=='running') try{AC.resume()}catch(e){} if(S.on&&(!started||au.paused)) play(); };
@@ -61,7 +62,10 @@ body:is([data-theme=neon],[data-vt=neon]) #mcBgm #bgMain{background-image:url(${
   const mount=()=>{ (MOUNT&&document.querySelector(MOUNT)||document.body).appendChild(w); if(S.open) w.classList.add('open'); ui(); align(); [100,400,1200,2500].forEach(t=>setTimeout(align,t)); addEventListener('resize',()=>setTimeout(align,60)); addEventListener('load',align); };
   if(document.body) mount(); else addEventListener('DOMContentLoaded',mount);
   function $(id){ return w.querySelector('#'+id); }
-  function ui(){ if(!w.isConnected) return; const pl=!au.paused;
+  function emit(){ LS.forEach(f=>{ try{f()}catch(e){} }); }
+  window.MCBGM={titles:TT,cur:()=>S.i,playing:()=>!au.paused,rep:()=>!!S.rep,setRep:v=>{S.rep=!!v;save();emit()},on:f=>LS.push(f),off:f=>{const k=LS.indexOf(f);if(k>=0)LS.splice(k,1)},
+    playTrack:i=>{ S.on=true; if(i===S.i&&!au.paused) return; load(i,0); save(); play(); },toggle:()=>{ if(au.paused){ S.on=true; play(); } else { S.on=false; stop(); } save(); }};
+  function ui(){ emit(); if(!w.isConnected) return; const pl=!au.paused;
     $('bgMain').classList.toggle('playing',pl&&!S.mute);
     $('bgPlay').classList.toggle('st',!pl); $('bgMode').classList.toggle('st',!S.shuffle); $('bgMode').querySelector('b').textContent=S.shuffle?'ランダム':'順番';
     if($('bgTtl').dataset.t!==TITLE(S.i)){ $('bgTtl').dataset.t=TITLE(S.i); $('bgTtl').innerHTML='<i><span>♪ '+TITLE(S.i)+'</span><span>♪ '+TITLE(S.i)+'</span></i>'; } }
