@@ -230,6 +230,14 @@ body[data-vt=natural] #scTitle .menu button.b .mi{grid-column:1;margin:0;width:4
 body[data-vt=natural] #scTitle .menu button.b .tx{grid-column:2;display:block;min-width:0}
 body[data-vt=natural] #scTitle .menu button.b .tx small{display:block}
 body[data-vt=natural] #scTitle .menu button.b .tx small{white-space:nowrap}
+#mAsk{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60}
+#mAsk.on{display:flex}
+#mAsk .box{width:min(86vw,320px);text-align:center;padding:22px 20px;color:#3a2412;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:#fffaf1;border:3px solid #e2cfb2;border-radius:18px}
+#mAsk .aq{font-size:18px;font-weight:900;margin-bottom:6px}
+#mAsk .as{font-size:13px;font-weight:700;opacity:.85;margin-bottom:14px;line-height:1.6}
+#mAsk .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body[data-vt=natural] #mAsk .box{background:none;border:0;border-image:url(../img/rd/panel.webp?v=4) 46 fill / 18px stretch;padding:24px 20px}
+body[data-vt=natural] #mAsk button.b{color:#fff}
 </style>
 </head>
 <body data-vt="natural">
@@ -313,6 +321,7 @@ body[data-vt=natural] #scTitle .menu button.b .tx small{white-space:nowrap}
 </div>
 
 <div id="turnBan"><span></span></div>
+<div id="mAsk"><div class="box"><div class="aq" id="askQ"></div><div class="as" id="askS"></div><div class="ab"><button class="b" id="askNo">つづける</button><button class="b pri" id="askYes">もどる</button></div></div></div>
 <div id="mRes" class="result"><div class="box">
  <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><div class="avs"></div><p id="rMsg"></p>
  <div class="ctl" id="rBtns"></div>
@@ -937,8 +946,22 @@ body[data-vt=natural] #scTitle .menu button.b .tx small{white-space:nowrap}
   $('clrBtn').onclick = () => { G.pBoard = emptyBoard(G.size); G.pShips = []; S('ui_back'); render(); };
   $('rndBtn').onclick = () => { const p = randomFleet(G.size, G.defs); G.pBoard = p.board; G.pShips = p.ships; S('shuffle'); render(); };
   $('startBtn').onclick = startBattle;
-  $('resetBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('この対戦をやりなおしますか？')) return; S('ui_back'); startGame(G.stage != null ? { stage:G.stage } : { free:true }); };
-  $('menuBtn').onclick = () => { if (phase !== 'setup' && phase !== 'gameover' && !confirm('対戦をやめてメニューにもどりますか？')) return; S('ui_back'); go(G.stage != null ? 'stage' : 'title'); };
+  function ask(q, sub, yes, yesLabel) {
+    $('askQ').textContent = q; $('askS').innerHTML = sub; $('askYes').textContent = yesLabel || 'もどる';
+    const m = $('mAsk'); m.classList.add('on'); S('ui_tap');
+    const close = () => m.classList.remove('on');
+    $('askNo').onclick = () => { close(); S('ui_back'); };
+    $('askYes').onclick = () => { close(); yes(); };
+  }
+  $('resetBtn').onclick = () => {
+    const again = () => { S('ui_back'); startGame(G.stage != null ? { stage:G.stage } : { free:true }); };
+    if (phase === 'setup' || phase === 'gameover') again(); else ask('やりなおしますか？', 'この対戦は、はじめからになります', again, 'やりなおす');
+  };
+  $('menuBtn').onclick = () => {
+    const back = () => { S('ui_back'); go(G.stage != null ? 'stage' : 'title'); };
+    if (phase === 'gameover') back();
+    else ask('メニューにもどりますか？', phase === 'setup' ? 'ならべた艦は、もとにもどります' : '対戦はここでおわります<br>（成績にはのこりません）', back);
+  };
 
   window.Radar = { state: () => ({ phase, G }), startGame, go,
     sim(lv, size) { startGame({ free:true }); G.lv = lv; const f = randomFleet(size, mkFleet(FLEETS[size])); G.size = size; G.pBoard = f.board; G.pShips = f.ships; G.aiQueue = []; let n = 0;
