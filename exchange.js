@@ -190,6 +190,12 @@ const css=`
 #exBtn{margin:10px 0 2px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
 #exBtn i{position:absolute;top:-4px;right:10px;background:#e74c3c;color:#fff;border-radius:10px;font:900 11px sans-serif;padding:2px 7px;font-style:normal;display:none}
 #exBtn.new i{display:block}
+#mEx .card.ex{background:linear-gradient(rgba(18,10,58,.3),rgba(18,10,58,.5)),#1a1060 url(img/ex/bg.webp) center top/cover no-repeat;color:#fff;border:2px solid #a98aff;--ink:#fff;--sub:#d8ccff}
+.ex .exBn{background:url(img/ex/banner.webp) center/100% 100% no-repeat;aspect-ratio:3/1;margin:0 -6px 4px;display:flex;align-items:center;justify-content:center}
+.ex .exBn span{font-weight:900;font-size:17px;color:#7a3b00;text-shadow:0 1px 0 #fff3c4;letter-spacing:.04em;margin-top:2%}
+.ex .pack{width:42%;max-width:170px;display:block;margin:10px auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:exFloat 3s ease-in-out infinite}
+.ex .note,.ex .rates{color:var(--sub)}.ex .cinfo{background:rgba(255,255,255,.14)}
+@keyframes exFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
 .ex .cn{text-align:center;font-weight:900;font-size:14px;margin:2px 0 8px}
 .ex .tbs{display:flex;gap:6px;margin-bottom:10px}.ex .tbs button{flex:1;border:none;border-radius:14px;padding:8px 4px;font:inherit;font-weight:900;font-size:13px;background:rgba(127,127,127,.2);color:var(--ink)}
 .ex .tbs button.on{background:var(--main);color:#fff}
@@ -218,28 +224,30 @@ const css=`
 .tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .tc.down .in{transform:rotateY(180deg)}
 .tc.tilt .in{transition:transform .08s linear;transform:rotateX(var(--rx)) rotateY(var(--ry))}
-.tc .f,.tc .bk{position:absolute;inset:0;border-radius:9% / 6.5%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.tc .f{display:flex;flex-direction:column;padding:4.5%;background:linear-gradient(135deg,#d9d9d9,#fafafa 40%,#bdbdbd);box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.tc.R .f{background:linear-gradient(135deg,#2f7be0,#bfe0ff 40%,#2a6ac0);box-shadow:0 3px 10px rgba(47,123,224,.6)}
-.tc.SR .f{background:linear-gradient(135deg,#d99a00,#fff2a8 35%,#e0a800 60%,#fff2a8);box-shadow:0 0 14px #ffd34d,0 3px 10px rgba(0,0,0,.4)}
-.tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:6%;overflow:hidden;background:#222}
+.tc .f,.tc .bk{position:absolute;inset:0;border-radius:4.5% / 3.2%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.tcw{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.tcw:has(.tc.SR){filter:drop-shadow(0 0 7px rgba(255,211,77,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}.tcw:has(.tc.R){filter:drop-shadow(0 0 6px rgba(90,170,255,.7)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.tc .f{display:flex;flex-direction:column;padding:var(--pt) var(--pr) var(--pb) var(--pl);--pt:7.9cqw;--pr:6.4cqw;--pb:8.4cqw;--pl:6.5cqw;background:#f6ecd6;--bc:#4a3a2a}
+.tc .f::after{content:"";position:absolute;inset:0;background:url(img/ex/fN.webp) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.tc.R .f{--pt:10.6cqw;--pr:8cqw;--pb:11.4cqw;--pl:8.1cqw;background:#e4edf9;--bc:#1d3a6a}.tc.R .f::after{background-image:url(img/ex/fR.webp)}
+.tc.SR .f{--pt:10.8cqw;--pr:7.3cqw;--pb:13.6cqw;--pl:7.2cqw;background:#fbf0cc;--bc:#6b4a00}.tc.SR .f::after{background-image:url(img/ex/fSR.webp)}
+.tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:2%;overflow:hidden;background:#222}
 .tc .art img{width:100%;height:100%;object-fit:cover;display:block}
-.tc .bar{flex:none;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#4a3a2a;padding:3.5% 2% 8.5%;line-height:1.15}
-.tc .nm{min-width:0;font-size:11px;font-size:7.4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc .rr{font-size:7cqw;letter-spacing:-1px;color:#a07000;flex:none;margin-left:2px}
-.tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#777}
-.tc .no{position:absolute;right:7%;bottom:2.2%;font:900 5cqw sans-serif;letter-spacing:.02em;color:rgba(70,50,30,.55)}
-.tc .sh{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
+.tc .bar{flex:none;height:auto;overflow:visible;margin:0;background:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--bc);padding:1.5cqw 8.5cqw 3.8cqw;line-height:1.15}
+.tc .nm{min-width:0;font-size:11px;font-size:5.8cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .rr{font-size:5.6cqw;letter-spacing:-1px;color:#a07000;flex:none;margin-left:2px}
+.tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#8a8a8a}
+.tc .no{position:absolute;left:calc(var(--pl) + 2cqw);bottom:calc(var(--pb) + 14.5cqw);font:900 4.6cqw sans-serif;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.45);border-radius:6cqw;padding:.3cqw 2.4cqw;z-index:3}
+.tc .sh{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 38%,rgba(255,170,255,.55) 48%,rgba(140,255,255,.55) 58%,transparent 80%);background-size:260% 260%;background-position:var(--mx) var(--my)}
 .tc .art .sh{display:none}.tc.R .sh{opacity:.15}.tc.SR .sh{opacity:.3;animation:exSweep 3.2s ease-in-out infinite}.tc.tilt.SR .sh,.tc.tilt.R .sh{opacity:.5}
 .tc.tilt .sh{animation:none}
-.tc .bk{background:radial-gradient(circle at 50% 50%,#7ba67f 0 16%,transparent 17%),repeating-linear-gradient(45deg,#56705A 0 8px,#6b8a6f 8px 16px);transform:rotateY(180deg);border:4px solid #f0e2c0;display:flex;align-items:center;justify-content:center;font-size:20cqw}
+.tc .bk{background:url(img/ex/back.webp) center/100% 100% no-repeat;transform:rotateY(180deg);font-size:0;color:transparent}
 .tc.burst::after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,240,150,.95),transparent 60%);border-radius:50%;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
 .tc.SR .art::after{content:"✨";position:absolute;top:6%;left:8%;font-size:9cqw;animation:exTw 1.6s infinite}
 .tc.lock .nm{visibility:hidden}.tc.lock .f{filter:grayscale(1) brightness(.45)}.tc.lock .art::before{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 24cqw sans-serif;color:#fff;z-index:2}
 .tc .ct{position:absolute;top:6%;right:8%;background:rgba(0,0,0,.65);color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 5px;z-index:3}
 .tc .nw{position:absolute;top:6%;left:8%;background:#e74c3c;color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 6px;z-index:3}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
-.ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}.ex .cards.c5 .f{padding:3%}
+.ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
 .ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
 @keyframes exSweep{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @keyframes exBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -249,7 +257,7 @@ const st=document.createElement('style'); st.textContent=css; document.head.appe
 
 const player=document.getElementById('player');
 if(/[?&]ex=1/.test(location.search)) player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">🎁 こうかんじょ<small style="font-weight:700;opacity:.85">（ガチャ・図鑑・バッジ）</small><i>NEW</i></button>');
-document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><h2>🎁 こうかんじょ</h2><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>🎁 こうかんじょ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
 const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
@@ -269,8 +277,8 @@ function draw(){
   if(detail){ const c=CARDS.find(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="bigc">${tcard(c,{big:true})}</div><div class="note">指でなぞると、カードがキラッと動くよ</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div></div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc')); return; }
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
-    B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（いま${CARDS.length}種／全${TOTAL}種をじゅんび中）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
-      ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<div style="font-size:54px;margin:10px 0">🎁</div>'}
+    B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${TOTAL}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
+      ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<img class="pack" src="img/ex/pack.webp" alt="">'}
       <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　🪙${p1}</button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　🪙${p10}<br><small>レア以上1枚かくてい</small></button></div>
       <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
     const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){} draw(); };
