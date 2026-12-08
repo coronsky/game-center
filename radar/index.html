@@ -244,6 +244,19 @@ body[data-vt=natural] .cell.miss::after{filter:brightness(1.5) saturate(1.6) dro
 body[data-vt=natural] .bw .grid{background:linear-gradient(rgba(120,215,245,.30),rgba(120,215,245,.30)),#2a86a8 url(../img/rd/natural_sea.webp?v=3) 0 0/240px 240px repeat}
 body[data-vt=natural] .cell.miss{background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 2px #fff}
 body[data-vt=natural] .cell.miss::after{filter:brightness(1.3) saturate(1.7) drop-shadow(0 0 1px #07406a) drop-shadow(0 0 1px #07406a) drop-shadow(0 0 4px #fff)}
+/* ハズレ：白い泡の水しぶき（画像っぽさをおさえる） */
+body[data-vt=natural] .cell.miss{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+body[data-vt=natural] .cell.miss::after{width:72%;height:72%;background-image:url(../img/rd/miss_foam.webp?v=1);filter:drop-shadow(0 1px 2px rgba(0,50,80,.4))}
+/* 艦隊の残り表示：艦の絵＋名前、沈んだらグレー＋赤い× */
+body[data-vt=natural] .hd{flex-wrap:wrap;row-gap:4px}
+body[data-vt=natural] .hd .pills{flex:1 0 100%;justify-content:center;gap:6px;font-size:12px}
+body[data-vt=natural] .pill{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;padding:3px 7px 2px;border-radius:8px;background:rgba(255,250,235,.82);border:1.5px solid #8a6a4a;color:#3b2a1a}
+body[data-vt=natural] .pill i{display:block;height:22px;background:center/contain no-repeat}
+body[data-vt=natural] .pill em{font-style:normal;font-size:11px;font-weight:900;white-space:nowrap}
+body[data-vt=natural] .pill.sunk{background:rgba(70,55,45,.55);border-color:#9b2c2c;opacity:1;text-decoration:none;color:#e8d8c8}
+body[data-vt=natural] .pill.sunk i{filter:grayscale(1) brightness(.5)}
+body[data-vt=natural] .pill.sunk em{text-decoration:line-through;text-decoration-color:#ff6b6b}
+body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px;line-height:26px;font-weight:900;color:#ff3b3b;text-shadow:0 0 2px #fff,0 0 4px #fff}
 </style>
 </head>
 <body data-vt="natural">
@@ -781,7 +794,7 @@ body[data-vt=natural] .cell.miss::after{filter:brightness(1.3) saturate(1.7) dro
   }
 
   // ===== 描画 =====
-  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}">${s.name}(${s.len})</span>`).join('');
+  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}"><i style="width:${s.len*22}px;background-image:url(../img/rd/pirate_ship${s.len}h.webp?v=5)"></i><em>${s.name}</em></span>`).join('');
   // ===== 演出：ターン表示・照準・波紋 =====
   const IMG = n => ['aim_you','aim_foe','shot_you','shot_foe'].includes(n) ? `../img/rd/pirate_${n}.webp?v=5` : `../img/rd/natural_${n}.webp?v=3`;
   ['aim_you','aim_foe','shot_you','shot_foe','puff','lock','ban_you','ban_foe'].forEach(n => { const i = new Image(); i.src = IMG(n); });
