@@ -282,6 +282,7 @@ body[data-vt=natural] #mStage .box{background:none;border:0;border-image:url(../
 body[data-vt=natural] #mStage button.b{color:#fff}
 #gInfo{display:none;font-size:12px;font-weight:800;line-height:1.55;margin:2px 4px 4px;padding:5px 10px;border-radius:10px;background:rgba(255,250,235,.88);border:1.5px solid #8a6a4a;color:#3b2a1a}
 #gInfo .gm{color:#a3200f}
+#gInfo .gc{margin-top:3px;padding:3px 8px;border-radius:8px;background:#2f6f95;color:#fff6dc;font-size:13px;font-weight:900}#gInfo .gc b{color:#ffe27a;font-size:15px}#gInfo .gc.ng{background:#a3200f}
 .tot{line-height:1.5}.tot small{font-size:11px;opacity:.9}
 .sgrid button{position:relative}
 .sgrid button .bs{position:absolute;left:2px;top:-4px;font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
@@ -592,7 +593,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
     $('gGoal').innerHTML = '';
-    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.boss ? `<div class="gm">👑 ボス戦！ 旗艦は${G.boss}ターンごとに、命中のマスが1つ回復する</div>` : '') + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') : '';
+    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.boss ? `<div class="gm">👑 ボス戦！ 旗艦は${G.boss}ターンごとに、命中のマスが1つ回復する</div>` : '') + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') + '<div class="gc" id="gCnt"></div>' : '';
     $('gInfo').style.display = st ? 'block' : 'none'; updLim();
     $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
     $('scGame').classList.add('setup');
@@ -601,6 +602,14 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     render();
   }
 
+  function updCnt() {
+    const e = $('gCnt'); if (!e || !G || G.stage == null) return;
+    const st = STAGES[G.stage], n = G.shots, left = st.s3 - n, m = G.mission[0];
+    let t = `🎯 砲撃 <b>${n}</b> 回　★3まで ` + (left >= 0 ? `あと <b>${left}</b> 回` : '<b>超過</b>');
+    if (m === 'dmg') t += `　／　被弾 <b>${G.dmg}</b>/${G.mission[1]}`;
+    if (m === 'streak') t += `　／　連続命中 <b>${G.streak}</b>/${G.mission[1]}`;
+    e.innerHTML = t; e.classList.toggle('ng', left < 0);
+  }
   function updLim() { const e = $('gLim'); if (e && G && G.lim) e.textContent = `（のこり ${Math.max(0, G.lim - G.shots)}回）`; }
   function setStatus(t, m) { const s = $('status'); s.textContent = t; s.className = m || ''; }
   // fit.js の拡大(zoom)があっても、見た目の位置に正しく置くための係数
@@ -1127,6 +1136,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   function render() {
     if (!G) return;
     if (!armed) $('skTip').classList.remove('on');
+    updCnt();
     pills($('eStat'), G.eShips); pills($('pStat'), G.pShips);
     drawBoard($('eGrid'), G.eBoard, G.eShips, true); drawBoard($('pGrid'), G.pBoard, G.pShips, false);
     const can = phase === 'player';
