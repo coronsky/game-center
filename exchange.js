@@ -327,15 +327,18 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 @keyframes exPop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}`;
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
+
+const _pre=['fN','fR','fSR','back','lock','pk1','pk2','pk3','halo_n','halo_r','halo_sr','burst','pack','nw','b_gold','b_grey','b_purple','b_tab'];let _pd=false;
+const preload=()=>{ if(_pd) return; _pd=true; _pre.forEach(n=>{ const i=new Image(); i.src='img/ex/'+n+'.webp'; }); };
 const player=document.getElementById('player');
-if(/[?&]ex=1/.test(location.search)) player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
+player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
 document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>ワンコ図鑑ガチャ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
 const $=id=>document.getElementById(id);
 $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classList.remove('show'); });
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
 let tab='gacha', last=null, detail=null, msg='';
 const STARS={N:'★',R:'★★',SR:'★★★'};
-const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.down?' down':''}${o.lock?' lock':''}" data-id="${c.id}"><div class="in"><div class="f"><div class="art"><img src="${o.big?c.img:c.th}" alt="${c.n}">${o.nw?'<span class="nw">NEW</span>':''}${o.ct?`<span class="ct">×${o.ct}</span>`:''}<div class="sh"></div></div><div class="bar"><span class="nm">${c.n}</span><span class="rr">${STARS[c.r]}</span></div><span class="no">No.${c.no}</span><div class="sh"></div></div><div class="bk">🐾</div></div></div></div>`; };
+const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.down?' down':''}${o.lock?' lock':''}" data-id="${c.id}"><div class="in"><div class="f"><div class="art"><img src="${o.big?c.img:c.th}" alt="${c.n}" decoding="async"${o.big||o.down?'':' loading="lazy"'}>${o.nw?'<span class="nw">NEW</span>':''}${o.ct?`<span class="ct">×${o.ct}</span>`:''}<div class="sh"></div></div><div class="bar"><span class="nm">${c.n}</span><span class="rr">${STARS[c.r]}</span></div><span class="no">No.${c.no}</span><div class="sh"></div></div><div class="bk">🐾</div></div></div></div>`; };
 function reveal(root,burstSR){ const cs=[...root.querySelectorAll('.tc.down')]; cs.forEach((el,i)=>setTimeout(()=>{ el.classList.remove('down'); if(el.classList.contains('SR')){ el.classList.add('burst'); try{H.SFX.fan()}catch(e){} } else { try{H.SFX.tap()}catch(e){} } },500+i*(cs.length>1?260:0))); cs.forEach(el=>el.onclick=()=>el.classList.remove('down')); }
 function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; tc.classList.add('tilt'); tc.style.setProperty('--ry',((x-.5)*26)+'deg'); tc.style.setProperty('--rx',((.5-y)*26)+'deg'); tc.style.setProperty('--mx',(x*100)+'%'); tc.style.setProperty('--my',(y*100)+'%'); };
   const out=()=>{ tc.classList.remove('tilt'); tc.style.setProperty('--rx','0deg'); tc.style.setProperty('--ry','0deg'); };
@@ -347,6 +350,7 @@ function draw(){
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
   if(detail){ const c=CARDS.find(k=>k.id===detail), own=CARDS.filter(k=>x.cards[k.id]>0), ix=own.findIndex(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="exnav"><span>${ix+1} / ${own.length}</span></div><div class="hold"><button class="arw" id="exPv" ${own.length<2?'disabled':''}>◀</button><div class="bigc">${tcard(c,{big:true})}</div><button class="arw" id="exNx" ${own.length<2?'disabled':''}>▶</button></div><div class="note">カードを指でもって、かたむけてみてね。まわりをスワイプか ◀▶ で次のカード</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc'));
+    [1,-1].forEach(d=>{ if(own.length>1){ const i=new Image(); i.src=own[(ix+d+own.length)%own.length].img; } });
     const go=d=>{ if(own.length<2) return; detail=own[(ix+d+own.length)%own.length].id; try{H.SFX.tap()}catch(e){} draw(); };
     $('exPv').onclick=()=>go(-1); $('exNx').onclick=()=>go(1);
     const bg=B.querySelector('.big'); let sx=0,sy=0,st0=0,okS=false; bg.addEventListener('pointerdown',e=>{ okS=!e.target.closest('.bigc'); sx=e.clientX; sy=e.clientY; st0=Date.now(); });
@@ -380,7 +384,7 @@ function draw(){
     B.querySelectorAll('button[data-b]').forEach(e=>e.onclick=()=>{ const y=loadX(); y.title=y.title===e.dataset.b?'':e.dataset.b; saveX(y); H.drawPlayer(); draw(); });
   }
 }
-if($('exBtn'))$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
+if($('exBtn'))$('exBtn').onclick=()=>{ try{H.actx()}catch(e){} try{H.SFX.tap()}catch(e){} preload(); tab='gacha'; detail=null; msg=''; last=null; draw(); $('mEx').classList.add('show'); checkBadges(); };
 
 // 称号（プレイヤー名の横に表示）
 const titleHtml=()=>{ const x=loadX(), b=BADGES.find(k=>k.id===x.title); return b&&x.badges[b.id]?`・<small>「${b.n}」</small>`:''; };
