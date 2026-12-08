@@ -193,6 +193,7 @@ body[data-theme=retro] #exBtn{background-image:url(img/ex/en_retro.webp);aspect-
 body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ratio:1080/358;color:#fff;text-shadow:0 0 6px #ff4fd8,0 0 12px #ff4fd8}
 #exBtn i{position:absolute;top:-6px;right:8px;background:#e74c3c;color:#fff;border-radius:10px;font:900 11px sans-serif;padding:2px 7px;font-style:normal;display:none}
 #exBtn.new i{display:block}
+#exBtn i{width:36px;height:36px;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;border-radius:0}
 #mEx .card.ex{background:linear-gradient(rgba(18,10,58,.3),rgba(18,10,58,.5)),#1a1060 url(img/ex/bg.webp) center top/cover no-repeat;color:#fff;border:2px solid #a98aff;--ink:#fff;--sub:#d8ccff}
 .ex .exBn{background:url(img/ex/banner.webp) center/100% 100% no-repeat;aspect-ratio:3/1;margin:0 -6px 4px;display:flex;align-items:center;justify-content:center}
 .ex .exBn span{font-weight:900;font-size:17px;color:#7a3b00;text-shadow:0 1px 0 #fff3c4;letter-spacing:.04em;margin-top:2%}
@@ -231,6 +232,16 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .ex .big.SR img{border-color:#ffd34d;box-shadow:0 0 16px #ffd34d}.ex .big.R img{border-color:#4da3ff}
 
 .tcw{container-type:inline-size;perspective:900px}
+.ex .cards .tcw,.ex .bigc .tcw{position:relative}
+.ex .cards .tcw::before,.ex .bigc .tcw::before{content:"";position:absolute;inset:-28%;z-index:-1;background:url(img/ex/halo_n.webp) center/contain no-repeat;pointer-events:none;transition:opacity .6s;opacity:.9}
+.ex .tcw:has(.tc.R)::before{background-image:url(img/ex/halo_r.webp)!important}.ex .tcw:has(.tc.SR)::before{background-image:url(img/ex/halo_sr.webp)!important}
+.ex .cards .tcw:has(.tc.down)::before{opacity:0}
+.exOpn{position:fixed;inset:0;z-index:99;background:rgba(10,5,40,.88);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.exOpn .hl{position:absolute;width:min(95vw,520px);aspect-ratio:1;background:center/contain no-repeat;opacity:0;transition:opacity .35s}.exOpn .hl.on{opacity:1}
+.exOpn img.pk{position:relative;width:min(46vw,210px);filter:drop-shadow(0 8px 14px #0008)}
+.exOpn img.pk.sh{animation:exShake .4s linear infinite}
+@keyframes exShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateX(-3px)}75%{transform:rotate(3deg) translateX(3px)}}
+.exOpn.out{opacity:0;transition:opacity .25s}
 .tc{position:relative;width:100%;aspect-ratio:5/7;font-size:11px;cursor:pointer;--rx:0deg;--ry:0deg;--mx:50%;--my:50%}
 .tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .tc.down .in{transform:rotateY(180deg)}
@@ -252,11 +263,11 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .art .sh{display:none}.tc.R .sh{opacity:.15}.tc.SR .sh{opacity:.3;animation:exSweep 3.2s ease-in-out infinite}.tc.tilt.SR .sh,.tc.tilt.R .sh{opacity:.5}
 .tc.tilt .sh{animation:none}
 .tc .bk{background:url(img/ex/back.webp) center/100% 100% no-repeat;transform:rotateY(180deg);font-size:0;color:transparent}
-.tc.burst::after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,240,150,.95),transparent 60%);border-radius:50%;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
+.tc.burst::after{content:"";position:absolute;inset:-45%;background:url(img/ex/burst.webp) center/contain no-repeat;animation:exBurst .9s ease-out forwards;pointer-events:none;z-index:5}
 .tc.SR .art::after{content:"✨";position:absolute;top:6%;left:8%;font-size:9cqw;animation:exTw 1.6s infinite}
 .tc.lock .nm{visibility:hidden}.tc.lock .f{filter:grayscale(1) brightness(.45)}.tc.lock .art::before{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 24cqw sans-serif;color:#fff;z-index:2}
 .tc .ct{position:absolute;top:6%;right:8%;background:rgba(0,0,0,.65);color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 5px;z-index:3}
-.tc .nw{position:absolute;top:6%;left:8%;background:#e74c3c;color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 6px;z-index:3}
+.tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,62%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
 .ex .bigc{width:78%;margin:6px auto}.ex .cinfo{font-size:13px;line-height:1.75;word-break:normal;line-break:strict;text-align:left;background:rgba(0,0,0,.05);border-radius:10px;padding:8px 12px;margin:6px 0 10px}
@@ -292,7 +303,14 @@ function draw(){
       ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは 🪙${last.refund} にもどったよ</div>`:''}`:'<img class="pack" src="img/ex/pack.webp" alt="">'}
       <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p1}</span></button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p10}</span><br><small>レア以上1枚かくてい</small></button></div>
       <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル🪙${REFUND.N}／レア🪙${REFUND.R}／SR🪙${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
-    const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){} draw(); };
+    const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){}
+      const top=r.res.some(q=>q.c.r==='SR')?'sr':r.res.some(q=>q.c.r==='R')?'r':'n'; let done=false;
+      const o=document.createElement('div'); o.className='exOpn'; o.innerHTML='<div class="hl"></div><img class="pk sh" src="img/ex/pk1.webp" alt="">'; document.body.appendChild(o);
+      const im=o.querySelector('img'), hl=o.querySelector('.hl'); hl.style.backgroundImage='url(img/ex/halo_'+top+'.webp)';
+      const fin=()=>{ if(done) return; done=true; o.classList.add('out'); setTimeout(()=>{ o.remove(); draw(); },250); };
+      setTimeout(()=>{ im.src='img/ex/pk2.webp'; try{H.SFX.tap()}catch(e){} },700);
+      setTimeout(()=>{ im.src='img/ex/pk3.webp'; im.classList.remove('sh'); hl.classList.add('on'); try{H.SFX.fan()}catch(e){} },1250);
+      setTimeout(fin,2000); o.onclick=fin; };
     $('g1').onclick=()=>go(1); $('g10').onclick=()=>go(10);
     if(last&&last.fresh){ last.fresh=false; reveal($('exRes')); }
     B.querySelectorAll('#exRes .tc').forEach(e=>e.addEventListener('dblclick',()=>{ detail=e.dataset.id; draw(); }));
