@@ -20,7 +20,7 @@ const RATES={N:70,R:25,SR:5}, REFUND={N:10,R:20,SR:40}, RNAME={N:'ノーマル',
 
 // ---- 図鑑カード（cards/cNNN.webp。番号は固定。画像ができたものから追加していく）----
 // 追加するときは下の配列に1行足して、cards/cNNN.webp(768x960) と cards/tNNN.webp(320x400) を置くだけ。
-const TOTAL=100;
+const TOTAL=99;
 const CARD_DEFS=[
  ['001','ボールをくわえて','N','トイプードル','ブラック','賢くて運動が得意。ボール遊びが大好きな人気の犬種です。'],
  ['002','カフェのバンダナ','N','トイプードル','レッド','赤茶色の巻き毛がチャームポイント。人なつっこくて元気な子が多い犬種です。'],
@@ -123,7 +123,9 @@ const CARD_DEFS=[
  ['099','雪の森のひかり','SR','ホワイト・スイス・シェパード','ホワイト','真っ白な毛のシェパード。賢くて穏やか、家族思いな犬です。'],
  ['100','湖畔の朝','SR','ニューファンドランド','ブラック','カナダのニューファンドランド島の原産。泳ぎが得意な大型犬で、水難救助犬としても知られています。']
 ];
-const CARDS=CARD_DEFS.map(d=>({id:'c'+d[0],n:d[1],r:d[2],breed:d[3],color:d[4],desc:d[5],img:'cards/c'+d[0]+'.webp',th:'cards/t'+d[0]+'.webp'}));
+// 表示順：ビション(087)は外して99枚に。コロン＆ムーンのカードは最後（No.88〜99）へ。IDは変えない（セーブ保護）
+const _D=CARD_DEFS.filter(d=>d[0]!=='087'); const _O=_D.filter(d=>d[3]!=='コロン＆ムーン').concat(_D.filter(d=>d[3]==='コロン＆ムーン'));
+const CARDS=_O.map((d,i)=>({no:String(i+1).padStart(3,'0'),id:'c'+d[0],n:d[1],r:d[2],breed:d[3],color:d[4],desc:d[5],img:'cards/c'+d[0]+'.webp',th:'cards/t'+d[0]+'.webp'}));
 // 出る確率：カードがあるレア度だけで割り直す（まだ無いレア度は出ない）
 const effRates=()=>{ const av=['N','R','SR'].filter(k=>CARDS.some(c=>c.r===k)); const t=av.reduce((a,k)=>a+RATES[k],0)||1; const o={N:0,R:0,SR:0}; av.forEach(k=>o[k]=RATES[k]/t*100); return o; };
 
@@ -285,7 +287,7 @@ $('mEx').addEventListener('click',e=>{ if(e.target.id==='mEx') $('mEx').classLis
 $('mEx').querySelector('[data-close]').onclick=()=>$('mEx').classList.remove('show');
 let tab='gacha', last=null, detail=null, msg='';
 const STARS={N:'★',R:'★★',SR:'★★★'};
-const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.down?' down':''}${o.lock?' lock':''}" data-id="${c.id}"><div class="in"><div class="f"><div class="art"><img src="${o.big?c.img:c.th}" alt="${c.n}">${o.nw?'<span class="nw">NEW</span>':''}${o.ct?`<span class="ct">×${o.ct}</span>`:''}<div class="sh"></div></div><div class="bar"><span class="nm">${c.n}</span><span class="rr">${STARS[c.r]}</span></div><span class="no">No.${c.id.slice(1)}</span><div class="sh"></div></div><div class="bk">🐾</div></div></div></div>`; };
+const tcard=(c,o)=>{ o=o||{}; return `<div class="tcw"><div class="tc ${c.r}${o.down?' down':''}${o.lock?' lock':''}" data-id="${c.id}"><div class="in"><div class="f"><div class="art"><img src="${o.big?c.img:c.th}" alt="${c.n}">${o.nw?'<span class="nw">NEW</span>':''}${o.ct?`<span class="ct">×${o.ct}</span>`:''}<div class="sh"></div></div><div class="bar"><span class="nm">${c.n}</span><span class="rr">${STARS[c.r]}</span></div><span class="no">No.${c.no}</span><div class="sh"></div></div><div class="bk">🐾</div></div></div></div>`; };
 function reveal(root,burstSR){ const cs=[...root.querySelectorAll('.tc.down')]; cs.forEach((el,i)=>setTimeout(()=>{ el.classList.remove('down'); if(el.classList.contains('SR')){ el.classList.add('burst'); try{H.SFX.fan()}catch(e){} } else { try{H.SFX.tap()}catch(e){} } },500+i*(cs.length>1?260:0))); cs.forEach(el=>el.onclick=()=>el.classList.remove('down')); }
 function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; tc.classList.add('tilt'); tc.style.setProperty('--ry',((x-.5)*26)+'deg'); tc.style.setProperty('--rx',((.5-y)*26)+'deg'); tc.style.setProperty('--mx',(x*100)+'%'); tc.style.setProperty('--my',(y*100)+'%'); };
   const out=()=>{ tc.classList.remove('tilt'); tc.style.setProperty('--rx','0deg'); tc.style.setProperty('--ry','0deg'); };
