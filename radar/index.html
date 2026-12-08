@@ -276,6 +276,10 @@ body[data-vt=natural] #mStage button.b{color:#fff}
 #gInfo{display:none;font-size:12px;font-weight:800;line-height:1.55;margin:2px 4px 4px;padding:5px 10px;border-radius:10px;background:rgba(255,250,235,.88);border:1.5px solid #8a6a4a;color:#3b2a1a}
 #gInfo .gm{color:#a3200f}
 .tot{line-height:1.5}.tot small{font-size:11px;opacity:.9}
+body[data-vt=natural] .pill.boss{border-color:#c0281e;box-shadow:0 0 0 1px #ffb3a8 inset}
+body[data-vt=natural] .pill.boss em::before{content:"👑";margin-right:2px}
+.sgrid button{position:relative}
+.sgrid button .bs{position:absolute;left:2px;top:-4px;font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 </style>
 </head>
 <body data-vt="natural">
@@ -420,6 +424,8 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     ['both'],['lose0'],['big'],['nosk'],['both'],['streak',4],['lose1'],['dmg',9],['big'],['lose1']
   ];
   const GIM = { 5:'lim', 7:'dbl', 8:'drift', 9:'amb', 11:'lim', 13:'drift', 14:'dbl', 16:'amb', 17:'drift', 18:'dbl', 19:'dbl', 21:'lim', 22:'drift', 23:'dbl', 24:'amb', 25:'drift', 26:'dbl', 27:'lim', 28:'amb', 29:'dbl' };
+  // ボス戦：5の倍数のステージ。数字は「旗艦が修理するまでのターン数」（小さいほど手ごわい）
+  const BOSS = { 4:6, 9:5, 14:5, 19:4, 24:4, 29:3 };
   const mLabel = m => ({
     both:'くんくんレーダーとどーん砲を、両方使って勝つ',
     nosk:'ワンコのとくぎを使わずに勝つ',
@@ -478,7 +484,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       for (let i = from; i < from+10; i++) {
         const s = SAVE.stars[i] || 0;
         if (!unlocked(i)) h += `<button class="lock" disabled><span class="lk"></span></button>`;
-        else h += `<button class="${s ? 'done' : ''}${s === 3 ? ' perfect' : ''}" data-i="${i}">${i+1}<span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`;
+        else h += `<button class="${s ? 'done' : ''}${s === 3 ? ' perfect' : ''}${BOSS[i] ? ' boss' : ''}" data-i="${i}">${i+1}${BOSS[i] ? '<span class="bs">👑</span>' : ''}<span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`;
       }
       h += '</div>';
     });
@@ -494,6 +500,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     $('msL').innerHTML = row('★1', '敵の艦隊を、ぜんぶ沈めて勝つ', won)
       + row('★2', mLabel(MISSION[i]), !!SAVE.sm[i])
       + row('★3', `砲撃${st.s3}回以内で勝つ`, !!SAVE.sp[i])
+      + (BOSS[i] ? row('👑', `ボス戦！ 旗艦「海賊王」は${BOSS[i]}ターンごとに、命中のマスが1つ回復する`, false, 'gm') : '')
       + (g ? row('⚠', gLabel(g, st), false, 'gm') : '')
       + `<div class="mr skr"><b>🐶</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回</span><i></i></div>`;
     $('mStage').classList.add('on');
@@ -561,13 +568,15 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const p = randomFleet(size, defs), e = randomFleet(size, defs);
     G.pBoard = p.board; G.pShips = p.ships; G.eBoard = e.board; G.eShips = e.ships;
     G.gim = st ? (GIM[opt.stage] || null) : null; G.mission = st ? MISSION[opt.stage] : null; G.lim = G.gim === 'lim' ? st.lim : 0;
+    G.boss = st ? (BOSS[opt.stage] || 0) : 0;
+    if (G.boss) { const big = Math.max(...G.eShips.map(x => x.len)), bs = G.eShips.find(x => x.len === big); bs.boss = true; bs.name = '海賊王の旗艦'; }
     G.sk = { radar:0, cannon:0 }; G.streak = 0; G.maxStreak = 0; G.dmg = 0; G.sunkOrder = []; G.turnNo = 0; G.nextShots = 0;
     phase = 'setup'; armed = null;
     [$('eGrid'), $('pGrid')].forEach(g => { g.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`; g.style.gridTemplateRows = `repeat(${size},minmax(0,1fr))`; });
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
     $('gGoal').innerHTML = '';
-    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') : '';
+    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.boss ? `<div class="gm">👑 ボス戦！ 旗艦は${G.boss}ターンごとに、命中のマスが1つ回復する</div>` : '') + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') : '';
     $('gInfo').style.display = st ? 'block' : 'none'; updLim();
     $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
     $('scGame').classList.add('setup');
@@ -835,6 +844,12 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     }
     return false;
   }
+  // ボス：旗艦が修理して、命中のマスが1つ回復する
+  function bossRepair() {
+    const bs = G.eShips.find(x => x.boss && !x.sunk); if (!bs) return false;
+    const hc = bs.cells.filter(q => G.eBoard[q.r][q.c].shot); if (!hc.length) return false;
+    const q = hc[rnd(hc.length)]; G.eBoard[q.r][q.c].shot = false; return true;
+  }
   async function enemyTurn() {
     if (phase !== 'enemy') return;
     const total = G.nextShots || (G.gim === 'dbl' ? 2 : 1); G.nextShots = 0;
@@ -860,11 +875,13 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     await wait(900);
     if (phase !== 'enemy') return;
     G.turnNo++;
-    let drifted = false;
+    let drifted = false, repaired = false;
+    if (G.boss && G.turnNo % G.boss === 0) repaired = bossRepair();
     if (G.gim === 'drift' && G.turnNo % 4 === 0) drifted = drift();
     phase = 'player';
     render(); banner(true);
-    if (drifted) setStatus('🌊 海流で敵の艦が流された！（くんくんの記録は消えた）', 'your');
+    if (repaired) setStatus('🏴‍☠️ 敵の旗艦が修理した！（命中のマスが1つ回復）', 'your');
+    else if (drifted) setStatus('🌊 海流で敵の艦が流された！（くんくんの記録は消えた）', 'your');
     else if (!armed) setStatus('あなたのターン：敵の海域をタップして砲撃！', 'your');
   }
 
@@ -900,6 +917,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       $('rMsg').innerHTML = win
         ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>✨ じこベスト更新！' : '')
           + (st ? `<br>★1 勝利 ✓<br>★2 ${mLabel(G.mission)} ${G.okM ? '✓' : '✗'}<br>★3 砲撃${st.s3}回以内 ${G.okP ? '✓' : '✗'}` : '')
+          + (G.boss ? '<br>👑 ボス撃破！ 海賊王の旗艦を沈めた！' : '')
           + (G.rankUp ? `<br>🎖️ 称号アップ！ 「${G.rankUp}」になった！` : '')
         : (G.limOut ? 'ざんねん、砲弾がつきた…<br>砲撃回数の上限に達したよ' : 'ざんねん、味方艦隊が全滅…<br>もういちど挑戦しよう！');
       const btns = [];
@@ -914,7 +932,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   }
 
   // ===== 描画 =====
-  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}"><i style="width:${s.len*22}px;background-image:url(../img/rd/pirate_ship${s.len}h.webp?v=5)"></i><em>${s.name}</em></span>`).join('');
+  const pills = (el, ships) => el.innerHTML = ships.map(s => `<span class="pill ${s.sunk ? 'sunk' : ''}${s.boss ? ' boss' : ''}"><i style="width:${s.len*22}px;background-image:url(../img/rd/pirate_ship${s.len}h.webp?v=5)"></i><em>${s.name}</em></span>`).join('');
   // ===== 演出：ターン表示・照準・波紋 =====
   const IMG = n => ['aim_you','aim_foe','shot_you','shot_foe'].includes(n) ? `../img/rd/pirate_${n}.webp?v=5` : `../img/rd/natural_${n}.webp?v=3`;
   ['aim_you','aim_foe','shot_you','shot_foe','puff','lock','ban_you','ban_foe'].forEach(n => { const i = new Image(); i.src = IMG(n); });
