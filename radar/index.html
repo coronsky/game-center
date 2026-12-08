@@ -72,7 +72,10 @@ table.stat td{padding:7px 4px;border-bottom:1px dashed var(--line)}table.stat td
 .cell.sunkc{background:var(--sunk)}.cell.sunkc::after{content:"🔥";font-size:.85em}
 .grid.aiming .cell.click{outline:2px dashed var(--acc);outline-offset:-3px}
 @keyframes pop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
-.skills{display:flex;gap:8px}
+.skills{display:flex;gap:8px;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:min(94vw,440px);z-index:40;padding:6px;border-radius:16px;background:rgba(30,20,12,.82);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#scGame:not(.setup){padding-bottom:84px;gap:6px}
+#scGame:not(.setup) .bw{max-width:290px}#scGame:not(.setup) .bw.mini{max-width:230px}
+#scGame:not(.setup) .sec{padding-top:8px;padding-bottom:8px}
 .sk{flex:1;display:flex;align-items:center;gap:8px;background:var(--btn);border:2px solid var(--line);border-radius:14px;padding:6px 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .sk i{flex:none;width:40px;height:40px;border-radius:50%;background:center/cover;border:2px solid var(--line)}
 .sk b{display:block;font-size:12px}.sk small{display:block;font-size:10px;opacity:.8}
@@ -100,8 +103,8 @@ body[data-vt=natural] .cell.hit,body[data-vt=natural] .cell.sunkc{background:rgb
 body[data-vt=natural] .cell.hit::after,body[data-vt=natural] .cell.sunkc::after{content:none}
 body[data-vt=natural] .cell.miss::after{width:78%;height:78%;border-radius:0;opacity:1;background:url(../img/rd/natural_miss.webp?v=3) center/contain no-repeat}
 body[data-vt=natural] .mk.hit::after,body[data-vt=natural] .mk.sunk::after{content:"";width:88%;height:88%;background:url(../img/rd/natural_hit.webp?v=3) center/contain no-repeat}
-body[data-vt=natural] .mk.hit::after{width:135%;height:135%;margin:-17% 0 0 -17%;transform-origin:50% 85%;animation:flick .9s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(255,150,40,.9))}
-@keyframes flick{0%{transform:scale(1) rotate(-3deg)}35%{transform:scale(1.07,1.12) rotate(2deg)}70%{transform:scale(.96,1.04) rotate(-2deg)}100%{transform:scale(1.05,1.1) rotate(3deg)}}
+body[data-vt=natural] .mk.sunk::after{transform-origin:50% 85%;animation:flick .9s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(255,150,40,.9))}
+@keyframes flick{0%{transform:scale(1) rotate(-3deg)}35%{transform:scale(1.05,1.1) rotate(2deg)}70%{transform:scale(.97,1.03) rotate(-2deg)}100%{transform:scale(1.04,1.08) rotate(3deg)}}
 body[data-vt=natural] .mk.sunk::after{background-image:url(../img/rd/natural_sunk.webp?v=3)}
 body[data-vt=natural] .mk.hit{animation:pop .25s ease-out}
 body[data-vt=natural] .shp{margin:0;border:0;border-radius:0;background:center/100% 100% no-repeat}
@@ -250,14 +253,16 @@ body[data-vt=natural] .cell.miss::after{filter:brightness(1.3) saturate(1.7) dro
 body[data-vt=natural] .cell.miss{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 body[data-vt=natural] .cell.miss::after{width:72%;height:72%;background-image:url(../img/rd/miss_foam.webp?v=1);filter:drop-shadow(0 1px 2px rgba(0,50,80,.4))}
 /* 艦隊の残り表示：艦の絵＋名前、沈んだらグレー＋赤い× */
-body[data-vt=natural] .hd{flex-wrap:wrap;row-gap:4px}
-body[data-vt=natural] .hd .pills{flex:1 0 100%;justify-content:center;gap:6px;font-size:12px}
-body[data-vt=natural] .pill{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;padding:3px 7px 2px;border-radius:8px;background:linear-gradient(180deg,#2f6f95,#1d4766);border:1.5px solid #c9a35a;color:#fff6dc;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-body[data-vt=natural] .pill i{display:block;height:22px;background:center/contain no-repeat}
-body[data-vt=natural] .pill em{font-style:normal;font-size:11px;font-weight:900;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.6)}
-body[data-vt=natural] .pill.sunk{background:#4a4f55;border-color:#9b2c2c;opacity:1;text-decoration:none;color:#c8ccd0}
-body[data-vt=natural] .pill.sunk i{filter:grayscale(1) brightness(.8)}
-body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px;line-height:26px;font-weight:900;color:#ff3b3b;text-shadow:0 0 2px #fff,0 0 4px #fff}
+body[data-vt=natural] .hd{margin-bottom:4px}
+body[data-vt=natural] .hd .pills{flex:none;justify-content:flex-end;gap:5px}
+body[data-vt=natural] .pill{display:flex;align-items:center;justify-content:center;position:relative;padding:3px 6px;border-radius:8px;background:linear-gradient(180deg,#fffdf4,#f1dfb4);border:2px solid #5a3b1e;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+body[data-vt=natural] .pill i{display:block;height:24px;background:center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+body[data-vt=natural] .pill em{display:none}
+body[data-vt=natural] .pill.sunk{background:#8d9298;border-color:#9b2c2c;opacity:1;text-decoration:none}
+body[data-vt=natural] .pill.sunk i{filter:grayscale(1) brightness(.75)}
+body[data-vt=natural] .pill.sunk::after{content:"✕";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;line-height:28px;font-weight:900;color:#ff2f2f;text-shadow:0 0 2px #fff,0 0 4px #fff}
+body[data-vt=natural] .pill.boss{border-color:#c0281e}
+body[data-vt=natural] .pill.boss::before{content:"👑";position:absolute;left:-4px;top:-9px;font-size:13px}
 #mStage{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60}
 #mStage.on{display:flex}
 #mStage .box{width:min(90vw,340px);text-align:center;padding:22px 18px;color:#3a2412;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:#fffaf1;border:3px solid #e2cfb2;border-radius:18px}
@@ -277,8 +282,6 @@ body[data-vt=natural] #mStage button.b{color:#fff}
 #gInfo{display:none;font-size:12px;font-weight:800;line-height:1.55;margin:2px 4px 4px;padding:5px 10px;border-radius:10px;background:rgba(255,250,235,.88);border:1.5px solid #8a6a4a;color:#3b2a1a}
 #gInfo .gm{color:#a3200f}
 .tot{line-height:1.5}.tot small{font-size:11px;opacity:.9}
-body[data-vt=natural] .pill.boss{border-color:#ff5a4a;box-shadow:0 0 0 1px #ffb3a8 inset}
-body[data-vt=natural] .pill.boss em::before{content:"👑";margin-right:2px}
 .sgrid button{position:relative}
 .sgrid button .bs{position:absolute;left:2px;top:-4px;font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 </style>
