@@ -16,7 +16,7 @@ const PRODUCTS={
   dressup   :{name:'きせかえ',price:200,enabled:false},
   themePack :{name:'限定テーマ',price:500,enabled:false}
 };
-const RATES={N:70,R:25,SR:5}, REFUND={N:10,R:20,SR:40}, RNAME={N:'ノーマル',R:'レア',SR:'スーパーレア'};
+const RATES={N:80,R:16,SR:4}, REFUND={N:10,R:20,SR:40}, RNAME={N:'ノーマル',R:'レア',SR:'スーパーレア'};
 
 // ---- 図鑑カード（cards/cNNN.webp。番号は固定。画像ができたものから追加していく）----
 // 追加するときは下の配列に1行足して、cards/cNNN.webp(768x960) と cards/tNNN.webp(320x400) を置くだけ。
