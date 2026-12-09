@@ -1,6 +1,6 @@
 // Coron & Moon ゲームセンター：全ゲーム共通コイン・毎日ミッション
 (()=>{
-const CIMG=((document.currentScript&&document.currentScript.src)||'').replace(/coins\.js.*$/,'')+'img/coin_paw.webp', CI=`<img src="${CIMG}" alt="コイン" style="height:1.15em;vertical-align:-.2em">`;
+const CIMG=((document.currentScript&&document.currentScript.src)||'').replace(/coins\.js.*$/,'')+'img/coin_paw.webp', CI=`<img src="${CIMG}" alt="コイン" style="height:1.15em;vertical-align:middle">`;
 const PK='mcgc_p', MK='mcgc_m', CAP=300;
 const GN={reversi:'リバーシ',shogi:'将棋',wanko:'ワンコしょうぎ',gomoku:'五目ならべ',memory:'神経衰弱',escape:'箱入りワンコ',rings:'知恵の輪',peg:'ペグソリティア',slide:'スライドパズル',hanoi:'ハノイの塔'};
 const BATTLE=['reversi','shogi','wanko','gomoku','memory'], PUZZLE=['escape','peg','slide','hanoi'];

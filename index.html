@@ -231,7 +231,7 @@ body[data-theme=neon] .card h2{font-family:"Zen Maru Gothic",sans-serif;font-wei
 .mi.done .mt{text-decoration:line-through;opacity:.6}
 .mi .mt{flex:1;min-width:0}
 .mi .mp{font-size:11px;color:var(--sub);white-space:nowrap}
-.mi .rw{font-size:12px;font-weight:900;color:var(--gold);white-space:nowrap}
+.mi .rw{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:900;color:var(--gold);white-space:nowrap}
 .mis .allb{margin-top:6px;text-align:center;font-size:12px;font-weight:900;color:var(--sub)}
 .mis .allb.ok{color:var(--main)}
 .instBar{margin:10px 12px 0;display:none;align-items:center;gap:8px;border-radius:16px;padding:8px 10px;background:var(--card);border:1.5px dashed var(--line);font-size:12.5px;font-weight:700}
@@ -356,7 +356,7 @@ const TABS=[['all','すべて','tab_all','tb_all','🎮'],['pop','人気','tab_p
 const RANKS=[{n:'ルーキー',k:'rookie',c:0,e:'🐾',im:1},{n:'ブロンズ',k:'bronze',c:120,e:'🥉',im:1},{n:'シルバー',k:'silver',c:600,e:'🥈',im:1},{n:'ゴールド',k:'gold',c:1800,e:'🥇',im:1},{n:'プラチナ',k:'platinum',c:4800,e:'💎',im:1},{n:'ダイヤ',k:'diamond',c:9600,e:'💠',im:1},{n:'マスター',k:'master',c:18000,e:'👑',im:1}];
 const HEADERS={natural:['img/natural/header3.webp'],retro:['img/retro/header3.webp'],neon:['img/neon/header3.webp']};
 const CARDS={retro:7,neon:7,natural:5}, SQ={neon:16,natural:8};
-const EMO={coin:'<img src="img/coin_paw.webp" alt="コイン" style="height:1.15em;vertical-align:-.2em">',avatar_default:'🐾',icon_settings:'⚙️',icon_home:'🏠',icon_search:'🔍',icon_trophy:'🏆',icon_gift:'🎁',btn_play:'▶'};
+const EMO={coin:'<img src="img/coin_paw.webp" alt="コイン" style="height:1.15em;vertical-align:middle">',avatar_default:'🐾',icon_settings:'⚙️',icon_home:'🏠',icon_search:'🔍',icon_trophy:'🏆',icon_gift:'🎁',btn_play:'▶'};
 // --- 保存 ---
 const store={get(k,d){try{const v=localStorage.getItem('mcgc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mcgc_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 const P=Object.assign({name:'',coins:0,lastBonus:'',open:{d:'',n:0},favs:[],tab:'all',theme:'natural',hdr:{natural:0,retro:0,neon:0},rand:false,sound:true},store.get('p',{}));
