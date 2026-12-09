@@ -244,7 +244,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .ex .note,.ex .rates{color:var(--sub)}.ex .cinfo{background:rgba(255,255,255,.14)}
 @keyframes exFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
 .ex .cn{text-align:center;font-weight:900;font-size:14px;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;gap:4px}.ex .cn .ic{margin:0 2px 0 8px}.ex .cn .ic:first-child{margin-left:0}
-.ex .ic{height:1.3em;width:auto;vertical-align:middle;flex:none}
+.ex .cw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;vertical-align:middle}.ex .ic{height:1.3em;width:auto;vertical-align:middle;flex:none}
 .ex .tbs button .ic{height:26px;display:block;margin:0 auto 2px}
 .ex .bd .bi .ic{height:32px;width:auto}
 .ex .btn{background:url(img/ex/b_purple.webp) center/100% 100% no-repeat;border:0;box-shadow:none;color:#fff;text-shadow:0 1px 2px #3a0a70;padding:16px 12px;font-weight:900}
@@ -387,9 +387,9 @@ function draw(){
   if(tab==='gacha'){
     const p1=PRODUCTS.gacha1.price, p10=PRODUCTS.gacha10.price;
     B.innerHTML=`<div class="gbox"><div class="note">コインで、ワンコの思い出カードを引こう！（全${TOTAL}種）</div>${msg?`<div style="font-weight:900;color:#e74c3c;margin:8px 0">${msg}</div>`:''}
-      ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは <img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${last.refund} にもどったよ</div>`:''}`:'<img class="pack" src="img/ex/pack.webp" alt="">'}
+      ${last?`<div class="cards ${last.res.length===1?'c1':'c5'}" id="exRes">${last.res.map(r=>tcard(r.c,{down:last.fresh,nw:r.isNew})).join('')}</div>${last.refund?`<div class="note">ダブりは <span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${last.refund}</span> にもどったよ</div>`:''}`:'<img class="pack" src="img/ex/pack.webp" alt="">'}
       <div class="gbtn"><button class="btn" id="g1" ${H.P.coins<p1?'disabled':''}>1回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p1}</span></button><button class="btn" id="g10" ${H.P.coins<p10?'disabled':''}>10回　<span class="pr"><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.2em">${p10}</span><br><small>レア以上1枚かくてい</small></button></div>
-      <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル<img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.N}／レア<img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.R}／SR<img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.SR} がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
+      <div class="rates">出る確率：${['N','R','SR'].filter(k=>effRates()[k]>0).map(k=>RNAME[k]+' '+Math.round(effRates()[k])+'%').join('・')}<br>ダブりは、ノーマル<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.N}</span>／レア<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.R}</span>／SR<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${REFUND.SR}</span> がもどるよ<br>※コインは遊んでためるだけ。お金では買えません</div></div>`;
     const go=n=>{ const r=pull(n); if(r.err){ msg=r.err; draw(); return; } msg=''; last=r; last.fresh=true; try{H.SFX.coin()}catch(e){}
       const top=r.res.some(q=>q.c.r==='SR')?'sr':r.res.some(q=>q.c.r==='R')?'r':'n'; let done=false;
       const o=document.createElement('div'); o.className='exOpn'; o.innerHTML='<div class="hl"></div><img class="pk sh" src="img/ex/pk1.webp" alt="">'; document.body.appendChild(o);
@@ -424,7 +424,7 @@ function draw(){
       H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); const pp=document.createElement('div'); pp.className='jkPop'; pp.innerHTML='<img src="img/ex/jk_crest.webp" alt=""><b>解放！</b>'; B.appendChild(pp); setTimeout(()=>pp.remove(),2300); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
-      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　<img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${b.rw}</small></span></div>`; }).join('');
+      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${b.rw}</span></small></span></div>`; }).join('');
   }
 }
 if(window.MCBGM) MCBGM.on(()=>{ if(tab==='juke'&&$('mEx').classList.contains('show')) draw(); });
