@@ -22,6 +22,8 @@ canvas{display:block;width:100%;touch-action:none}
  <div id="hint">タップ／長押しでコインを落とす（左右にスライドで狙う）　</div>
 </div>
 <script>
+var CIM=new Image();CIM.src='../../img/coin_paw.webp';function drawE(e,x,y,s){if(e==='🪙'&&CIM.complete&&CIM.naturalWidth){ctx.drawImage(CIM,x-s/2,y-s/2,s,s)}else ctx.fillText(e,x,y)}
+
 'use strict';
 /* ===== 画面・投影（素材画像の座標に合わせる） ===== */
 const SW=360,SH=640;                   // 画面（論理px）
@@ -237,8 +239,8 @@ function drawField(){
   drawSlotUnit();
   // 落下エフェクト／パーティクル
   ctx.textAlign='center';ctx.textBaseline='middle';
-  fallers.forEach(f=>{ctx.globalAlpha=Math.max(0,f.life/.6);ctx.font=(24*f.k)+'px sans-serif';ctx.fillText(f.e,f.x,f.y)});ctx.globalAlpha=1;
-  ctx.font='14px sans-serif';particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.6);ctx.fillText(p.e,p.x,p.y)});ctx.globalAlpha=1;
+  fallers.forEach(f=>{ctx.globalAlpha=Math.max(0,f.life/.6);ctx.font=(24*f.k)+'px sans-serif';drawE(f.e,f.x,f.y,24*f.k*1.1)});ctx.globalAlpha=1;
+  ctx.font='14px sans-serif';particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.6);drawE(p.e,p.x,p.y,16)});ctx.globalAlpha=1;
   if(jackpotT>0){ctx.fillStyle='rgba(255,220,80,'+(.12+.08*Math.sin(t*20))+')';ctx.fillRect(0,0,SW,SH)}
   const jump=dogUp>0?-10:0;
   [['dog_colon',8],['dog_moon',SW-8-84]].forEach(d=>{const im=IMG[d[0]];if(im.complete)ctx.drawImage(im,d[1],SH-84+jump-2,84,84*im.naturalHeight/im.naturalWidth)});

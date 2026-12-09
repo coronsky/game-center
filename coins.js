@@ -1,5 +1,6 @@
 // Coron & Moon ゲームセンター：全ゲーム共通コイン・毎日ミッション
 (()=>{
+const CIMG=((document.currentScript&&document.currentScript.src)||'').replace(/coins\.js.*$/,'')+'img/coin_paw.webp', CI=`<img src="${CIMG}" alt="コイン" style="height:1.15em;vertical-align:-.2em">`;
 const PK='mcgc_p', MK='mcgc_m', CAP=300;
 const GN={reversi:'リバーシ',shogi:'将棋',wanko:'ワンコしょうぎ',gomoku:'五目ならべ',memory:'神経衰弱',escape:'箱入りワンコ',rings:'知恵の輪',peg:'ペグソリティア',slide:'スライドパズル',hanoi:'ハノイの塔'};
 const BATTLE=['reversi','shogi','wanko','gomoku','memory'], PUZZLE=['escape','peg','slide','hanoi'];
@@ -61,7 +62,7 @@ function report(game,type,ex){
   put(MK,m);
   const res=addCoins(n+mc);
   setTimeout(()=>{
-    if(n) note(`🪙 +${n} コイン<small>${type==='win'?'勝利ボーナス':type==='clear'?'クリアボーナス':'あそんだボーナス'}${fb?'＋はじめてボーナス':''}・合計 ${res.coins}</small>`);
+    if(n) note(`${CI} +${n} コイン<small>${type==='win'?'勝利ボーナス':type==='clear'?'クリアボーナス':'あそんだボーナス'}${fb?'＋はじめてボーナス':''}・合計 ${res.coins}</small>`);
     hit.forEach((x,i)=>setTimeout(()=>note(`🎯 ミッション達成！ +${x.rw}<small>${x.t}</small>`,true),400+i*500));
     if(allBonus) setTimeout(()=>note('🏆 今日のミッション全部クリア！ +30',true),400+hit.length*500);
     if(res.up) setTimeout(()=>note(`🎉 ランクアップ！ ${res.up.n}になった`,true),900+hit.length*500);

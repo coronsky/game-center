@@ -356,7 +356,7 @@ const TABS=[['all','すべて','tab_all','tb_all','🎮'],['pop','人気','tab_p
 const RANKS=[{n:'ルーキー',k:'rookie',c:0,e:'🐾',im:1},{n:'ブロンズ',k:'bronze',c:120,e:'🥉',im:1},{n:'シルバー',k:'silver',c:600,e:'🥈',im:1},{n:'ゴールド',k:'gold',c:1800,e:'🥇',im:1},{n:'プラチナ',k:'platinum',c:4800,e:'💎',im:1},{n:'ダイヤ',k:'diamond',c:9600,e:'💠',im:1},{n:'マスター',k:'master',c:18000,e:'👑',im:1}];
 const HEADERS={natural:['img/natural/header3.webp'],retro:['img/retro/header3.webp'],neon:['img/neon/header3.webp']};
 const CARDS={retro:7,neon:7,natural:5}, SQ={neon:16,natural:8};
-const EMO={coin:'🪙',avatar_default:'🐾',icon_settings:'⚙️',icon_home:'🏠',icon_search:'🔍',icon_trophy:'🏆',icon_gift:'🎁',btn_play:'▶'};
+const EMO={coin:'<img src="img/coin_paw.webp" alt="コイン" style="height:1.15em;vertical-align:-.2em">',avatar_default:'🐾',icon_settings:'⚙️',icon_home:'🏠',icon_search:'🔍',icon_trophy:'🏆',icon_gift:'🎁',btn_play:'▶'};
 // --- 保存 ---
 const store={get(k,d){try{const v=localStorage.getItem('mcgc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mcgc_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 const P=Object.assign({name:'',coins:0,lastBonus:'',open:{d:'',n:0},favs:[],tab:'all',theme:'natural',hdr:{natural:0,retro:0,neon:0},rand:false,sound:true},store.get('p',{}));
@@ -370,8 +370,8 @@ let ac=null; function actx(){if(!ac){try{ac=new(window.AudioContext||window.webk
 function tone(f,t0,d,type='triangle',v=.15){const a=actx(); if(!a||!P.sound)return; const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.value=f; const s=a.currentTime+t0; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(v,s+.01); g.gain.exponentialRampToValueAtTime(.001,s+d); o.connect(g).connect(a.destination); o.start(s); o.stop(s+d+.02)}
 const SFX={tap(){tone(680,0,.06,'sine',.08)},coin(){tone(988,0,.08,'square',.05);tone(1319,.08,.16,'square',.05)},fan(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.12,.25))}};
 function bark(p){const a=actx(); if(!a||!P.sound)return; const b=p===1?520:700,o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter(); o.type='sawtooth'; fl.type='bandpass'; fl.frequency.value=b*1.6; const s=a.currentTime; o.frequency.setValueAtTime(b,s); o.frequency.linearRampToValueAtTime(b*1.35,s+.04); o.frequency.exponentialRampToValueAtTime(b*.55,s+.16); g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.3,s+.015); g.gain.exponentialRampToValueAtTime(.001,s+.18); o.connect(fl).connect(g).connect(a.destination); o.start(s); o.stop(s+.2)}
-let tt; function toast(t){const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('show'),1300)}
-function burst(x,y,items,n=6,dist=60){for(let k=0;k<n;k++){const s=document.createElement('div'); s.className='fx'; s.textContent=items[k%items.length]; s.style.left=(x-11)+'px'; s.style.top=(y-11)+'px'; const a=k/n*Math.PI*2; s.style.setProperty('--dx',Math.cos(a)*dist+'px'); s.style.setProperty('--dy',Math.sin(a)*dist+'px'); document.body.appendChild(s); setTimeout(()=>s.remove(),1300)}}
+let tt; function toast(t,h){const e=$('toast'); if(h) e.innerHTML=t; else e.textContent=t; e.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('show'),1300)}
+function burst(x,y,items,n=6,dist=60){for(let k=0;k<n;k++){const s=document.createElement('div'); s.className='fx'; {const it=items[k%items.length]; if(/^<img/.test(it)) s.innerHTML=it; else s.textContent=it;} s.style.left=(x-11)+'px'; s.style.top=(y-11)+'px'; const a=k/n*Math.PI*2; s.style.setProperty('--dx',Math.cos(a)*dist+'px'); s.style.setProperty('--dy',Math.sin(a)*dist+'px'); document.body.appendChild(s); setTimeout(()=>s.remove(),1300)}}
 // --- アイコン ---
 function ic(key){ if(!key) return ''; return `<img src="img/${T()}/${key}.webp" alt="">`; }
 const rankOf=c=>{let r=RANKS[0]; for(const x of RANKS) if(c>=x.c) r=x; return r};
@@ -454,13 +454,13 @@ function addCoins(n,why){
 }
 function openGame(id){
   actx(); P.last=id; const d=today(); if(P.open.d!==d) P.open={d,n:0};
-  if(P.open.n<10){ P.open.n++; addCoins(1); toast('🪙 +1 コイン'); SFX.coin(); } save();
+  if(P.open.n<10){ P.open.n++; addCoins(1); toast(`${EMO.coin} +1 コイン`,1); SFX.coin(); } save();
 }
 function showGift(title,icon,plus,note){ $('gTitle').textContent=title; $('gIc').innerHTML=icon; $('gPlus').textContent=plus; $('gNote').textContent=note; $('mGift').classList.add('show'); }
 $('giftBtn').onclick=e=>{ actx(); if(P.lastBonus===today()){ toast('きょうのボーナスはもらったよ。また明日！'); return; }
   P.lastBonus=today(); save(); const icon=T()==='retro'?ic('icon_gift'):`<img src="img/${T()}/ac_coins.webp" alt="">`;
   const ex=window.MCX?MCX.onLogin():0; showGift('ログインボーナス',icon,'+'+(10+ex)+' コイン',ex?'れんぞくログインボーナス +'+ex+'！🐾':'毎日もらえるよ🐾'); SFX.coin(); setTimeout(()=>addCoins(10+ex),300);
-  const r=e.currentTarget.getBoundingClientRect(); burst(r.left+20,r.top+20,['🪙','✨','🐾'],8,70); };
+  const r=e.currentTarget.getBoundingClientRect(); burst(r.left+20,r.top+20,[EMO.coin,'✨','🐾'],8,70); };
 // --- ランク画面 ---
 function openRank(){
   const LF=P.coins+(P.spent||0), r=rankOf(LF), i=RANKS.indexOf(r), nx=RANKS[i+1];
@@ -495,8 +495,8 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 function drawMis(){ const el=$('mis'); if(!window.MC){el.style.display='none';return} const m=MC.state(); el.style.display='';
   const n=m.list.filter(x=>m.done[x.id]).length;
   el.innerHTML=`<div class="mh"><span>🎯 今日のミッション</span><small>${n} / ${m.list.length} 達成</small></div>`+
-   m.list.map(x=>{const d=!!m.done[x.id], p=Math.min(m.prog[x.id]||0,x.need); return `<div class="mi ${d?'done':''}"><span class="ck">${d?'✓':''}</span><span class="mt">${x.t}</span>${x.need>1&&!d?`<span class="mp">${p}/${x.need}</span>`:''}<span class="rw">🪙${x.rw}</span></div>`}).join('')+
-   `<div class="allb ${m.bonus?'ok':''}">${m.bonus?'🏆 全部クリア！ボーナス+30 ゲット':'全部クリアでボーナス 🪙30'}</div>`;
+   m.list.map(x=>{const d=!!m.done[x.id], p=Math.min(m.prog[x.id]||0,x.need); return `<div class="mi ${d?'done':''}"><span class="ck">${d?'✓':''}</span><span class="mt">${x.t}</span>${x.need>1&&!d?`<span class="mp">${p}/${x.need}</span>`:''}<span class="rw">${EMO.coin}${x.rw}</span></div>`}).join('')+
+   `<div class="allb ${m.bonus?'ok':''}">${m.bonus?'🏆 全部クリア！ボーナス+30 ゲット':`全部クリアでボーナス ${EMO.coin}30`}</div>`;
 }
 // --- ホーム画面に追加 ---
 let deferredPrompt=null;
