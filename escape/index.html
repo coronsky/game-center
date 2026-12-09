@@ -581,7 +581,7 @@ function checkWin(){
   setTimeout(()=>{ SFX.win(); confetti(['🐾','🌸','✨','🎉','🍡']); sayText(heroP(),'出られたワン！ありがとう！',true); sayText(otherP(),'おかえり〜♪',true); },700);
   const next=STAGES[stage+1];
   $('bNextSt').textContent=mode==='random'?'つぎのランダム ▶︎':'次のステージへ ▶︎'; $('bNextSt').style.display=(mode==='random'||next)?'':'none';
-  showResult({winner:heroP(),title:'🎉 脱出成功！',score:`${moves}手・${fmt(t)}`,
+  showResult({winner:0,title:'🎉 脱出成功！',score:`${moves}手・${fmt(t)}`,
     msg: usedDemo?'見本で解きました（★はつきません）':(moves<=st.min?'最短手数！天才ワン！🏅':`最短は${st.min}手。もっと少なくできるかな？`),
     extra:`<div class="bigStars">${[1,2,3].map(k=>`<i class="${k<=stars?'on':''}">${k<=stars?'★':'☆'}</i>`).join('')}</div>${nb?'<div class="nb">🏅 ベスト記録更新！</div>':''}${hints?`<div class="rec">ヒント${hints}回使用（★は最大2つ）</div>`:''}`,
     rec:`★3：${st.min}手以内　★2：${Math.ceil(st.min*1.5)}手以内`,delay:1500});

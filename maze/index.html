@@ -405,7 +405,7 @@ function runTo(d){ if(ROLL.on||!step(d,true)) return; const opp={u:'d',d:'u',l:'
 function win(){ done=true; clearInterval(tick); const t=Date.now()-t0; const b=P.best[P.cur]; if(!b||t<b) P.best[P.cur]=t; store.set('prog',P);
   if(CH.on) return chaseWin(t); report('clear',{stars:3}); SFX.win(); confetti(['🐾','💕','✨']); sayText(1,'ムーン、見つけた！',true); setTimeout(()=>sayText(2,'おかえり〜♪',true),500);
   setStatus('ゴール！'); $('bNext').style.visibility=P.cur<SIZES.length-1?'visible':'hidden'; lvRow($('lvs'),SIZES.map((s,k)=>s+'×'+s),P.cur,k=>P.best[k]?1:0,load);
-  showResult({winner:1,title:'🎉 ゴール！',score:fmt(t)+'・'+mv+'歩',msg:'おやつもぜんぶ食べて、ムーンに会えたよ！',rec:'ベスト：'+fmt(P.best[P.cur])}); }
+  showResult({winner:0,title:'🎉 ゴール！',score:fmt(t)+'・'+mv+'歩',msg:'おやつもぜんぶ食べて、ムーンに会えたよ！',rec:'ベスト：'+fmt(P.best[P.cur])}); }
 let hold=null;
 document.querySelectorAll('.pad [data-d]').forEach(b=>{ const d=b.dataset.d;
   b.addEventListener('pointerdown',e=>{e.preventDefault(); if(ROLL.on){ROLL.k[d]=1;actx();return} step(d); clearTimeout(hold); hold=setTimeout(()=>runTo(d),350);});
@@ -505,10 +505,10 @@ function chaseLoop(ts){ CH.raf=0; if(!CH.on||done) return; const dt=Math.min(.05
   draw(); CH.raf=requestAnimationFrame(chaseLoop); }
 function chasePts(){ return (snTot-snacks.size)*100; }
 function chaseLose(){ done=true; clearInterval(tick); CH.lost=true; SFX.lose(); sayText(2,'つかまえた〜！',true); draw();
-  $('bAgain').textContent='もう一回'; showResult({winner:2,title:'😱 つかまっちゃった…',score:chasePts()+'点',msg:'おやつ'+(snTot-snacks.size)+'こ。つぎはにげきろう！',rec:'ハイスコア：'+(P.cbest[P.cur]||0)+'点',delay:500}); }
+  $('bAgain').textContent='もう一回'; showResult({winner:0,title:'😱 つかまっちゃった…',score:chasePts()+'点',msg:'おやつ'+(snTot-snacks.size)+'こ。つぎはにげきろう！',rec:'ハイスコア：'+(P.cbest[P.cur]||0)+'点',delay:500}); }
 function chaseWin(t){ const pts=chasePts()+300+Math.max(0,Math.round(N*N*.8-t/1000))*5; if(!P.cbest[P.cur]||pts>P.cbest[P.cur]) P.cbest[P.cur]=pts; store.set('prog',P);
   report('clear',{stars:3}); SFX.win(); confetti(['🦴','💕','✨']); sayText(1,'にげきった！',true); setStatus('ゴール！'); $('bAgain').textContent='つぎの迷路'; $('bNext').style.visibility=P.cur<SIZES.length-1?'visible':'hidden';
-  showResult({winner:1,title:'🏆 ゴール！',score:pts+'点',msg:'おやつ'+(snTot-snacks.size)+'こ＋ゴールボーナス！',rec:'ハイスコア：'+P.cbest[P.cur]+'点'}); }
+  showResult({winner:0,title:'🏆 ゴール！',score:pts+'点',msg:'おやつ'+(snTot-snacks.size)+'こ＋ゴールボーナス！',rec:'ハイスコア：'+P.cbest[P.cur]+'点'}); }
 $('bChase').onclick=()=>{ SFX.tap(); CH.on=!CH.on; $('bChase').textContent='🐕 おいかけっこ：'+(CH.on?'ON':'OFF'); $('bChase').classList.toggle('on',CH.on); $('bAgain').textContent='つぎの迷路'; load(P.cur); setStatus(CH.on?CHMSG:'おやつをぜんぶ食べて、ムーンの待つ出口へ！'); };
 load(P.cur);
 

@@ -519,7 +519,7 @@ function finish(){ G.over=true; clearInterval(tmr); const st=G.miss<=2&&G.hints=
   if(G.mode==='stage'){ if((P.stars[G.idx]||0)<st) P.stars[G.idx]=st; svP(); }
   SFX.win(); confetti(['🐾','🦴','✨','🎉']); sayText(1,'ぜんぶ見つけた！',true); sayText(2,'すごーい！',true); setStatus('ぜんぶ見つけた！🎉'); upd();
   const last=G.mode==='stage'&&G.idx>=NST-1; $('bAgain').textContent=G.mode==='stage'?(last?'もう一回':'つぎのステージ'):'もう一問！';
-  showResult({winner:1,title:'🎉 ぜんぶ見つけた！',score:'★'.repeat(st)+'☆'.repeat(3-st),msg:'タイム '+fmt(G.el)+'・まちがい '+G.miss+'回',rec:G.mode==='stage'?'ステージ '+(G.idx+1)+' クリア':'',delay:900}); }
+  showResult({winner:0,title:'🎉 ぜんぶ見つけた！',score:'★'.repeat(st)+'☆'.repeat(3-st),msg:'タイム '+fmt(G.el)+'・まちがい '+G.miss+'回',rec:G.mode==='stage'?'ステージ '+(G.idx+1)+' クリア':'',delay:900}); }
 $('bHint').onclick=()=>{ if(!G||G.over||G.hints>=3) return; actx(); const d=G.g.diffs.findIndex(d=>!d.found); G.hints++; G.hint=d; SFX.tap(); renderPanels(); upd(); clearTimeout(G.hintT); G.hintT=setTimeout(()=>{G.hint=null;renderPanels()},2500); };
 $('bAgain').onclick=()=>{ closeM('mRes'); if(G.mode==='random') startRandom(); else startStage(G.idx>=NST-1?0:G.idx+1); };
 $('bReset').onclick=()=>{ actx();SFX.tap(); if(G.mode==='random') startRandom(); else startStage(G.idx); };

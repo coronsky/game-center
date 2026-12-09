@@ -701,7 +701,7 @@ function puzMove(m){ const X=G.cur, t=(m>>6)&63, f=m&63, N=make(X,m);
     const r=pool[rnd(pool.length)]; G.cur=make(N,r); G.last={f:r&63,t:(r>>6)&63}; busy=false; animT=(r>>6)&63; SFX.tap(); draw(); setStatus(puzText()); },650); }
 function puzDone(){ over=true; draw(); const stars=PZ.wrong===0&&!PZ.hint?3:PZ.wrong<=2?2:1, d=pst.get('done',{}), key=PZ.n+'-'+PZ.idx, first=!d[key]; if(!d[key]||d[key]<stars) d[key]=stars; pst.set('done',d);
   SFX.win(); confetti(['♛','🐾','✨']); setStatus('チェックメイト！'); sayText(1,'やったね！',true);
-  showResult({winner:1,title:'🎉 せいかい！',score:'★'.repeat(stars),msg:PZ.n+'手詰め 第'+(PZ.idx+1)+'問クリア'+(stars<3?'（ノーミス＆ヒントなしで★3）':'！')});
+  showResult({winner:0,title:'🎉 せいかい！',score:'★'.repeat(stars),msg:PZ.n+'手詰め 第'+(PZ.idx+1)+'問クリア'+(stars<3?'（ノーミス＆ヒントなしで★3）':'！')});
   if(first) report('clear',{stars}); }
 function puzHint(){ if(over||busy||!PZ) return; actx(); for(const m of legalMoves(G.cur)){ if(okAfter(make(G.cur,m),PZ.left)){ hintM=m; PZ.hint=1; sel=-1; draw(); toast('💡 光っている駒を動かしてみて！'); SFX.tap(); return; } } }
 function puzUndo(){ if(!PZ||!PZ.snaps.length) return; actx(); gen0++; clearTimeout(cpuT); busy=false; over=false; const s=PZ.snaps.pop(); G.cur=s.X; G.last=s.last; PZ.left=s.left; G.hist.pop(); sel=-1; hintM=0; SFX.tap(); toast('もどしたよ'); draw(); setStatus(puzText()); }

@@ -525,7 +525,7 @@ function finish(){
   try{window.MC&&MC.report('memory','clear',{stars,lv:2})}catch(e){}
 
     setStatus('クリア！'); SFX.win(); confetti(['🐾','🦴','✨','🎉']); sayText(1,'ぜんぶそろった！',true);
-    showResult({winner:1,title:'🎉 クリア！',score:`${fmt(t)}・${moves}手`,msg:(nb?'🏅 ベスト記録更新！ ':'')+'★'.repeat(stars)+'☆'.repeat(3-stars),
+    showResult({winner:0,title:'🎉 クリア！',score:`${fmt(t)}・${moves}手`,msg:(nb?'🏅 ベスト記録更新！ ':'')+'★'.repeat(stars)+'☆'.repeat(3-stars),
       extra:'<div class="rec">手数が少ないほど★が増えるよ</div>',rec:`ベスト：${fmt(best[S.size].t)}・${best[S.size].m}手`});
     return;
   }

@@ -453,7 +453,7 @@ function win(){
   try{window.MC&&MC.report('slide','clear',{lv:N-2})}catch(e){}
  const who=(['p04','p05','p06'].includes(curPic)?2:1); bark(who); sayText(who,'もとどおり！ありがとう！',true);
   setStatus('完成！🎉');
-  showResult({winner:who,title:'🎉 完成！',score:`${moves}手・${fmt(t)}`,msg:nb?'🏅 ベスト記録更新！':'きれいにそろったね！',
+  showResult({winner:0,title:'🎉 完成！',score:`${moves}手・${fmt(t)}`,msg:nb?'🏅 ベスト記録更新！':'きれいにそろったね！',
     extra:`<div class="done" style="background-image:url(${picURL()})"></div>`,rec:`この写真・大きさのベスト：${best[k].m}手・${fmt(best[k].t)}`,delay:1100});
 }
 // 写真を選ぶ（自分の写真も使える）

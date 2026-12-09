@@ -799,7 +799,7 @@ function fail(){
   setStatus('詰みませんでした…「もう一回」でこの問題をやり直そう');
   SFX.lose(); sayText(2,'ふふ、にげきったワン♪',true); sayText(1,'くぅ〜ん…',true);
   $('bAgain').textContent='🔄 もう一回やり直す';
-  showResult({winner:2,title:'😢 詰みませんでした',score:'',msg:'この手順では詰みませんでした。「もう一回やり直す」で、この問題をはじめからもう一度ちょうせんしよう！（「待った」で1手もどすこともできるよ）',rec:'',delay:700});
+  showResult({winner:0,title:'😢 詰みませんでした',score:'',msg:'この手順では詰みませんでした。「もう一回やり直す」で、この問題をはじめからもう一度ちょうせんしよう！（「待った」で1手もどすこともできるよ）',rec:'',delay:700});
 }
 function cleared(){
   over=true; busy=false; failed=false; render(); $('bAgain').textContent='つぎの問題へ';
@@ -808,7 +808,7 @@ function cleared(){
   setStatus('詰み！'+P.n+'手詰め クリア！');
   SFX.win(); sayText(1,'詰んだワン！やったー！',true); sayText(2,'まいりました…',true); confetti(['🐾','🍪','✨','🎉']);
   const tot=Object.values(prog).reduce((a,c)=>a+c,0);
-  showResult({winner:1,title:'🎉 詰みました！',score:STARS(st),
+  showResult({winner:0,title:'🎉 詰みました！',score:STARS(st),
     msg:P.n+'手詰め 第'+(IDX+1)+'問をクリア！'+(st<3?(hints&&misses?'（ヒントとまちがいあり）':hints?'（ヒントを使ったよ）':'（まちがいがあったよ）'):'ノーミスでかんぺき！'),
     rec:'ここまでの★：'+tot+' / '+[3,5,7,9].reduce((a,l)=>a+PROBS[l].length*3,0)});
 }
