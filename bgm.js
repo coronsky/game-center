@@ -10,7 +10,9 @@
   function graph(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ au.volume=VOL; return; } AC=new C(); const g=AC.createGain(); g.gain.value=VOL; AC.createMediaElementSource(au).connect(g); g.connect(AC.destination); } if(AC.state!=='running') AC.resume(); }catch(e){ au.volume=VOL; } } au.muted=false; S.mute=false;
   let started=false;
   const src=i=>BASE+'bgm/t'+String(i+1).padStart(2,'0')+'.mp3';
-  function pick(){ if(S.shuffle){ let n; do{ n=Math.floor(Math.random()*N) }while(n===S.i&&N>1); return n; } return (S.i+1)%N; }
+  // 並び順：似た曲（01-05／06-10／11-15）が続かないよう、4つのグループを交互に並べる（曲ファイルとIDは変えない＝解放データは安全）
+  const ORD=[0,5,10,15,1,6,11,16,2,7,12,17,3,8,13,4,9,14], GR=i=>i<5?0:i<10?1:i<15?2:3;
+  function pick(){ if(S.shuffle){ let n; do{ n=Math.floor(Math.random()*N) }while((n===S.i||GR(n)===GR(S.i))&&N>1); return n; } const k=ORD.indexOf(S.i); return ORD[(k+1)%N]; }
   function load(i,t){ S.i=i; au.src=src(i); if(t) au.addEventListener('loadedmetadata',()=>{ try{au.currentTime=Math.min(t,(au.duration||t)-1)}catch(e){} },{once:true}); save(); ui(); }
   function play(){ graph(); if(!au.src) load(S.i,S.t); const p=au.play(); started=true; if(p&&p.catch) p.catch(()=>{ started=false; }); ui(); }
   function stop(){ au.pause(); ui(); }
@@ -63,7 +65,7 @@ body:is([data-theme=neon],[data-vt=neon]) #mcBgm #bgMain{background-image:url(${
   if(document.body) mount(); else addEventListener('DOMContentLoaded',mount);
   function $(id){ return w.querySelector('#'+id); }
   function emit(){ LS.forEach(f=>{ try{f()}catch(e){} }); }
-  window.MCBGM={titles:TT,cur:()=>S.i,playing:()=>!au.paused,rep:()=>!!S.rep,setRep:v=>{S.rep=!!v;save();emit()},on:f=>LS.push(f),off:f=>{const k=LS.indexOf(f);if(k>=0)LS.splice(k,1)},
+  window.MCBGM={titles:TT,order:ORD,cur:()=>S.i,playing:()=>!au.paused,rep:()=>!!S.rep,setRep:v=>{S.rep=!!v;save();emit()},on:f=>LS.push(f),off:f=>{const k=LS.indexOf(f);if(k>=0)LS.splice(k,1)},
     playTrack:i=>{ S.on=true; if(i===S.i&&!au.paused) return; load(i,0); save(); play(); },toggle:()=>{ if(au.paused){ S.on=true; play(); } else { S.on=false; stop(); } save(); }};
   function ui(){ emit(); if(!w.isConnected) return; const pl=!au.paused;
     $('bgMain').classList.toggle('playing',pl&&!S.mute);

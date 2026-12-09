@@ -407,7 +407,7 @@ function draw(){
     $('exZf').onchange=e=>{ const y=loadX(); y.zf=e.target.checked; saveX(y); draw(); };
     B.querySelectorAll('.tc:not(.lock)').forEach(e=>e.onclick=()=>{ detail=e.dataset.id; draw(); });
   } else if(tab==='juke'){
-    const M=window.MCBGM, FREE=[0,1,2], un=i=>FREE.includes(i)||x.jk.includes(i), tt=M?M.titles:[], pr=PRODUCTS.jukeSong.price;
+    const M=window.MCBGM, FREE=[0,1,2], un=i=>FREE.includes(i)||x.jk.includes(i), tt=M?M.titles:[], pr=PRODUCTS.jukeSong.price, ORD=(M&&M.order)||tt.map((_,i)=>i);
     if(!M){ B.innerHTML='<div class="note center">音楽プレイヤーを読み込み中…</div>'; return; }
     const cur=M.cur(), pl=M.playing(), nu=tt.filter((_,i)=>un(i)).length;
     const IM=n=>`<img src="img/ex/${n}.webp" alt="">`;
@@ -415,8 +415,8 @@ function draw(){
       <div class="jkDeck ${pl?'pl':''}"><i class="jkNt" style="left:12%;background-position:0 0;--dx:-14px;animation-delay:0s"></i><i class="jkNt" style="left:22%;background-position:33.3% 100%;--dx:10px;animation-delay:1.1s"></i><i class="jkNt" style="right:22%;background-position:66.6% 0;--dx:-8px;animation-delay:.6s"></i><i class="jkNt" style="right:12%;background-position:100% 100%;--dx:14px;animation-delay:1.8s"></i>
         <div class="jkDisc"></div><div class="jkCt"><button id="jkPv" aria-label="前の曲">${IM('jk_prev')}</button><button id="jkPp" class="big" aria-label="再生・一時停止">${IM(pl?'jk_pause':'jk_play')}</button><button id="jkNx" aria-label="次の曲">${IM('jk_next')}</button><button id="jkRp" aria-label="くりかえし">${IM(M.rep()?'jk_rep1':'jk_rep0')}</button></div></div>
       <div class="note center">${nu} / ${tt.length} きょく解放ずみ${msg?'　'+msg:''}</div>
-      <div class="jkList">${tt.map((t,i)=>un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(i+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr}</button><i>🔒</i></div>`).join('')}</div>`;
-    const ul=[]; for(let i=0;i<tt.length;i++) if(un(i)) ul.push(i);
+      <div class="jkList">${ORD.map((i,p)=>{const t=tt[i];return un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(p+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(p+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr}</button><i>🔒</i></div>`}).join('')}</div>`;
+    const ul=ORD.filter(un);
     const step=d=>{ const k=ul.indexOf(cur); M.playTrack(ul[((k<0?0:k)+d+ul.length)%ul.length]); };
     $('jkPv').onclick=()=>step(-1); $('jkNx').onclick=()=>step(1); $('jkPp').onclick=()=>M.toggle(); $('jkRp').onclick=()=>{ M.setRep(!M.rep()); };
     B.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{ try{H.SFX.tap()}catch(_){} M.playTrack(+e.dataset.p); });
