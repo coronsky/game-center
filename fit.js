@@ -321,3 +321,29 @@
   });
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 })();
+
+// ---- 読み込み画面：画面の画像がそろうまで「読み込み中」を出し、一括で表示する（トップ以外のゲーム画面） ----
+(function(){
+  var BASE=(document.currentScript&&document.currentScript.src||'').replace(/fit\.js.*$/,'');
+  if(location.href.replace(/[?#].*$/,'').replace(/index\.html$/,'')===BASE||document.documentElement.hasAttribute('data-noload')) return;
+  var ov=document.createElement('div'); ov.id='mcLoad';
+  ov.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#1c1530;color:#fff;font:900 15px/1.4 sans-serif;opacity:0;animation:mcLdIn .2s .15s forwards;transition:opacity .25s';
+  ov.innerHTML='<style>@keyframes mcLdIn{to{opacity:1}}@keyframes mcLdSp{to{transform:rotate(360deg)}}</style><div style="text-align:center"><div style="width:46px;height:46px;margin:0 auto 12px;border:5px solid rgba(255,255,255,.25);border-top-color:#ffd96a;border-radius:50%;animation:mcLdSp .8s linear infinite"></div>読み込み中…</div>';
+  (document.body||document.documentElement).appendChild(ov);
+  var done=false;
+  function fin(){ if(done) return; done=true; ov.style.animation='none'; ov.style.opacity='0'; setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); },300); }
+  setTimeout(fin,6000);
+  function go(){
+    var urls={};
+    var els=document.querySelectorAll('*');
+    for(var k=0;k<els.length;k++){
+      var bg; try{ bg=getComputedStyle(els[k]).backgroundImage; }catch(e){ continue; }
+      if(bg&&bg!=='none'){ var re=/url\(["']?([^"')]+)["']?\)/g,m; while((m=re.exec(bg))) if(m[1].indexOf('data:')!==0) urls[m[1]]=1; }
+      if(els[k].tagName==='IMG'&&els[k].src&&!els[k].complete) urls[els[k].src]=1;
+    }
+    var list=Object.keys(urls), n=list.length;
+    if(!n) return fin();
+    list.forEach(function(u){ var i=new Image(); i.onload=i.onerror=function(){ if(--n<=0) requestAnimationFrame(fin); }; i.src=u; });
+  }
+  if(document.readyState==='complete') go(); else addEventListener('load',function(){ setTimeout(go,0); });
+})();
