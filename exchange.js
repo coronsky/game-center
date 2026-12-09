@@ -335,8 +335,8 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .ex #exBody{position:relative}
 .ex .jkFr{position:relative;container-type:inline-size;aspect-ratio:1000/324;background:url(img/ex/jk_frame.webp) center/100% 100% no-repeat}
 .ex .jkTt{position:absolute;left:12%;right:12%;top:45%;bottom:15%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:6cqw;color:#5a3300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.ex .jkDeck{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 2px;max-width:100%}
-.ex .jkTop{position:sticky;top:0;z-index:4;margin:0 -2px;padding:2px 2px 4px;background:linear-gradient(rgba(26,16,96,.97),rgba(26,16,96,.93));backdrop-filter:blur(4px);border-radius:0 0 14px 14px}.ex .jkTop .jkFr{width:72%;margin:0 auto}.ex .jkTop .note{margin:0}.ex .jkDisc{width:68px;height:68px;flex:none;background:url(img/ex/jk_disc.webp) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}.ex .jkDeck.pl .jkDisc{animation:jkSpin 5s linear infinite}
+.ex .jkDeck{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 4px;max-width:100%}
+.ex .jkTop .note{margin:0 0 4px}.ex .jkDisc{width:68px;height:68px;flex:none;background:url(img/ex/jk_disc.webp) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}.ex .jkDeck.pl .jkDisc{animation:jkSpin 5s linear infinite}
 @keyframes jkSpin{to{transform:rotate(360deg)}}
 .ex .jkCt{display:flex;align-items:center;gap:4px}.ex .jkCt button{border:0;background:none;padding:0;width:38px;height:38px;-webkit-tap-highlight-color:transparent;outline:none}.ex .jkCt button.big{width:50px;height:50px}.ex .jkCt button img{width:100%;height:100%;display:block;pointer-events:none}.ex .jkCt button:active{transform:scale(.92)}
 .ex .jkNt{position:absolute;bottom:20%;width:22px;height:22px;background:url(img/ex/jk_notes.webp) 0 0/400% 200% no-repeat;opacity:0;pointer-events:none}.ex .jkDeck.pl .jkNt{animation:jkFloat 3.2s ease-in infinite}
