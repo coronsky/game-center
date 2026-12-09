@@ -199,8 +199,24 @@ const BADGES=[
   {id:'zoo18',  n:'ワンコ博士',     d:'図鑑をコンプリート',   v:x=>owned(x),             g:CARDS.length,  rw:200},
   {id:'sr1',    n:'キラキラ発見',   d:'スーパーレアを引く',       v:x=>CARDS.filter(c=>c.r==='SR'&&x.cards[c.id]>0).length, g:1, rw:30},
   {id:'coin1k', n:'コインためびと', d:'コインを合計1,000ためる',  v:()=>life(),              g:1000,rw:50},
-  {id:'coin5k', n:'コイン大富豪',   d:'コインを合計5,000ためる',  v:()=>life(),              g:5000,rw:150}
+  {id:'coin5k', n:'コイン大富豪',   d:'コインを合計5,000ためる',  v:()=>life(),              g:5000,rw:150},
+  {id:'coin500',n:'コインコレクター',d:'コインを合計500ためる',    v:()=>life(),              g:500, rw:30},
+  {id:'play300',n:'ゲーム大すき',   d:'ゲームを300回あそぶ',      v:x=>x.st.plays,           g:300, rw:150},
+  {id:'play500',n:'ゲームの王さま', d:'ゲームを500回あそぶ',      v:x=>x.st.plays,           g:500, rw:250},
+  {id:'win100', n:'むてきの勝負師', d:'CPUに100回勝つ',           v:x=>x.st.wins,            g:100, rw:200},
+  {id:'clr100', n:'パズルマスター', d:'パズルを100回クリア',      v:x=>x.st.clears,          g:100, rw:200},
+  {id:'st14',   n:'2しゅうかん',    d:'14日れんぞくでログイン',   v:x=>x.login.max,          g:14,  rw:80},
+  {id:'st60',   n:'ふたつきの友',   d:'60日れんぞくでログイン',   v:x=>x.login.max,          g:60,  rw:250},
+  {id:'st100',  n:'ゲームセンターの伝説', d:'100日れんぞくでログイン',v:x=>x.login.max,       g:100, rw:400},
+  {id:'zoo75',  n:'図鑑ほぼ完成',   d:'図鑑を4分の3あつめる',     v:x=>owned(x),             g:Math.ceil(CARDS.length*3/4), rw:100},
+  {id:'cm12',   n:'コロン＆ムーン大すき', d:'コロン＆ムーンのカードを全部あつめる', v:x=>CARDS.filter(c=>c.breed==='コロン＆ムーン'&&x.cards[c.id]>0).length, g:CARDS.filter(c=>c.breed==='コロン＆ムーン').length, rw:100},
+  {id:'sr3',    n:'キラキラコレクター', d:'スーパーレアを3枚あつめる', v:x=>CARDS.filter(c=>c.r==='SR'&&x.cards[c.id]>0).length, g:3, rw:80},
+  {id:'srall',  n:'キラキラマスター', d:'スーパーレアを全部あつめる', v:x=>CARDS.filter(c=>c.r==='SR'&&x.cards[c.id]>0).length, g:CARDS.filter(c=>c.r==='SR').length, rw:200},
+  {id:'coin10k',n:'コイン王',       d:'コインを合計10,000ためる', v:()=>life(),              g:10000,rw:300}
 ];
+// 表示順：かんたん→むずかしい（IDは変えない。順番だけ並べ替える）
+{ const ORDER=['first','coin500','play10','st3','kind5','sr1','win10','clr10','coin1k','st7','zoo9','sr3','st14','kind15','win50','clr50','play100','coin5k','zoo75','play300','st30','cm12','win100','clr100','srall','play500','st60','coin10k','zoo18','st100'];
+  BADGES.sort((a,b)=>{ const i=ORDER.indexOf(a.id), j=ORDER.indexOf(b.id); return (i<0?99:i)-(j<0?99:j); }); }
 function checkBadges(){ const x=loadX(), got=[];
   BADGES.forEach(b=>{ if(!x.badges[b.id] && b.v(x)>=b.g){ x.badges[b.id]=today(); got.push(b); } });
   if(got.length){ saveX(x); got.forEach((b,i)=>{ setTimeout(()=>{ H.addCoins(b.rw); H.toast('🏅 バッジ「'+b.n+'」 +'+b.rw); try{H.SFX.coin()}catch(e){} },400+i*1400); }); }
