@@ -335,10 +335,10 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .ex #exBody{position:relative}
 .ex .jkFr{position:relative;container-type:inline-size;aspect-ratio:1000/324;background:url(img/ex/jk_frame.webp) center/100% 100% no-repeat}
 .ex .jkTt{position:absolute;left:12%;right:12%;top:45%;bottom:15%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:6cqw;color:#5a3300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.ex .jkDeck{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px}
-.ex .jkDisc{width:92px;height:92px;flex:none;background:url(img/ex/jk_disc.webp) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}.ex .jkDeck.pl .jkDisc{animation:jkSpin 5s linear infinite}
+.ex .jkDeck{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 2px;max-width:100%}
+.ex .jkTop{position:sticky;top:0;z-index:4;margin:0 -2px;padding:2px 2px 4px;background:linear-gradient(rgba(26,16,96,.97),rgba(26,16,96,.93));backdrop-filter:blur(4px);border-radius:0 0 14px 14px}.ex .jkTop .jkFr{width:72%;margin:0 auto}.ex .jkTop .note{margin:0}.ex .jkDisc{width:68px;height:68px;flex:none;background:url(img/ex/jk_disc.webp) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}.ex .jkDeck.pl .jkDisc{animation:jkSpin 5s linear infinite}
 @keyframes jkSpin{to{transform:rotate(360deg)}}
-.ex .jkCt{display:flex;align-items:center;gap:8px}.ex .jkCt button{border:0;background:none;padding:0;width:46px;height:46px;-webkit-tap-highlight-color:transparent;outline:none}.ex .jkCt button.big{width:62px;height:62px}.ex .jkCt button img{width:100%;height:100%;display:block;pointer-events:none}.ex .jkCt button:active{transform:scale(.92)}
+.ex .jkCt{display:flex;align-items:center;gap:4px}.ex .jkCt button{border:0;background:none;padding:0;width:38px;height:38px;-webkit-tap-highlight-color:transparent;outline:none}.ex .jkCt button.big{width:50px;height:50px}.ex .jkCt button img{width:100%;height:100%;display:block;pointer-events:none}.ex .jkCt button:active{transform:scale(.92)}
 .ex .jkNt{position:absolute;bottom:20%;width:22px;height:22px;background:url(img/ex/jk_notes.webp) 0 0/400% 200% no-repeat;opacity:0;pointer-events:none}.ex .jkDeck.pl .jkNt{animation:jkFloat 3.2s ease-in infinite}
 @keyframes jkFloat{0%{opacity:0;transform:translate(0,0) rotate(-8deg) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),-58px) rotate(12deg) scale(1.1)}}
 .ex .jkList{display:flex;flex-direction:column;gap:4px;margin-top:6px}
@@ -370,7 +370,7 @@ const st=document.createElement('style'); st.textContent=css; document.head.appe
 const _pre=['jk_tab','fN','fR','fSR','back','lock','pk1','pk2','pk3','halo_n','halo_r','halo_sr','burst','pack','nw','b_gold','b_grey','b_purple','b_tab'];let _pd=false;
 const preload=()=>{ if(_pd) return; _pd=true; _pre.forEach(n=>{ const i=new Image(); i.src='img/ex/'+n+'.webp'; }); };
 const player=document.getElementById('player');
-player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
+player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ・ジュークボックス）</small><i>NEW</i></button>');
 document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mEx"><div class="card ex"><div class="exBn"><span>ワンコ図鑑ガチャ</span></div><div class="cn" id="exCoin"></div><div class="tbs" id="exTabs"></div><div id="exBody"></div><div class="acts"><button class="btn" data-close="mEx">とじる</button></div></div></div>');
 // カード名が長くて切れるときは、文字を縮めて収める（最小は6割。それでも入らなければ…で省略）
 const fitNames=()=>{ document.querySelectorAll('#exBody .tc .nm').forEach(n=>{ if(!n.clientWidth) return; n.style.fontSize=''; if(n.scrollWidth<=n.clientWidth) return;
@@ -428,10 +428,10 @@ function draw(){
     if(!M){ B.innerHTML='<div class="note center">音楽プレイヤーを読み込み中…</div>'; return; }
     const cur=M.cur(), pl=M.playing(), nu=tt.filter((_,i)=>un(i)).length;
     const IM=n=>`<img src="img/ex/${n}.webp" alt="">`;
-    B.innerHTML=`<div class="jkFr"><div class="jkTt">${tt[cur]||''}</div></div>
+    B.innerHTML=`<div class="jkTop"><div class="jkFr"><div class="jkTt">${tt[cur]||''}</div></div>
       <div class="jkDeck ${pl?'pl':''}"><i class="jkNt" style="left:12%;background-position:0 0;--dx:-14px;animation-delay:0s"></i><i class="jkNt" style="left:22%;background-position:33.3% 100%;--dx:10px;animation-delay:1.1s"></i><i class="jkNt" style="right:22%;background-position:66.6% 0;--dx:-8px;animation-delay:.6s"></i><i class="jkNt" style="right:12%;background-position:100% 100%;--dx:14px;animation-delay:1.8s"></i>
         <div class="jkDisc"></div><div class="jkCt"><button id="jkPv" aria-label="前の曲">${IM('jk_prev')}</button><button id="jkPp" class="big" aria-label="再生・一時停止">${IM(pl?'jk_pause':'jk_play')}</button><button id="jkNx" aria-label="次の曲">${IM('jk_next')}</button><button id="jkRp" aria-label="くりかえし">${IM(M.rep()?'jk_rep1':'jk_rep0')}</button></div></div>
-      <div class="note center">${nu} / ${tt.length} きょく解放ずみ${msg?'　'+msg:''}</div>
+      <div class="note center">${nu} / ${tt.length} きょく解放ずみ${msg?'　'+msg:''}</div></div>
       <div class="jkList">${ORD.map((i,p)=>{const t=tt[i];return un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(p+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(p+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr}</button><i>🔒</i></div>`}).join('')}</div>`;
     const ul=ORD.filter(un);
     const step=d=>{ const k=ul.indexOf(cur); M.playTrack(ul[((k<0?0:k)+d+ul.length)%ul.length]); };
