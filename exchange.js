@@ -267,8 +267,8 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .ex .cd.lock{filter:grayscale(1) brightness(.5);border-color:#888}.ex .cd.lock::after{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 30px sans-serif;color:#fff}
 .ex .zoo{grid-template-columns:repeat(3,1fr)}
 .ex .bd{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(127,127,127,.25)}
-.ex .bd .bi{font-size:26px;width:34px;text-align:center}.ex .bd.lk .bi{opacity:.85}
-.ex .bd .bt{flex:1}.ex .bd .bt b{display:block;font-size:14px}.ex .bd .bt small{font-size:11.5px;color:var(--sub)}
+.ex .bd .bi{font-size:26px;width:34px;text-align:center}.ex .bd.lk .bi{opacity:.5;filter:grayscale(1)}.ex .bd .pg{display:block;height:5px;border-radius:3px;background:rgba(127,127,127,.3);margin:4px 0 1px;overflow:hidden}.ex .bd .pg i{display:block;height:100%;background:var(--main,#c9a227)}.ex .bd .pn{font-size:10.5px}.ex .bd .rwd{flex:none;min-width:58px;text-align:right;font-weight:900;font-size:13px;white-space:nowrap}.ex .bd .rwd .cw{justify-content:flex-end}.ex .bd .rwd em{font-style:normal;font-size:11px;color:var(--sub)}.ex .bd.got .rwd em{color:#6c6}
+.ex .bd .bt{flex:1}.ex .bd .bt b{display:block;font-size:14px}.ex .bd .bt small{display:block;font-size:11.5px;color:var(--sub)}
 .ex .bd button{border:none;border-radius:12px;padding:6px 10px;font:inherit;font-weight:900;font-size:12px;background:rgba(127,127,127,.25);color:var(--ink)}
 .ex .bd button.on{background:var(--main);color:#fff}
 .ex .big{text-align:center}.ex .big img{width:100%;max-width:340px;border-radius:16px;border:3px solid #bbb}
@@ -424,7 +424,7 @@ function draw(){
       H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); const pp=document.createElement('div'); pp.className='jkPop'; pp.innerHTML='<img src="img/ex/jk_crest.webp" alt=""><b>解放！</b>'; B.appendChild(pp); setTimeout(()=>pp.remove(),2300); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
-      return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.1em;vertical-align:middle">${b.rw}</span></small></span></div>`; }).join('');
+      return `<div class="bd ${got?'got':'lk'}"><span class="bi"><img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px"></span><span class="bt"><b>${b.n}</b><small>${b.d}</small>${got?'':`<span class="pg"><i style="width:${Math.round(v/b.g*100)}%"></i></span><small class="pn">${v.toLocaleString()} / ${b.g.toLocaleString()}</small>`}</span><span class="rwd">${got?'<em>もらった</em>':`<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.3em">+${b.rw}</span>`}</span></div>`; }).join('');
   }
 }
 if(window.MCBGM) MCBGM.on(()=>{ if(tab==='juke'&&$('mEx').classList.contains('show')) draw(); });
