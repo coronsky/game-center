@@ -283,7 +283,25 @@ html body[data-vt=neon] .app .vtBtn{background-image:url(../img/ui/neon_skin.web
 .mbtn small{font-size:11px;font-weight:700;opacity:.85}
 .rule{text-align:center;margin:8px 14px 0;font-size:11.5px;line-height:1.6;color:#9a8068;font-weight:700}
 body[data-vt=retro] .rule{color:#e0b98a}body[data-vt=neon] .rule{color:#c9b8ff}
-</style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
+</style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}
+/* ---- ペグ専用素材（穴・コマ・盤面・メニューパネル）---- */
+body[data-vt=natural]{--ph:url(../img/peg/natural_hole.webp);--pc:url(../img/peg/natural_piece.webp);--pbs:url(../img/peg/natural_base.webp);--pbd:url(../img/peg/natural_board.webp);--ppn:url(../img/peg/natural_panel.webp)}
+body[data-vt=retro]{--ph:url(../img/peg/retro_hole.webp);--pc:url(../img/peg/retro_piece.webp);--pbs:url(../img/peg/retro_base.webp);--pbd:url(../img/peg/retro_board.webp);--ppn:url(../img/peg/retro_panel.webp)}
+body[data-vt=neon]{--ph:url(../img/peg/neon_hole.webp);--pc:url(../img/peg/neon_piece.webp);--pbs:url(../img/peg/neon_base.webp);--pbd:url(../img/peg/neon_board.webp);--ppn:url(../img/peg/neon_panel.webp)}
+body .hole{background:var(--ph) center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:0}
+body .panel{background:var(--pbd) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;padding:7.5%!important;border-radius:0}
+body .panel .in{background:none!important;box-shadow:none!important}
+body .peg{background:var(--pc) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+body .peg.c,body .peg.m{background-image:var(--pc)}
+body.look-face .peg{background:var(--pbs) center/100% 100% no-repeat}
+body.look-face .peg::before{content:"";position:absolute;inset:15%;border-radius:50%;background-size:cover;background-position:center}
+body.look-face .peg.c::before{background-image:var(--colon)}body.look-face .peg.m::before{background-image:var(--moon)}
+body.look-bone .peg,body.look-marble .peg{border-radius:50%;filter:none;border:2.5px solid #e8d2ab}
+body.look-marble .peg{border:0}
+body .hole.sel .peg{box-shadow:none;filter:drop-shadow(0 0 5px #ffd36b) drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+body .hole.hintA .peg{animation:hb 1s infinite}@keyframes hb{50%{filter:drop-shadow(0 0 9px #ffcd4a) drop-shadow(0 2px 2px rgba(0,0,0,.45))}}
+#mStage .card{background-image:var(--ppn)!important;padding:19% 9% 13%!important}
+</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
   <div class="ttl"><div class="s">コロン＆ムーンの</div><div class="m">ペグソリティア</div></div>
@@ -323,7 +341,7 @@ body[data-vt=retro] .rule{color:#e0b98a}body[data-vt=neon] .rule{color:#c9b8ff}
 <div class="modal" id="mStage"><div class="card"><h2>ステージ</h2><div class="subTitle"><span>全50ステージ</span><span id="totStars"></span></div><div class="sgrid" id="stGrid"></div>
   <div class="acts"><button class="btn g" data-close="mStage">とじる</button></div></div></div>
 <div class="modal" id="mSet"><div class="card"><h2>🐾 設定</h2>
-  <div class="row"><div class="lb">コマの見た目</div><div class="seg" data-k="look"><button data-v="face">ワンコの顔</button><button data-v="bone">ほね</button><button data-v="marble">ビー玉</button></div></div>
+  <div class="row"><div class="lb">コマの見た目</div><div class="seg" data-k="look"><button data-v="plain">ふつう</button><button data-v="face">ワンコの顔</button><button data-v="bone">ほね</button><button data-v="marble">ビー玉</button></div></div>
   <div class="tg"><span>ワンコのおしゃべり</span><div class="sw" data-k="talk"></div></div>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
   <div class="acts"><button class="btn c" id="bHelp">あそびかた</button><button class="btn g" data-close="mSet">とじる</button></div></div></div>
@@ -446,7 +464,7 @@ if(typeof module!=='undefined') module.exports={pegBoard,pegSolve};
 
 // ===== ペグソリティア =====
 const store=mkStore('mcpg_');
-const S=Object.assign({look:'face',talk:true,sound:true},store.get('settings',{}));
+const S=Object.assign({look:'plain',talk:true,sound:true},store.get('settings',{}));
 SND.on=S.sound; TALK.on=S.talk;
 const P=Object.assign({stars:{},best:{},clear:{},cur:0},store.get('prog',{}));
 const saveP=()=>store.set('prog',P);
@@ -562,7 +580,7 @@ function draw(){
   const tg=new Set(sel>=0?movesFrom(sel).map(j=>j[2]):[]);
   els.forEach((e,k)=>{ e.classList.toggle('on',!!st[k]); e.classList.toggle('sel',k===sel); e.classList.toggle('can',tg.has(k));
     e.classList.toggle('hintA',!!hintJ&&hintJ[0]===k); e.classList.toggle('hintT',!!hintJ&&hintJ[2]===k); });
-  document.body.classList.toggle('look-bone',S.look==='bone'); document.body.classList.toggle('look-marble',S.look==='marble');
+  document.body.classList.toggle('look-face',S.look==='face'); document.body.classList.toggle('look-bone',S.look==='bone'); document.body.classList.toggle('look-marble',S.look==='marble');
 }
 function hud(){ $('left').textContent=count(); $('mv').textContent=hist.length; $('tm').textContent=t0?fmt(Date.now()-t0):'0:00';
   $('bUndo').disabled=!hist.length||demo; $('bHint').disabled=demo||done; }
