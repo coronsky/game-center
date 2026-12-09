@@ -398,15 +398,22 @@ const W=9,H=8;
 const P=Object.assign({cur:0,stars:{}},store.get('prog30',{}));
 let g,c,m,gc=3,gm=5,mv=0,hist=[],done=false,FC='d',FM='d',FR=0;
 const SK=(h,f)=>`style="background-image:url(../img/sk/${h}_${f}${FR}.webp)!important"`;
-['colon','moon'].forEach(h=>['d','l','r','u'].forEach(f=>[0,1,2,3].forEach(n=>{const im=new Image();im.src=`../img/sk/${h}_${f}${n}.webp`})));
-setInterval(()=>{ FR=(FR+1)%4; const a=document.querySelector('#bd .dog.c'),b=document.querySelector('#bd .dog.m'); if(a) a.style.setProperty('background-image',`url(../img/sk/colon_${done?'d':FC}${FR}.webp)`,'important'); if(b) b.style.setProperty('background-image',`url(../img/sk/moon_${done?'d':FM}${FR}.webp)`,'important'); },300);
+['colon','moon'].forEach(h=>['d','l','r','u'].forEach(f=>[0,1,2,3].forEach(n=>{const im=new Image();im.src=`../img/sk/${h}_${f}${n}.webp`;(window._pl=window._pl||[]).push(im);im.decode&&im.decode().catch(()=>{})})));
+setInterval(()=>{ FR=(FR+1)%4; if(DC) setDog(DC,'colon',done?'d':FC); if(DM) setDog(DM,'moon',done?'d':FM); },300);
 function load(i){ P.cur=i; store.set('prog30',P); const L=LV[i]; g=L.g.split('').map(Number); c=L.c; m=L.m; FC=FM='d'; FR=0; mv=0; hist=[]; done=false;
   $('stN').textContent=(i+1)+'/'+LV.length; $('best').textContent=L.d; 
   draw(); setStatus('ふたりを💕へ連れていこう'); setTimeout(()=>{sayText(1,'いっしょに行こう！');setTimeout(()=>sayText(2,'ムーンは反対に動くよ♪'),500)},300); }
-function draw(){ const bd=$('bd'); bd.innerHTML=''; const mc=document.createElement('div'); mc.className='ce mcol'; bd.appendChild(mc);
-  for(let k=0;k<W*H;k++){ const x=k%W; if(x===4&&k!==4) continue; const e=document.createElement('div');
-  e.className='ce'+(k===4?' heart':g[k]?' w v'+((k*7+(k>>2))%4):'')+(k===gc?' gc':'')+(k===gm?' gm':'');
-  if(k===c) e.innerHTML=`<i class="dog c${done?' joy':''}" ${SK('colon',done?'d':FC)}></i>`; if(k===m) e.innerHTML=`<i class="dog m${done?' joy':''}" ${SK('moon',done?'d':FM)}></i>`; bd.appendChild(e); }
+let CELLS=null,DC=null,DM=null;
+function setDog(e,h,f){ const u=`url(../img/sk/${h}_${f}${FR}.webp)`; if(e._u!==u){ e._u=u; e.style.setProperty('background-image',u,'important'); } }
+function draw(){ const bd=$('bd');
+  if(!CELLS||!bd.contains(CELLS[0])){ bd.innerHTML=''; const mc=document.createElement('div'); mc.className='ce mcol'; bd.appendChild(mc); CELLS=[]; DC=document.createElement('i'); DM=document.createElement('i');
+    for(let k=0;k<W*H;k++){ const x=k%W; if(x===4&&k!==4){CELLS.push(null);continue;} const e=document.createElement('div'); bd.appendChild(e); CELLS.push(e); } CELLS.unshift(mc); CELLS=CELLS.filter(Boolean); CELLS.__map=null; }
+  const map=[]; let idx=1; for(let k=0;k<W*H;k++){ const x=k%W; if(x===4&&k!==4) continue; map[k]=CELLS[idx++]; }
+  for(let k=0;k<W*H;k++){ const e=map[k]; if(!e) continue;
+    const cls='ce'+(k===4?' heart':g[k]?' w v'+((k*7+(k>>2))%4):'')+(k===gc?' gc':'')+(k===gm?' gm':''); if(e.className!==cls) e.className=cls; }
+  DC.className='dog c'+(done?' joy':''); DM.className='dog m'+(done?' joy':'');
+  setDog(DC,'colon',done?'d':FC); setDog(DM,'moon',done?'d':FM);
+  if(DC.parentNode!==map[c]) map[c].appendChild(DC); if(DM.parentNode!==map[m]) map[m].appendChild(DM);
   $('mv').textContent=mv; $('bUndo').disabled=!hist.length; $('bNext').style.visibility=done&&P.cur<LV.length-1?'visible':'hidden'; $('bNext').textContent='つぎ ▶'; }
 function mvp(p,dx,dy){ const x=p%W+dx,y=((p/W)|0)+dy; if(x<0||x>=W||y<0||y>=H) return p; const n=y*W+x; return (g[n]||x===4)?p:n; }
 function step(d){ if(done) return; actx(); const [dx,dy]={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[d];
