@@ -315,11 +315,27 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,72%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
 .ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
-.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .jkI{display:block;font-size:22px;line-height:26px;height:26px}
-.ex .jkNow{background:rgba(0,0,0,.28);border:1px solid #e8c25a;border-radius:14px;padding:10px;text-align:center}.ex .jkTt{font-weight:900;font-size:15px;color:#ffe08a;margin-bottom:8px}
-.ex .jkCt{display:flex;justify-content:center;gap:10px}.ex .jkCt button{border:1.5px solid #e8c25a;background:rgba(30,12,80,.75);color:#ffe08a;border-radius:50%;width:42px;height:42px;font-size:17px}.ex .jkCt button.big{width:54px;height:54px;font-size:22px;background:#9b59ff;color:#fff}.ex .jkCt button.on{background:#e8c25a;color:#3a1a00}
-.ex .jkList{display:flex;flex-direction:column;gap:5px;margin-top:6px}.ex .jkRow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700}.ex .jkRow b{font:700 12px 'CinzelNo',Georgia,serif;color:#e8c25a}.ex .jkRow span{flex:1}.ex .jkRow i{font-style:normal;color:#ffe08a}.ex .jkRow.now{background:rgba(155,89,255,.5);box-shadow:0 0 0 1px #e8c25a inset}.ex .jkRow.lk{opacity:.85}.ex .jkRow.lk span{letter-spacing:.2em;color:#cbbcf5}
-.ex .jkRow button{border:0;border-radius:12px;padding:6px 10px;background:url(img/ex/b_gold.webp) center/100% 100% no-repeat;color:#5a2d00;font-weight:900;font-size:11px;white-space:nowrap}.ex .jkRow button:disabled{background-image:url(img/ex/b_grey.webp);color:#eee}
+.ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .jkI{display:block;height:26px;margin:0 auto}
+.ex #exBody{position:relative}
+.ex .jkFr{position:relative;container-type:inline-size;aspect-ratio:1000/324;background:url(img/ex/jk_frame.webp) center/100% 100% no-repeat}
+.ex .jkTt{position:absolute;left:12%;right:12%;top:45%;bottom:15%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:6cqw;color:#5a3300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.ex .jkDeck{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px}
+.ex .jkDisc{width:92px;height:92px;flex:none;background:url(img/ex/jk_disc.webp) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}.ex .jkDeck.pl .jkDisc{animation:jkSpin 5s linear infinite}
+@keyframes jkSpin{to{transform:rotate(360deg)}}
+.ex .jkCt{display:flex;align-items:center;gap:8px}.ex .jkCt button{border:0;background:none;padding:0;width:46px;height:46px;-webkit-tap-highlight-color:transparent;outline:none}.ex .jkCt button.big{width:62px;height:62px}.ex .jkCt button img{width:100%;height:100%;display:block;pointer-events:none}.ex .jkCt button:active{transform:scale(.92)}
+.ex .jkNt{position:absolute;bottom:20%;width:22px;height:22px;background:url(img/ex/jk_notes.webp) 0 0/400% 200% no-repeat;opacity:0;pointer-events:none}.ex .jkDeck.pl .jkNt{animation:jkFloat 3.2s ease-in infinite}
+@keyframes jkFloat{0%{opacity:0;transform:translate(0,0) rotate(-8deg) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),-58px) rotate(12deg) scale(1.1)}}
+.ex .jkList{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.ex .jkRow{position:relative;aspect-ratio:900/166;display:flex;align-items:center;font-size:13px;font-weight:700;color:#ffe9a8;padding:0 2.4%}
+.ex .jkRow::before{content:'';position:absolute;inset:0;background:url(img/ex/jk_row.webp) center/100% 100% no-repeat;z-index:0}
+.ex .jkRow>*{position:relative;z-index:1}
+.ex .jkRow b{flex:none;width:12.6%;text-align:center;font:700 13px 'CinzelNo',Georgia,serif;color:#fff4c8}.ex .jkRow span{flex:1;padding:0 8px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .jkRow i{flex:none;width:12.6%;text-align:center;font-style:normal;color:#ffe08a}
+.ex .jkRow.now::before{filter:brightness(1.35) saturate(1.3) drop-shadow(0 0 5px #ffd34d)}.ex .jkRow.now span{color:#fff}
+.ex .jkRow.lk::before{filter:grayscale(1) brightness(.75)}.ex .jkRow.lk span{letter-spacing:.2em;color:#cfcfd8}.ex .jkRow.lk b{color:#d8d8e0}
+.ex .jkRow button{flex:none;border:0;border-radius:10px;padding:3px 8px;margin-right:8px;background:url(img/ex/b_gold.webp) center/100% 100% no-repeat;color:#5a2d00;font-weight:900;font-size:10px;white-space:nowrap}.ex .jkRow button:disabled{background-image:url(img/ex/b_grey.webp);color:#eee}
+.ex .jkPop{position:fixed;left:50%;top:45%;width:62%;transform:translate(-50%,-50%);pointer-events:none;z-index:9;animation:jkPop 2.2s ease-out forwards;text-align:center}.ex .jkPop img{width:100%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}.ex .jkPop b{position:absolute;left:0;right:0;bottom:4%;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
+@keyframes jkPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1)}}
 .ex .zsw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-weight:900;font-size:13px;cursor:pointer}.ex .zsw input{display:none}
 .ex .zsw i{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.25);position:relative;flex:none;transition:background .2s}.ex .zsw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0006}
 .ex .zsw input:checked+i{background:#9b59ff}.ex .zsw input:checked+i::after{transform:translateX(20px)}
@@ -335,7 +351,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
 
-const _pre=['fN','fR','fSR','back','lock','pk1','pk2','pk3','halo_n','halo_r','halo_sr','burst','pack','nw','b_gold','b_grey','b_purple','b_tab'];let _pd=false;
+const _pre=['jk_tab','fN','fR','fSR','back','lock','pk1','pk2','pk3','halo_n','halo_r','halo_sr','burst','pack','nw','b_gold','b_grey','b_purple','b_tab'];let _pd=false;
 const preload=()=>{ if(_pd) return; _pd=true; _pre.forEach(n=>{ const i=new Image(); i.src='img/ex/'+n+'.webp'; }); };
 const player=document.getElementById('player');
 player.insertAdjacentHTML('afterend','<button class="btn exBtn" id="exBtn">ワンコ図鑑ガチャ<small style="font-weight:700;opacity:.85">（カード集め・バッジ）</small><i>NEW</i></button>');
@@ -358,7 +374,7 @@ function tiltOn(el){ const tc=el.querySelector('.tc'); const mv=e=>{ const r=tc.
 function draw(){
   syncCoins(); const x=loadX(), n=owned(x), bn=BADGES.filter(b=>x.badges[b.id]).length;
   $('exCoin').innerHTML=`<img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.5em"> ${H.P.coins.toLocaleString()} コイン`+(streak()>1?`<img class="ic" src="img/ex/i_flame.webp" alt="" style="height:1.4em"> ${streak()}日れんぞく`:'');
-  $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`],['juke','<span class="jkI">🎵</span>ジューク']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
+  $('exTabs').innerHTML=[['gacha','<img class="ic" src="img/ex/i_gacha.webp" alt="" style="height:26px">ガチャ'],['zoo',`<img class="ic" src="img/ex/i_zoo.webp" alt="" style="height:26px">図鑑 ${n}/${CARDS.length}`],['badge',`<img class="ic" src="img/ex/i_badge.webp" alt="" style="height:26px">バッジ ${bn}/${BADGES.length}`],['juke','<img class="jkI" src="img/ex/jk_tab.webp" alt="">ジューク']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
   $('exTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; detail=null; try{H.SFX.tap()}catch(e){} draw(); });
   const B=$('exBody');
   if(detail){ const c=CARDS.find(k=>k.id===detail), own=CARDS.filter(k=>x.cards[k.id]>0), ix=own.findIndex(k=>k.id===detail); B.innerHTML=`<div class="big"><div class="exnav"><span>${ix+1} / ${own.length}</span></div><div class="hold"><button class="arw" id="exPv" ${own.length<2?'disabled':''}>◀</button><div class="bigc">${tcard(c,{big:true})}</div><button class="arw" id="exNx" ${own.length<2?'disabled':''}>▶</button></div><div class="note">カードを指でもって、かたむけてみてね。まわりをスワイプか ◀▶ で次のカード</div><div style="font-weight:900;margin:8px 0 4px">${c.n}　<small>${RNAME[c.r]}・${x.cards[c.id]||0}枚もってる</small></div><div class="cinfo"><div><b>犬種</b>　${c.breed}${c.color?'／'+c.color:''}</div><div>${c.desc}</div>${c.tv?`<div class="tv"><b>🐾 ちょっと豆知識</b><br>${c.tv}</div>`:''}</div><button class="btn" id="exBack">もどる</button></div>`; $('exBack').onclick=()=>{detail=null;draw()}; tiltOn(B.querySelector('.bigc'));
@@ -394,15 +410,18 @@ function draw(){
     const M=window.MCBGM, FREE=[0,1,2], un=i=>FREE.includes(i)||x.jk.includes(i), tt=M?M.titles:[], pr=PRODUCTS.jukeSong.price;
     if(!M){ B.innerHTML='<div class="note center">音楽プレイヤーを読み込み中…</div>'; return; }
     const cur=M.cur(), pl=M.playing(), nu=tt.filter((_,i)=>un(i)).length;
-    B.innerHTML=`<div class="jkNow"><div class="jkTt">♪ ${tt[cur]||''}</div><div class="jkCt"><button id="jkPv">⏮</button><button id="jkPp" class="big">${pl?'⏸':'▶'}</button><button id="jkNx">⏭</button><button id="jkRp" class="${M.rep()?'on':''}">🔁</button></div></div>
+    const IM=n=>`<img src="img/ex/${n}.webp" alt="">`;
+    B.innerHTML=`<div class="jkFr"><div class="jkTt">${tt[cur]||''}</div></div>
+      <div class="jkDeck ${pl?'pl':''}"><i class="jkNt" style="left:12%;background-position:0 0;--dx:-14px;animation-delay:0s"></i><i class="jkNt" style="left:22%;background-position:33.3% 100%;--dx:10px;animation-delay:1.1s"></i><i class="jkNt" style="right:22%;background-position:66.6% 0;--dx:-8px;animation-delay:.6s"></i><i class="jkNt" style="right:12%;background-position:100% 100%;--dx:14px;animation-delay:1.8s"></i>
+        <div class="jkDisc"></div><div class="jkCt"><button id="jkPv" aria-label="前の曲">${IM('jk_prev')}</button><button id="jkPp" class="big" aria-label="再生・一時停止">${IM(pl?'jk_pause':'jk_play')}</button><button id="jkNx" aria-label="次の曲">${IM('jk_next')}</button><button id="jkRp" aria-label="くりかえし">${IM(M.rep()?'jk_rep1':'jk_rep0')}</button></div></div>
       <div class="note center">${nu} / ${tt.length} きょく解放ずみ${msg?'　'+msg:''}</div>
-      <div class="jkList">${tt.map((t,i)=>un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(i+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr} で解放</button></div>`).join('')}</div>`;
+      <div class="jkList">${tt.map((t,i)=>un(i)?`<div class="jkRow ${i===cur&&pl?'now':''}" data-p="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span><i>${i===cur&&pl?'♪':'▶'}</i></div>`:`<div class="jkRow lk"><b>${String(i+1).padStart(2,'0')}</b><span>？？？</span><button data-u="${i}" ${H.P.coins<pr?'disabled':''}><img class="ic" src="img/ex/i_coin.webp" alt="" style="height:1.1em"> ${pr}</button><i>🔒</i></div>`).join('')}</div>`;
     const ul=[]; for(let i=0;i<tt.length;i++) if(un(i)) ul.push(i);
     const step=d=>{ const k=ul.indexOf(cur); M.playTrack(ul[((k<0?0:k)+d+ul.length)%ul.length]); };
     $('jkPv').onclick=()=>step(-1); $('jkNx').onclick=()=>step(1); $('jkPp').onclick=()=>M.toggle(); $('jkRp').onclick=()=>{ M.setRep(!M.rep()); };
     B.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{ try{H.SFX.tap()}catch(_){} M.playTrack(+e.dataset.p); });
     B.querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{ const i=+e.dataset.u; syncCoins(); if(H.P.coins<pr){ msg='コインが足りないよ'; draw(); return; }
-      H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); });
+      H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); const pp=document.createElement('div'); pp.className='jkPop'; pp.innerHTML='<img src="img/ex/jk_crest.webp" alt=""><b>解放！</b>'; B.appendChild(pp); setTimeout(()=>pp.remove(),2300); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
       return `<div class="bd ${got?'':'lk'}"><span class="bi">${got?'<img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px">':'<img class="ic" src="img/ex/i_lock.webp" alt="" style="height:32px">'}</span><span class="bt"><b>${b.n}</b><small>${b.d}　${got?'':`（${v.toLocaleString()}/${b.g.toLocaleString()}）`}　🪙${b.rw}</small></span></div>`; }).join('');
