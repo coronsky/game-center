@@ -449,7 +449,7 @@ function draw(){
       H.P.coins-=pr; H.P.spent=(H.P.spent||0)+pr; const y=loadX(); if(!y.jk.includes(i)) y.jk.push(i); saveX(y); H.save(); H.drawPlayer(); try{H.SFX.coin()}catch(_){} msg='「'+tt[i]+'」を解放！'; draw(); const pp=document.createElement('div'); pp.className='jkPop'; pp.innerHTML='<img src="img/ex/jk_crest.webp" alt=""><b>解放！</b>'; B.appendChild(pp); setTimeout(()=>pp.remove(),2300); });
   } else {
     B.innerHTML=`<div class="note center">バッジをもらうとコインがもらえるよ。</div>`+BADGES.map(b=>{ const got=!!x.badges[b.id], v=Math.min(b.v(x),b.g);
-      return `<div class="bd ${got?'got':'lk'}"><span class="bi"><img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px"></span><span class="bt"><b>${b.n}</b><small>${b.d}</small>${got?'':`<span class="pg"><i style="width:${Math.round(v/b.g*100)}%"></i></span><small class="pn">${v.toLocaleString()} / ${b.g.toLocaleString()}</small>`}</span><span class="rwd">${got?'<em>もらった</em>':`<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.3em">+${b.rw}</span>`}</span></div>`; }).join('');
+      return `<div class="bd ${got?'got':'lk'}"><span class="bi"><img class="ic" src="img/ex/i_medal.webp" alt="" style="height:32px"></span><span class="bt"><b>${b.n}</b><small>${b.d}</small>${got?'':`<span class="pg"><i style="width:${Math.round(v/b.g*100)}%"></i></span><small class="pn">${v.toLocaleString()} / ${b.g.toLocaleString()}</small>`}</span><span class="rwd">${got?'<em>ゲットずみ</em>':`<span class="cw"><img class="ic" src="img/coin_paw.webp" alt="" style="height:1.3em">+${b.rw}</span>`}</span></div>`; }).join('');
   }
 }
 if(window.MCBGM) MCBGM.on(()=>{ if(tab==='juke'&&$('mEx').classList.contains('show')) draw(); });
