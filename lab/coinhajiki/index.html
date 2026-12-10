@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>【叩き台】昭和コイン弾き</title>
+<style>
+  :root {
+    --bg-dark: #231815;
+    --board-wood: #d9a066;
+    --board-frame: #7a4424;
+    --rail-metal: #b8c2cc;
+    --gold: #f6c945;
+    --accent-red: #d93829;
+    --accent-green: #2e8b57;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-dark);
+    color: #fff;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .arcade-cabinet {
+    width: 100%;
+    max-width: 420px;
+    background: var(--board-frame);
+    border: 6px solid #4a2511;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-panel {
+    background: #1a110e;
+    border: 2px solid #9c6234;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .title-badge {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .stats {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .stat-val {
+    color: #ffdf73;
+    font-size: 17px;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--board-wood);
+    border: 4px solid #593017;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(60, 30, 10, 0.45);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .message-banner {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(20, 12, 8, 0.92);
+    border: 3px solid var(--gold);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  .message-banner.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .controls-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #2b1810;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #593017;
+  }
+
+  .power-gauge-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .gauge-label {
+    font-size: 12px;
+    color: #e0c3a8;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .gauge-bar-bg {
+    width: 100%;
+    height: 16px;
+    background: #120a07;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #6e4226;
+  }
+
+  .gauge-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4cd964, #ffcc00, #ff3b30);
+    transition: width 0.03s linear;
+  }
+
+  .flick-btn {
+    background: linear-gradient(180deg, #ff5947, #c92616);
+    color: #fff;
+    border: 3px solid #ffd27d;
+    border-radius: 50%;
+    width: 78px;
+    height: 78px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #7a140a, 0 8px 15px rgba(0,0,0,0.4);
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+
+  .flick-btn:active, .flick-btn.charging {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #7a140a, 0 3px 6px rgba(0,0,0,0.4);
+  }
+
+  .flick-btn:disabled {
+    background: #666;
+    border-color: #999;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  .hint-text {
+    text-align: center;
+    font-size: 12px;
+    color: #d8bca3;
+  }
+</style>
+</head>
+<body>
+
+<a href="../" style="align-self:flex-start;margin:8px 10px;color:#f6c945;font-size:13px;font-weight:bold;text-decoration:none">← ラボ</a>
+<div class="arcade-cabinet">
+  <div class="header-panel">
+    <div class="title-badge">昭和コイン弾き</div>
+    <div class="stats">
+      <div>もちコイン: <span id="coinCount" class="stat-val">5</span></div>
+      <div>あたり: <span id="winCount" class="stat-val">0</span></div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="360" height="480"></canvas>
+    <div id="msgBanner" class="message-banner">あたり！ +3枚</div>
+  </div>
+
+  <div class="controls-area">
+    <div class="power-gauge-wrap">
+      <div class="gauge-label">
+        <span>レバーのつよさ</span>
+        <span id="powerPct">0%</span>
+      </div>
+      <div class="gauge-bar-bg">
+        <div id="powerFill" class="gauge-bar-fill"></div>
+      </div>
+      <div class="hint-text">長押しでためて、離すと弾く！</div>
+    </div>
+    <button id="flickBtn" class="flick-btn">おして<br>弾く！</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ==========================================
+  // サウンドフック（後で既存の SFX エンジンと接続可能）
+  // ==========================================
+  const GameAudio = {
+    ctx: null,
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+    },
+    play(type) {
+      // 既存の SFX がある場合はここで呼び出し分岐可能
+      // if (window.SFX && localStorage.getItem('lab_mm_snd') !== '0') { ... }
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      if (type === 'flick') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'hit') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'win') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        osc.frequency.setValueAtTime(1046.5, now + 0.24);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === 'lose') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+    }
+  };
+
+  // ==========================================
+  // ゲーム設定 & 盤面レイアウト（360x480基準）
+  // ==========================================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const coinCountEl = document.getElementById('coinCount');
+  const winCountEl = document.getElementById('winCount');
+  const powerFillEl = document.getElementById('powerFill');
+  const powerPctEl = document.getElementById('powerPct');
+  const flickBtn = document.getElementById('flickBtn');
+  const msgBanner = document.getElementById('msgBanner');
+
+  const W = canvas.width;
+  const H = canvas.height;
+  const COIN_R = 14;
+  const GRAVITY = 0.24;
+
+  let coins = 5;
+  let wins = 0;
+  let isCharging = false;
+  let chargePower = 0; // 0 〜 100
+  let chargeDir = 1;
+
+  // コインの状態
+  const coin = {
+    x: 56,
+    y: 96,
+    vx: 0,
+    vy: 0,
+    active: false,
+    angle: 0,
+    still: 0,
+    reset() {
+      this.still = 0;
+      this.x = 56;
+      this.y = 92;
+      this.vx = 0;
+      this.vy = 0;
+      this.active = false;
+      this.angle = 0;
+    }
+  };
+
+  // レール（線分）: [x1, y1, x2, y2]
+  // 途中に隙間（ハズレ穴）を設けている
+  const rails = [
+    // 1段目（左上から右へ下る。途中に穴1）
+    { x1: 28,  y1: 112, x2: 140, y2: 130 },
+    { x1: 196, y1: 138, x2: 290, y2: 154 },
+
+    // 2段目（右から左へ下る。途中に穴2）
+    { x1: 332, y1: 212, x2: 228, y2: 240 },
+    { x1: 172, y1: 250, x2: 80,  y2: 266 },
+
+    // 3段目（左から右下のゴールへ。途中に穴3）
+    { x1: 32,  y1: 335, x2: 135, y2: 355 },
+    { x1: 185, y1: 365, x2: 275, y2: 382 }
+  ];
+
+  // 障害物ピン（釘）
+  const pins = [
+    { x: 172, y: 64, r: 5 },
+    { x: 200, y: 200, r: 5 },
+    { x: 160, y: 312, r: 5 },
+    { x: 245, y: 330, r: 5 }
+  ];
+
+  // ハズレポケット（穴）
+  const holes = [
+    { x: 168, y: 158, r: 17, label: 'ハズレ' },
+    { x: 200, y: 268, r: 17, label: 'ハズレ' },
+    { x: 160, y: 382, r: 17, label: 'ハズレ' }
+  ];
+
+  // ゴールポケット（あたり）
+  const goal = { x: 308, y: 405, r: 24, label: 'あたり' };
+
+  function showMessage(text, color = '#f6c945') {
+    msgBanner.textContent = text;
+    msgBanner.style.borderColor = color;
+    msgBanner.classList.add('show');
+    setTimeout(() => {
+      msgBanner.classList.remove('show');
+    }, 1300);
+  }
+
+  function updateUI() {
+    coinCountEl.textContent = coins;
+    winCountEl.textContent = wins;
+    flickBtn.disabled = coin.active || coins <= 0;
+  }
+
+  // ==========================================
+  // 操作（ボタン・キーボード両対応）
+  // ==========================================
+  function startCharge(e) {
+    if (e) e.preventDefault();
+    if (coin.active || coins <= 0) return;
+    GameAudio.init();
+    isCharging = true;
+    chargePower = 15;
+    chargeDir = 1;
+    flickBtn.classList.add('charging');
+  }
+
+  function releaseCharge(e) {
+    if (e) e.preventDefault();
+    if (!isCharging) return;
+    isCharging = false;
+    flickBtn.classList.remove('charging');
+
+    coins--;
+    coin.active = true;
+    // パワーに応じて初速を設定（右方向＋わずかに上方向へ弾く）
+    const speed = 3.2 + (chargePower / 100) * 7.8;
+    coin.vx = speed;
+    coin.vy = -1.2 - (chargePower / 100) * 2.2;
+
+    GameAudio.play('flick');
+    chargePower = 0;
+    powerFillEl.style.width = '0%';
+    powerPctEl.textContent = '0%';
+    updateUI();
+  }
+
+  flickBtn.addEventListener('mousedown', startCharge);
+  window.addEventListener('mouseup', releaseCharge);
+  flickBtn.addEventListener('touchstart', startCharge, { passive: false });
+  window.addEventListener('touchend', releaseCharge);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && !e.repeat) startCharge(e);
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') releaseCharge(e);
+  });
+
+  // ==========================================
+  // 物理演算（レール・ピン・穴判定）
+  // ==========================================
+  function resolveLineCollision(c, r) {
+    const dx = r.x2 - r.x1;
+    const dy = r.y2 - r.y1;
+    const lenSq = dx * dx + dy * dy;
+    let t = ((c.x - r.x1) * dx + (c.y - r.y1) * dy) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+
+    const closestX = r.x1 + t * dx;
+    const closestY = r.y1 + t * dy;
+    const distX = c.x - closestX;
+    const distY = c.y - closestY;
+    const dist = Math.hypot(distX, distY);
+
+    if (dist < COIN_R + 3 && dist > 0) {
+      const nx = distX / dist;
+      const ny = distY / dist;
+      const overlap = (COIN_R + 3) - dist;
+      c.x += nx * overlap;
+      c.y += ny * overlap;
+
+      const dot = c.vx * nx + c.vy * ny;
+      if (dot < 0) {
+        const bounce = 0.32;
+        c.vx -= (1 + bounce) * dot * nx;
+        c.vy -= (1 + bounce) * dot * ny;
+        c.vx *= 0.985; // レール上の転がり摩擦
+        if (Math.abs(dot) > 1.8) GameAudio.play('hit');
+      }
+    }
+  }
+
+  function updatePhysics() {
+    // チャージゲージ往復
+    if (isCharging) {
+      chargePower += chargeDir * 2.4;
+      if (chargePower >= 100) {
+        chargePower = 100;
+        chargeDir = -1;
+      } else if (chargePower <= 10) {
+        chargePower = 10;
+        chargeDir = 1;
+      }
+      powerFillEl.style.width = `${chargePower}%`;
+      powerPctEl.textContent = `${Math.round(chargePower)}%`;
+    }
+
+    if (!coin.active) return;
+
+    // サブステップで突き抜け防止
+    const steps = 3;
+    for (let s = 0; s < steps; s++) {
+      coin.vy += GRAVITY / steps;
+      coin.x += coin.vx / steps;
+      coin.y += coin.vy / steps;
+      coin.angle += (coin.vx / COIN_R) / steps;
+
+      // 左右の壁反射
+      if (coin.x < 18 + COIN_R) {
+        coin.x = 18 + COIN_R;
+        coin.vx = Math.abs(coin.vx) * 0.65;
+        GameAudio.play('hit');
+      } else if (coin.x > W - 18 - COIN_R) {
+        coin.x = W - 18 - COIN_R;
+        coin.vx = -Math.abs(coin.vx) * 0.65;
+        GameAudio.play('hit');
+      }
+
+      // 天井反射
+      if (coin.y < 18 + COIN_R) {
+        coin.y = 18 + COIN_R;
+        coin.vy = Math.abs(coin.vy) * 0.5;
+      }
+
+      // レール衝突
+      for (const r of rails) {
+        resolveLineCollision(coin, r);
+      }
+
+      // ピン（釘）衝突
+      for (const p of pins) {
+        const dx = coin.x - p.x;
+        const dy = coin.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = COIN_R + p.r;
+        if (dist < minDist && dist > 0) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          coin.x += nx * (minDist - dist);
+          coin.y += ny * (minDist - dist);
+          const dot = coin.vx * nx + coin.vy * ny;
+          if (dot < 0) {
+            coin.vx -= 1.65 * dot * nx;
+            coin.vy -= 1.65 * dot * ny;
+            GameAudio.play('hit');
+          }
+        }
+      }
+    }
+
+    // ゴール判定
+    if (Math.hypot(coin.x - goal.x, coin.y - goal.y) < goal.r - 4) {
+      GameAudio.play('win');
+      wins++;
+      coins += 3;
+      showMessage('大あたり！ コイン +3枚', '#4cd964');
+      endTurn();
+      return;
+    }
+
+    // ハズレ穴判定
+    for (const h of holes) {
+      if (Math.hypot(coin.x - h.x, coin.y - h.y) < h.r - 5) {
+        GameAudio.play('lose');
+        showMessage('ハズレ穴に落ちた…', '#ff5947');
+        endTurn();
+        return;
+      }
+    }
+
+    // 止まってしまった場合（引っかかり防止）
+    if (Math.hypot(coin.vx, coin.vy) < 0.15) coin.still++; else coin.still = 0;
+    if (coin.still > 90) {
+      GameAudio.play('lose');
+      showMessage('とまっちゃった…', '#ff5947');
+      endTurn();
+      return;
+    }
+
+    // 盤面下部へ落下した場合
+    if (coin.y > H + 20) {
+      GameAudio.play('lose');
+      showMessage('アウト！', '#ff5947');
+      endTurn();
+    }
+  }
+
+  function endTurn() {
+    coin.reset();
+    if (coins <= 0) {
+      setTimeout(() => {
+        showMessage('コイン補充！ +5枚', '#f6c945');
+        coins = 5;
+        updateUI();
+      }, 1400);
+    }
+    updateUI();
+  }
+
+  // ==========================================
+  // 描画処理
+  // ==========================================
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // 木目調の背景ライン
+    ctx.strokeStyle = 'rgba(110, 60, 20, 0.12)';
+    ctx.lineWidth = 2;
+    for (let x = 20; x < W; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+
+    // 外枠ガイド
+    ctx.strokeStyle = '#593017';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, W - 24, H - 24);
+
+    // スタート台（バネ・発射機）
+    ctx.fillStyle = '#444';
+    ctx.fillRect(20, 96, 26, 14);
+    ctx.fillStyle = '#d93829';
+    const springOffset = isCharging ? (chargePower / 100) * 12 : 0;
+    ctx.fillRect(22 - springOffset, 93, 14, 20);
+
+    // ハズレ穴の描画
+    for (const h of holes) {
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#1f120d';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#8c3b2b';
+      ctx.stroke();
+
+      ctx.fillStyle = '#d98a7c';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(h.label, h.x, h.y + 4);
+    }
+
+    // ゴール（あたり）の描画
+    ctx.beginPath();
+    ctx.arc(goal.x, goal.y, goal.r, 0, Math.PI * 2);
+    ctx.fillStyle = '#d93829';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#f6c945';
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(goal.label, goal.x, goal.y + 5);
+
+    // レールの描画
+    ctx.lineCap = 'round';
+    for (const r of rails) {
+      ctx.beginPath();
+      ctx.moveTo(r.x1, r.y1);
+      ctx.lineTo(r.x2, r.y2);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = '#4a5568';
+      ctx.stroke();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.stroke();
+    }
+
+    // ピン（釘）の描画
+    for (const p of pins) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#f6c945';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#593017';
+      ctx.stroke();
+    }
+
+    // コインの描画（後でコロン・ムーンのコイン画像に差し替え可能）
+    ctx.save();
+    ctx.translate(coin.x, coin.y);
+    ctx.rotate(coin.angle);
+
+    // コイン本体
+    ctx.beginPath();
+    ctx.arc(0, 0, COIN_R, 0, Math.PI * 2);
+    ctx.fillStyle = '#c87d4b'; // 10円玉風の銅色
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#f2b880';
+    ctx.stroke();
+
+    // 内側リングと模様
+    ctx.beginPath();
+    ctx.arc(0, 0, COIN_R - 4, 0, Math.PI * 2);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#7a421d';
+    ctx.stroke();
+
+    ctx.fillStyle = '#5c2e0e';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('10', 0, 1);
+
+    ctx.restore();
+  }
+
+  function loop() {
+    updatePhysics();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  updateUI();
+  loop();
+})();
+</script>
+</body>
+</html>
