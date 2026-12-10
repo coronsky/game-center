@@ -746,10 +746,31 @@ function askPromote(c){
 
 // ----- 詰将棋ソルバー（問題は検証済み） -----
 let P=null, LV=3, IDX=0, misses=0, hints=0, prog=store.get('prog',{});
-function checkMoves(){ const out=[]; for(const m of legalMoves(1)){ make(m); const c=inCheck(-1); unmake(m); if(c) out.push(m); } return out; }
-function mates(n){ for(const m of checkMoves()){ make(m); const ok=defendAll(n-1); unmake(m); if(ok) return true; } return false; }
-function defendAll(n){ const rep=legalMoves(-1); if(!rep.length) return true; if(n<2) return false;
-  for(const r of rep){ make(r); const ok=mates(n-1); unmake(r); if(!ok) return false; } return true; }
+function checkMoves(){ // 王手になる合法手（legalMoves(1)から王手だけ残すのと同じ結果。王手でない手は先にふるい落として速くする）
+  const save=side; side=1; const out=[];
+  for(const m of genPseudo(1,true)){
+    make(m); let ok=inCheck(-1)&&!inCheck(1);
+    if(ok && mFrom(m)===81+FU){ const opp=genPseudo(-1,true); let esc=false;
+      for(const m2 of opp){ make(m2); if(!inCheck(-1)) esc=true; unmake(m2); if(esc) break; } if(!esc) ok=false; }
+    unmake(m); if(ok) out.push(m); }
+  side=save; return out; }
+const TT=new Map(); // 読みの結果を覚えておく（同じ局面を何度も読まない＝スマホで固まらない）
+const ttKey=(t,n)=>t+n+'|'+b.join(',')+'|'+hand[0].join('')+hand[1].join('');
+function ttPut(k,v){ if(TT.size>50000) TT.clear(); TT.set(k,v); return v; }
+function mates(n){ const k=ttKey('m',n), c=TT.get(k); if(c!==undefined) return c;
+  for(const m of checkMoves()){ make(m); const ok=defendAll(n-1); unmake(m); if(ok) return ttPut(k,true); } return ttPut(k,false); }
+function hasLegal(s){ // legalMoves(s) が1手でもあるか（全部は作らず、見つけたら終わり）
+  const save=side; side=s; let found=false;
+  for(const m of genPseudo(s,true)){
+    make(m); let ok=!inCheck(s);
+    if(ok && mFrom(m)===81+FU && inCheck(-s)){ const opp=genPseudo(-s,true); let esc=false;
+      for(const m2 of opp){ make(m2); if(!inCheck(-s)) esc=true; unmake(m2); if(esc) break; } if(!esc) ok=false; }
+    unmake(m); if(ok){ found=true; break; } }
+  side=save; return found; }
+function defendAll(n){ const k=ttKey('d',n), c=TT.get(k); if(c!==undefined) return c;
+  if(n<2) return ttPut(k,!hasLegal(-1));
+  const rep=legalMoves(-1); if(!rep.length) return ttPut(k,true); if(n<2) return ttPut(k,false);
+  for(const r of rep){ make(r); const ok=mates(n-1); unmake(r); if(!ok) return ttPut(k,false); } return ttPut(k,true); }
 function firstMoves(n){ if(P&&P.fm&&n===P.n&&plyN===0) return P.fm.slice(); const res=[]; for(const m of checkMoves()){ make(m); const ok=defendAll(n-1); unmake(m); if(ok) res.push(m); } return res; }
 function minMate(maxN){ for(let n=1;n<=maxN;n+=2){ if(mates(n)) return n; } return 0; }
 function bestDefense(){ // 逃げ切れる手があればそれ、なければいちばん長く粘る手
@@ -761,7 +782,7 @@ function bestDefense(){ // 逃げ切れる手があればそれ、なければ�
 }
 const STARS=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function loadProblem(lv,idx){
-  gen++; LV=lv; IDX=idx; P=Object.assign({n:lv},PROBS[lv][idx]);
+  gen++; LV=lv; IDX=idx; P=Object.assign({n:lv},PROBS[lv][idx]); TT.clear();
   b=new Int8Array(81); for(const [sq,pc] of P.p) b[sq]=pc;
   hand=[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]; for(const t in P.h) hand[0][+t]=P.h[t];
   side=1; stack.length=0; hist=[]; lastMv=-1; sel=null; over=false; busy=false; hintMv=null; plyN=0; legalCache=null; misses=0; hints=0; failed=false;
