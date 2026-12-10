@@ -1,7 +1,7 @@
 // BGMプレイヤー（ホームとゲームで共通・ページを移っても同じ曲の続きから）
 (function(){
   const CS=document.currentScript, BASE=((CS&&CS.src)||'').replace(/bgm\.js.*$/,''), MOUNT=CS&&CS.dataset&&CS.dataset.mount;
-  const TT=["Sunny Paw Parade", "Biscuit Breeze", "Moonlight Ribbon", "Caramel Coin Rush", "Fluffy Tail Waltz", "Cocoa Arcade Lights", "Marshmallow Dreams", "Puppy Star Express", "Honey Bone Boogie", "Twin Paws Serenade", "Velvet Night Cruise", "Everyday Fantasy", "Cotton Cloud Holiday", "Starlit Treat Box", "Sweet Ending Lullaby", "별빛 아케이드 Starlight Arcade", "해피 해피 Happy Happy", "레벨 업! Level Up!"], N=TT.length, TITLE=i=>TT[i];
+  const TT=["Sunny Paw Parade", "Biscuit Breeze", "Moonlight Ribbon", "Caramel Coin Rush", "Fluffy Tail Waltz", "Cocoa Arcade Lights", "Marshmallow Dreams", "Puppy Star Express", "Honey Bone Boogie", "Twin Paws Serenade", "Velvet Night Cruise", "Everyday Fantasy", "Cotton Cloud Holiday", "Starlit Treat Box", "Sweet Ending Lullaby", "별빛 아케이드 Starlight Arcade", "해피 해피 Happy Happy", "레벨 업! Level Up!", "Sweet Puppy Love", "Bubble, Bubble", "Silver Pawprint Path", "Welcome to Our Wonderland", "멍멍 픽셀 Woof Woof Pixel", "Sugar", "Candy Paws", "하트 한 칸 One Heart Left", "A Little Time With You", "한 단계 더 One Step Up!", "Coron and Moon"], N=TT.length, TITLE=i=>TT[i];
   const K='mc_bgm', ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
   const S=Object.assign({on:true,mute:false,shuffle:true,i:Math.floor(Math.random()*N),t:0},ld());
   const LS=[];
@@ -11,7 +11,7 @@
   let started=false;
   const src=i=>BASE+'bgm/t'+String(i+1).padStart(2,'0')+'.mp3';
   // 並び順：似た曲（01-05／06-10／11-15）が続かないよう、4つのグループを交互に並べる（曲ファイルとIDは変えない＝解放データは安全）
-  const ORD=[0,5,10,15,1,6,11,16,2,7,12,17,3,8,13,4,9,14], GR=i=>i<5?0:i<10?1:i<15?2:3;
+  const ORD=[0,5,10,15,1,6,11,16,2,7,12,17,3,8,13,4,9,14,18,23,28,19,24,20,25,21,26,22,27], GR=i=>i<5?0:i<10?1:i<15?2:i<18?3:4+(i%3);
   function pick(){ if(S.shuffle){ let n; do{ n=Math.floor(Math.random()*N) }while((n===S.i||GR(n)===GR(S.i))&&N>1); return n; } const k=ORD.indexOf(S.i); return ORD[(k+1)%N]; }
   function load(i,t){ S.i=i; au.src=src(i); if(t) au.addEventListener('loadedmetadata',()=>{ try{au.currentTime=Math.min(t,(au.duration||t)-1)}catch(e){} },{once:true}); save(); ui(); }
   function play(){ graph(); if(!au.src) load(S.i,S.t); const p=au.play(); started=true; if(p&&p.catch) p.catch(()=>{ started=false; }); ui(); }
