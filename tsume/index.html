@@ -622,16 +622,15 @@ function unmake(m){
   else{ const p=b[to]; b[f]=mPro(m)?s*UNP(p*s):p; b[to]=cap; if(cap){ const ct=UNP(-cap*s); if(ct!==OU) hand[hi(s)][ct]--; } }
 }
 function kingSq(s){ for(let i=0;i<81;i++) if(b[i]===s*OU) return i; return -1; }
+// 利きの判定は、マス sq から逆向きに駒をさがす（盤全体を見ないので速い。結果は前と同じ）
+const ATK_ADJ=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1],[-2,-1],[-2,1]], ATK_DIR=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const STEPH={}, SLIDEH={}; for(const t in STEP) STEPH[t]=new Set(STEP[t].map(([r,c])=>r*10+c)); for(const t in SLIDE) SLIDEH[t]=new Set(SLIDE[t].map(([r,c])=>r*10+c));
 function attacked(sq,by){ // sq が by 側に利かされているか
-  const r0=rowOf(sq), c0=sq%9;
-  for(let i=0;i<81;i++){
-    const p=b[i]; if(!p||(p>0)!==(by>0)) continue;
-    const t=p*by, r=rowOf(i), c=i%9;
-    const st=STEP[t];
-    if(st) for(const [dr,dc] of st){ if(r+dr*by===r0&&c+dc*by===c0) return true; }
-    const sl=SLIDE[t];
-    if(sl) for(const [dr,dc] of sl){ let rr=r+dr*by, cc=c+dc*by; while(rr>=0&&rr<=8&&cc>=0&&cc<=8){ if(rr===r0&&cc===c0) return true; if(b[rr*9+cc]) break; rr+=dr*by; cc+=dc*by; } }
-  }
+  const r0=rowOf(sq), c0=sq%9, bp=by>0;
+  for(const [dr,dc] of ATK_ADJ){ const r=r0-dr*by, c=c0-dc*by; if(r<0||r>8||c<0||c>8) continue;
+    const p=b[r*9+c]; if(!p||(p>0)!==bp) continue; const st=STEPH[p*by]; if(st&&st.has(dr*10+dc)) return true; }
+  for(const [dr,dc] of ATK_DIR){ let r=r0-dr*by, c=c0-dc*by;
+    while(r>=0&&r<=8&&c>=0&&c<=8){ const p=b[r*9+c]; if(p){ if((p>0)===bp){ const sl=SLIDEH[p*by]; if(sl&&sl.has(dr*10+dc)) return true; } break; } r-=dr*by; c-=dc*by; } }
   return false;
 }
 const inCheck=s=>{const k=kingSq(s);return k>=0&&attacked(k,-s)};
@@ -746,31 +745,76 @@ function askPromote(c){
 
 // ----- 詰将棋ソルバー（問題は検証済み） -----
 let P=null, LV=3, IDX=0, misses=0, hints=0, prog=store.get('prog',{});
+function checkDropSq(){ // 先手が駒を打って後手玉に王手できるマス（駒の種類ごと）
+  const out=[]; const kq=kingSq(-1); for(let t=0;t<8;t++) out.push(new Set()); out.kq=kq; out.at={}; if(kq<0) return out;
+  const r0=rowOf(kq), c0=kq%9; out.line=new Uint8Array(81);
+  for(const [dr,dc] of ATK_DIR){ let r=r0+dr, c=c0+dc; while(r>=0&&r<=8&&c>=0&&c<=8){ out.line[r*9+c]=1; r+=dr; c+=dc; } }
+  for(let t=1;t<=7;t++){ if(!hand[0][t]) continue;
+    const st=STEP[t]; if(st) for(const [dr,dc] of st){ const r=r0-dr, c=c0-dc; if(r>=0&&r<=8&&c>=0&&c<=8&&!b[r*9+c]) out[t].add(r*9+c); }
+    const sl=SLIDE[t]; if(sl) for(const [dr,dc] of sl){ let r=r0-dr, c=c0-dc; while(r>=0&&r<=8&&c>=0&&c<=8&&!b[r*9+c]){ out[t].add(r*9+c); r-=dr; c-=dc; } } }
+  return out; }
+function atkSet(DS,t){ // 先手の t の駒が後手玉に利くマス（駒の上も含む）
+  if(DS.at[t]) return DS.at[t]; const set=new Set(), r0=rowOf(DS.kq), c0=DS.kq%9;
+  const st=STEP[t]; if(st) for(const [dr,dc] of st){ const r=r0-dr, c=c0-dc; if(r>=0&&r<=8&&c>=0&&c<=8) set.add(r*9+c); }
+  const sl=SLIDE[t]; if(sl) for(const [dr,dc] of sl){ let r=r0-dr, c=c0-dc; while(r>=0&&r<=8&&c>=0&&c<=8){ set.add(r*9+c); if(b[r*9+c]) break; r-=dr; c-=dc; } }
+  return DS.at[t]=set; }
+function blockSq(s){ // s側が王手されている時、打って合い駒になりうるマス（null=制限なし）
+  const kq=kingSq(s); if(kq<0||!attacked(kq,-s)) return null; const out=new Set(), r0=rowOf(kq), c0=kq%9;
+  for(const [dr,dc] of ATK_DIR){ const sq=[]; let r=r0+dr, c=c0+dc;
+    while(r>=0&&r<=8&&c>=0&&c<=8){ const p=b[r*9+c]; if(p){ if((p>0)!==(s>0)){ const t=p*-s, sl=SLIDE[t]; if(sl&&sl.some(([a,d])=>a*-s===-dr&&d*-s===-dc)) sq.forEach(x=>out.add(x)); } break; } sq.push(r*9+c); r+=dr; c+=dc; } }
+  return out; }
+function legalReplies(s){ // legalMoves(s) と同じ結果（王手されている時、合い駒にならない打ちは先に省く）
+  const save=side; side=s; const BS=blockSq(s), out=[];
+  for(const m of genPseudo(s,true)){
+    if(BS&&mFrom(m)>=81&&!BS.has(mTo(m))) continue;
+    make(m); let ok=!inCheck(s);
+    if(ok && mFrom(m)===81+FU && inCheck(-s)){ const opp=genPseudo(-s,true); let esc=false;
+      for(const m2 of opp){ make(m2); if(!inCheck(-s)) esc=true; unmake(m2); if(esc) break; } if(!esc) ok=false; }
+    unmake(m); if(ok) out.push(m); }
+  side=save; return out; }
 function checkMoves(){ // 王手になる合法手（legalMoves(1)から王手だけ残すのと同じ結果。王手でない手は先にふるい落として速くする）
-  const save=side; side=1; const out=[];
+  const save=side; side=1; const out=[]; const DS=checkDropSq();
   for(const m of genPseudo(1,true)){
+    if(mFrom(m)>=81){ if(!DS[mFrom(m)-81].has(mTo(m))) continue; } // 王手にならない打ちは調べない
+    else if(DS.kq>=0&&!DS.line[mFrom(m)]){ const p=b[mFrom(m)], t=mPro(m)?PROM[p]:p; if(!atkSet(DS,t).has(mTo(m))) continue; } // 玉の筋にいない駒は、移動先から利かないなら王手にならない
     make(m); let ok=inCheck(-1)&&!inCheck(1);
     if(ok && mFrom(m)===81+FU){ const opp=genPseudo(-1,true); let esc=false;
       for(const m2 of opp){ make(m2); if(!inCheck(-1)) esc=true; unmake(m2); if(esc) break; } if(!esc) ok=false; }
     unmake(m); if(ok) out.push(m); }
   side=save; return out; }
 const TT=new Map(); // 読みの結果を覚えておく（同じ局面を何度も読まない＝スマホで固まらない）
-const ttKey=(t,n)=>t+n+'|'+b.join(',')+'|'+hand[0].join('')+hand[1].join('');
-function ttPut(k,v){ if(TT.size>50000) TT.clear(); TT.set(k,v); return v; }
-function mates(n){ const k=ttKey('m',n), c=TT.get(k); if(c!==undefined) return c;
-  for(const m of checkMoves()){ make(m); const ok=defendAll(n-1); unmake(m); if(ok) return ttPut(k,true); } return ttPut(k,false); }
+// 局面ごとに「n手以内で詰む」最小のn(t)と「n手では詰まない」最大のn(f)を覚える（手数が増えても詰みは詰み、減っても不詰は不詰）
+const ttKey=t=>t+b.join(',')+'|'+hand[0].join('')+hand[1].join('');
+function ttGet(k){ let e=TT.get(k); if(!e){ if(TT.size>40000) TT.clear(); e={t:1e9,f:-1}; TT.set(k,e); } return e; }
+function legalCount(s){ return legalReplies(s).length; }
+function mates(n){ const e=ttGet(ttKey('m')); if(e.t<=n) return true; if(e.f>=n) return false;
+  let sc=e.sc; if(!sc){
+    const cm=checkMoves(); if(!cm.length){ e.f=1e9; return false; }
+    // 逃げ方が少ない王手から読む（詰みが早く見つかる）
+    sc=cm.map(m=>{ make(m); const c=legalCount(-1); unmake(m); return [c,m]; });
+    if(sc.some(x=>x[0]===0)){ e.t=1; return true; }
+    sc.sort((x,y)=>x[0]-y[0]); e.sc=sc; }
+  if(n<3){ e.f=Math.max(e.f,n); return false; }
+  for(const [,m] of sc){ make(m); const ok=defendAll(n-1); unmake(m); if(ok){ e.t=n; return true; } }
+  e.f=n; return false; }
 function hasLegal(s){ // legalMoves(s) が1手でもあるか（全部は作らず、見つけたら終わり）
-  const save=side; side=s; let found=false;
+  const save=side; side=s; let found=false; const BS=blockSq(s);
   for(const m of genPseudo(s,true)){
+    if(BS&&mFrom(m)>=81&&!BS.has(mTo(m))) continue;
     make(m); let ok=!inCheck(s);
     if(ok && mFrom(m)===81+FU && inCheck(-s)){ const opp=genPseudo(-s,true); let esc=false;
       for(const m2 of opp){ make(m2); if(!inCheck(-s)) esc=true; unmake(m2); if(esc) break; } if(!esc) ok=false; }
     unmake(m); if(ok){ found=true; break; } }
   side=save; return found; }
-function defendAll(n){ const k=ttKey('d',n), c=TT.get(k); if(c!==undefined) return c;
-  if(n<2) return ttPut(k,!hasLegal(-1));
-  const rep=legalMoves(-1); if(!rep.length) return ttPut(k,true); if(n<2) return ttPut(k,false);
-  for(const r of rep){ make(r); const ok=mates(n-1); unmake(r); if(!ok) return ttPut(k,false); } return ttPut(k,true); }
+function defendAll(n){ const e=ttGet(ttKey('d')); if(e.t<=n) return true; if(e.f>=n) return false;
+  if(n<2){ if(!hasLegal(-1)){ e.t=0; return true; } e.f=Math.max(e.f,1); return false; }
+  let sc=e.sc; if(!sc){
+    const rep=legalReplies(-1); if(!rep.length){ e.t=0; return true; }
+    // 王手をかけられにくい逃げ方から読む（逃げ切りが早く見つかる）。王手が1つもなければその場で逃げ切り
+    sc=[]; for(const r of rep){ make(r); const c=checkMoves().length; unmake(r); if(!c){ e.f=1e9; return false; } sc.push([c,r]); }
+    sc.sort((x,y)=>x[0]-y[0]); e.sc=sc; }
+  for(const [,r] of sc){ make(r); const ok=mates(n-1); unmake(r); if(!ok){ e.f=n; return false; } }
+  e.t=n; return true; }
 function firstMoves(n){ if(P&&P.fm&&n===P.n&&plyN===0) return P.fm.slice(); const res=[]; for(const m of checkMoves()){ make(m); const ok=defendAll(n-1); unmake(m); if(ok) res.push(m); } return res; }
 function minMate(maxN){ for(let n=1;n<=maxN;n+=2){ if(mates(n)) return n; } return 0; }
 function bestDefense(){ // 逃げ切れる手があればそれ、なければいちばん長く粘る手
