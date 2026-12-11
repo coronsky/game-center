@@ -25,6 +25,7 @@
 | shogi | `mcsg_` | |
 | wanko | `mcws_` | |
 | gomoku | `mcgm_` | |
+| connectfour | `mccf_` | |
 | memory | `mcmm_` | |
 | escape | `mcbx_` | |
 | hanoi | `mchn_` | |

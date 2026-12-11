@@ -2,8 +2,8 @@
 (()=>{
 const CIMG=((document.currentScript&&document.currentScript.src)||'').replace(/coins\.js.*$/,'')+'img/coin_paw.webp', CI=`<img src="${CIMG}" alt="コイン" style="height:1.15em;vertical-align:middle">`;
 const PK='mcgc_p', MK='mcgc_m', CAP=300;
-const GN={reversi:'リバーシ',shogi:'将棋',wanko:'ワンコしょうぎ',gomoku:'五目ならべ',memory:'神経衰弱',escape:'箱入りワンコ',rings:'知恵の輪',peg:'ペグソリティア',slide:'スライドパズル',hanoi:'ハノイの塔'};
-const BATTLE=['reversi','shogi','wanko','gomoku','memory'], PUZZLE=['escape','peg','slide','hanoi'];
+const GN={reversi:'リバーシ',shogi:'将棋',wanko:'ワンコしょうぎ',gomoku:'五目ならべ',connectfour:'4目ならべ',memory:'神経衰弱',escape:'箱入りワンコ',rings:'知恵の輪',peg:'ペグソリティア',slide:'スライドパズル',hanoi:'ハノイの塔'};
+const BATTLE=['reversi','shogi','wanko','gomoku','connectfour','memory'], PUZZLE=['escape','peg','slide','hanoi'];
 const RANKS=[{n:'ルーキー',c:0},{n:'ブロンズ',c:120},{n:'シルバー',c:600},{n:'ゴールド',c:1800},{n:'プラチナ',c:4800},{n:'ダイヤ',c:9600},{n:'マスター',c:18000}];
 const rankOf=c=>{let r=RANKS[0]; for(const x of RANKS) if(c>=x.c) r=x; return r};
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
