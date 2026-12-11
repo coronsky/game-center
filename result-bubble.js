@@ -1,6 +1,8 @@
 // 結果ダイアログ：ひとりで遊んだとき、コロンかムーンが1人だけ出て、吹き出しでひとこと。
 // 各ゲームの showResult(o) の最後で window.soloAvatar(o) を呼ぶ。対戦（winner が 1/2）のときは何もしない。
 (function(){
+  const BASE=((document.currentScript&&document.currentScript.src)||'').replace(/result-bubble\.js.*$/,'');
+  const POSE={clear:[1,2],perfect:[2,4],sorry:[3],draw:[0]};
   // 1つのセリフ＝2行以内（1行10文字前後）。行ごとに改行し、行の途中では折り返さない。
   const CLEAR=[
     ['おめでとう！','ゴールしたよ！'],['やったね！','ナイスプレイ！'],['すごーい！','じょうずだね！'],['ゴール！','おめでとう！'],
@@ -54,9 +56,8 @@
    '.result .avs.solo-on{display:flex!important;justify-content:center;align-items:center;gap:16px;margin:6px 0 10px}'+
    '.result .avs .solo-wrap{display:flex;align-items:center;gap:14px}'+
    '.result .avs .solo-wrap .solo{text-align:center;font-weight:900;font-size:14px;flex:0 0 auto}'+
-   '.result .avs .solo-wrap .ph{width:80px;height:80px;border-radius:50%;background-size:cover;background-position:center;border:4px solid #f0c35a;box-shadow:0 4px 10px rgba(0,0,0,.18);margin:0 auto 4px}'+
-   '.result .avs .solo-wrap .solo.sad .ph{border-color:#9aa;filter:grayscale(.35)}'+
-   '.result .avs .solo-wrap .bub2{position:relative;background:#fff;border:3px solid #f0c35a;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;line-height:1.35;color:#5b3a14;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.15);animation:rbIn .4s ease-out}'+
+   '.result .avs .solo-wrap .ph{width:92px!important;height:92px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));margin:0 auto 2px}'+
+      '.result .avs .solo-wrap .bub2{position:relative;background:#fff;border:3px solid #f0c35a;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;line-height:1.35;color:#5b3a14;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.15);animation:rbIn .4s ease-out}'+
    '.result .avs .solo-wrap .bub2.sad{border-color:#8a8fa8;color:#33364a}'+
    '.result .avs .solo-wrap .bub2 span{display:block;white-space:nowrap}'+
    '.result .avs .solo-wrap .bub2:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:12px solid #f0c35a;border-left:0}'+
@@ -80,7 +81,7 @@
     const who=Math.random()<.5?'colon':'moon',nm=who==='colon'?'コロン':'ムーン',lines=pick(list,kind);
     const sad=kind==='sorry';
     const w=document.createElement('div');w.className='solo-wrap';
-    w.innerHTML='<div class="solo'+(sad?' sad':'')+'"><div class="ph" style="background-image:var(--'+who+')"></div>'+nm+'</div><div class="bub2'+(sad?' sad':'')+'">'+lines.map(t=>'<span>'+t+'</span>').join('')+'</div>';
+    w.innerHTML='<div class="solo'+(sad?' sad':'')+'"><div class="ph" style="background-image:url('+BASE+'oyatsu/img/'+(who==='colon'?'coron':'moon')+'_'+pick(POSE[kind],'pose'+who)+'.webp)"></div>'+nm+'</div><div class="bub2'+(sad?' sad':'')+'">'+lines.map(t=>'<span>'+t+'</span>').join('')+'</div>';
     av.appendChild(w);av.classList.add('solo-on');
     return true;
   };
