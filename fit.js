@@ -122,12 +122,12 @@
   var BASE=(document.currentScript&&document.currentScript.src||'').replace(/fit\.js.*$/,'');
   // [名前, ナチュラル専用か]
   var MAP={'🏠':['home',0],'❓':['help',0],'💡':['hint',0],'⟳':['reset',0],'🔁':['reset',0],'🔄':['reset',0],
-           '🎨':['skin',1],'⚙':['gear',1],'↩':['undo',1],'⚡':['first',1],'🐢':['second',1],'🗺':['map',1],'🎮':['menu',1],'🎲':['random',1]};
-  var RE=/^\s*(🏠|❓|💡|⟳|🔁|🔄|🎨|⚙|↩|⚡|🐢|🗺|🎮|🎲)[\uFE0E\uFE0F]?\s*/;
+           '🎨':['skin',1],'🐾':['paw',0],'✨':['spark',0],'♪':['note',0],'👑':['crown',0],'🎉':['party',0],'🦴':['bone',0],'💕':['heart',0],'💗':['heart',0],'📖':['book',0],'👆':['tap',0],'🏆':['trophy',0],'🏁':['flag',0],'🍪':['cookie',0],'📋':['list',0],'✕':['close',0],'🎯':['target',0],'🔑':['key',0],'🗝':['key',0],'🏅':['medal',0],'⚙':['gear',1],'↩':['undo',1],'⚡':['first',1],'🐢':['second',1],'🗺':['map',1],'🎮':['menu',1],'🎲':['random',1]};
+  var RE=/^\s*(🏠|❓|💡|⟳|🔁|🔄|🐾|✨|♪|👑|🎉|🦴|💕|💗|📖|👆|🏆|🏁|🍪|📋|✕|🎯|🔑|🗝|🏅|🎨|⚙|↩|⚡|🐢|🗺|🎮|🎲)[\uFE0E\uFE0F]?\s*/;
   var SEL='button,.btn,a.btn';
   function css(){
     var t='.mcIco{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;margin-right:.18em;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}';
-    ['home','help','hint','reset'].forEach(function(k){ ['natural','retro','neon'].forEach(function(s){
+    ['home','help','hint','reset','paw','spark','note','crown','party','bone','heart','book','tap','trophy','flag','cookie','list','close','target','key','medal'].forEach(function(k){ ['natural','retro','neon'].forEach(function(s){
       t+=(s==='natural'?'.mcIco[data-k='+k+'],':'')+'body[data-vt='+s+'] .mcIco[data-k='+k+']{background-image:url('+BASE+'img/ico/'+s+'_'+k+'.webp)}';
     }); });
     // 絵があるスキンだけイラスト、無いスキンは元の絵文字を表示
@@ -161,8 +161,8 @@
 // 見出し・説明文・トースト中の 💡⚙↩🗺🎮🎲🏠❓ も、共通ボタンと同じイラストに差し替える（ボタン先頭は上のブロックが担当）
 (function(){
   if(/\/(chase|maze|escroom|logic|yama|machigai)\//.test(location.pathname)) return;   // 絵文字がゲーム内のモノを表すページは除外
-  var G={'🏠':'home','💡':'hint','❓':'help','⚙':'gear','↩':'undo','🗺':'map','🎮':'menu','🎲':'random'};
-  var RE=/(🏠|💡|❓|⚙|↩|🗺|🎮|🎲)[︎️]?/g, HAS=/[🏠💡❓⚙↩🗺🎮🎲]/;
+  var G={'🏠':'home','💡':'hint','❓':'help','⚙':'gear','↩':'undo','🗺':'map','🎮':'menu','🎲':'random','🐾':'paw','✨':'spark','♪':'note','👑':'crown','🎉':'party','🦴':'bone','💕':'heart','💗':'heart','📖':'book','👆':'tap','🏆':'trophy','🏁':'flag','🍪':'cookie','📋':'list','✕':'close','🎯':'target','🔑':'key','🗝':'key','🏅':'medal'};
+  var RE=/(🏠|💡|❓|⚙|↩|🗺|🎮|🎲|🐾|✨|♪|👑|🎉|🦴|💕|💗|📖|👆|🏆|🏁|🍪|📋|✕|🎯|🔑|🗝)[\uFE0E\uFE0F]?/g, HAS=/(🏠|💡|❓|⚙|↩|🗺|🎮|🎲|🐾|✨|♪|👑|🎉|🦴|💕|💗|📖|👆|🏆|🏁|🍪|📋|✕|🎯|🔑|🗝)/;
   var OK='h1,h2,h3,p,li,.tip,.hq,.toast,#toast,#tst,.msg,.note,.say,.bub2', NO='button,a,canvas,script,style,textarea,input,option,title,.mcIco,[data-noico]';
   function conv(n){
     var p=n.parentNode; if(!p||p.nodeType!==1||!HAS.test(n.nodeValue)) return;
