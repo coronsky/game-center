@@ -535,7 +535,7 @@ function showResult(o){ // o:{winner,title,score,msg,extra,rec}
   $('resTitle').textContent=o.title; $('resScore').textContent=o.score||''; $('resMsg').textContent=o.msg||''; $('resExtra').innerHTML=o.extra||''; $('resRec').textContent=o.rec||'';
   $('avB').className=o.winner===1?'win':(o.winner?'lose':''); $('avW').className=o.winner===2?'win':(o.winner?'lose':'');
   $('avB').querySelector('.crown').textContent=o.winner===1?'👑':''; $('avW').querySelector('.crown').textContent=o.winner===2?'👑':'';
-  try{window.soloAvatar&&window.soloAvatar(o)}catch(e){}
+  try{window.soloAvatar&&window.soloAvatar(Object.assign({cpuRes:(()=>{try{return !o.winner?'draw':o.winner===+S.side?'win':'lose'}catch(e){return ''}})()},o))}catch(e){}
   setTimeout(()=>openM('mRes'),o.delay??900);
 }
 

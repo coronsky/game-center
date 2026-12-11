@@ -72,10 +72,11 @@
     const old=av.querySelector('.solo-wrap');if(old)old.remove();
     av.classList.remove('solo-on');
     if(getComputedStyle(av).display==='none')return false;   // このゲームは丸写真を出さない
-    if(o&&o.winner)return false;                       // 対戦・勝者あり → 従来どおり
+    if(o&&o.winner&&!o.cpuRes)return false;            // 人間同士の対戦・勝者あり → 従来どおり（CPU戦は cpuRes で勝ち負けを渡す）
     const text=String(o&&o.title||'')+' '+String(o&&o.msg||'')+' '+String(o&&o.score||'');
     let kind='clear',list=CLEAR;
-    if(DRAW_RE.test(text)){kind='draw';list=DRAW}
+    if(o&&o.cpuRes){ kind=o.cpuRes==='win'?'clear':o.cpuRes==='draw'?'draw':'sorry'; list=kind==='clear'?CLEAR:kind==='draw'?DRAW:SORRY }
+    else if(DRAW_RE.test(text)){kind='draw';list=DRAW}
     else if(SORRY_RE.test(text)){kind='sorry';list=SORRY}
     else if(/★★★/.test(String(o&&o.msg||''))){kind='perfect';list=PERFECT}
     const who=Math.random()<.5?'colon':'moon',nm=who==='colon'?'コロン':'ムーン',lines=pick(list,kind);
