@@ -289,7 +289,7 @@ body[data-vt=neon] .pt::before{background:#0b0524;box-shadow:inset 0 0 8px rgba(
   <div class="row"><div class="lb">CPUのつよさ</div><div class="seg" data-k="level"><button data-v="1">やさしい</button><button data-v="2">ふつう</button><button data-v="3">つよい</button></div></div>
   </div>
   <div class="row"><div class="lb">盤の大きさ</div><div class="seg" data-k="size"><button data-v="65">小<br><small>6×5</small></button><button data-v="76">ふつう<br><small>7×6</small></button><button data-v="87">大<br><small>8×7</small></button></div></div>
-  <div class="row"><div class="lb">ハンデ（あなたのコマが…）</div><div class="seg" data-k="hcap"><button data-v="none">なし</button><button data-v="plus1">最初に1つ<br><small>ハンデ小</small></button><button data-v="plus2">最初に2つ<br><small>ハンデ大</small></button><button data-v="minus1">相手が1つ<br><small>チャレンジ</small></button></div></div>
+  <div class="row"><div class="lb">ハンデ（あなたのコマが…）</div><div class="seg" data-k="hcap"><button data-v="none">なし</button><button data-v="plus1">最初に1つ<br><small>ハンデあり</small></button><button data-v="minus1">相手が1つ<br><small>チャレンジ</small></button></div></div>
   <div class="row"><div class="lb">石のデザイン</div><div class="seg" data-k="stone"><button data-v="plain">ふつう</button><button data-v="face">ワンコの顔</button></div></div>
   <div class="tg"><span>ワンコのおしゃべり</span><div class="sw" data-k="talk"></div></div>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
@@ -388,6 +388,7 @@ function showResult(o){ // o:{winner,title,score,msg,extra,rec}
 // ===== 4目ならべ =====
 const store=mkStore('mccf_');
 const S=Object.assign({mode:'cpu',side:'1',level:'2',size:'76',hcap:'none',stone:'face',talk:true,sound:true},store.get('settings',{}));
+if(S.hcap==='plus2') S.hcap='none';
 SND.on=S.sound; TALK.on=S.talk;
 let rec=store.get('rec',{});
 let R=6,C=7,builtKey='';
@@ -423,11 +424,11 @@ function negamax(bd,p,depth,al,be,cnt){
 function think(p,lv){
   const bd=b.slice(), o=3-p, cols=ORDC.filter(c=>rowOf(bd,c)>=0);
   const wins=pl=>cols.filter(c=>{ const i=rowOf(bd,c)*C+c; bd[i]=pl; const w=lineFrom(bd,i,pl); bd[i]=0; return !!w; });
-  if(lv===1&&Math.random()<.35) return cols[(Math.random()*cols.length)|0];
-  const my=wins(p); if(my.length&&(lv>1||Math.random()<.8)) return my[0];
-  const th=wins(o); if(th.length&&(lv>1||Math.random()<.6)) return th[0];
-  const depth=({1:2,2:5,3:C>=8?7:8}[lv]||5); let best=cols[0],bv=-1e9;
-  for(const c of cols){ const i=rowOf(bd,c)*C+c; bd[i]=p; const v=-negamax(bd,o,depth-1,-1e9,1e9)+(lv<3?Math.random()*(lv===1?6:1.5):0); bd[i]=0; if(v>bv){bv=v;best=c} }
+  if(lv===1&&Math.random()<.5) return cols[(Math.random()*cols.length)|0];
+  const my=wins(p); if(my.length&&(lv>1||Math.random()<.6)) return my[0];
+  const th=wins(o); if(th.length&&(lv>2||Math.random()<(lv===1?.4:.85))) return th[0];
+  const depth=({1:1,2:3,3:5}[lv]||3); let best=cols[0],bv=-1e9;
+  for(const c of cols){ const i=rowOf(bd,c)*C+c; bd[i]=p; const v=-negamax(bd,o,depth-1,-1e9,1e9)+Math.random()*({1:8,2:3,3:1.5}[lv]||0); bd[i]=0; if(v>bv){bv=v;best=c} }
   return best; }
 // ----- UI -----
 const cells=[], cols=[];
@@ -458,9 +459,9 @@ function newGame(){
   document.body.classList.toggle('st-face',S.stone==='face');
   b=new Array(R*C).fill(0); turn=FIRST(); hist=[]; over=false; busy=false; last=-1; hintC=-1; winLine=[];
   cells.forEach(c=>{c.innerHTML='';c._h=''});
-  { const me=+S.side, ot=3-me, bot=(R-1)*C, m=(C-1)>>1, hc={plus1:[[m,me]],plus2:[[m-1,me],[m+1,me]],minus1:[[m,ot]]}[S.hcap]; if(hc) hc.forEach(([c,p])=>{ b[bot+c]=p; }); }
+  { const me=+S.side, ot=3-me, bot=(R-1)*C, m=(C-1)>>1, hc={plus1:[[m,me]],minus1:[[m,ot]]}[S.hcap]; if(hc) hc.forEach(([c,p])=>{ b[bot+c]=p; }); }
   if(S.mode==='pvp'){$('tagB').textContent='プレイヤー1';$('tagW').textContent='プレイヤー2'} else {$('tagB').textContent=(S.side==='1'?'あなた':'CPU')+(FIRST()===1?'・先手':'・後手');$('tagW').textContent=(S.side==='2'?'あなた':'CPU')+(FIRST()===2?'・先手':'・後手')}
-  $('info').textContent=(S.mode==='pvp'?'2人で対戦':'CPU：'+{1:'やさしい',2:'ふつう',3:'つよい'}[S.level])+'・'+C+'×'+R+({none:'',plus1:'・ハンデ小',plus2:'・ハンデ大',minus1:'・チャレンジ'}[S.hcap]||'');
+  $('info').textContent=(S.mode==='pvp'?'2人で対戦':'CPU：'+{1:'やさしい',2:'ふつう',3:'つよい'}[S.level])+'・'+C+'×'+R+({none:'',plus1:'・ハンデあり',minus1:'・チャレンジ'}[S.hcap]||'');
   render(); setTimeout(()=>{sayText(1,'4つならべるワン！');setTimeout(()=>sayText(2,'じゃましちゃうよ♪'),500)},300);
   next();
 }
