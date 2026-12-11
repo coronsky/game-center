@@ -253,7 +253,7 @@ body[data-vt=retro] .lines line{stroke:#f2c25a;stroke-opacity:.8}body[data-vt=re
 body[data-vt=neon] .st.B{background-image:url(../img/gomoku/stone_neon_B.webp?v=1)!important}
 body[data-vt=neon] .st.W{background-image:url(../img/gomoku/stone_neon_W.webp?v=1)!important}
 /* ---- 4目ならべ 盤 ---- */
-#gb{display:grid!important;grid-template-columns:repeat(7,1fr);gap:0;aspect-ratio:7/6!important;padding:2%;border-radius:14px!important;background:linear-gradient(135deg,#e7c488,#d4a05c)!important;box-shadow:inset 0 3px 8px rgba(90,50,20,.35)!important}
+#gb{display:grid!important;grid-template-columns:repeat(7,1fr);gap:0;aspect-ratio:var(--cols,7)/var(--rows,6)!important;padding:2%;border-radius:14px!important;background:linear-gradient(135deg,#e7c488,#d4a05c)!important;box-shadow:inset 0 3px 8px rgba(90,50,20,.35)!important}
 .col{display:grid;grid-template-rows:repeat(6,1fr);cursor:pointer;border-radius:12px;position:relative}
 .col.hint{background:rgba(255,205,70,.38);animation:hp 1s infinite}
 .pt{position:relative}
@@ -288,6 +288,8 @@ body[data-vt=neon] .pt::before{background:#0b0524;box-shadow:inset 0 0 8px rgba(
   <div id="rowCpu">
   <div class="row"><div class="lb">CPUのつよさ</div><div class="seg" data-k="level"><button data-v="1">やさしい</button><button data-v="2">ふつう</button><button data-v="3">つよい</button></div></div>
   </div>
+  <div class="row"><div class="lb">盤の大きさ</div><div class="seg" data-k="size"><button data-v="65">小<br><small>6×5</small></button><button data-v="76">ふつう<br><small>7×6</small></button><button data-v="87">大<br><small>8×7</small></button></div></div>
+  <div class="row"><div class="lb">ハンデ（あなたのコマが…）</div><div class="seg" data-k="hcap"><button data-v="none">なし</button><button data-v="plus1">最初に1つ<br><small>ハンデ小</small></button><button data-v="plus2">最初に2つ<br><small>ハンデ大</small></button><button data-v="minus1">相手が1つ<br><small>チャレンジ</small></button></div></div>
   <div class="row"><div class="lb">石のデザイン</div><div class="seg" data-k="stone"><button data-v="plain">ふつう</button><button data-v="face">ワンコの顔</button></div></div>
   <div class="tg"><span>ワンコのおしゃべり</span><div class="sw" data-k="talk"></div></div>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
@@ -301,6 +303,7 @@ body[data-vt=neon] .pt::before{background:#0b0524;box-shadow:inset 0 0 8px rgba(
   <p>👆 落としたい列をタップ。</p>
   <p>⚠️ 相手が3つならぶと「リーチ」。ふせがないと次で負けちゃうかも！</p>
   <p>💡 ヒントでおすすめの列が光ります。</p>
+  <p>⚙︎ 設定で盤の大きさ（6×5・7×6・8×7）を変えられるよ。「ハンデ」は、最初から自分のコマを置いてもらったり、逆に相手に置かせてチャレンジしたりできます。</p>
   <div class="acts"><button class="btn g" data-close="mHelp">わかった！</button></div>
 </div></div>
 <div style="display:none">
@@ -384,10 +387,10 @@ function showResult(o){ // o:{winner,title,score,msg,extra,rec}
 
 // ===== 4目ならべ =====
 const store=mkStore('mccf_');
-const S=Object.assign({mode:'cpu',side:'1',level:'2',stone:'face',talk:true,sound:true},store.get('settings',{}));
+const S=Object.assign({mode:'cpu',side:'1',level:'2',size:'76',hcap:'none',stone:'face',talk:true,sound:true},store.get('settings',{}));
 SND.on=S.sound; TALK.on=S.talk;
 let rec=store.get('rec',{});
-const R=6,C=7;
+let R=6,C=7,builtKey='';
 let b=[], turn=1, hist=[], over=false, busy=false, last=-1, hintC=-1, cpuT=null, gen0=0, winLine=[];
 const isHuman=p=>S.mode==='pvp'||p===+S.side;
 const DIRS=[[0,1],[1,0],[1,1],[1,-1]];
@@ -399,12 +402,14 @@ function lineFrom(bd,i,p){ const r=(i/C)|0,c=i%C;
     if(ln.length>=4) return ln; }
   return null; }
 // ----- AI（アルファベータ探索）-----
-const ORDC=[3,2,4,1,5,0,6];
-const WINS=[]; (()=>{ for(let r=0;r<R;r++) for(let c=0;c<C;c++) for(const [dr,dc] of DIRS){ const er=r+dr*3,ec=c+dc*3; if(er<0||er>=R||ec<0||ec>=C) continue; WINS.push([0,1,2,3].map(k=>(r+dr*k)*C+c+dc*k)); } })();
+let ORDC=[],WINS=[];
+function setSize(k){ C=+k[0]; R=+k[1]; ORDC=[...Array(C).keys()].sort((a,b)=>Math.abs(a-(C-1)/2)-Math.abs(b-(C-1)/2)||a-b); WINS=[]; for(let r=0;r<R;r++) for(let c=0;c<C;c++) for(const [dr,dc] of DIRS){ const er=r+dr*3,ec=c+dc*3; if(er<0||er>=R||ec<0||ec>=C) continue; WINS.push([0,1,2,3].map(k=>(r+dr*k)*C+c+dc*k)); } }
+setSize(S.size);
+
 function evalB(bd,p){ const o=3-p; let sc=0;
   for(const w of WINS){ let m=0,e=0; for(const i of w){ const v=bd[i]; if(v===p) m++; else if(v===o) e++; }
     if(m&&e) continue; if(m===3) sc+=6; else if(m===2) sc+=2; else if(e===3) sc-=7; else if(e===2) sc-=2; }
-  for(let r=0;r<R;r++){ const v=bd[r*C+3]; if(v===p) sc+=3; else if(v===o) sc-=3; }
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++){ const w=3-Math.round(Math.abs(c-(C-1)/2)); if(w<=0) continue; const v=bd[r*C+c]; if(v===p) sc+=w; else if(v===o) sc-=w; }
   return sc; }
 function negamax(bd,p,depth,al,be,cnt){
   let any=false;
@@ -421,14 +426,14 @@ function think(p,lv){
   if(lv===1&&Math.random()<.35) return cols[(Math.random()*cols.length)|0];
   const my=wins(p); if(my.length&&(lv>1||Math.random()<.8)) return my[0];
   const th=wins(o); if(th.length&&(lv>1||Math.random()<.6)) return th[0];
-  const depth={1:2,2:5,3:8}[lv]||5; let best=cols[0],bv=-1e9;
+  const depth=({1:2,2:5,3:C>=8?7:8}[lv]||5); let best=cols[0],bv=-1e9;
   for(const c of cols){ const i=rowOf(bd,c)*C+c; bd[i]=p; const v=-negamax(bd,o,depth-1,-1e9,1e9)+(lv<3?Math.random()*(lv===1?6:1.5):0); bd[i]=0; if(v>bv){bv=v;best=c} }
   return best; }
 // ----- UI -----
 const cells=[], cols=[];
 function buildUI(){
-  const g=$('gb'); g.innerHTML=''; cells.length=0; cols.length=0;
-  for(let c=0;c<C;c++){ const col=document.createElement('div'); col.className='col'; col.onclick=()=>onCol(c);
+  const g=$('gb'); g.innerHTML=''; cells.length=0; cols.length=0; g.style.setProperty('--cols',C); g.style.setProperty('--rows',R); g.style.gridTemplateColumns=`repeat(${C},1fr)`;
+  for(let c=0;c<C;c++){ const col=document.createElement('div'); col.className='col'; col.style.gridTemplateRows=`repeat(${R},1fr)`; col.onclick=()=>onCol(c);
     for(let r=0;r<R;r++){ const pt=document.createElement('div'); pt.className='pt'; col.appendChild(pt); cells[r*C+c]=pt; }
     g.appendChild(col); cols.push(col); }
 }
@@ -449,12 +454,13 @@ function render(){
 const FIRST=()=>S.order==='second'?3-(+S.side):+S.side;
 function newGame(){
   gen0++; clearTimeout(cpuT);
-  if(!cells.length) buildUI();
+  if(builtKey!==S.size){ setSize(S.size); buildUI(); builtKey=S.size; }
   document.body.classList.toggle('st-face',S.stone==='face');
   b=new Array(R*C).fill(0); turn=FIRST(); hist=[]; over=false; busy=false; last=-1; hintC=-1; winLine=[];
   cells.forEach(c=>{c.innerHTML='';c._h=''});
+  { const me=+S.side, ot=3-me, bot=(R-1)*C, m=(C-1)>>1, hc={plus1:[[m,me]],plus2:[[m-1,me],[m+1,me]],minus1:[[m,ot]]}[S.hcap]; if(hc) hc.forEach(([c,p])=>{ b[bot+c]=p; }); }
   if(S.mode==='pvp'){$('tagB').textContent='プレイヤー1';$('tagW').textContent='プレイヤー2'} else {$('tagB').textContent=(S.side==='1'?'あなた':'CPU')+(FIRST()===1?'・先手':'・後手');$('tagW').textContent=(S.side==='2'?'あなた':'CPU')+(FIRST()===2?'・先手':'・後手')}
-  $('info').textContent=S.mode==='pvp'?'2人で対戦':'CPU：'+{1:'やさしい',2:'ふつう',3:'つよい'}[S.level];
+  $('info').textContent=(S.mode==='pvp'?'2人で対戦':'CPU：'+{1:'やさしい',2:'ふつう',3:'つよい'}[S.level])+'・'+C+'×'+R+({none:'',plus1:'・ハンデ小',plus2:'・ハンデ大',minus1:'・チャレンジ'}[S.hcap]||'');
   render(); setTimeout(()=>{sayText(1,'4つならべるワン！');setTimeout(()=>sayText(2,'じゃましちゃうよ♪'),500)},300);
   next();
 }
@@ -477,7 +483,7 @@ function next(){ if(over) return; render();
   if(!isHuman(turn)){ const g=gen0, p=turn; cpuT=setTimeout(()=>{ if(g!==gen0) return; place(think(p,+S.level)); },450+Math.random()*300); } }
 function finish(w){
   over=true; busy=false; render();
-  const k=S.mode==='pvp'?'pvp':'lv'+S.level; const r=rec[k]||(rec[k]={w:0,l:0,d:0}); let msg;
+  const k=(S.mode==='pvp'?'pvp':'lv'+S.level)+'_'+S.size+(S.hcap==='none'?'':'_'+S.hcap); const r=rec[k]||(rec[k]={w:0,l:0,d:0}); let msg;
   if(S.mode==='pvp') msg=w?(w===1?'コロン':'ムーン')+'チームの勝ち！':'引き分け';
   else if(!w){r.d++;msg='引き分け！'} else if(w===+S.side){r.w++;msg='あなたの勝ち！4つならんだ🎉'} else {r.l++;msg='ざんねん…'+(w===1?'コロン':'ムーン')+'に4つならべられた！'}
   store.set('rec',rec);
