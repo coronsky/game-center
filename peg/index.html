@@ -301,6 +301,13 @@ body .hole.hintA .peg{animation:hb 1s infinite}@keyframes hb{50%{filter:drop-sha
 body .hole.tgt::before{z-index:3;color:#ffd23a;font-size:clamp(18px,6.2vw,27px);-webkit-text-stroke:2.5px #7a3f00;paint-order:stroke fill;text-shadow:0 0 6px #fff,0 2px 3px rgba(0,0,0,.55);animation:tgs 1.4s ease-in-out infinite;pointer-events:none}
 body .hole.tgt.on::before{inset:auto;top:-16%;right:-16%;width:58%;height:58%;font-size:clamp(13px,4.4vw,19px);-webkit-text-stroke:2px #7a3f00}
 @keyframes tgs{50%{transform:scale(1.18)}}
+
+/* 移動先の合図：塗りつぶして縁どり・拡大縮小でめだたせる */
+body .hole.can::after{inset:16%;border:3px solid #fff;background:radial-gradient(circle,#fff3a6 0 35%,#ffd23a 70%);box-shadow:0 0 0 2.5px #8a5a00,0 0 14px 3px rgba(255,210,58,.95);z-index:4;pointer-events:none;animation:cp2 .8s ease-in-out infinite}
+@keyframes cp2{0%,100%{transform:scale(.8);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+body .hole.hintT::after{inset:12%;border:3px solid #fff;background:radial-gradient(circle,#ffd0c8 0 35%,#e5493a 75%);box-shadow:0 0 0 2.5px #7a1a10,0 0 14px 3px rgba(229,73,58,.9);z-index:4;animation:cp2 .8s ease-in-out infinite}
+body .hole.hintA .peg{animation:hb2 .8s ease-in-out infinite}
+@keyframes hb2{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px #ffcd4a) drop-shadow(0 2px 2px rgba(0,0,0,.45))}50%{transform:scale(1.14);filter:drop-shadow(0 0 12px #ffe27a) drop-shadow(0 0 5px #ffb300) drop-shadow(0 2px 2px rgba(0,0,0,.45))}}
 </style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>

@@ -270,10 +270,10 @@ body[data-vt=neon] .pt::before{background:#0b0524;box-shadow:inset 0 0 8px rgba(
 .bwO{container-type:inline-size;width:100%}
 body[data-vt=natural] .bwO{width:100%;margin:0 auto}
 body[data-vt=natural] .boardWrap{margin:10px 2px 0!important}
-body[data-vt=natural] .bwF{position:relative;box-sizing:border-box;margin-top:calc(78.82cqw/var(--cols,7)*.95);height:calc(var(--rows,6)*78.82cqw/var(--cols,7) + 12.45cqw);
-  border-style:solid;border-color:transparent;border-width:18.78cqw 10.48cqw 35.48cqw 10.7cqw;
+body[data-vt=natural] .bwF{position:relative;box-sizing:border-box;margin-top:calc(calc(var(--u,1cqw)*78.82)/var(--cols,7)*.95);height:calc(var(--rows,6)*calc(var(--u,1cqw)*78.82)/var(--cols,7) + calc(var(--u,1cqw)*12.45));
+  border-style:solid;border-color:transparent;border-width:calc(var(--u,1cqw)*18.78) calc(var(--u,1cqw)*10.48) calc(var(--u,1cqw)*35.48) calc(var(--u,1cqw)*10.7);
   border-image:url(../img/c4/natural_frame.webp) 172 96 325 98 stretch;filter:drop-shadow(0 6px 8px rgba(70,40,15,.3))}
-body[data-vt=natural] #gb{position:absolute!important;left:-.2cqw;top:-18.34cqw;width:79.5cqw;aspect-ratio:var(--cols,7)/var(--rows,6)!important;padding:0!important;border-radius:0!important;background:linear-gradient(#3b2a22,#251a15)!important;box-shadow:none!important;overflow:visible}
+body[data-vt=natural] #gb{position:absolute!important;left:calc(var(--u,1cqw)*-.2);top:calc(var(--u,1cqw)*-18.34);width:calc(var(--u,1cqw)*79.5);aspect-ratio:var(--cols,7)/var(--rows,6)!important;padding:0!important;border-radius:0!important;background:linear-gradient(#3b2a22,#251a15)!important;box-shadow:none!important;overflow:visible}
 body[data-vt=natural] .pt::before{display:none}
 body[data-vt=natural] .pl{display:block;position:absolute;inset:-.5px;background:url(../img/c4/natural_cell.webp) 0 0/100% 100% no-repeat;z-index:2;pointer-events:none}
 body[data-vt=natural] .st.B,body[data-vt=natural] .st.W{background:none!important;filter:none!important}
@@ -555,4 +555,11 @@ document.getElementById('vtBtn').addEventListener('click',e=>{e.stopPropagation(
 })();
 
 })();</script><script src="../fit.js"></script><script src="../backup.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{})</script>
-<script src="../bgm.js" data-mount=".app"></script><script src="../result-bubble.js"></script></body></html>
+<script src="../bgm.js" data-mount=".app"></script><script src="../result-bubble.js"></script><script>
+/* 盤のサイズ単位（幅の1%）をpxで持つ：文字サイズ変更(zoom)でcqwがずれる端末対策 */
+(function(){var bo=document.getElementById('bwO');if(!bo)return;
+ function U(){var w=bo.clientWidth;if(w>0)bo.style.setProperty('--u',(w/100)+'px')}
+ U();try{new ResizeObserver(U).observe(bo)}catch(e){}
+ addEventListener('resize',U);addEventListener('load',U);setInterval(U,1500)})();
+</script>
+</body></html>
