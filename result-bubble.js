@@ -54,15 +54,15 @@
   st.textContent=
    '.result .avs.solo-on>:not(.solo-wrap){display:none!important}'+
    '.result .avs.solo-on{display:flex!important;justify-content:center;align-items:center;gap:16px;margin:6px 0 10px}'+
-   '.result .avs .solo-wrap{display:flex;align-items:center;gap:14px}'+
+   '.result .avs .solo-wrap{display:flex;flex-direction:row-reverse;align-items:center;gap:14px}'+
    '.result .avs .solo-wrap .solo{text-align:center;font-weight:900;font-size:14px;flex:0 0 auto}'+
    '.result .avs .solo-wrap .ph{width:92px!important;height:92px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));margin:0 auto 2px}'+
       '.result .avs .solo-wrap .bub2{position:relative;background:#fff;border:3px solid #f0c35a;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;line-height:1.35;color:#5b3a14;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.15);animation:rbIn .4s ease-out}'+
    '.result .avs .solo-wrap .bub2.sad{border-color:#8a8fa8;color:#33364a}'+
    '.result .avs .solo-wrap .bub2 span{display:block;white-space:nowrap}'+
-   '.result .avs .solo-wrap .bub2:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:12px solid #f0c35a;border-left:0}'+
-   '.result .avs .solo-wrap .bub2.sad:before{border-right-color:#8a8fa8}'+
-   '.result .avs .solo-wrap .bub2:after{content:"";position:absolute;left:-7px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:9px solid #fff;border-left:0}'+
+   '.result .avs .solo-wrap .bub2:before{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:12px solid #f0c35a;border-right:0}'+
+   '.result .avs .solo-wrap .bub2.sad:before{border-left-color:#8a8fa8}'+
+   '.result .avs .solo-wrap .bub2:after{content:"";position:absolute;right:-7px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid #fff;border-right:0}'+
    '@keyframes rbIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}';
   document.head.appendChild(st);
 
