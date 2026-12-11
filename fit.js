@@ -158,6 +158,40 @@
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',init); else init();
 })();
 
+// 見出し・説明文・トースト中の 💡⚙↩🗺🎮🎲🏠❓ も、共通ボタンと同じイラストに差し替える（ボタン先頭は上のブロックが担当）
+(function(){
+  if(/\/(chase|maze|escroom|logic|yama|machigai)\//.test(location.pathname)) return;   // 絵文字がゲーム内のモノを表すページは除外
+  var G={'🏠':'home','💡':'hint','❓':'help','⚙':'gear','↩':'undo','🗺':'map','🎮':'menu','🎲':'random'};
+  var RE=/(🏠|💡|❓|⚙|↩|🗺|🎮|🎲)[︎️]?/g, HAS=/[🏠💡❓⚙↩🗺🎮🎲]/;
+  var OK='h1,h2,h3,p,li,.tip,.hq,.toast,#toast,#tst,.msg,.note,.say,.bub2', NO='button,a,canvas,script,style,textarea,input,option,title,.mcIco,[data-noico]';
+  function conv(n){
+    var p=n.parentNode; if(!p||p.nodeType!==1||!HAS.test(n.nodeValue)) return;
+    if(p.closest(NO)||!p.closest(OK)) return;
+    var v=n.nodeValue,f=document.createDocumentFragment(),last=0,m; RE.lastIndex=0;
+    while((m=RE.exec(v))){
+      if(m.index>last) f.appendChild(document.createTextNode(v.slice(last,m.index)));
+      var i=document.createElement('i'); i.className='mcIco'; i.setAttribute('data-k',G[m[1]]); i.setAttribute('role','img'); f.appendChild(i);
+      last=m.index+m[0].length;
+    }
+    if(last<v.length) f.appendChild(document.createTextNode(v.slice(last)));
+    p.replaceChild(f,n);
+  }
+  function walk(r){
+    if(r.nodeType===3){ conv(r); return; }
+    if(r.nodeType!==1||/^(SCRIPT|STYLE|CANVAS)$/.test(r.nodeName)) return;
+    var w=document.createTreeWalker(r,4,null,false),a=[],x; while((x=w.nextNode())) if(HAS.test(x.nodeValue)) a.push(x);
+    a.forEach(conv);
+  }
+  function init(){
+    walk(document.body);
+    new MutationObserver(function(ms){
+      for(var k=0;k<ms.length;k++){var m=ms[k];
+        if(m.type==='characterData') conv(m.target); else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]); }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',init); else init();
+})();
+
 // 🔒 の文字を、スキンごとのイラストに差し替える
 (function(){
   var BASE=(document.currentScript&&document.currentScript.src||'').replace(/fit\.js.*$/,'');
