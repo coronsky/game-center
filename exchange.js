@@ -314,7 +314,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .art{position:relative;width:100%;flex:1;min-height:0;border-radius:2%;overflow:hidden;background:#222}
 .tc img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .tc .art img{width:100%;height:100%;object-fit:cover;display:block}
-.tc .bar{flex:none;height:auto;overflow:visible;margin:0;background:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--bc);padding:1.5cqw 8.5cqw 3.8cqw;line-height:1.15}
+.tc .bar{flex:none;height:auto;overflow:visible;margin:0;background:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--bc);padding:1.5cqw 5.5cqw 3.8cqw 11.5cqw;line-height:1.15}
 .tc .nm{min-width:0;font-size:11px;font-size:5.8cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tc .rr{font-size:5.6cqw;letter-spacing:-1px;color:#a07000;flex:none;margin-left:2px}
 .tc.R .rr{color:#1d5fc0}.tc.N .rr{color:#8a8a8a}
