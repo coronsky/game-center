@@ -330,7 +330,7 @@ body[data-theme=neon] #exBtn{background-image:url(img/ex/en_neon.webp);aspect-ra
 .tc .ct{position:absolute;top:6%;right:8%;background:rgba(0,0,0,.65);color:#fff;font:900 6.5cqw sans-serif;border-radius:10px;padding:0 5px;z-index:3}
 .tc .art img.nwt.wait{display:none}.tc .art img.nwt{position:absolute;top:1%;left:2%;width:48%;height:auto;object-fit:contain;inset:auto;right:auto;bottom:auto;top:1%;left:2%;z-index:3;transform-origin:left top;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));animation:nwp 1.2s ease-in-out infinite;pointer-events:none}@keyframes nwp{50%{transform:scale(1.12)}}.tc .nw{position:absolute;top:3%;left:4%;width:17cqw;height:17cqw;background:url(img/ex/nw.webp) center/contain no-repeat;font-size:0;color:transparent;padding:0;z-index:3;filter:drop-shadow(0 1px 2px #0006)}
 .ex .cards{display:grid;gap:8px;margin:10px 0}.ex .cards.c1{grid-template-columns:minmax(0,72%);justify-content:center}.ex .cards.c5{grid-template-columns:repeat(5,1fr)}.ex .cards.c3{grid-template-columns:repeat(3,1fr)}
-.ex .cards.c5 .nm,.ex .cards.c5 .bar,.ex .cards.c5 .no{display:none}
+.ex .cards.c5 .nm,.ex .cards.c5 .no{display:none}.ex .cards.c5 .bar{justify-content:center;padding:.5cqw 0 1.5cqw}.ex .cards.c5 .rr{font-size:13cqw;margin:0;letter-spacing:-.02em;line-height:1}
 .ex .cinfo .tv{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.3)}.ex .jkI{display:block;height:26px;margin:0 auto}
 .ex #exBody{position:relative}
 .ex .jkFr{position:relative;container-type:inline-size;aspect-ratio:1000/324;background:url(img/ex/jk_frame.webp) center/100% 100% no-repeat}
