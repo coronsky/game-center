@@ -680,4 +680,27 @@ document.getElementById('vtBtn').addEventListener('click',e=>{e.stopPropagation(
 })();
 
 })();</script><script src="../fit.js"></script><script src="../backup.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{})</script>
-<script src="../bgm.js" data-mount=".app"></script><script src="../result-bubble.js"></script><script src="../stars.js"></script></body></html>
+<script src="../bgm.js" data-mount=".app"></script><script src="../result-bubble.js"></script><script src="../stars.js"></script><script>
+/* コマが「ふつう」のときは、文中の「ワンコ」「匹」を「コマ」「こ」に読みかえる */
+(function(){
+ var M=new WeakMap(),busy=false,EX='#mSet,.pick,#bubB,#bubW,script,style';
+ function conv(t){return t.replace(/ワンコ(?!の顔|のおしゃべり|王)/g,'コマ').replace(/匹/g,'こ')}
+ function plain(){try{return !document.body.classList.contains('look-face')}catch(e){return true}}
+ function one(n,pl){
+  var r=M.get(n);
+  if(r&&n.nodeValue!==r.c){r=null;M.delete(n)}            // 中身が入れかわった → 新しい元の文
+  if(pl){ var c=conv(n.nodeValue); if(c!==n.nodeValue){ M.set(n,{o:n.nodeValue,c:c}); n.nodeValue=c } }
+  else if(r){ n.nodeValue=r.o; M.delete(n) }
+ }
+ function run(){
+  if(busy)return;busy=true;var pl=plain();
+  try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var e=n.parentNode;return e&&e.closest&&!e.closest(EX)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),n,a=[];
+   while(n=w.nextNode())a.push(n);a.forEach(function(n){one(n,pl)})}catch(e){}
+  busy=false;
+ }
+ var tm;function later(){clearTimeout(tm);tm=setTimeout(run,30)}
+ new MutationObserver(function(){if(!busy)later()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
+ run();
+})();
+</script>
+</body></html>
