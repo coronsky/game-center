@@ -44,8 +44,8 @@ body{min-height:100vh;display:flex;justify-content:center;background:radial-grad
   padding:8px 14px;font-weight:900;font-size:clamp(14px,4.4vw,19px);letter-spacing:.04em;box-shadow:0 2px 6px rgba(90,61,43,.1);min-height:46px;text-align:center}
 .status.think .txt::after{content:"";display:inline-block;animation:dots 1.2s steps(4) infinite;width:1.4em;text-align:left}
 @keyframes dots{0%{content:""}25%{content:"・"}50%{content:"・・"}75%{content:"・・・"}}
-.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 12px 0}
-.btn{border:none;border-radius:22px;padding:11px 4px;font:inherit;font-weight:900;font-size:clamp(12px,3.6vw,15px);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 12px 0}
+.btn{border:none;border-radius:22px;padding:11px 2px;font:inherit;font-weight:900;font-size:clamp(10px,3vw,15px);min-width:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;
   transition:transform .1s,filter .2s;box-shadow:0 3px 6px rgba(60,40,25,.22),inset 0 1px 0 rgba(255,255,255,.3);color:var(--ink)}
 .btn:active{transform:scale(.95)}
 .btn.g{background:linear-gradient(#6c8a60,var(--green-d));color:#fff}
@@ -276,11 +276,13 @@ body[data-vt=natural] .bwF{position:relative;box-sizing:border-box;margin-top:ca
 body[data-vt=natural] #gb{position:absolute!important;left:-.2cqw;top:-18.34cqw;width:79.5cqw;aspect-ratio:var(--cols,7)/var(--rows,6)!important;padding:0!important;border-radius:0!important;background:linear-gradient(#3b2a22,#251a15)!important;box-shadow:none!important;overflow:visible}
 body[data-vt=natural] .pt::before{display:none}
 body[data-vt=natural] .pl{display:block;position:absolute;inset:-.5px;background:url(../img/c4/natural_cell.webp) 0 0/100% 100% no-repeat;z-index:2;pointer-events:none}
-body[data-vt=natural] .st.B{background-image:url(../img/c4/natural_colon.webp)!important}
-body[data-vt=natural] .st.W{background-image:url(../img/c4/natural_moon.webp)!important}
+body[data-vt=natural] .st.B,body[data-vt=natural] .st.W{background:none!important;filter:none!important}
+body[data-vt=natural] .st::before{content:"";position:absolute;inset:0;border-radius:50%;background:center/100% 100% no-repeat;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+body[data-vt=natural] .st.B::before{background-image:url(../img/c4/natural_colon.webp)}
+body[data-vt=natural] .st.W::before{background-image:url(../img/c4/natural_moon.webp)}
 body[data-vt=natural] .st .fc{inset:17%}
-body[data-vt=natural] .st.B{filter:hue-rotate(-32deg) saturate(2.2) brightness(.82) drop-shadow(0 2px 2px rgba(0,0,0,.5))!important}
-body[data-vt=natural] .st.W{filter:brightness(1.12) saturate(.75) drop-shadow(0 2px 2px rgba(0,0,0,.5))!important}
+body[data-vt=natural] .st.B::before{filter:hue-rotate(-18deg) saturate(1.5) brightness(.6) contrast(1.05)}
+body[data-vt=natural] .st.W::before{filter:brightness(1.12) saturate(.75)}
 body[data-vt=natural] .pl{filter:brightness(.88) contrast(1.06)}
 body[data-vt=natural] .col.hint{background:none;animation:none}
 body[data-vt=natural] .col.hint::after{content:"";position:absolute;inset:0;z-index:3;background:rgba(255,215,90,.38);border-radius:10px;pointer-events:none;animation:hp 1s infinite}
@@ -458,6 +460,8 @@ function buildUI(){
     for(let r=0;r<R;r++){ const pt=document.createElement('div'); pt.className='pt'; pt.innerHTML='<i class="pl"></i>'; col.appendChild(pt); cells[r*C+c]=pt; }
     g.appendChild(col); cols.push(col); }
 }
+window._pl=['../img/c4/natural_colon.webp','../img/c4/natural_moon.webp','../img/c4/natural_cell.webp'].map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
+['--colon','--moon'].forEach(v=>{const m=getComputedStyle(document.documentElement).getPropertyValue(v)||getComputedStyle(document.body).getPropertyValue(v);const u=(m.match(/url\(["']?([^"')]+)/)||[])[1];if(u){const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});window._pl.push(i)}});
 function stoneHTML(p,cls=''){ return `<span class="st ${p===1?'B':'W'} ${cls}"><span class="fc"></span></span>`; }
 function render(){
   for(let i=0;i<R*C;i++){ const c=cells[i], v=b[i]; let st=c._st;
