@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】コロン＆ムーンのおぼえてワンコ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#5a3d2b;--ink2:#7b5a43;--cream:#fffaf1;--line:#e2cfb2;--green:#5d7a52;--green-d:#4a6342}
+html,body{margin:0;background:#f4ead9;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overscroll-behavior:none}
+body{min-height:100vh;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#faf3e6,#f4ead9 55%,#ecdcc3)}
+body[data-vt=retro]{background:#3a160a;color:#fbe9c8;--cream:#55190f;--line:#a8651e;--ink2:#e0b98a}
+body[data-vt=neon]{background:#0f0730;color:#fff;--cream:rgba(20,8,55,.85);--line:#5a3bb0;--ink2:#bfb0ff}
+.wrap{width:100%;max-width:480px;padding:10px 12px 28px;position:relative;user-select:none;-webkit-user-select:none}
+.top{display:flex;align-items:center;gap:8px;margin:30px 0 6px}.top h1{flex:1;margin:0;font-size:20px;text-align:center}
+.top a,.btn{border:2px solid var(--line);background:var(--cream);color:inherit;border-radius:14px;padding:8px 12px;font:inherit;font-weight:900;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.g{background:linear-gradient(#6c8a60,var(--green-d));color:#fff;border-color:#3f5541}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.45}
+.card{background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 3px 8px rgba(90,61,43,.12)}
+.mode{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:8px 0}
+.mode .e{font-size:38px;width:52px;text-align:center}.mode b{display:block;font-size:17px}.mode small{display:block;opacity:.8;font-size:12px;line-height:1.4}.mode i{font-style:normal;font-size:11px;font-weight:900;color:#c26a1b}
+.dog{display:flex;align-items:center;gap:10px;margin:6px 0}.dog img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 2px 6px #0003;flex:none}
+.say{position:relative;background:#fff;color:#5b3a14;border:3px solid #f0c35a;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;line-height:1.35;flex:1;min-height:48px;display:flex;align-items:center}
+.say:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-right:12px solid #f0c35a;border-left:0}
+.info{display:flex;gap:8px}.info div{flex:1;text-align:center;background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:4px;font-size:11px;font-weight:700}.info b{display:block;font-size:20px}
+.area{margin:10px auto;width:100%;max-width:380px;aspect-ratio:1;position:relative}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%}
+.pad{border:0;border-radius:28px;font-size:44px;cursor:pointer;opacity:.55;box-shadow:inset 0 -8px 0 rgba(0,0,0,.22),0 4px 8px rgba(0,0,0,.2);transition:opacity .08s,transform .08s;color:#fff}
+.pad.lit{opacity:1;transform:scale(1.04);filter:brightness(1.35) drop-shadow(0 0 14px #fff)}
+.grid{display:grid;gap:8px;height:100%}
+.cell{border:2px solid var(--line);border-radius:14px;background:linear-gradient(#fff7e6,#ecd5ae);cursor:pointer;padding:0;position:relative;overflow:hidden;font-size:30px}
+body[data-vt=retro] .cell{background:linear-gradient(#8a2a1d,#55190f)}body[data-vt=neon] .cell{background:rgba(255,255,255,.08)}
+.cell img{width:86%;height:86%;object-fit:cover;border-radius:50%;display:block;margin:7%}
+.cell.on{background:#fff3c8;border-color:#e6b422}.cell.ok{background:#d7f0c8;border-color:#5c8858}.cell.ng{background:#ffd5d0;border-color:#c0392b}
+.cell.pop img{animation:pp .3s}@keyframes pp{from{transform:scale(.3)}to{transform:none}}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:90px}
+.it{width:64px;height:64px;border:2px solid var(--line);border-radius:16px;background:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:#000}
+.it.ok{background:#d7f0c8;border-color:#5c8858}.it.ng{background:#ffd5d0;border-color:#c0392b}
+.curtain{background:repeating-linear-gradient(90deg,#c0615a 0 14px,#a84c46 14px 28px);color:#fff;border-radius:16px;padding:26px 0;text-align:center;font-weight:900;font-size:18px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.lbl{text-align:center;font-weight:900;margin:6px 0}
+.ov{position:fixed;inset:0;background:rgba(40,25,15,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.ov.on{display:flex}
+.ov .box{background:#fffaf1;color:var(--ink);border:3px solid #c9a06a;border-radius:22px;padding:18px;width:100%;max-width:340px;text-align:center}
+.ov .box h2{margin:0 0 6px}.big{font-size:40px;font-weight:900;color:#c26a1b}.acts{display:flex;gap:8px;margin-top:12px}.acts .btn{flex:1}
+</style></head><body>
+<div class="wrap" id="app">
+ <div class="top"><a href="../lab/">← ラボ</a><h1>おぼえてワンコ</h1><button class="btn" id="snd">♪ON</button></div>
+ <div id="menu">
+  <div class="dog"><img src="../img/colon.webp" alt=""><div class="say">みて、おぼえて、あてっこしよう！<br>どれであそぶ？</div></div>
+  <button class="card mode" data-m="seq"><span class="e">🐾</span><span><b>ならびを まねっこ</b><small>ひかった じゅんばんを そのまま おして！ だんだん ながくなるよ</small><i id="b_seq"></i></span></button>
+  <button class="card mode" data-m="grid"><span class="e">🐶</span><span><b>どこに いた？</b><small>ワンコが かくれた マスを おぼえて ぜんぶ タップ！</small><i id="b_grid"></i></span></button>
+  <button class="card mode" data-m="miss"><span class="e">🦴</span><span><b>なにが きえた？</b><small>ならんだ おやつを おぼえて、なくなった 1つを あてよう</small><i id="b_miss"></i></span></button>
+  <div class="card" style="font-size:12px;line-height:1.6">【叩き台】あそびかたの かんたんな ためし版です。<br>ミス3回でおしまい（まねっこは1回まちがえたらおしまい）。</div>
+ </div>
+ <div id="play" style="display:none">
+  <div class="info"><div>レベル<b id="lv">1</b></div><div>ライフ<b id="lf">❤❤❤</b></div><div>ベスト<b id="bs">0</b></div></div>
+  <div class="dog"><img id="dg" src="../img/colon.webp" alt=""><div class="say" id="say"></div></div>
+  <div id="stage"></div>
+  <div style="text-align:center"><button class="btn" id="quit">やめる</button></div>
+ </div>
+</div>
+<div class="ov" id="res"><div class="box"><h2 id="rt">おしまい！</h2><div class="big" id="rs"></div><div id="rm" style="margin-top:6px;font-weight:700"></div><div class="acts"><button class="btn" id="rb">メニュー</button><button class="btn g" id="ra">もう一回！</button></div></div></div>
+<script src="../sfx.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+try{document.body.dataset.vt=localStorage.getItem('mc_vt')||'natural'}catch(e){document.body.dataset.vt='natural'}
+const best=Object.assign({seq:0,grid:0,miss:0},LS('mcom_best',{}));
+const NAMES={seq:'ならびを まねっこ',grid:'どこに いた？',miss:'なにが きえた？'};
+let snd=LS('mcom_snd',1),AC=null;
+function tone(f,d,ty,v){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const jingle=a=>a.forEach((f,i)=>setTimeout(()=>tone(f,.25),i*110));
+$('snd').onclick=()=>{snd=snd?0:1;SV('mcom_snd',snd);$('snd').textContent=snd?'♪ON':'♪OFF'};$('snd').textContent=snd?'♪ON':'♪OFF';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.random()*n|0,shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function refreshBest(){for(const k in NAMES)$('b_'+k).textContent=best[k]?'ベスト：'+best[k]+(k==='seq'?' こ':' レベル'):''}
+refreshBest();
+let M=null,G=0,lives=3,lvl=1,busy=false,alive=false;
+const SAY={start:['よーく みててね！','ちゅうもく〜！','いくよ〜！'],ok:['せいかい！','すごーい！','ばっちり！','かんぺき！'],ng:['あれれ？','おしい！','ざんねん…']};
+function say(k,t){const d=(Math.random()<.5)?'colon':'moon';$('dg').src='../img/'+d+'.webp';$('say').textContent=t||SAY[k][rnd(SAY[k].length)]}
+function hud(){$('lv').textContent=lvl;$('lf').textContent=M==='seq'?'—':'❤'.repeat(lives)+'♡'.repeat(3-lives);$('bs').textContent=best[M]}
+function start(m){M=m;G++;lvl=1;lives=3;alive=true;busy=false;$('menu').style.display='none';$('play').style.display='';$('res').classList.remove('on');hud();round()}
+function end(){alive=false;const sc=M==='seq'?lvl-1:lvl-1;const nb=sc>best[M];if(nb){best[M]=sc;SV('mcom_best',best)}
+ try{window.MC&&MC.report('oboete',sc>=5?'clear':'play',{lv:sc})}catch(e){}
+ tone(220,.5,'sawtooth',.12);$('rt').textContent=nb&&sc>0?'🎉 しんきろく！':'おしまい！';$('rs').textContent=sc+(M==='seq'?' こ':' レベル');
+ $('rm').textContent=NAMES[M]+(nb&&sc>0?'':'　ベスト '+best[M]);setTimeout(()=>$('res').classList.add('on'),700);refreshBest()}
+const round=()=>({seq:rSeq,grid:rGrid,miss:rMiss}[M])();
+$('quit').onclick=()=>{G++;alive=false;$('play').style.display='none';$('menu').style.display='';refreshBest()};
+$('rb').onclick=()=>{$('res').classList.remove('on');$('quit').onclick()};$('ra').onclick=()=>start(M);
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+
+/* ---- 1 ならびを まねっこ ---- */
+const PADC=['#e0584a','#4a8fe0','#5aae4a','#e8b830'],PADF=[262,330,392,523],PADE=['🐾','🦴','🍖','⭐'];
+let seq=[];
+async function rSeq(){const g=G;
+ if(lvl===1)seq=[];
+ $('stage').innerHTML='<div class="area"><div class="pads">'+PADC.map((c,i)=>`<button class="pad" data-i="${i}" style="background:${c}">${PADE[i]}</button>`).join('')+'</div></div>';
+ const pads=[...document.querySelectorAll('.pad')];hud();
+ seq.push(rnd(4));busy=true;say('start');await sleep(900);
+ const sp=Math.max(280,520-lvl*18);
+ for(const i of seq){if(g!==G)return;pads[i].classList.add('lit');tone(PADF[i],sp/1000);await sleep(sp);pads[i].classList.remove('lit');await sleep(120)}
+ if(g!==G)return;say('',lvl===1?'おなじ じゅんばんで おしてね！':seq.length+'こ！ おして！');busy=false;let pos=0;
+ pads.forEach(p=>p.onclick=async()=>{if(busy||!alive||g!==G)return;const i=+p.dataset.i;p.classList.add('lit');tone(PADF[i],.2);setTimeout(()=>p.classList.remove('lit'),160);
+  if(i!==seq[pos]){busy=true;say('ng');end();return}
+  pos++;if(pos===seq.length){busy=true;say('ok');jingle([523,659,784]);lvl++;hud();await sleep(900);if(g===G)round()}});
+}
+/* ---- 2 どこに いた？ ---- */
+async function rGrid(){const g=G;const size=lvl<=3?3:lvl<=7?4:5,cnt=Math.min(2+lvl,Math.floor(size*size*.55));
+ const tg=new Set(shuf([...Array(size*size).keys()]).slice(0,cnt));
+ $('stage').innerHTML=`<div class="area"><div class="grid" style="grid-template-columns:repeat(${size},1fr);grid-template-rows:repeat(${size},1fr)">`+[...Array(size*size).keys()].map(i=>`<button class="cell" data-i="${i}"></button>`).join('')+'</div></div>';
+ const cells=[...document.querySelectorAll('.cell')];hud();busy=true;say('start');await sleep(800);if(g!==G)return;
+ let k=0;tg.forEach(i=>{cells[i].innerHTML=`<img src="../img/${(k++)%2?'moon':'colon'}.webp" alt="">`;cells[i].classList.add('on','pop')});tone(660,.15);
+ await sleep(900+cnt*330);if(g!==G)return;cells.forEach(c=>{c.innerHTML='';c.classList.remove('on','pop')});
+ say('',cnt+'ひき いたよ！ どこかな？');busy=false;let found=0,miss=0;
+ cells.forEach(c=>c.onclick=async()=>{const i=+c.dataset.i;if(busy||!alive||g!==G||c.classList.contains('ok')||c.classList.contains('ng'))return;
+  if(tg.has(i)){c.classList.add('ok','pop');c.innerHTML=`<img src="../img/colon.webp" alt="">`;tone(660+found*60,.15);found++;
+   if(found===cnt){busy=true;say('ok');jingle([523,659,784,1047]);lvl++;hud();await sleep(1000);if(g===G)round()}}
+  else{c.classList.add('ng');c.textContent='✖';tone(180,.3,'sawtooth',.12);lives--;hud();
+   if(lives<=0){busy=true;say('ng');tg.forEach(t=>{if(!cells[t].classList.contains('ok')){cells[t].classList.add('on');cells[t].innerHTML='<img src="../img/moon.webp" alt="">'}});end()}else say('ng')}});
+}
+/* ---- 3 なにが きえた？ ---- */
+const POOL=['🦴','🍖','🍪','🧀','🐟','🍎','🥕','🍓','🧸','⚽','🥏','🎾','🍌','🍩'];
+async function rMiss(){const g=G;const n=Math.min(3+Math.floor((lvl-1)/2),9);
+ const items=shuf(POOL).slice(0,n),gone=rnd(n);hud();busy=true;say('start');
+ $('stage').innerHTML=`<div class="lbl">おぼえてね！</div><div class="row">${items.map(e=>`<div class="it">${e}</div>`).join('')}</div>`;
+ await sleep(1700+n*450);if(g!==G)return;
+ $('stage').innerHTML='<div class="curtain">🐾 ゴソゴソ… 🐾</div>';tone(300,.4,'sine');await sleep(1200);if(g!==G)return;
+ const rest=items.filter((_,i)=>i!==gone);
+ $('stage').innerHTML=`<div class="lbl">いま ここに あるのは…</div><div class="row">${rest.map(e=>`<div class="it">${e}</div>`).join('')}</div><div class="lbl" style="margin-top:14px">どれが きえた？</div><div class="row" id="ch">${shuf(items).map(e=>`<button class="it" data-e="${e}">${e}</button>`).join('')}</div>`;
+ say('',n+'こ のうち 1こ きえたよ！');busy=false;
+ document.querySelectorAll('#ch .it').forEach(b=>b.onclick=async()=>{if(busy||!alive||g!==G)return;
+  if(b.dataset.e===items[gone]){busy=true;b.classList.add('ok');say('ok');jingle([523,659,784]);lvl++;hud();await sleep(1000);if(g===G)round()}
+  else{b.classList.add('ng');tone(180,.3,'sawtooth',.12);lives--;hud();b.disabled=true;
+   if(lives<=0){busy=true;say('ng');document.querySelectorAll('#ch .it').forEach(x=>{if(x.dataset.e===items[gone])x.classList.add('ok')});end()}else say('ng')}});
+}
+</script>
+<script src="../fit.js"></script><script src="../bgm.js" data-mount=".wrap"></script>
+</body></html>
