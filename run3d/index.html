@@ -293,7 +293,7 @@ function drawBoss(){if(!boss)return;const b=boss,w0=W*.52,topY=H*.2,lx=P(b.lane*
  else{cx.fillStyle=vt()==='neon'?'#2a0f5a':'#2b2b3a';cx.beginPath();cx.ellipse(x,y,w*.16,w*.18,0,0,7);cx.fill();const f=Math.sin(time*14);for(const sd of [-1,1]){cx.beginPath();cx.moveTo(x+sd*w*.1,y);cx.quadraticCurveTo(x+sd*w*.35,y-w*(.2+f*.15),x+sd*w*.5,y-w*(.02+f*.2));cx.quadraticCurveTo(x+sd*w*.3,y+w*.1,x+sd*w*.1,y+w*.12);cx.fill()}}}
 function drawDog(){const q=P(dog.x,dog.y,dog.z);if(!q)return;const s=q.s,g=P(dog.x,0,dog.z),im=imgs[who],sz=1.5*s;
  cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(g.x,g.y,s*.4/(1+dog.y*.3),s*.12/(1+dog.y*.3),0,0,7);cx.fill();
- const dxl=dog.lane*LW-dog.x;let pk=inv>1.25?'hit':flyT>0?'fly':dog.slideT>0?'slide':dog.air?'jump':st==='ready'?'c2':stT>0?'c4':slowT>.9?'c5':landT>0?'c3':dxl<-.1?'c0':dxl>.1?'c1':glT>0?'g'+(glT>1.15?0:glT>.8?1:glT>.45?4:3):'r'+(Math.floor(time*(8+speed*.4))%6);
+ const dxl=dog.lane*LW-dog.x;let pk=inv>1.25?'hit':flyT>0?'fly':dog.slideT>0?'slide':dog.air?'jump':st==='ready'?'f2':stT>0?'c4':slowT>.9?'c5':landT>0?'c3':dxl<-.1?'c0':dxl>.1?'c1':glT>0?'g'+(glT>1.15?0:glT>.8?1:glT>.45?4:3):'r'+(Math.floor(time*(8+speed*.4))%6);
  const pn=natI(who+'_'+pk)||natI(who+'_'+(Math.floor(time*8)%2?'run2':'run1'));
  if(inv>0&&flyT<=0&&!(pn&&inv>1.25)&&Math.floor(time*14)%2)return;
  const bob=dog.air||pn?0:Math.abs(Math.sin(time*13))*s*.07,tilt=/^c[01]$/.test(pk)?0:(dog.lane*LW-dog.x)*.35;
