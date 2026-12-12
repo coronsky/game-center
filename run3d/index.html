@@ -83,10 +83,10 @@ function size(){const r=$('stage').getBoundingClientRect();const p=PAL[vt()];RS=
 addEventListener('resize',size);size();
 /* ---- ゲーム状態 ---- */
 const LW=1.1,RW=1.75,GR=-30;
-let st='title',dog,ents,nextZ,speed,t0,coins,lives,inv,shake,flyT,skyEnd,combo,dist,time,last,shakeT,hitMsg,magT,dashT,pts,msg,msgT,mile,shower,sgi=0,fade=0,starT=0,slowT=0,glT=0,glW=4,landT=0,stT=0,compT=0,boss=null,bossN=0,jumpN=0,bossRun=0;const fr={x:0,tx:0};
-function reset(){dog={x:0,lane:0,y:0,vy:0,z:0,air:false,slideT:0};ents=[];nextZ=14;speed=9;coins=0;lives=3;inv=0;shake=0;flyT=0;skyEnd=-1;combo=0;dist=0;time=0;shakeT=0;magT=0;dashT=0;pts=0;msg='';msgT=0;mile=1;shower=false;sgi=0;fade=0;starT=0;slowT=0;glT=0;glW=4;landT=0;stT=0;compT=0;boss=null;bossN=0;jumpN=0;bossRun=0;hud()}
+let st='title',dog,ents,nextZ,speed,t0,coins,lives,inv,shake,flyT,skyEnd,combo,dist,time,last,shakeT,hitMsg,magT,dashT,pts,msg,msgT,mile,shower,sgi=0,fade=0,starT=0,slowT=0,glT=0,glW=4,landT=0,stT=0,compT=0,boss=null,bossN=0,jumpN=0,bossRun=0,cmile=1,popT=0,popN=0;const fr={x:0,tx:0};
+function reset(){dog={x:0,lane:0,y:0,vy:0,z:0,air:false,slideT:0};ents=[];nextZ=14;speed=9;coins=0;lives=3;inv=0;shake=0;flyT=0;skyEnd=-1;combo=0;dist=0;time=0;shakeT=0;magT=0;dashT=0;pts=0;msg='';msgT=0;mile=1;shower=false;sgi=0;fade=0;starT=0;slowT=0;glT=0;glW=4;landT=0;stT=0;compT=0;boss=null;bossN=0;jumpN=0;bossRun=0;cmile=1;popT=0;hud()}
 const mult=()=>Math.min(5,1+Math.floor(combo/10));const score=()=>Math.floor(dog.z)+pts;function note(t){msg=t;msgT=2}
-function hud(){$('hc').textContent=coins;$('hx').textContent=mult()>1?' ×'+mult():'';$('hd').textContent=Math.floor(dog.z);$('hl').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives))}
+function hud(){if(coins>=cmile*100){popN=Math.floor(coins/100)*100;cmile=Math.floor(coins/100)+1;popT=1.8;tone(1175,.4,'triangle',.09)}$('hc').textContent=coins;$('hx').textContent=mult()>1?' ×'+mult():'';$('hd').textContent=Math.floor(dog.z);$('hl').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives))}
 /* ---- ステージ作り ---- */
 const L3=[-1,0,1],rl=()=>L3[Math.random()*3|0];
 function addC(l,z,y){ents.push({k:'coin',x:l*LW,z,y:y||.55,ph:Math.random()*6})}
@@ -256,7 +256,7 @@ const MS=LS.get('mcr3_ms',{});MS.c=Object.assign({coin:0,jump:0,boss:0},MS.c||{}
 const MSL=[{id:1,img:'badge_1',t:'300m はしる',ck:()=>dog.z>=300},{id:2,img:'badge_2',t:'コイン ぜんぶで 300こ',ck:()=>MS.c.coin+coins>=300},{id:3,img:'badge_3',t:'ジャンプ ぜんぶで 100かい',ck:()=>MS.c.jump+jumpN>=100},{id:4,img:'badge_5',t:'ボスカラスを たおす',ck:()=>MS.c.boss+bossRun>=1},{id:5,img:'badge_4',t:'1000m はしる',ck:()=>dog.z>=1000},{id:6,img:'badge_6',t:'5ステージ ぜんぶ 2250m',ck:()=>dog.z>=2250}];
 function chkMs(){for(const m of MSL){if(!MS.d.includes(m.id)&&m.ck()){MS.d.push(m.id);LS.set('mcr3_ms',MS);note('バッジゲット！');tone(1040,.4,'triangle',.08)}}}
 function bgOpen(){$('bgn').textContent=MS.d.length+'/'+MSL.length;$('bgrid').innerHTML=MSL.map(m=>`<div class="bd${MS.d.includes(m.id)?'':' off'}"><img src="img/${m.img}.webp" alt="">${m.t}</div>`).join('')}
-function xup(dt){
+function xup(dt){if(popT>0)popT-=dt;
  if(compT>0){compT-=dt;let bl=-9,bd=99;for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.x-dog.x)>.6){const d=e.z-dog.z;if(d>.5&&d<11&&d<bd){bd=d;bl=e.x}}}
   fr.tx=bl>-9?bl:(dog.lane<=0?LW:-LW);fr.x+=(fr.tx-fr.x)*Math.min(1,dt*6);
   for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.z-(dog.z+.6))<.9&&Math.abs(e.x-fr.x)<.8&&e.y<1.6){e.done=1;coins++;combo++;pts+=10*mult();tone(900+Math.min(combo,12)*55,.08,'sine',.05);hud()}}}
@@ -277,6 +277,10 @@ function drawFriend(){const o=who==='colon'?'moon':'colon',q=P(fr.x,0,dog.z+.6);
  if(pn){const k=s*1.3/260*.92,w=pn.naturalWidth*k,h=pn.naturalHeight*k;cx.drawImage(pn,q.x-w/2,q.y-h,w,h)}
  else{const im=imgs[o];if(im&&im.complete&&im.naturalWidth){const sz=1.35*s;cx.drawImage(im,q.x-sz/2,q.y-sz,sz,sz)}}}
 function bossHint(t,big){if(!t)return;cx.save();cx.textAlign='center';cx.font=`900 ${Math.round(H*(big?.05:.036))}px sans-serif`;cx.lineWidth=Math.max(3,H*.007);cx.strokeStyle='rgba(0,0,0,.6)';cx.fillStyle=big?'#ffe27a':'#fff';const y=H*(big?.5:.36);cx.strokeText(t,W/2,y);cx.fillText(t,W/2,y);cx.restore()}
+function drawPop(){if(popT<=0)return;const k=1.8-popT,e=k<.25?k/.25:1,sc=k<.25?.4+.6*(1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2)):1+Math.sin(k*5)*.03,a=popT<.5?popT/.5:1,ci=natI('o_coin'),r=W*.24*sc;
+ cx.save();cx.globalAlpha=a;cx.translate(W/2,H*.4);
+ if(ci){const ch=r*ci.naturalHeight/ci.naturalWidth;cx.drawImage(ci,-r/2,-ch/2,r,ch)}else{cx.fillStyle='#f6b81c';cx.beginPath();cx.arc(0,0,r/2,0,7);cx.fill();cx.fillStyle='#ffe27a';cx.beginPath();cx.arc(0,0,r*.4,0,7);cx.fill()}
+ cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.font=`900 ${Math.round(H*.1*sc)}px sans-serif`;cx.lineWidth=Math.max(5,H*.016);cx.strokeStyle='#8a4b0e';cx.fillStyle='#fff3b0';const t=popN+'まい！';cx.strokeText(t,0,r*.72);cx.fillText(t,0,r*.72);cx.restore()}
 function drawBoss(){if(!boss)return;const b=boss,w0=W*.52,topY=H*.2,lx=P(b.lane*LW,0,dog.z+3),tx=lx?lx.x:W/2,gy=P(dog.x,.8,dog.z);let x,y,w=w0;
  if(b.ph==='in'){x=W/2;y=-w0*.3+(topY+w0*.3)*Math.min(1,b.t/1.2)}
  else if(b.ph==='tele'||b.ph==='rec'){b.bx+=(tx-b.bx)*.15;x=b.bx;y=topY+Math.sin(time*6)*6}
@@ -308,7 +312,7 @@ function render(){const sh=shakeT>0?(Math.random()-.5)*8*RS:0;cam.x=dog.x*.55;ca
  const i0=Math.floor(cam.z/5);for(let i=i0;i<i0+16;i++)for(const s of [-1,1])list.push({k:'tree',i,s,z:i*5+hash(i)*2});
  list.push({k:'dog',z:dog.z});if(compT>0&&!(compT<2&&Math.floor(time*8)%2))list.push({k:'friend',z:dog.z+.6});list.sort((a,b)=>b.z-a.z);
  for(const e of list){if(e.z-cam.z>75)continue;if(e.k==='coin')drawCoin(e);else if(e.k==='obs')drawObsK(e);else if(e.k==='item')drawItem(e);else if(e.k==='ball')drawBall(e);else if(e.k==='crow')drawCrow(e);else if(e.k==='friend')drawFriend();else if(e.k==='tree')drawTree(e.i,e.s);else drawDog()}
- drawBoss();
+ drawBoss();drawPop();
  const act=[];if(flyT>0)act.push('はね '+Math.ceil(flyT));if(magT>0)act.push('じしゃく '+Math.ceil(magT));if(dashT>0)act.push('ダッシュ '+Math.ceil(dashT));if(starT>0)act.push('スター '+Math.ceil(starT));
  cx.textAlign='center';cx.font=`900 ${Math.round(H*.032)}px sans-serif`;cx.lineWidth=Math.max(2,H*.006);
  if(act.length){cx.strokeStyle='rgba(0,0,0,.5)';cx.fillStyle='#fff';const tx=act.join('　');cx.strokeText(tx,W/2,H*.15);cx.fillText(tx,W/2,H*.15)}
