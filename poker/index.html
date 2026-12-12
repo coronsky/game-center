@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】コロン＆ムーンのワンコポーカー</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#5a3d2b;--cream:#fffaf1;--line:#e2cfb2;--green-d:#4a6342;--felt1:#79a672;--felt2:#4f7a4c;--feltb:#3f6a3c}
+html,body{margin:0;background:#f4ead9;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overscroll-behavior:none}
+body{min-height:100vh;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#faf3e6,#f4ead9 55%,#ecdcc3)}
+body[data-vt=retro]{background:#3a160a;color:#fbe9c8;--cream:#55190f;--line:#a8651e;--felt1:#2a4a22;--felt2:#1c3416;--feltb:#a8651e}
+body[data-vt=neon]{background:#0f0730;color:#fff;--cream:rgba(20,8,55,.85);--line:#5a3bb0;--felt1:#2a1466;--felt2:#160a3d;--feltb:#ff4fd8}
+.wrap{width:100%;max-width:480px;padding:10px 12px 28px;position:relative;user-select:none;-webkit-user-select:none}
+.top{display:flex;align-items:center;gap:8px;margin:30px 0 6px}.top h1{flex:1;margin:0;font-size:19px;text-align:center}
+.top a,.btn{border:2px solid var(--line);background:var(--cream);color:inherit;border-radius:14px;padding:8px 12px;font:inherit;font-weight:900;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.g{background:linear-gradient(#6c8a60,var(--green-d));color:#fff;border-color:#3f5541}.btn.y{background:linear-gradient(#f6c94c,#e0a21a);color:#5b3a14;border-color:#b9810f}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.4}
+.info{display:flex;gap:8px}.info div{flex:1;text-align:center;background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:4px;font-size:11px;font-weight:700}.info b{display:block;font-size:20px}
+.dog{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;margin:8px 0}.dog img{width:60px;height:60px;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 2px 6px #0003;flex:none}
+.say{position:relative;background:#fff;color:#5b3a14;border:3px solid #f0c35a;border-radius:16px;padding:8px 12px;font-weight:900;font-size:14px;line-height:1.35;flex:1;min-height:48px;display:flex;align-items:center}
+.say:before{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:12px solid #f0c35a;border-right:0}
+.felt{background:radial-gradient(ellipse at 50% 40%,var(--felt1),var(--felt2));border:4px solid var(--feltb);border-radius:22px;padding:10px 8px 8px;box-shadow:inset 0 0 24px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.2)}
+body[data-vt=neon] .felt{box-shadow:inset 0 0 24px rgba(0,0,0,.4),0 0 18px #ff4fd8}
+.seat{color:#fff;font-weight:900;font-size:12px;display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.seat .hn:empty{display:none}.seat .hn{background:rgba(0,0,0,.28);border-radius:10px;padding:1px 9px;min-height:19px}
+.hand{display:flex;gap:6px;justify-content:center;padding:4px 2px 20px}#h0{padding-top:16px}
+.mid{text-align:center;color:#fff;font-weight:900;font-size:13px;margin:-8px 0 2px;text-shadow:0 1px 2px #0006;min-height:18px}
+.pc{flex:1;max-width:66px;aspect-ratio:5/7;border-radius:8px;background:#fff;border:1.5px solid #8a7a6a;position:relative;box-shadow:0 2px 5px rgba(0,0,0,.28);color:#222;font-weight:900;transition:transform .12s;cursor:default;container-type:inline-size}
+.pc.r{color:#c0392b}.pc .a{position:absolute;left:8%;top:5%;line-height:1;font-size:30cqw;text-align:center}.pc .a i{display:block;font-style:normal;font-size:26cqw;margin-top:1cqw}
+.pc .c{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:54cqw;line-height:1}
+.pc.bk{background:repeating-linear-gradient(45deg,#3b6aa8 0 5px,#5b8ac8 5px 10px);border:2px solid #fff}
+.pc.bk:after{content:"";position:absolute;inset:20%;border-radius:50%;background:var(--img) center/cover no-repeat;border:2px solid #fff}
+body[data-vt=retro] .pc{background:#fbe9c8;border-color:#3a160a}body[data-vt=retro] .pc.r{color:#b3261e}
+body[data-vt=neon] .pc{box-shadow:0 0 8px #ff4fd8aa}
+.pc.me{cursor:pointer}.pc.hold{transform:translateY(-12px);box-shadow:0 0 0 3px #f6c94c,0 6px 10px rgba(0,0,0,.35)}
+.pc.hold:before{content:"のこす";position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);font-size:11px;font-weight:900;color:#ffe27a;white-space:nowrap;text-shadow:0 1px 2px #000a}
+.pc.win{box-shadow:0 0 0 3px #6cf06c,0 0 12px #6cf06c}.pc.dim{opacity:.5}
+.pc.nw{animation:fi .38s both}@keyframes fi{from{transform:rotateY(90deg) scale(.9);opacity:.2}to{transform:none;opacity:1}}
+.acts{display:flex;gap:8px;margin-top:10px}.acts .btn{flex:1;padding:11px 6px;font-size:15px}
+.bets .btn{font-size:14px;line-height:1.25}.bets small{display:block;font-size:10px;opacity:.85}
+.small{font-size:11px;opacity:.8;text-align:center;margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(40,25,15,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.ov.on{display:flex}
+.ov .box{background:#fffaf1;color:#5a3d2b;border:3px solid #c9a06a;border-radius:22px;padding:16px;width:100%;max-width:350px;text-align:center;max-height:90vh;overflow:auto}
+.ov .box h2{margin:0 0 6px}.big{font-size:38px;font-weight:900;color:#c26a1b}
+.ov .acts{margin-top:12px}.ov .btn{background:#fff;color:#5a3d2b;border-color:#c9a06a}.ov .btn.g{background:linear-gradient(#6c8a60,var(--green-d));color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}td{padding:4px 3px;border-bottom:1px dashed #e2cfb2}td:last-child{text-align:right;font-weight:700;letter-spacing:.5px;white-space:nowrap}td:first-child{font-weight:900}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><a href="../lab/">← ラボ</a><h1>ワンコポーカー</h1><button class="btn" id="hp">やく</button></div>
+ <div class="info"><div>あなた<b id="cm">100</b></div><div>ポット<b id="pt">0</b></div><div>ムーン<b id="cc">100</b></div></div>
+ <div class="dog"><img id="dg" alt=""><div class="say" id="say"></div></div>
+ <div class="felt">
+  <div class="seat"><span>ムーン</span><span class="hn" id="hc"></span></div>
+  <div class="hand" id="h1"></div>
+  <div class="mid" id="mid"></div>
+  <div class="seat"><span>あなた</span><span class="hn" id="hm"></span></div>
+  <div class="hand" id="h0"></div>
+ </div>
+ <div class="acts" id="acts"></div>
+ <div class="small" id="st"></div>
+ <div class="small">【叩き台】5まいドロー・1かいだけ ひきなおし。さいしょの10は おたがいに だすよ。</div>
+</div>
+<div class="ov" id="help"><div class="box"><h2>やくの つよさ</h2><table id="ht"></table><div style="font-size:12px;margin-top:8px;line-height:1.5">のこしたい カードを タップ→「ひきなおす」。<br>そのあと ベット（かけ）を えらぶよ。ムーンは ついてくるか おりるか きめるよ。</div><div class="acts"><button class="btn g" id="hx">とじる</button></div></div></div>
+<div class="ov" id="res"><div class="box"><h2 id="rt"></h2><div class="big" id="rs"></div><div id="rm" style="margin-top:6px;font-weight:700;line-height:1.5"></div><div class="acts"><button class="btn" id="rb">ラボへ</button><button class="btn g" id="ra">もう一回！</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const IMG={colon:'data:image/webp;base64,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',moon:'data:image/webp;base64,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'};
+try{document.body.dataset.vt=localStorage.getItem('mc_vt')||'natural'}catch(e){document.body.dataset.vt='natural'}
+const SU='♠♥♦♣',RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const NM=['ハイカード','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ'];
+const ANTE=10,START=100;
+let ST={w:0,l:0,d:0,best:START};try{Object.assign(ST,JSON.parse(localStorage.getItem('mcpk_st')||'{}'))}catch(e){}
+const SV=()=>{try{localStorage.setItem('mcpk_st',JSON.stringify(ST))}catch(e){}};
+const rnd=n=>Math.random()*n|0,sleep=ms=>new Promise(r=>setTimeout(r,ms)),pick=a=>a[rnd(a.length)];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---- 役の判定 ---- */
+function ev(h){const rs=h.map(c=>c.r===1?14:c.r).sort((a,b)=>b-a),fl=h.every(c=>c.s===h[0].s);
+ const cnt={};rs.forEach(r=>cnt[r]=(cnt[r]||0)+1);
+ const g=Object.entries(cnt).map(([r,n])=>[+r,n]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]);
+ let st=false,hi=rs[0];if(g.length===5){if(rs[0]-rs[4]===4)st=true;else if(rs.join()==='14,5,4,3,2'){st=true;hi=5}}
+ let c,k=g.map(x=>x[0]);
+ if(st&&fl)c=8;else if(g[0][1]===4)c=7;else if(g[0][1]===3&&g[1][1]===2)c=6;else if(fl)c=5;else if(st)c=4;else if(g[0][1]===3)c=3;else if(g[0][1]===2&&g[1][1]===2)c=2;else if(g[0][1]===2)c=1;else c=0;
+ if(st)k=[hi];const n=(c===8&&hi===14)?'ロイヤルストレートフラッシュ':NM[c];
+ return{c,k,n,v:c*1e6+k.reduce((a,x,i)=>a+x*Math.pow(15,4-i),0)}}
+const cmp=(a,b)=>a.v-b.v;
+/* ---- おすすめのキープ（ためしひきで平均点が高いもの） ---- */
+function bestHold(hand,pool,N){let best=0,bs=-1;for(let m=0;m<32;m++){const need=[0,1,2,3,4].filter(i=>!(m>>i&1)).length;let tot=0;
+  for(let s=0;s<N;s++){const h=hand.slice(),d=shuf(pool);let q=0;for(let i=0;i<5;i++)if(!(m>>i&1))h[i]=d[q++];tot+=ev(h).v}
+  const sc=tot/N;if(sc>bs){bs=sc;best=m}}return best}
+const full=()=>{const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({r,s});return d};
+const same=(a,b)=>a.r===b.r&&a.s===b.s;
+/* ---- 状態 ---- */
+let chips={me:START,cpu:START},pot=0,deck=[],P=[],C=[],hold=[0,0,0,0,0],ph='idle',G=0;
+function say(w,t){$('dg').src=IMG[w];$('say').textContent=t}
+const L={deal:['くばるよ〜','いい カード きたかな？','よーい、ドン！'],drawN:['{n}まい こうかん！','{n}まい ひくよ〜'],drawZ:['このままで いく！','ひかないよ〜'],
+ call:['ついていくよ！','うけてたつ！','よし、いこう！'],fold:['うーん、おりる…','ここは ガマン！','まいった〜'],win:['やった〜！','ムーンの かちだよ！','えへへ、かったよ'],lose:['まけちゃった〜','つよいね！','くやしい〜！'],tie:['おんなじだ！','ひきわけだね']};
+const fmt=(a,n)=>pick(a).replace('{n}',n);
+function hud(){$('cm').textContent=chips.me;$('cc').textContent=chips.cpu;$('pt').textContent=pot;$('st').textContent=`せんせき ${ST.w}勝 ${ST.l}敗 ${ST.d}分　さいこう ${ST.best}`}
+function card(c,o){const d=document.createElement('div');if(o.back){d.className='pc bk';d.style.setProperty('--img','url('+IMG.moon+')')}else{d.className='pc'+(c.s===1||c.s===2?' r':'')+(o.me?' me':'')+(o.hold?' hold':'')+(o.nw?' nw':'')+(o.win?' win':'')+(o.dim?' dim':'');d.innerHTML=`<span class="a">${RK[c.r]}<i>${SU[c.s]}</i></span><span class="c">${SU[c.s]}</span>`}return d}
+function draw(show,win){const a=$('h0');a.innerHTML='';P.forEach((c,i)=>{const d=card(c,{me:1,hold:ph==='hold'&&hold[i],nw:c.nw,win:win===1,dim:0});if(ph==='hold')d.onclick=()=>{hold[i]^=1;draw()};a.appendChild(d)});
+ const b=$('h1');b.innerHTML='';C.forEach(c=>{const d=show?card(c,{nw:c.nw,win:win===2}):card(c,{back:1});b.appendChild(d)});
+ if(ph==='hold'||ph==='bet'||ph==='show'){const e=ev(P);$('hm').textContent=ph==='hold'?'いまの やく：'+e.n:e.n}else $('hm').textContent='';
+ $('hc').textContent=show?ev(C).n:''}
+function acts(list){const a=$('acts');a.innerHTML='';a.className='acts'+(list.bets?' bets':'');list.btns.forEach(b=>{const x=document.createElement('button');x.className='btn '+(b.c||'');x.innerHTML=b.t;x.disabled=!!b.d;x.onclick=b.f;a.appendChild(x)})}
+/* ---- 進行 ---- */
+function deal(){G++;if(chips.me<ANTE||chips.cpu<ANTE)return over();
+ chips.me-=ANTE;chips.cpu-=ANTE;pot=ANTE*2;deck=shuf(full());P=deck.splice(0,5);C=deck.splice(0,5);P.forEach(c=>c.nw=1);hold=[0,0,0,0,0];ph='hold';$('mid').textContent='';hud();draw(false);setTimeout(()=>P.forEach(c=>c.nw=0),500);
+ say('moon',fmt(L.deal));holdActs()}
+function holdActs(){acts({btns:[{t:'ヒント',c:'y',f:hint},{t:'おりる',f:fold},{t:'ひきなおす',c:'g',f:doDraw}]})}
+function hint(){const m=bestHold(P,full().filter(c=>!P.some(p=>same(p,c))),90);hold=[0,1,2,3,4].map(i=>m>>i&1);draw();const n=5-hold.reduce((a,b)=>a+b,0);say('colon',n===0?'いまの カードが いちばん！ このまま いこう！':n===5?'ぜんぶ ひきなおすのが おすすめだよ':`のこすのは ${5-n}まい。${n}まい ひきなおそう！`)}
+function fold(){ph='show';chips.cpu+=pot;pot=0;hud();draw(true);$('mid').textContent='あなたは おりました';say('moon','じゃあ もらうね〜');after(2)}
+async function doDraw(){ph='wait';acts({btns:[]});let n=0;P=P.map((c,i)=>{if(hold[i])return c;n++;const d=deck.shift();d.nw=1;return d});draw();
+ const m=bestHold(C,full().filter(c=>!C.some(p=>same(p,c))),70);let k=0;C=C.map((c,i)=>{if(m>>i&1)return c;k++;const d=deck.shift();return d});
+ await sleep(450);P.forEach(c=>c.nw=0);say('moon',k?fmt(L.drawN,k):fmt(L.drawZ));ph='bet';draw();betActs()}
+function betActs(){const mx=Math.min(chips.me,chips.cpu),B=[0,10,20,30];
+ acts({bets:1,btns:B.map(r=>({t:r?`ベット ${r}`:'チェック<small>かけない</small>',c:r?(r>=20?'y':''):'g',d:r>mx,f:()=>bet(r)}))});
+ $('mid').textContent='ベットを えらんでね'}
+function cpuCall(r){const e=ev(C);let p;if(e.c>=3)p=1;else if(e.c===2)p=r<=20?1:.85;else if(e.c===1)p=e.k[0]>=11?(r<=20?.9:.6):(r<=10?.7:r<=20?.45:.25);else p=r<=10?.3:r<=20?.15:.08;return Math.random()<p}
+async function bet(r){acts({btns:[]});$('mid').textContent='';if(r){chips.me-=r;pot+=r;hud();await sleep(500);
+  if(!cpuCall(r)){say('moon',fmt(L.fold));ph='show';chips.me+=pot;pot=0;hud();draw(true,1);$('mid').textContent='ムーンが おりた！ あなたの かち';ST.best=Math.max(ST.best,chips.me);SV();return after(1)}
+  chips.cpu-=r;pot+=r;say('moon',fmt(L.call));hud();await sleep(500)}
+ showdown()}
+function showdown(){ph='show';const a=ev(P),b=ev(C),d=cmp(a,b);let w=0;
+ if(d>0){chips.me+=pot;w=1}else if(d<0){chips.cpu+=pot;w=2}else{chips.me+=pot/2;chips.cpu+=pot/2}
+ const pp=pot;pot=0;hud();draw(true,w);$('mid').textContent=d>0?`あなた ${a.n} の かち！ +${pp/2|0}`:d<0?`ムーン ${b.n} の かち… -${pp/2|0}`:'ひきわけ';
+ say('moon',fmt(d>0?L.lose:d<0?L.win:L.tie));ST.best=Math.max(ST.best,chips.me);SV();after(d>0?1:d<0?2:0)}
+function after(w){hud();if(chips.me<ANTE||chips.cpu<ANTE)setTimeout(over,900);acts({btns:[{t:'やめる',f:over},{t:'つぎのゲーム',c:'g',f:next}]})}
+function next(){if(chips.me<ANTE||chips.cpu<ANTE)return over();deal()}
+function over(){const me=chips.me,cp=chips.cpu,o=me>cp?'win':me<cp?'lose':'draw';ph='idle';ST[o==='win'?'w':o==='lose'?'l':'d']++;ST.best=Math.max(ST.best,me);SV();
+ try{window.MC&&MC.report('poker',o,{lv:Math.max(0,me-START)})}catch(e){}
+ $('rt').textContent=o==='win'?'🎉 かち！':o==='lose'?'まけ…':'ひきわけ';$('rs').textContent=`${me} / ${cp}`;
+ $('rm').textContent=o==='win'?'ムーンの チップを ぜんぶ ゲット！':o==='lose'?'ムーンに チップを とられちゃった。もう一回 やってみよう！':'ぴったり おなじ！';
+ $('res').classList.add('on');hud()}
+$('ra').onclick=()=>{$('res').classList.remove('on');chips={me:START,cpu:START};deal()};$('rb').onclick=()=>{location.href='../lab/'};
+$('hp').onclick=()=>$('help').classList.add('on');$('hx').onclick=()=>$('help').classList.remove('on');
+$('ht').innerHTML=[['ロイヤルストレートフラッシュ','A K Q J 10 おなじマーク'],['ストレートフラッシュ','つづき5まい おなじマーク'],['フォーカード','おなじ数 4まい'],['フルハウス','3まい＋2まい'],['フラッシュ','おなじマーク5まい'],['ストレート','数が つづく5まい'],['スリーカード','おなじ数 3まい'],['ツーペア','ペアが 2つ'],['ワンペア','ペアが 1つ'],['ハイカード','なにもなし（数が大きい方）']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+const WARM=()=>{$('dg').src=IMG.moon};WARM();say('moon','ポーカーで しょうぶだよ！　まずは カードを くばるね');hud();
+acts({btns:[{t:'スタート',c:'g',f:deal}]});
+</script>
+<script src="../fit.js" defer></script><script src="../bgm.js" data-mount=".wrap" defer></script>
+</body></html>
