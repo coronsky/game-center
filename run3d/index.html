@@ -91,17 +91,19 @@ function hud(){$('hc').textContent=coins;$('hx').textContent=mult()>1?' ×'+mult
 const L3=[-1,0,1],rl=()=>L3[Math.random()*3|0];
 function addC(l,z,y){ents.push({k:'coin',x:l*LW,z,y:y||.55,ph:Math.random()*6})}
 function addO(l,z,h,type){ents.push({k:'obs',x:l*LW,z,h,type,sg:stageOf(z),alt:Math.random()<.5})}
+const jvy=()=>who==='colon'?10.4:9.2;
+function arcC(l,zc,vy,n){const sp=Math.min(19,9+zc/110),T=2*vy/-GR,span=sp*T;for(let i=0;i<n;i++){const f=i/(n-1),t=f*T;addC(l,zc+(f-.5)*span,.6+vy*t+.5*GR*t*t)}}
 function addI(t,l,z){ents.push({k:'item',t,x:l*LW,z,y:t==='spring'?0:.75})}
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
  else if(z<skyEnd){const c=Math.random()*3|0;for(let i=0;i<7;i++){const l=[0,1,2,1,0,1,2][i]-1;addC(c===0?l:c===1?-l:0,z+i*1.8,2.7+Math.sin(i*.9)*.5)}if(Math.random()<.7){const cl=rl();ents.push({k:'crow',x:cl*LW,z:z+12+Math.random()*4,y:2.7,ph:Math.random()*6})}L=14}
  else{const r=Math.random();
   if(r<.14){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6)}
-  else if(r<.29){const l=rl();addO(l,z+5,.55,'low');for(let i=0;i<5;i++)addC(l,z+3+i*1.1,.55+1.0*Math.sin(i/4*Math.PI))}
-  else if(r<.36&&d>.08){for(const l of L3)addO(l,z+5,.55,'low');for(let i=0;i<5;i++)addC(0,z+3+i*1.1,.55+1.0*Math.sin(i/4*Math.PI))}
+  else if(r<.29){const l=rl();addO(l,z+5,.55,'low');arcC(l,z+5,jvy(),7)}
+  else if(r<.36&&d>.08){for(const l of L3)addO(l,z+5,.55,'low');arcC(0,z+5,jvy(),7)}
   else if(r<.5&&d>.05){const a=rl();let b=rl();addO(a,z+5,1.6,'high');if(d>.3&&b!==a)addO(b,z+5,1.6,'high');const f=L3.find(l=>l!==a&&l!==b)??0;for(let i=0;i<6;i++)addC(f,z+2+i*1.5)}
   else if(r<.62&&d>.04){const a=rl();ents.push({k:'obs',type:'beam',x:a*LW,z:z+5,h:9});if(Math.random()<.5){let b=rl();if(b!==a)ents.push({k:'obs',type:'beam',x:b*LW,z:z+5,h:9})}for(let i=0;i<5;i++)addC(a,z+3+i*1.0,.4)}
-  else if(r<.72){const l=rl(),q=Math.random(),t=q<.18?'wing':q<.32?'magnet':q<.43?'dash':q<.52?(lives<3?'heart':'cookie'):q<.62?'balloon':q<.7?'star':q<.78?'gbone':q<.86?(lives<3?'can':'cookie'):'spring';addI(t,l,z+4);if(t==='spring')for(let i=0;i<4;i++)addC(l,z+7+i*1.2,1.4+Math.sin(i/3*Math.PI)*1.4);L=9}
+  else if(r<.72){const l=rl(),q=Math.random(),t=q<.18?'wing':q<.32?'magnet':q<.43?'dash':q<.52?(lives<3?'heart':'cookie'):q<.62?'balloon':q<.7?'star':q<.78?'gbone':q<.86?(lives<3?'can':'cookie'):'spring';addI(t,l,z+4);if(t==='spring'){const sp=Math.min(19,9+z/110);arcC(l,z+4+sp*(2*16/-GR)/2,16,9);L=18}else L=9}
   else if(r<.8&&d>.1){const l=rl();ents.push({k:'ball',x:l*LW,z:z+16,rot:0});const f=L3.filter(x=>x!==l)[Math.random()*2|0];for(let i=0;i<6;i++)addC(f,z+2+i*1.5);L=16}
   else if(r<.87&&d>.03){const l=rl();ents.push({k:'obs',type:'puddle',x:l*LW,z:z+5,h:.05,sg:stageOf(z)});for(let i=0;i<4;i++)addC(rl(),z+8+i*1.4)}
   else{const s=[-1,0,1,0,-1,0,1];for(let i=0;i<7;i++)addC(s[i],z+i*1.5)}}
