@@ -32,7 +32,7 @@ body[data-vt=natural] #title{background:linear-gradient(rgba(40,25,15,.05) 40%,r
   <div class="cnt" id="cnt"></div>
   <div class="ov on" id="title"><div class="box"><h2>おさんぽラン3D</h2>
    <div class="who"><button data-w="colon"><img data-f="colon" alt="">コロン<small>ジャンプが たかい</small></button><button data-w="moon"><img data-f="moon" alt="">ムーン<small>はね・じしゃくが ながい</small></button></div>
-   <details class="how"><summary>あそびかた</summary>えらんだ ワンコで ちがいが あるよ<br>ゆびを ひだり・みぎに スワイプで いどう<br>タップ／うえスワイプ：ジャンプ　したスワイプ：スライド<br>よこぎる ボールは ジャンプで、バーは スライドで！<br>アイテム：はね（そら）・じしゃく・ほね（ダッシュ）・ハート<br>コインを つなげて コンボ！ ライフは3<br>450mごとに ステージが かわるよ！ みずたまりは おそくなる・ジャンプだいは たかく とべる・スターは むてき<br>むてきの ときは しょうがいぶつを ふっとばせる！ ほねで ともだちワンコが コインを あつめる／ステージの おわりに ボスカラス（ねらわれた みちを よけてね）／バッジを あつめよう</details>
+   <details class="how"><summary>あそびかた</summary>えらんだ ワンコで ちがいが あるよ<br>ゆびを ひだり・みぎに スワイプで いどう<br>タップ／うえスワイプ：ジャンプ　したスワイプ：スライド<br>よこぎる ボールは ジャンプで、バーは スライドで！<br>アイテム：はね（そら）・じしゃく・ほね（ダッシュ）・ハート<br>コインを つなげて コンボ！ ライフは3<br>450mごとに ステージが かわるよ！ みずたまりは おそくなる・ジャンプだいは たかく とべる・スターは むてき<br>むてきの ときは しょうがいぶつを ふっとばせる！ ほねで ともだちワンコが コインを あつめる／ステージの おわりに ボスカラス（よけて、ふらついたところを ジャンプで 3かい ふむ）／バッジを あつめよう</details>
    <div class="acts"><button class="btn" id="bgb">バッジ</button><button class="btn g" id="go">スタート！</button></div><div class="small" id="bs"></div></div></div>
   <div class="ov" id="bdg"><div class="box"><h2>バッジ <span id="bgn"></span></h2><div id="bgrid"></div><div class="acts"><button class="btn g" id="bcl">とじる</button></div></div></div>
   <div class="ov" id="pause"><div class="box"><img id="psimg" alt=""><h2>ポーズ</h2><div class="acts"><button class="btn" id="rs0">さいしょから</button><button class="btn g" id="rsm">つづける</button></div></div></div>
@@ -259,15 +259,15 @@ function xup(dt){
   fr.tx=bl>-9?bl:(dog.lane<=0?LW:-LW);fr.x+=(fr.tx-fr.x)*Math.min(1,dt*6);
   for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.z-(dog.z+.6))<.9&&Math.abs(e.x-fr.x)<.8&&e.y<1.6){e.done=1;coins++;combo++;pts+=10*mult();tone(900+Math.min(combo,12)*55,.08,'sine',.05);hud()}}}
  const nb=Math.floor((dog.z+70)/450);
- if(!boss&&nb>=1&&nb>bossN&&flyT<=0){bossN=nb;boss={ph:'in',t:0,n:0,dod:0,lane:0,bx:W/2,imp:0};note('ボスカラス！ ちゅうい')}
+ if(!boss&&nb>=1&&nb>bossN&&flyT<=0){bossN=nb;boss={ph:'in',t:0,n:0,hp:3,dod:0,lane:0,bx:W/2,imp:0};note('ボスカラス！ ちゅうい')}
  if(boss){const b=boss;b.t+=dt;
   if(b.ph==='in'&&b.t>1.2){b.ph='tele';b.t=0;b.lane=Math.random()<.7?dog.lane:rl()}
   else if(b.ph==='tele'&&b.t>1.1-b.n*.12){b.ph='dive';b.t=0;b.imp=0}
   else if(b.ph==='dive'){if(!b.imp&&b.t>=.3){b.imp=1;if(Math.abs(dog.x-b.lane*LW)<.7&&flyT<=0&&inv<=0&&starT<=0&&dashT<=0){lives--;inv=1.6;shakeT=.3;combo=0;tone(150,.3,'sawtooth',.1);note('ボスカラスに ぶつかった！');hud();if(lives<=0){over();return true}}else{b.dod++;b.wz=dog.z+8;note('ふみつけチャンス！')}}
    if(b.t>.6){b.n++;b.ph='rec';b.t=0}}
-  else if(b.ph==='rec'&&b.wz!=null&&b.t<1.1&&Math.abs(dog.x-b.lane*LW)<.85&&Math.abs(b.wz-dog.z)<.8&&dog.y>.15&&flyT<=0){bossRun++;pts+=500;shower=true;nextZ=Math.min(nextZ,dog.z+14);dog.vy=9;dog.air=true;note('ふみつけた！ ボスたおした！');tone(1000,.4,'triangle',.09);shakeT=.2;boss=null}
-  else if(b.ph==='rec'&&b.t>(b.wz!=null?1.1:.5)){b.wz=null;if(b.n>=3){b.ph='out';b.t=0}else{b.ph='tele';b.t=0;b.lane=Math.random()<.7?dog.lane:rl()}}
-  else if(b.ph==='out'&&b.t>1){if(b.dod>=3){bossRun++;pts+=300;shower=true;nextZ=Math.min(nextZ,dog.z+14);note('ボスカラスを たおした！');tone(880,.4,'triangle',.08)}else{pts+=50+b.dod*50;note('ボスカラスは にげた')}boss=null}}
+  else if(b.ph==='rec'&&b.wz!=null&&b.t<1.1&&Math.abs(dog.x-b.lane*LW)<.85&&Math.abs(b.wz-dog.z)<.8&&dog.y>.15&&flyT<=0){b.hp--;dog.vy=9;dog.air=true;shakeT=.2;tone(1000,.3,'triangle',.09);if(b.hp<=0){bossRun++;pts+=500;shower=true;nextZ=Math.min(nextZ,dog.z+14);note('ボスたおした！ コインシャワー');boss=null}else{pts+=150;note('ふみつけた！ あと '+b.hp+'かい');b.wz=null;b.ph='rec';b.t=.45}}
+  else if(b.ph==='rec'&&b.t>(b.wz!=null?1.1:.5)){b.wz=null;if(b.n>=8){b.ph='out';b.t=0}else{b.ph='tele';b.t=0;b.lane=Math.random()<.7?dog.lane:rl()}}
+  else if(b.ph==='out'&&b.t>1){pts+=50;note('ボスカラスは にげた');boss=null}}
  chkMs();return false}
 function drawFriend(){const o=who==='colon'?'moon':'colon',q=P(fr.x,0,dog.z+.6);if(!q)return;const s=q.s;
  cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(q.x,q.y,s*.36,s*.1,0,0,7);cx.fill();
@@ -283,6 +283,7 @@ function drawBoss(){if(!boss)return;const b=boss,w0=W*.52,topY=H*.2,lx=P(b.lane*
   if(a1&&a2&&c1&&c2){cx.fillStyle='rgba(255,40,40,'+(.2+.15*Math.sin(time*16))+')';cx.beginPath();cx.moveTo(a1.x,a1.y);cx.lineTo(a2.x,a2.y);cx.lineTo(c2.x,c2.y);cx.lineTo(c1.x,c1.y);cx.fill()}
   const wi=natI('o_warn'),mm=P(b.lane*LW,0,dog.z+6);if(wi&&mm&&Math.floor(time*8)%2){const ws=W*.14;cx.drawImage(wi,mm.x-ws/2,mm.y-ws,ws,ws*wi.naturalHeight/wi.naturalWidth)}}
  if(b.ph==='rec'&&b.wz!=null){const gq=P(b.lane*LW,0,b.wz),gi=natI('o_crow2');if(gq){const gw=gq.s*1.7;if(gi){const gh=gw*gi.naturalHeight/gi.naturalWidth;cx.drawImage(gi,gq.x-gw/2,gq.y-gh*.8,gw,gh)}else{cx.fillStyle='#2b2b3a';cx.beginPath();cx.ellipse(gq.x,gq.y-gw*.2,gw*.4,gw*.22,0,0,7);cx.fill()}cx.font=`900 ${Math.round(gq.s*.5)}px sans-serif`;cx.textAlign='center';cx.fillStyle='#ffe27a';cx.fillText(Math.floor(time*6)%2?'★':'☆',gq.x,gq.y-gw*.8)}return}
+ cx.font=`900 ${Math.round(H*.04)}px sans-serif`;cx.textAlign='center';cx.fillStyle='#ff5a5a';cx.strokeStyle='rgba(0,0,0,.5)';cx.lineWidth=3;if(b.ph!=='out'){const ht='ボス '+'♥'.repeat(b.hp);cx.strokeText(ht,x,y+w*.32);cx.fillText(ht,x,y+w*.32)}
  const im=natI('o_crow'+[1,3,2,3][Math.floor(time*10)%4]);
  if(im){const ah=w*im.naturalHeight/im.naturalWidth;cx.drawImage(im,x-w/2,y-ah/2,w,ah)}
  else{cx.fillStyle=vt()==='neon'?'#2a0f5a':'#2b2b3a';cx.beginPath();cx.ellipse(x,y,w*.16,w*.18,0,0,7);cx.fill();const f=Math.sin(time*14);for(const sd of [-1,1]){cx.beginPath();cx.moveTo(x+sd*w*.1,y);cx.quadraticCurveTo(x+sd*w*.35,y-w*(.2+f*.15),x+sd*w*.5,y-w*(.02+f*.2));cx.quadraticCurveTo(x+sd*w*.3,y+w*.1,x+sd*w*.1,y+w*.12);cx.fill()}}}
