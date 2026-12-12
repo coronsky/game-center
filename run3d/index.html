@@ -70,10 +70,10 @@ const PAL={
 const vt=()=>document.body.dataset.vt||'natural';
 const STG=[
  {n:'こうえん',bg:'bg_natural',road:'road_tex',side:'grass_tex',fog:'#e6f4ff',tr:['o_tree','p_bush','p_bench','p_fence','p_lamp','p_mail'],low:'o_hurdle'},
- {n:'うみべ',bg:'bg_beach',road:'g_sand',side:'g_sand',roadTint:'rgba(150,100,40,.2)',fog:'#cfeaff',tr:['p_rock','p_bush','p_rock'],low:'o_castle'},
- {n:'ゆうやけ',bg:'bg_sunset',road:'g_cobble',side:'grass_tex',sideTint:'rgba(255,130,50,.3)',fog:'#ffc7a0',tr:['o_tree','p_lamp','p_fence','p_bench'],low:'o_cone'},
- {n:'ゆきの こうえん',bg:'bg_snow',road:'g_snow',side:'g_snow',roadTint:'rgba(140,180,255,.2)',fog:'#e8f2ff',tr:['p_rock','p_lamp','p_rock'],low:'o_snowman'},
- {n:'ほしぞら',bg:'bg_night',road:'g_night',side:'grass_tex',sideTint:'rgba(5,15,60,.62)',fog:'#14246e',tr:['p_lamp','p_bush','o_tree'],low:'o_mush'}];
+ {n:'うみべ',bg:'bg_beach',road:'g_sand',side:'g_sand',roadTint:'rgba(150,100,40,.2)',fog:'#cfeaff',tr:['p_rock','p_bush','p_rock'],low:'o_hurdle'},
+ {n:'ゆうやけ',bg:'bg_sunset',road:'g_cobble',side:'grass_tex',sideTint:'rgba(255,130,50,.3)',fog:'#ffc7a0',tr:['o_tree','p_lamp','p_fence','p_bench'],low:'o_hurdle'},
+ {n:'ゆきの こうえん',bg:'bg_snow',road:'g_snow',side:'g_snow',roadTint:'rgba(140,180,255,.2)',fog:'#e8f2ff',tr:['p_rock','p_lamp','p_rock'],low:'o_hurdle'},
+ {n:'ほしぞら',bg:'bg_night',road:'g_night',side:'grass_tex',sideTint:'rgba(5,15,60,.62)',fog:'#14246e',tr:['p_lamp','p_bush','o_tree'],low:'o_hurdle'}];
 const stageOf=z=>Math.floor(Math.max(0,z)/450)%5;
 const TILE={grass_tex:4.5,g_sand:3.5,g_cobble:4,g_snow:4,g_night:4,road_tex:3.5};
 /* ---- 画面 ---- */
@@ -210,7 +210,7 @@ function box(x,w,h,z,d,front,top,side){const a=P(x-w/2,0,z),b=P(x+w/2,0,z),c=P(x
  if(!a)return;quad(e,c,c2,e2,top);quad(a,b,c,e,front);cx.strokeStyle='rgba(0,0,0,.25)';cx.lineWidth=Math.max(1,a.s*.03);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.lineTo(e.x,e.y);cx.closePath();cx.stroke()}
 function drawObs(e){const neon=vt()==='neon',retro=vt()==='retro';
  if(e.type==='puddle'){const pi=natI('o_puddle');if(pi){const q=P(e.x,0,e.z);if(q){const w=1.15*q.s,h=w*pi.naturalHeight/pi.naturalWidth*.7;cx.drawImage(pi,q.x-w/2,q.y-h*.7,w,h)}}else{const q=P(e.x,0,e.z);if(q){cx.fillStyle=neon?'#37f0ff':'#6bb7e8';cx.beginPath();cx.ellipse(q.x,q.y,.5*q.s,.16*q.s,0,0,7);cx.fill()}}return}
- if(e.type==='low'&&natI('o_hurdle')){const S=STG[e.sg||0],nm=(e.sg===2&&e.alt)?'o_leaf':S.low,im=natI(nm);if(im){const hh=nm==='o_leaf'?.5:nm==='o_hurdle'?.62:.72,ww=hh*im.naturalWidth/im.naturalHeight;spr(im,e.x,0,e.z,Math.min(ww,1.25))}return}
+ if(e.type==='low'&&natI('o_hurdle')){const S=STG[e.sg||0],nm=S.low,im=natI(nm);if(im){const hh=nm==='o_leaf'?.5:nm==='o_hurdle'?.62:.72,ww=hh*im.naturalWidth/im.naturalHeight;spr(im,e.x,0,e.z,Math.min(ww,1.25))}return}
  if(e.type==='beam'&&natI('o_beam')){spr(NI.o_beam,e.x,0,e.z,1.45);return}
  if(e.type!=='low'&&e.type!=='beam'&&natI('o_crate')){const im=NI.o_crate,cw=.95,ch=cw*im.naturalHeight/im.naturalWidth,n=Math.max(1,Math.round(e.h/ch));for(let k=0;k<n;k++)spr(im,e.x,k*ch*.92,e.z,cw);return}
  if(e.type==='low'){const a=P(e.x-.45,0,e.z),b=P(e.x+.45,0,e.z),c=P(e.x-.45,e.h,e.z),d=P(e.x+.45,e.h,e.z);if(!a)return;const t=a.s*.08;
