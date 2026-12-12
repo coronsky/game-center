@@ -51,7 +51,7 @@ let who=LS.get('mcr3_who','colon'),best=LS.get('mcr3_best',0),snd=LS.get('mcr3_s
 const imgs={};for(const k in SPR){const i=new Image();i.src=SPR[k];imgs[k]=i}
 // ナチュラル用のイラスト（読めなければ従来の描画）
 const NI={};['colon','moon'].forEach(w=>['run1','run2','jump','slide','fly','hit'].forEach(p=>{NI[w+'_'+p]=null}));
-['o_hurdle','o_crate','o_beam','o_ball','o_coin','o_wingi','o_magnet','o_bone','o_heart','o_tree','bg_natural','road_tex','grass_tex','curb_tex','g_sand','g_cobble','g_snow','g_night','bg_beach','bg_sunset','bg_snow','bg_night','p_bush','p_rock','p_fence','p_bench','p_lamp','p_mail','o_puddle','o_leaf','o_cone','o_castle','o_snowman','o_mush','o_spring','o_balloon','o_gbone','o_star','o_can','o_cookie'].forEach(n=>{NI[n]=null});
+['o_hurdle','o_crate','o_beam','o_ball','o_coin','o_wingi','o_magnet','o_bone','o_heart','o_tree','bg_natural','road_tex','grass_tex','curb_tex','g_sand','g_cobble','g_snow','g_night','bg_beach','bg_sunset','bg_snow','bg_night','p_bush','p_rock','p_fence','p_bench','p_lamp','p_mail','o_puddle','o_leaf','o_cone','o_castle','o_snowman','o_mush','o_spring','o_balloon','o_gbone','o_star','o_can','o_cookie','o_crow1','o_crow2'].forEach(n=>{NI[n]=null});
 for(const n in NI){const i=new Image();i.onload=()=>{NI[n]=i};i.src='img/'+n+'.webp'}
 const natI=n=>document.body.dataset.vt==='natural'?NI[n]:null;
 function spr(i,x,y,z,ww,rot){const q=P(x,y,z);if(!q)return;const w=ww*q.s,h=w*i.naturalHeight/i.naturalWidth;if(rot){cx.save();cx.translate(q.x,q.y);cx.rotate(rot);cx.drawImage(i,-w/2,-h/2,w,h);cx.restore()}else cx.drawImage(i,q.x-w/2,q.y-h,w,h)}
@@ -93,7 +93,7 @@ function addO(l,z,h,type){ents.push({k:'obs',x:l*LW,z,h,type,sg:stageOf(z),alt:M
 function addI(t,l,z){ents.push({k:'item',t,x:l*LW,z,y:t==='spring'?0:.75})}
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
- else if(z<skyEnd){const c=Math.random()*3|0;for(let i=0;i<7;i++){const l=[0,1,2,1,0,1,2][i]-1;addC(c===0?l:c===1?-l:0,z+i*1.8,2.1+Math.sin(i*.9)*.5)}L=14}
+ else if(z<skyEnd){const c=Math.random()*3|0;for(let i=0;i<7;i++){const l=[0,1,2,1,0,1,2][i]-1;addC(c===0?l:c===1?-l:0,z+i*1.8,2.1+Math.sin(i*.9)*.5)}if(Math.random()<.7){const cl=rl();ents.push({k:'crow',x:cl*LW,z:z+12+Math.random()*4,y:2.1,ph:Math.random()*6})}L=14}
  else{const r=Math.random();
   if(r<.14){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6)}
   else if(r<.29){const l=rl();addO(l,z+5,.55,'low');for(let i=0;i<5;i++)addC(l,z+3+i*1.1,.55+1.0*Math.sin(i/4*Math.PI))}
@@ -144,16 +144,17 @@ function update(dt){time+=dt;const base=Math.min(19,9+dog.z/110);speed=base*(das
  while(nextZ<dog.z+75)chunk();
  const hitDog=(e)=>{if(flyT>0||inv>0||starT>0)return;if(dashT>0){e.done=1;pts+=5;shakeT=.12;tone(200,.1,'square',.05);return}e.done=1;lives--;inv=1.6;shakeT=.3;combo=0;speed*=.7;tone(150,.3,'sawtooth',.1);hud();if(lives<=0)over()};
  for(const e of ents){if(e.k==='ball'){e.z-=5.5*dt;e.rot+=dt*9}
+  if(e.k==='crow'&&!e.done){e.z-=4.5*dt;if(flyT<=0&&e.z<dog.z+30)e.done=1;else if(flyT>0&&Math.abs(e.x-dog.x)<.62&&Math.abs(e.z-dog.z)<.5&&inv<=0&&starT<=0){e.done=1;lives--;flyT=0;dog.vy=0;inv=1.6;shakeT=.3;combo=0;tone(150,.3,'sawtooth',.1);note('カラスに ぶつかった！');hud();if(lives<=0)over()}}
   if(e.done)continue;
   if(e.k==='coin'&&magT>0){const dz=e.z-dog.z;if(dz>-1&&dz<9&&Math.abs(e.x-dog.x)<3.4){const k=Math.min(1,dt*9);e.x+=(dog.x-e.x)*k;e.y+=(dog.y+.5-e.y)*k;e.z+=(dog.z-e.z)*k*.8}}
   const dz=e.z-dog.z;if(Math.abs(dz)>.8)continue;const dx=Math.abs(e.x-dog.x);
   if(e.k==='coin'&&dx<.8&&Math.abs(e.y-(dog.y+.5))<1){e.done=1;coins++;combo++;pts+=10*mult();tone(900+Math.min(combo,12)*55,.08,'sine',.06);hud()}
   else if(e.k==='item'&&dx<.85&&dog.y<1.5){e.done=1;tone(700,.4,'triangle',.08);
-   if(e.t==='wing'){const fd=who==='moon'?8.5:6;flyT=fd;skyEnd=dog.z+speed*fd+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('はねで そらを とぶよ！')}
+   if(e.t==='wing'){const fd=who==='moon'?8.5:6;flyT=fd;skyEnd=dog.z+speed*fd+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('はね！ カラスに ちゅうい')}
    else if(e.t==='magnet'){magT=who==='moon'?10.5:7;note('じしゃく！ コインが あつまる')}
    else if(e.t==='dash'){dashT=3.5;note('ほねダッシュ！ むてき！')}
    else if(e.t==='heart'){if(lives<3)lives++;note('ライフ かいふく！')}
-   else if(e.t==='balloon'){flyT=3.4;skyEnd=dog.z+speed*3.4+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('ふうせんで ふわふわ！')}
+   else if(e.t==='balloon'){flyT=3.4;skyEnd=dog.z+speed*3.4+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('ふうせん！ カラスに ちゅうい')}
    else if(e.t==='star'){starT=5;note('スター！ むてき！')}
    else if(e.t==='gbone'){shower=true;nextZ=Math.min(nextZ,dog.z+14);pts+=100;note('ゴールドほね！ コインボーナス')}
    else if(e.t==='can'){if(lives<3)lives++;else pts+=100;coins+=5;note('ごちそう！ ライフ＋')}
@@ -233,6 +234,11 @@ function drawItem(e){if(e.t==='wing'){drawWing(e);return}if(e.t==='spring'){cons
  else if(e.t==='dash'){cx.rotate(-.5);cx.fillStyle='#fff8e6';cx.strokeStyle='#b58b4a';cx.lineWidth=Math.max(1,r*.08);cx.beginPath();cx.rect(-r*.6,-r*.15,r*1.2,r*.3);for(const sx of [-1,1])for(const sy of [-1,1]){cx.moveTo(sx*r*.6+r*.2,sy*r*.15+sy*r*.12);cx.arc(sx*r*.6,sy*r*.15+sy*r*.12,r*.2,0,7)}cx.fill();cx.stroke()}
  else if(e.t==='heart'){cx.fillStyle='#ff5a78';cx.beginPath();cx.moveTo(0,r*.5);cx.bezierCurveTo(-r*1.1,-r*.1,-r*.5,-r*.9,0,-r*.35);cx.bezierCurveTo(r*.5,-r*.9,r*1.1,-r*.1,0,r*.5);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=r*.08;cx.stroke()}
  cx.restore()}
+function drawCrow(e){const q=P(e.x,e.y+Math.sin(time*5+e.ph)*.12,e.z);if(!q)return;const r=.42*q.s,a=natI('o_crow'+(Math.floor(time*8+e.ph)%2+1));
+ if(a){const w=r*2.6,h=w*a.naturalHeight/a.naturalWidth;cx.drawImage(a,q.x-w/2,q.y-h/2,w,h);return}
+ const f=Math.sin(time*16+e.ph),neon=vt()==='neon';cx.save();cx.translate(q.x,q.y);if(neon){cx.shadowColor='#ff4fd8';cx.shadowBlur=r*.5}
+ cx.fillStyle=neon?'#2a0f5a':'#2b2b3a';for(const sd of [-1,1]){cx.beginPath();cx.moveTo(sd*r*.2,0);cx.quadraticCurveTo(sd*r*1.0,-r*(.5+f*.6),sd*r*1.5,-r*(.1+f*.9));cx.quadraticCurveTo(sd*r*1.0,r*.1,sd*r*.2,r*.35);cx.fill()}
+ cx.beginPath();cx.ellipse(0,0,r*.38,r*.5,0,0,7);cx.fill();cx.beginPath();cx.arc(0,-r*.42,r*.26,0,7);cx.fill();cx.fillStyle='#f6a21c';cx.beginPath();cx.moveTo(-r*.08,-r*.4);cx.lineTo(r*.08,-r*.4);cx.lineTo(0,-r*.18);cx.fill();cx.fillStyle='#fff';cx.fillRect(-r*.16,-r*.5,r*.08,r*.08);cx.fillRect(r*.08,-r*.5,r*.08,r*.08);cx.restore()}
 function drawWing(e){const q=P(e.x,e.y+Math.sin(time*3)*.1,e.z);if(!q)return;const r=.42*q.s;cx.save();cx.translate(q.x,q.y);
  const wi=natI('o_wingi');if(wi){const iw=r*2.7,ih=iw*wi.naturalHeight/wi.naturalWidth;cx.drawImage(wi,-iw/2,-ih/2,iw,ih);cx.restore();return}if(vt()==='neon'){cx.shadowColor='#37f0ff';cx.shadowBlur=r}
  cx.fillStyle='#fff';cx.strokeStyle='#5aa9e6';cx.lineWidth=Math.max(1,r*.08);for(const s of [-1,1]){cx.beginPath();cx.moveTo(s*r*.1,r*.2);cx.quadraticCurveTo(s*r*1.2,-r*.9,s*r*1.1,r*.1);cx.quadraticCurveTo(s*r*.8,r*.25,s*r*.1,r*.3);cx.fill();cx.stroke()}
@@ -256,7 +262,7 @@ function render(){const sh=shakeT>0?(Math.random()-.5)*8*RS:0;cam.x=dog.x*.55;ca
  const list=[];for(const e of ents)if(!e.done)list.push(e);
  const i0=Math.floor(cam.z/5);for(let i=i0;i<i0+16;i++)for(const s of [-1,1])list.push({k:'tree',i,s,z:i*5+hash(i)*2});
  list.push({k:'dog',z:dog.z});list.sort((a,b)=>b.z-a.z);
- for(const e of list){if(e.z-cam.z>75)continue;if(e.k==='coin')drawCoin(e);else if(e.k==='obs')drawObs(e);else if(e.k==='item')drawItem(e);else if(e.k==='ball')drawBall(e);else if(e.k==='tree')drawTree(e.i,e.s);else drawDog()}
+ for(const e of list){if(e.z-cam.z>75)continue;if(e.k==='coin')drawCoin(e);else if(e.k==='obs')drawObs(e);else if(e.k==='item')drawItem(e);else if(e.k==='ball')drawBall(e);else if(e.k==='crow')drawCrow(e);else if(e.k==='tree')drawTree(e.i,e.s);else drawDog()}
  const act=[];if(flyT>0)act.push('はね '+Math.ceil(flyT));if(magT>0)act.push('じしゃく '+Math.ceil(magT));if(dashT>0)act.push('ダッシュ '+Math.ceil(dashT));if(starT>0)act.push('スター '+Math.ceil(starT));
  cx.textAlign='center';cx.font=`900 ${Math.round(H*.032)}px sans-serif`;cx.lineWidth=Math.max(2,H*.006);
  if(act.length){cx.strokeStyle='rgba(0,0,0,.5)';cx.fillStyle='#fff';const tx=act.join('　');cx.strokeText(tx,W/2,H*.15);cx.fillText(tx,W/2,H*.15)}
