@@ -18,7 +18,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ov{position:absolute;inset:0;background:rgba(40,25,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.ov.on{display:flex}
 .box{background:#fffaf1;color:#5a3d2b;border:3px solid #c9a06a;border-radius:22px;padding:16px;width:100%;max-width:330px;text-align:center}
 .box h2{margin:0 0 6px;font-size:20px}.big{font-size:36px;font-weight:900;color:#c26a1b}
-.who{display:flex;gap:10px;justify-content:center;margin:8px 0}.who button{border:3px solid #e2cfb2;background:#fff;border-radius:16px;padding:6px;font:inherit;font-weight:900;color:#5a3d2b;width:92px}.who button.on{border-color:#f0b429;box-shadow:0 0 0 3px #f6c94c88}.who img{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 2px;object-fit:cover}
+.who{display:flex;gap:10px;justify-content:center;margin:8px 0}.who button{border:3px solid #e2cfb2;background:#fff;border-radius:16px;padding:6px;font:inherit;font-weight:900;color:#5a3d2b;width:150px}.who button small{display:block;font-size:11px;font-weight:700;color:#8a6a4a;margin-top:2px}.who button.on{border-color:#f0b429;box-shadow:0 0 0 3px #f6c94c88}.who img{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 2px;object-fit:cover}
 .acts{display:flex;gap:8px;margin-top:12px}.acts .btn{flex:1;background:#fff;color:#5a3d2b;border-color:#c9a06a}.acts .btn.g{background:linear-gradient(#6c8a60,#4a6342);color:#fff}
 .how{font-size:12px;line-height:1.6;text-align:left;background:#fff6d6;border-radius:12px;padding:6px 10px;margin-top:6px}
 .cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.5);pointer-events:none;z-index:4}
@@ -30,8 +30,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div class="hud"><div>コイン <span id="hc">0</span><span id="hx" style="color:#ffe27a"></span></div><div><span id="hd">0</span>m</div><div id="hl"></div><span class="sp"></span><button id="pz">II</button></div>
   <div class="cnt" id="cnt"></div>
   <div class="ov on" id="title"><div class="box"><h2>おさんぽラン3D</h2>
-   <div class="who"><button data-w="colon"><img data-f="colon" alt="">コロン</button><button data-w="moon"><img data-f="moon" alt="">ムーン</button></div>
-   <div class="how">ゆびを ひだり・みぎに スワイプで いどう<br>タップ／うえスワイプ：ジャンプ　したスワイプ：スライド<br>よこぎる ボールは ジャンプで、バーは スライドで！<br>アイテム：はね（そら）・じしゃく・ほね（ダッシュ）・ハート<br>コインを つなげて コンボ！ ライフは3</div>
+   <div class="who"><button data-w="colon"><img data-f="colon" alt="">コロン<small>ジャンプが たかい</small></button><button data-w="moon"><img data-f="moon" alt="">ムーン<small>はね・じしゃくが ながい</small></button></div>
+   <div class="how">えらんだ ワンコで ちがいが あるよ<br>ゆびを ひだり・みぎに スワイプで いどう<br>タップ／うえスワイプ：ジャンプ　したスワイプ：スライド<br>よこぎる ボールは ジャンプで、バーは スライドで！<br>アイテム：はね（そら）・じしゃく・ほね（ダッシュ）・ハート<br>コインを つなげて コンボ！ ライフは3</div>
    <div class="acts"><button class="btn g" id="go">スタート！</button></div><div class="small" id="bs"></div></div></div>
   <div class="ov" id="pause"><div class="box"><h2>ポーズ</h2><div class="acts"><button class="btn" id="rs0">さいしょから</button><button class="btn g" id="rsm">つづける</button></div></div></div>
   <div class="ov" id="over"><div class="box"><h2 id="ot">おしまい！</h2><div class="big" id="os"></div><div id="om" style="margin-top:6px;font-weight:700;line-height:1.5"></div><div class="acts"><button class="btn" id="ob">メニュー</button><button class="btn g" id="oa">もう一回！</button></div></div></div>
@@ -97,7 +97,7 @@ function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  nextZ=z+L+2.5}
 /* ---- 入力 ---- */
 function lane(d){if(st!=='play')return;dog.lane=Math.max(-1,Math.min(1,dog.lane+d));tone(520,.06,'triangle',.05)}
-function jump(){if(st!=='play'||flyT>0)return;if(!dog.air){dog.vy=9.2;dog.air=true;dog.slideT=0;tone(660,.12,'square',.04)}}
+function jump(){if(st!=='play'||flyT>0)return;if(!dog.air){dog.vy=who==='colon'?10.4:9.2;dog.air=true;dog.slideT=0;tone(660,.12,'square',.04)}}
 function slide(){if(st!=='play'||flyT>0)return;if(dog.air){dog.vy=-14}else if(dog.slideT<=0){dog.slideT=.75;tone(300,.12,'triangle',.05)}}
 // スワイプ：つづけて動かせる（ゆびを はなさなくても つぎの レーンへ）
 let ps=null;const TH=()=>Math.max(14,$('stage').getBoundingClientRect().width*.07);
@@ -139,8 +139,8 @@ function update(dt){time+=dt;const base=Math.min(19,9+dog.z/110);speed=base*(das
   const dz=e.z-dog.z;if(Math.abs(dz)>.8)continue;const dx=Math.abs(e.x-dog.x);
   if(e.k==='coin'&&dx<.8&&Math.abs(e.y-(dog.y+.5))<1){e.done=1;coins++;combo++;pts+=10*mult();tone(900+Math.min(combo,12)*55,.08,'sine',.06);hud()}
   else if(e.k==='item'&&dx<.85&&dog.y<1.5){e.done=1;tone(700,.4,'triangle',.08);
-   if(e.t==='wing'){flyT=6;skyEnd=dog.z+speed*6+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('はねで そらを とぶよ！')}
-   else if(e.t==='magnet'){magT=7;note('じしゃく！ コインが あつまる')}
+   if(e.t==='wing'){const fd=who==='moon'?8.5:6;flyT=fd;skyEnd=dog.z+speed*fd+10;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('はねで そらを とぶよ！')}
+   else if(e.t==='magnet'){magT=who==='moon'?10.5:7;note('じしゃく！ コインが あつまる')}
    else if(e.t==='dash'){dashT=3.5;note('ほねダッシュ！ むてき！')}
    else if(e.t==='heart'){if(lives<3)lives++;note('ライフ かいふく！')}hud()}
   else if(e.k==='obs'&&dx<.72&&dz<.55&&dz>-.55){if(e.type==='beam'){if(dog.slideT<=0)hitDog(e)}else if(dog.y<e.h-.05)hitDog(e)}
