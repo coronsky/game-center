@@ -315,7 +315,7 @@ function drawDeck(e){const bl=e.safe[0],x0=bl*LW-.5,x1=bl*LW+.5,z1=e.z+e.len;
  if(pi){const pp=natI('r_paw')||pi;for(let zz=Math.floor(z1/8)*8;zz>=e.z;zz-=8){if(zz<cam.z+.8)continue;for(const x of[x0,x1])spr((zz%16===0)?pp:pi,x,0,zz,.3)}}}
 function cornerPcs(zs,off){if(STG[sgi].ce==null)return;const nl='ce_L_'+STG[sgi].ce,nr=nl.replace('_L_','_R_'),L=natI(nl),R=natI(nr);if(!L||!R||zs<cam.z+.8)return;spr(L,-(RW+off+.95),0,zs,1.9);spr(R,RW+off+.95,0,zs,1.9)}
 function drawGap(e){const sg=natI(e.k==='bridge'?'br_dir':'o_sign');if(sg&&e.z-4>cam.z+.5)spr(sg,RW+1.1,0,e.z-4,e.k==='bridge'?.9:1.1);
- if(e.k==='bridge'){for(const l of [-1,0,1].filter(l=>!e.safe.includes(l)))pitDraw(l===-1?-(RW+.9):l*LW-.55,l===1?RW+.9:l*LW+.55,e.z,e.len);cornerPcs(e.z+e.len,.9);cornerPcs(e.z,.9);if(e.safe.length===1){drawDeck(e);const gt=STG[sgi].pg?null:natI('br_gate');if(gt&&e.z>cam.z+.8)spr(gt,e.safe[0]*LW,0,e.z,1.5)}return}
+ if(e.k==='bridge'){const pl=[-1,0,1].filter(l=>!e.safe.includes(l)),gr=[];for(const l of pl){const g=gr[gr.length-1];if(g&&g[1]===l-1)g[1]=l;else gr.push([l,l])}for(const g of gr)pitDraw(g[0]===-1?-(RW+.9):g[0]*LW-.55,g[1]===1?RW+.9:g[1]*LW+.55,e.z,e.len);cornerPcs(e.z+e.len,.9);cornerPcs(e.z,.9);if(e.safe.length===1){drawDeck(e);const gt=STG[sgi].pg?null:natI('br_gate');if(gt&&e.z>cam.z+.8)spr(gt,e.safe[0]*LW,0,e.z,1.5)}return}
  pitDraw(-(RW+1),RW+1,e.z,e.len);cornerPcs(e.z+e.len*.5,1.0)}
 function drawBoss(){if(!boss)return;if(boss.ph==='hurt'){drawHurt(boss);return}const b=boss,w0=W*.52,topY=H*.2,lx=P(b.lane*LW,0,dog.z+3),tx=lx?lx.x:W/2,gy=P(dog.x,.8,dog.z);let x,y,w=w0;
  if(b.ph==='in'){x=W/2;y=-w0*.3+(topY+w0*.3)*Math.min(1,b.t/1.2)}
