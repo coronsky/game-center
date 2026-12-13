@@ -83,8 +83,8 @@ function size(){const r=$('stage').getBoundingClientRect();const p=PAL[vt()];RS=
 addEventListener('resize',size);size();
 /* ---- ゲーム状態 ---- */
 const LW=1.1,RW=1.75,GR=-30;
-let st='title',dog,ents,nextZ,speed,t0,coins,lives,inv,shake,flyT,skyEnd,combo,dist,time,last,shakeT,hitMsg,magT,dashT,pts,msg,msgT,mile,shower,sgi=0,fade=0,starT=0,slowT=0,glT=0,glW=4,landT=0,stT=0,compT=0,boss=null,bossN=0,jumpN=0,bossRun=0,cmile=1,popT=0,popN=0,fallT=0,fallZ=0;const fr={x:0,tx:0};
-function reset(){dog={x:0,lane:0,y:0,vy:0,z:0,air:false,slideT:0};ents=[];nextZ=14;speed=9;coins=0;lives=3;inv=0;shake=0;flyT=0;skyEnd=-1;combo=0;dist=0;time=0;shakeT=0;magT=0;dashT=0;pts=0;msg='';msgT=0;mile=1;shower=false;sgi=0;fade=0;starT=0;slowT=0;glT=0;glW=4;landT=0;stT=0;compT=0;boss=null;bossN=0;jumpN=0;bossRun=0;cmile=1;popT=0;fallT=0;hud()}
+let st='title',dog,ents,nextZ,speed,t0,coins,lives,inv,shake,flyT,skyEnd,combo,dist,time,last,shakeT,hitMsg,magT,dashT,pts,msg,msgT,mile,shower,sgi=0,fade=0,starT=0,slowT=0,glT=0,glW=4,landT=0,stT=0,compT=0,boss=null,bossN=0,jumpN=0,bossRun=0,cmile=1,popT=0,popN=0,fallT=0,fallZ=0,bossNext=450;const fr={x:0,tx:0};
+function reset(){dog={x:0,lane:0,y:0,vy:0,z:0,air:false,slideT:0};ents=[];nextZ=14;speed=9;coins=0;lives=3;inv=0;shake=0;flyT=0;skyEnd=-1;combo=0;dist=0;time=0;shakeT=0;magT=0;dashT=0;pts=0;msg='';msgT=0;mile=1;shower=false;sgi=0;fade=0;starT=0;slowT=0;glT=0;glW=4;landT=0;stT=0;compT=0;boss=null;bossN=0;jumpN=0;bossRun=0;cmile=1;popT=0;fallT=0;bossNext=450;hud()}
 const mult=()=>Math.min(5,1+Math.floor(combo/10));const score=()=>Math.floor(dog.z)+pts;function note(t){msg=t;msgT=2}
 function hud(){if(coins>=cmile*100){popN=Math.floor(coins/100)*100;cmile=Math.floor(coins/100)+1;popT=.9;tone(1175,.4,'triangle',.09)}$('hc').textContent=coins;$('hx').textContent=mult()>1?' ×'+mult():'';$('hd').textContent=Math.floor(dog.z);$('hl').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives))}
 /* ---- ステージ作り ---- */
@@ -97,7 +97,7 @@ function addI(t,l,z){ents.push({k:'item',t,x:l*LW,z,y:t==='spring'?0:.75})}
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
  else if(z<skyEnd){const c=Math.random()*3|0;for(let i=0;i<7;i++){const l=[0,1,2,1,0,1,2][i]-1;addC(c===0?l:c===1?-l:0,z+i*1.8,2.7+Math.sin(i*.9)*.5)}if(Math.random()<.7){const cl=rl();ents.push({k:'crow',x:cl*LW,z:z+12+Math.random()*4,y:2.7,ph:Math.random()*6})}L=14}
- else if(boss||(z%450)>=350){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6);L=8}
+ else if(boss||z>=bossNext-30){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6);L=8}
  else{const r=Math.random();
   if(r<.14){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6)}
   else if(r<.29){const l=rl();addO(l,z+5,.55,'low');arcC(l,z+5,jvy(),7)}
@@ -264,17 +264,16 @@ function xup(dt){if(popT>0)popT-=dt;
  if(compT>0){compT-=dt;let bl=-9,bd=99;for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.x-dog.x)>.6){const d=e.z-dog.z;if(d>.5&&d<11&&d<bd){bd=d;bl=e.x}}}
   fr.tx=bl>-9?bl:(dog.lane<=0?LW:-LW);fr.x+=(fr.tx-fr.x)*Math.min(1,dt*6);
   for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.z-(dog.z+.6))<.9&&Math.abs(e.x-fr.x)<.8&&e.y<1.6){e.done=1;coins++;combo++;pts+=10*mult();tone(900+Math.min(combo,12)*55,.08,'sine',.05);hud()}}}
- const nb=Math.floor((dog.z+70)/450);
- if(!boss&&nb>=1&&nb>bossN&&flyT<=0){bossN=nb;boss={ph:'in',t:0,n:0,hp:3,dod:0,lane:0,bx:W/2,imp:0};note('ボスカラス！ ちゅうい')}
+ if(!boss&&dog.z>=bossNext&&flyT<=0){bossNext=1e9;boss={ph:'in',t:0,n:0,hp:3,dod:0,lane:0,bx:W/2,imp:0};note('ボスカラス！ ちゅうい')}
  if(boss){const b=boss;b.t+=dt;
   if(b.ph==='in'&&b.t>1.2){b.ph='tele';b.t=0;b.lane=Math.random()<.7?dog.lane:rl()}
   else if(b.ph==='tele'&&b.t>1.1-b.n*.12){b.ph='dive';b.t=0;b.imp=0}
   else if(b.ph==='dive'){if(!b.imp&&b.t>=.3){b.imp=1;if(Math.abs(dog.x-b.lane*LW)<.7&&flyT<=0&&inv<=0&&starT<=0&&dashT<=0){lives--;inv=1.6;shakeT=.3;combo=0;tone(150,.3,'sawtooth',.1);note('ボスカラスに ぶつかった！');hud();if(lives<=0){over();return true}}else{b.dod++;b.wz=dog.z+6.5}}
    if(b.t>.6){b.n++;b.ph='rec';b.t=0}}
   else if(b.ph==='rec'&&b.wz!=null&&b.t<1.1&&Math.abs(dog.x-b.lane*LW)<.85&&Math.abs(b.wz-dog.z)<.8&&dog.y>.15&&flyT<=0){b.hp--;dog.vy=9;dog.air=true;shakeT=.2;tone(700,.12,'sine',.09);setTimeout(()=>tone(1050,.15,'sine',.08),90);setTimeout(()=>tone(230,.3,'sawtooth',.07),160);b.ph='hurt';b.t=0;b.dir=Math.random()<.5?-1:1;if(b.hp<=0){b.fin=1;bossRun++;pts+=500;shower=true;nextZ=Math.min(nextZ,dog.z+14);note('ボスたおした！ コインシャワー')}else{pts+=150;note('ふみつけた！ あと '+b.hp+'かい')}}
-  else if(b.ph==='hurt'){b.wz=dog.z+3.8;if(b.t>(b.fin?1.5:1.0)){if(b.fin)boss=null;else{b.ph='rec';b.t=.45;b.wz=null}}}
+  else if(b.ph==='hurt'){b.wz=dog.z+3.8;if(b.t>(b.fin?1.5:1.0)){if(b.fin){boss=null;bossNext=dog.z+500}else{b.ph='rec';b.t=.45;b.wz=null}}}
   else if(b.ph==='rec'&&b.t>(b.wz!=null?1.1:.5)){b.wz=null;if(b.n>=8){b.ph='out';b.t=0}else{b.ph='tele';b.t=0;b.lane=Math.random()<.7?dog.lane:rl()}}
-  else if(b.ph==='out'&&b.t>1){pts+=50;note('ボスカラスは にげた');boss=null}}
+  else if(b.ph==='out'&&b.t>1){pts+=50;note('ボスカラスは にげた');boss=null;bossNext=dog.z+500}}
  chkMs();return false}
 function drawFriend(){const o=who==='colon'?'moon':'colon',q=P(fr.x,0,dog.z+.6);if(!q)return;const s=q.s;
  cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(q.x,q.y,s*.36,s*.1,0,0,7);cx.fill();
