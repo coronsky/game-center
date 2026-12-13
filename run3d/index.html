@@ -63,7 +63,7 @@ $('bs').textContent=best?'ベスト：'+best+' てん':'';
 /* ---- 音 ---- */
 let AC=null;function tone(f,d,t,v){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.08;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const SEN=['coin','jump','land','slide','lane','hit','fall','revive','spring','heart','item','star','dash','magnet','wings','end','c100','boss_in','warn','dive','stomp','boss_hurt','boss_win','count','go','pause','badge','record','over','stage','tired'],SEB={};
-function seSrc(n){let p={};try{p=JSON.parse(localStorage.getItem('mcr3_se')||'{}')}catch(e){}return (p[n]==='g'?'snd_g/':p[n]==='8'?'snd_8/':'snd/')+'se_'+n+'.wav'}
+function seSrc(n){let p={};try{p=JSON.parse(localStorage.getItem('mcr3_se')||'{}')}catch(e){}return (p[n]==='g'?'snd_g/':p[n]==='8'?'snd_8/':p[n]==='16'?'snd_16/':'snd/')+'se_'+n+'.wav'}
 function seLoad(){for(const n of SEN)if(!(n in SEB)){SEB[n]=0;fetch(seSrc(n)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(d=>{SEB[n]=d}).catch(()=>{SEB[n]=null})}}
 function se(n,vol,fb,rate){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();seLoad();const b=SEB[n];if(b){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol||1;s.buffer=b;if(rate)s.playbackRate.value=rate;s.connect(g);g.connect(AC.destination);s.start();return}}catch(e){}if(fb)fb()}
 $('snd').textContent=snd?'♪ON':'♪OFF';$('snd').onclick=()=>{snd=snd?0:1;LS.set('mcr3_snd',snd);$('snd').textContent=snd?'♪ON':'♪OFF'};
