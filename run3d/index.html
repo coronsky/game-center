@@ -24,7 +24,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.5);pointer-events:none;z-index:4}
 .small{font-size:11px;opacity:.8;text-align:center;margin-top:6px}.pad{display:flex;gap:8px;margin-top:8px}.pad button{flex:1;border:2px solid var(--line);background:var(--cream);color:inherit;border-radius:14px;padding:10px 0;font:inherit;font-weight:900;font-size:14px;touch-action:none}.pad button:active{transform:scale(.95)}.pad .m{flex:.8}
 body[data-vt=natural] #title{background:url(img/title.webp) center top/cover;align-items:flex-end}body[data-vt=natural] #title .box{background:none;border:0;box-shadow:none;padding:10px 12px}details.how{margin-top:6px;text-align:left}details.how summary{font-weight:900;cursor:pointer;text-align:center}
-.tm{display:flex;flex-direction:column;gap:8px;margin-top:8px}.tm .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;font-size:15px}.tm .bigb{font-size:22px;padding:16px 8px}.r2{display:flex;gap:8px}.r2 .btn{flex:1;flex-direction:column;gap:2px;font-size:13px}.btn i{font-style:normal;font-size:1.3em;line-height:1;display:inline-flex}.btn i img{height:1.7em;width:auto}.btn small{font-size:10px;font-weight:700;color:#8a6a4a}body[data-vt=natural] #title .box h2{display:none}body[data-vt=natural] #title .small{color:#fff;text-shadow:0 1px 3px #000}.hwt{text-align:left;font-size:13px;line-height:1.7;max-height:55vh;overflow:auto}.rkl{text-align:left;font-size:14px;line-height:1.9}.rkl b{float:right;color:#c26a1b}.who{flex-wrap:wrap}</style></head><body>
+.tm{display:flex;flex-direction:column;gap:8px;margin-top:8px}.tm .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;font-size:15px}.tm .bigb{font-size:22px;padding:16px 8px}.r2{display:flex;gap:8px}.r2 .btn{flex:1;flex-direction:column;gap:2px;font-size:13px}.btn i{font-style:normal;font-size:1.3em;line-height:1;display:inline-flex}.btn i img{height:1.7em;width:auto}.btn small{font-size:10px;font-weight:700;color:#8a6a4a}body[data-vt=natural] #title .box h2{display:none}body[data-vt=natural] #title .small{color:#fff;text-shadow:0 1px 3px #000}.hwt{text-align:left;font-size:13px;line-height:1.7;max-height:55vh;overflow:auto}.rkl{text-align:left;font-size:14px;line-height:1.9}.rkl b{float:right;color:#c26a1b}.who{flex-wrap:wrap}@media(max-width:520px){.wrap{padding:0 6px 6px}.top{margin:26px 0 4px}.stage{height:calc(100dvh - 92px);min-height:0}.small{display:none}}
+@media(min-width:521px){body{background:url(img/bg_window.webp) center/cover,radial-gradient(ellipse at 50% 20%,#faf3e6,#f4ead9 55%,#ecdcc3)}.wrap{max-width:none;width:auto}.stage{width:min(calc((100dvh - 110px)*.5625),430px);height:min(calc(100dvh - 110px),764px);margin:0 auto;border-width:5px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.45)}.top{width:min(calc((100dvh - 110px)*.5625),430px);margin-left:auto;margin-right:auto}}
+</style></head><body>
 <div class="wrap">
  <div class="top"><a href="../lab/">← ラボ</a><h1>おさんぽダッシュ</h1><button class="btn" id="snd">♪ON</button></div>
  <div class="stage" id="stage"><canvas id="cv"></canvas>
@@ -42,8 +44,7 @@ body[data-vt=natural] #title{background:url(img/title.webp) center top/cover;ali
   <div class="ov" id="pause"><div class="box"><img id="psimg" alt=""><h2>ポーズ</h2><div class="acts"><button class="btn" id="rs0">さいしょから</button><button class="btn g" id="rsm">つづける</button></div></div></div>
   <div class="ov" id="over"><div class="box"><img id="ovimg" alt=""><h2 id="ot">おしまい！</h2><div class="big" id="os"></div><div id="om" style="margin-top:6px;font-weight:700;line-height:1.5"></div><div class="acts"><button class="btn" id="ob">メニュー</button><button class="btn g" id="oa">もう一回！</button></div></div></div>
  </div>
- <div class="pad"><button class="m" data-a="L">◀</button><button data-a="U">ジャンプ</button><button data-a="D">スライド</button><button class="m" data-a="R">▶</button></div>
- <div class="small">【叩き台】ためし版：ナチュラルのみ うしろむきの専用イラスト入り（ほかのスキンは仮の絵）。</div>
+  <div class="small">【叩き台】ためし版：ナチュラルのみ うしろむきの専用イラスト入り（ほかのスキンは仮の絵）。</div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -144,7 +145,6 @@ if('ontouchstart' in window){
  stg.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swS(e.clientX,e.clientY)});
  addEventListener('pointermove',e=>swM(e.clientX,e.clientY));addEventListener('pointerup',swE);
 }
-document.querySelectorAll('.pad button').forEach(b=>{const f=()=>({L:()=>lane(-1),R:()=>lane(1),U:jump,D:slide})[b.dataset.a]();b.addEventListener('touchstart',e=>{e.preventDefault();f()},{passive:false});b.addEventListener('mousedown',f)});
 addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft'||k==='a')lane(-1);else if(k==='ArrowRight'||k==='d')lane(1);else if(k==='ArrowUp'||k===' '||k==='w'){jump();e.preventDefault()}else if(k==='ArrowDown'||k==='s'){slide();e.preventDefault()}else if(k==='p')pauseT()});
 /* ---- 進行 ---- */
 function start(){reset();st='ready';$('title').classList.remove('on');$('over').classList.remove('on');$('pause').classList.remove('on');let n=3;const c=$('cnt');c.style.display='flex';c.textContent=n;const iv=setInterval(()=>{n--;if(n>0){c.textContent=n;se('count',1,()=>tone(440,.1))}else{clearInterval(iv);c.textContent='GO!';se('go',1,()=>tone(880,.2));st='play';last=performance.now();setTimeout(()=>c.style.display='none',500)}},700);se('count',1,()=>tone(440,.1))}
