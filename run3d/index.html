@@ -68,7 +68,7 @@ $('bs').textContent=best?'ベスト：'+best+' てん':'';
 /* ---- 音 ---- */
 let AC=null;function tone(f,d,t,v){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.08;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const SEN=['coin','jump','land','slide','lane','hit','fall','revive','spring','heart','item','star','dash','magnet','wings','end','c100','boss_in','warn','dive','stomp','boss_hurt','boss_win','count','go','pause','badge','record','over','stage','tired'],SEB={};
-function seSrc(n){let p={};try{p=JSON.parse(localStorage.getItem('mcr3_se')||'{}')}catch(e){}return (p[n]==='g'?'snd_g/':p[n]==='8'?'snd_8/':p[n]==='16'?'snd_16/':'snd/')+'se_'+n+'.wav'}
+function seSrc(n){return 'snd/se_'+n+'.wav'}
 function seLoad(){for(const n of SEN)if(!(n in SEB)){SEB[n]=0;fetch(seSrc(n)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(d=>{SEB[n]=d}).catch(()=>{SEB[n]=null})}}
 function se(n,vol,fb,rate){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();seLoad();const b=SEB[n];if(b){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol||1;s.buffer=b;if(rate)s.playbackRate.value=rate;s.connect(g);g.connect(AC.destination);s.start();return}}catch(e){}if(fb)fb()}
 $('snd').textContent=snd?'♪ON':'♪OFF';$('snd').onclick=()=>{snd=snd?0:1;LS.set('mcr3_snd',snd);$('snd').textContent=snd?'♪ON':'♪OFF'};
@@ -125,7 +125,7 @@ function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
   else{const s=[-1,0,1,0,-1,0,1];for(let i=0;i<7;i++)addC(s[i],z+i*1.5)}}
  nextZ=z+L+2.5}
 /* ---- 入力 ---- */
-function lane(d){if(st!=='play')return;dog.lane=Math.max(-1,Math.min(1,dog.lane+d));se('lane',.2,()=>tone(520,.06,'triangle',.05))}
+function lane(d){if(st!=='play')return;dog.lane=Math.max(-1,Math.min(1,dog.lane+d));se('lane',.12,()=>tone(520,.06,'triangle',.05))}
 function jump(){if(st!=='play'||flyT>0)return;if(!dog.air){jumpN++;dog.vy=who==='colon'?10.4:9.2;dog.air=true;dog.slideT=0;se('jump',.9,()=>tone(660,.12,'square',.04))}}
 function slide(){if(st!=='play'||flyT>0)return;if(dog.air){dog.vy=-14}else if(dog.slideT<=0){dog.slideT=.75;se('slide',.9,()=>tone(300,.12,'triangle',.05))}}
 // スワイプ：つづけて動かせる（ゆびを はなさなくても つぎの レーンへ）
