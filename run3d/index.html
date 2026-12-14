@@ -119,7 +119,7 @@ function addI(t,l,z){ents.push({k:'item',t,x:l*LW,z,y:t==='spring'?0:.75})}
 function noPit(z0,z1){ents=ents.filter(o=>!((o.k==='coin'||o.k==='item')&&o.z>=z0-.3&&o.z<=z1+.3))}
 const DQ=new URLSearchParams(location.search),DBG=/^cliff/.test(DQ.get('dbg')||''),DB1=DQ.get('dbg')==='cliff1',DST=Math.max(0,Math.min(6,+DQ.get('stage')||0));let dbgN=0;
 const DBP=DB1?[[0,1],[-1,0],[-1,1]]:[[-1],[1],[0,1],[-1,0],[-1,1],'gap'];
-const noCl=z=>{const a=stageOf(z),b=stageOf(z+80);return a===2||a===4||b===2||b===4};
+const noCl=z=>{const a=stageOf(z),b=stageOf(z+80);return a===4||b===4};
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(DBG){const p=DBP[dbgN++%DBP.length];if(p==='gap'){ents.push({k:'gap',x:0,z:z+6,len:4});noPit(z+6,z+10);L=20}else{ents.push({k:'bridge',x:0,z:z+14,len:60,safe:p});for(let i=0;i<46;i++)addC(p[i%p.length],z+3+i*1.5);L=76}nextZ=z+L+2.5;return}
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
