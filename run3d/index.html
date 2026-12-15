@@ -120,13 +120,16 @@ function noPit(z0,z1){ents=ents.filter(o=>!((o.k==='coin'||o.k==='item')&&o.z>=z
 const DQ=new URLSearchParams(location.search),DBG=/^cliff/.test(DQ.get('dbg')||''),DB1=DQ.get('dbg')==='cliff1',DST=Math.max(0,Math.min(6,+DQ.get('stage')||0));let dbgN=0;
 const DBP=DB1?[[0,1],[-1,0],[-1,1]]:[[-1],[1],[0,1],[-1,0],[-1,1],'gap'];
 const noCl=z=>{const a=stageOf(z),b=stageOf(z+80);return a===4||b===4};
+function addGap(z){const sp=Math.min(19,9+z/110);if(Math.random()<.5){const len=Math.random()<.5?3.5:4;ents.push({k:'gap',x:0,z:z+6,len});noPit(z+6,z+6+len+1);return 20}
+ ents.push({k:'gap',x:0,z:z+5.5,len:7});for(const l of L3)addI('spring',l,z+4);noPit(z+5.5,z+13.5);return 24}
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(DBG){const p=DBP[dbgN++%DBP.length];if(p==='gap'){ents.push({k:'gap',x:0,z:z+6,len:4});noPit(z+6,z+10);L=20}else{ents.push({k:'bridge',x:0,z:z+14,len:60,safe:p});for(let i=0;i<46;i++)addC(p[i%p.length],z+3+i*1.5);L=76}nextZ=z+L+2.5;return}
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
  else if(z<skyEnd){const c=Math.random()*3|0;for(let i=0;i<7;i++){const l=[0,1,2,1,0,1,2][i]-1;{const cz=z+i*1.8,tt=Math.max(0,(cz-flyEnd)/Math.max(8,speed));addC(c===0?l:c===1?-l:0,cz,cz>flyEnd?Math.max(.55,2.7-15*tt*tt):2.7+Math.sin(i*.9)*.5)}}if(z<flyEnd-14&&Math.random()<.7){const cl=rl();ents.push({k:'crow',x:cl*LW,z:z+12+Math.random()*4,y:2.7,ph:Math.random()*6})}L=14}
  else if(boss||z>=bossNext-30){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6);L=8}
  else{const r=Math.random();
-  if(r<.14){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6)}
+  if(r<.12&&d>.04&&!noCl(z)){L=addGap(z)}
+  else if(r<.2){const l=rl();for(let i=0;i<6;i++)addC(l,z+i*1.6)}
   else if(r<.29){const l=rl();addO(l,z+5,.55,'low');arcC(l,z+5,jvy(),7)}
   else if(r<.36&&d>.08){for(const l of L3)addO(l,z+5,.55,'low');arcC(0,z+5,jvy(),7)}
   else if(r<.5&&d>.05){const a=rl();let b=rl();addO(a,z+5,1.6,'high');if(d>.3&&b!==a)addO(b,z+5,1.6,'high');const f=L3.find(l=>l!==a&&l!==b)??0;for(let i=0;i<6;i++)addC(f,z+2+i*1.5)}
@@ -134,8 +137,8 @@ function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
   else if(r<.72){const l=rl(),q=Math.random(),t=q<.10?'wing':q<.24?'magnet':q<.35?'dash':q<.44?(lives<3?'heart':'cookie'):q<.55?'star':q<.66?'gbone':q<.78?(lives<3?'can':'cookie'):q<.88?'cookie':'spring';addI(t,l,z+4);if(t==='spring'){const sp=Math.min(19,9+z/110);arcC(l,z+4+sp*(2*16/-GR)/2,16,9);L=18}else L=9}
   else if(r<.8&&d>.1){const l=rl();ents.push({k:'ball',x:l*LW,z:z+16,rot:0});const f=L3.filter(x=>x!==l)[Math.random()*2|0];for(let i=0;i<6;i++)addC(f,z+2+i*1.5);L=16}
   else if(r<.87&&d>.03){const l=rl();ents.push({k:'obs',type:'puddle',x:l*LW,z:z+5,h:.05,sg:stageOf(z)});for(let i=0;i<4;i++)addC(rl(),z+8+i*1.4)}
-  else if(r<.92&&d>.05&&!noCl(z)){const sp=Math.min(19,9+z/110);if(Math.random()<.5){const l=rl();addI('spring',l,z+4);ents.push({k:'gap',x:0,z:z+8.5,len:3.5});arcC(l,z+4+sp*(2*16/-GR)/2,16,9);noPit(z+8.5,z+12)}else{ents.push({k:'gap',x:0,z:z+6,len:4});arcC(0,z+8,jvy(),7);noPit(z+6,z+10)}L=22}
-  else if(r<.96&&d>.1&&z<bossNext-110&&!noCl(z)){const one=Math.random()<.55,bl=one?(Math.random()<.5?-1:1):rl(),safe=one?[bl]:[-1,0,1].filter(x=>x!==bl);ents.push({k:'bridge',x:0,z:z+14,len:60,safe});for(let i=0;i<46;i++)addC(one?bl:safe[i%2],z+3+i*1.5);L=76}
+  else if(r<.92&&d>.05&&!noCl(z)){L=addGap(z)}
+  else if(r<.96&&d>.1&&z<bossNext-110&&!noCl(z)){const one=Math.random()<.55,bl=one?(Math.random()<.5?-1:1):rl(),safe=one?[bl]:[-1,0,1].filter(x=>x!==bl);ents=ents.filter(o=>!(o.k==='obs'&&o.z>z-3&&o.z<z+80));ents.push({k:'bridge',x:0,z:z+14,len:60,safe});for(let i=0;i<46;i++)addC(one?bl:safe[i%2],z+3+i*1.5);L=76}
   else{const s=[-1,0,1,0,-1,0,1];for(let i=0;i<7;i++)addC(s[i],z+i*1.5)}}
  nextZ=z+L+2.5}
 /* ---- 入力 ---- */
