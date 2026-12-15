@@ -118,12 +118,13 @@ function addO(l,z,h,type){ents.push({k:'obs',x:l*LW,z,h,type,sg:stageOf(z),alt:M
 const jvy=()=>who==='colon'?10.4:9.2;
 function arcC(l,zc,vy,n){const sp=Math.min(19,9+zc/110),T=2*vy/-GR,span=sp*T;for(let i=0;i<n;i++){const f=i/(n-1),t=f*T;addC(l,zc+(f-.5)*span,.6+vy*t+.5*GR*t*t)}}
 function addI(t,l,z){ents.push({k:'item',t,x:l*LW,z,y:t==='spring'?0:.75})}
-function noPit(z0,z1){ents=ents.filter(o=>!((o.k==='coin'||o.k==='item')&&o.z>=z0-.3&&o.z<=z1+.3))}
+function noPit(z0,z1){ents=ents.filter(o=>!((o.k==='coin'||o.k==='item'||o.k==='obs')&&o.z>=z0-.3&&o.z<=z1+.3))}
+function noBr(bz,len,safe){ents=ents.filter(o=>{if(!(o.k==='coin'||o.k==='item'||o.k==='obs'))return true;if(o.z<bz-.3||o.z>bz+len+.3)return true;return safe.some(l=>Math.abs(o.x-l*LW)<LW*.5)})}
 const DQ=new URLSearchParams(location.search),DBG=/^cliff/.test(DQ.get('dbg')||''),DB1=DQ.get('dbg')==='cliff1',DST=Math.max(0,Math.min(6,+DQ.get('stage')||0));let dbgN=0;
 const DBP=DB1?[[0,1],[-1,0],[-1,1]]:[[-1],[1],[0,1],[-1,0],[-1,1],'gap'];
 const noCl=z=>{const a=stageOf(z),b=stageOf(z+80);return a===4||b===4};
 function addGap(z){ents=ents.filter(o=>!(o.k==='obs'&&o.z>z-1&&o.z<z+16));const sp=Math.min(19,9+z/110);if(Math.random()<.5){const len=Math.random()<.5?3.5:4;ents.push({k:'gap',x:0,z:z+6,len});noPit(z+6,z+6+len+1);return 20}
- ents.push({k:'gap',x:0,z:z+5.5,len:7});{const dd=Math.min(1,dog.z/1600),n=dd<.15?3:(Math.random()<.4+dd*.4?1:2),ls=L3.slice().sort(()=>Math.random()-.5).slice(0,n);for(const l of ls)addI('spring',l,z+4)}noPit(z+5.5,z+13.5);return 24}
+ ents.push({k:'gap',x:0,z:z+5.5,len:6});{const dd=Math.min(1,dog.z/1600),n=dd<.15?3:(Math.random()<.4+dd*.4?1:2),ls=L3.slice().sort(()=>Math.random()-.5).slice(0,n);for(const l of ls)addI('spring',l,z+2.8)}noPit(z+5.2,z+12.5);return 24}
 function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
  if(DBG){const p=DBP[dbgN++%DBP.length];if(p==='gap'){ents.push({k:'gap',x:0,z:z+6,len:4});noPit(z+6,z+10);L=20}else{ents.push({k:'bridge',x:0,z:z+14,len:60,safe:p});for(let i=0;i<46;i++)addC(p[i%p.length],z+3+i*1.5);L=76}nextZ=z+L+2.5;return}
  if(shower){shower=false;for(let r=0;r<6;r++)for(const l of L3)addC(l,z+r*1.5,.55+(r%2)*.35);L=12}
@@ -140,7 +141,7 @@ function chunk(){const z=nextZ,d=Math.min(1,dog.z/1600);let L=12;
   else if(r<.8&&d>.1){const l=rl();ents.push({k:'ball',x:l*LW,z:z+16,rot:0});const f=L3.filter(x=>x!==l)[Math.random()*2|0];for(let i=0;i<6;i++)addC(f,z+2+i*1.5);L=16}
   else if(r<.87&&d>.03){const l=rl();ents.push({k:'obs',type:'puddle',x:l*LW,z:z+5,h:.05,sg:stageOf(z)});for(let i=0;i<4;i++)addC(rl(),z+8+i*1.4)}
   else if(r<.92&&d>.05&&!noCl(z)){L=addGap(z)}
-  else if(r<.96&&d>.1&&z<bossNext-110&&!noCl(z)){const one=Math.random()<.55,bl=one?(Math.random()<.5?-1:1):rl(),safe=one?[bl]:[-1,0,1].filter(x=>x!==bl);ents=ents.filter(o=>!(o.k==='obs'&&o.z>z-3&&o.z<z+80));ents.push({k:'bridge',x:0,z:z+14,len:60,safe});for(let i=0;i<46;i++)addC(one?bl:safe[i%2],z+3+i*1.5);L=76}
+  else if(r<.96&&d>.1&&z<bossNext-110&&!noCl(z)){const one=Math.random()<.55,bl=one?(Math.random()<.5?-1:1):rl(),safe=one?[bl]:[-1,0,1].filter(x=>x!==bl);ents=ents.filter(o=>!(o.k==='obs'&&o.z>z-3&&o.z<z+80));ents.push({k:'bridge',x:0,z:z+14,len:60,safe});for(let i=0;i<46;i++)addC(one?bl:safe[i%2],z+3+i*1.5);noBr(z+14,60,safe);L=76}
   else{const s=[-1,0,1,0,-1,0,1];for(let i=0;i<7;i++)addC(s[i],z+i*1.5)}}
  nextZ=z+L+2.5}
 /* ---- 入力 ---- */
