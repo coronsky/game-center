@@ -92,12 +92,12 @@ const vt=()=>document.body.dataset.vt||'natural';
 const MHD=['mh_b0','mh_p3','mh_b2','mh_b1','mh_p5','mh_b4','mh_p0','mh_b3','mh_p4','mh_b5','mh_p2','mh_b2','mh_p1','mh_s2','mh_p5','mh_b1'],MHN=MHD.map(n=>n.replace('mh_b','mh_n').replace('mh_p','mh_q')).concat(['mh_s0','mh_s1','mh_s3','mh_s4']);
 const STG=[
  {n:'こうえん',bg:'bg_natural',road:'road_tex',side:'grass_tex',fog:'#e6f4ff',cw:'cl_wall_0',ce:'0',sw:'sw_0',tr:['t_oak','t_oak','t_cherry','t_bush','b_cottage','t_pine','t_bush','t_oak','b_church'],low:'o_hurdle'},
- {n:'うみべ',bg:'bg_beach',road:'g_sand',side:'g_sand',roadTint:'rgba(150,100,40,.2)',fog:'#cfeaff',cw:'cl_wall_0',ce:'0',sw:'sw_0',tn:'rgba(10,60,90,.45)',tr:['t_rock','t_bush','b_cafe','t_rock','b_cottage','t_hill'],low:'o_hurdle'},
+ {n:'うみべ',nocurb:1,bg:'bg_beach',road:'g_sand',side:'g_sand',roadTint:'rgba(150,100,40,.2)',fog:'#cfeaff',cw:'cl_wall_0',ce:'0',sw:'sw_0',tn:'rgba(10,60,90,.45)',tr:['t_rock','t_bush','b_cafe','t_rock','b_cottage','t_hill'],low:'o_hurdle'},
  {n:'マンハッタン（ひる）',bg:'bg_mh0',road:'mh0_road',side:'mh0_side',curb:'mh0_curb',nolane:1,fog:'#afccec',cw:'cl_wall_0',ce:'0',sw:'sw_0',pg:['#1c2c44','#05070d'],tr:MHD,low:'o_hurdle'},
- {n:'ゆうやけ',bg:'bg_sunset',road:'g_cobble',side:'grass_tex',sideTint:'rgba(255,130,50,.3)',fog:'#ffc7a0',cw:'cl_wall_0',ce:'0',sw:'sw_0',tr:['b_mill','t_oak','b_barn','t_oak','b_bakery','t_pine','t_hill'],low:'o_hurdle'},
+ {n:'ゆうやけ',nocurb:1,bg:'bg_sunset',road:'g_cobble',side:'grass_tex',sideTint:'rgba(255,130,50,.3)',fog:'#ffc7a0',cw:'cl_wall_0',ce:'0',sw:'sw_0',tr:['b_mill','t_oak','b_barn','t_oak','b_bakery','t_pine','t_hill'],low:'o_hurdle'},
  {n:'マンハッタン（よる）',bg:'bg_mh1',road:'mh1_road',side:'mh1_side',curb:'mh1_curb',nolane:1,fog:'#08153c',cw:'cl_wall_0',ce:'0',sw:'sw_0',tn:'rgba(0,5,45,.55)',pg:['#0a1226','#020308'],tr:MHN,low:'o_hurdle'},
- {n:'ゆきの こうえん',bg:'bg_snow',road:'g_snow',side:'g_snow',roadTint:'rgba(140,180,255,.2)',fog:'#e8f2ff',cw:'cl_wall_3',ce:'3',sw:'sw_3',fl:'fl_3',tn:'rgba(20,60,120,.4)',tr:['t_pine','t_pine','b_church','t_rock','b_cottage','t_pine','t_hill'],low:'o_hurdle'},
- {n:'ほしぞら',bg:'bg_night',road:'g_night',side:'grass_tex',sideTint:'rgba(5,15,60,.62)',fog:'#14246e',cw:'cl_wall_4',ce:'4',sw:'sw_4',fl:'fl_4',tn:'rgba(5,5,40,.4)',tr:['b_hall','b_petshop','t_pine','b_hotel','b_vet','t_pine','b_post','b_factory'],low:'o_hurdle'}];
+ {n:'ゆきの こうえん',nocurb:1,bg:'bg_snow',road:'g_snow',side:'g_snow',roadTint:'rgba(140,180,255,.2)',sideTint:'rgba(140,180,255,.2)',fog:'#e8f2ff',cw:'cl_wall_3',ce:'3',sw:'sw_3',fl:'fl_3',tn:'rgba(20,60,120,.4)',tr:['t_pine','t_pine','b_church','t_rock','b_cottage','t_pine','t_hill'],low:'o_hurdle'},
+ {n:'ほしぞら',nocurb:1,bg:'bg_night',road:'g_night',side:'grass_tex',sideTint:'rgba(5,15,60,.62)',fog:'#14246e',cw:'cl_wall_4',ce:'4',sw:'sw_4',fl:'fl_4',tn:'rgba(5,5,40,.4)',tr:['b_hall','b_petshop','t_pine','b_hotel','b_vet','t_pine','b_post','b_factory'],low:'o_hurdle'}];
 let brk=[],stgZ=0,stgC=0;
 const stageOf=z=>{let n=0;for(const b of brk)if(z>=b)n++;return n%7};
 function endBoss(){brk.push(nextZ);stgZ=dog.z;stgC=coins;bossNext=stgZ+800}
@@ -225,7 +225,7 @@ function groundTex(S,rd,sd,cb){
   const srcH=Math.max(1,Math.min(rh-1,B/s*rh/TDr)),sy=Math.min((((zw/TDr)%1)+1)%1*rh,rh-srcH);
   cx.drawImage(rd,0,sy,rw,srcH,xl,y0,xr-xl,B+1);if(S.roadTint){cx.fillStyle=S.roadTint;cx.fillRect(xl,y0,xr-xl,B+1)}
   const cH=Math.max(1,Math.min(ch-1,B/s*ch/TDc)),cy=Math.min((((zw/TDc)%1)+1)%1*ch,ch-cH),cwid=.9*s;
-  cx.drawImage(cb,0,cy,cw,cH,W/2+(-RW-.45-cam.x)*s,y0,cwid,B+1);cx.drawImage(cbm,0,cy,cw,cH,W/2+(RW-.45-cam.x)*s,y0,cwid,B+1)}}
+  if(!S.nocurb){cx.drawImage(cb,0,cy,cw,cH,W/2+(-RW-.45-cam.x)*s,y0,cwid,B+1);cx.drawImage(cbm,0,cy,cw,cH,W/2+(RW-.45-cam.x)*s,y0,cwid,B+1)}}}
 function scene(){const p=PAL[vt()],neon=vt()==='neon',S=STG[sgi],bgI=natI(S.bg),rdI=natI(S.road),sdI=natI(S.side),cbI=natI(S.curb||'curb_tex'),tex=!!(rdI&&sdI&&cbI&&rdI.naturalWidth&&sdI.naturalWidth&&cbI.naturalWidth);
  if(bgI){const nw=bgI.naturalWidth,nh=bgI.naturalHeight,sc=Math.max(W/nw,(HY+4)/(.93*nh))*1.1,dw=nw*sc,dh=nh*sc,mx=(dw-W)/2,sx=Math.max(-mx,Math.min(mx,-cam.x*.4*RS));cx.fillStyle='#bfe3ff';cx.fillRect(0,0,W,H);cx.drawImage(bgI,(W-dw)/2+sx,HY+2-.944*dh,dw,dh)}
  else{const g=cx.createLinearGradient(0,0,0,HY+4);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
