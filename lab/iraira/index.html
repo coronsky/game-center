@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】コロン＆ムーンのビリビリ迷路</title><link rel="stylesheet" href="../lab.css">
+<style>
+canvas{width:min(100%,calc((100dvh - 230px)*.643));margin:0 auto;background:#3b2a20}
+.stg{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.stg button{border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;min-width:48px;height:44px;font:inherit;font-weight:900;font-size:14px;color:#5a3d2b;cursor:pointer;line-height:1}
+.stg button small{display:block;font-size:9px;color:#d9961a;margin-top:2px}
+.stg button.on{border-color:#5c8858;background:#eef5e6;box-shadow:0 0 0 2px #5c8858}
+.dogs{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.dogs button{display:flex;align-items:center;gap:6px;border:2px solid #e2cfb2;background:#fffaf1;border-radius:22px;padding:3px 12px 3px 3px;font:inherit;font-weight:900;color:#5a3d2b;cursor:pointer}
+.dogs img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.dogs button.on{border-color:#5c8858;background:#eef5e6}
+#ov{position:fixed;inset:0;background:rgba(40,25,15,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#ov .bx{background:#fffaf1;border:3px solid #e2cfb2;border-radius:20px;padding:16px;max-width:320px;width:100%;text-align:center}
+#ov .who{display:flex;align-items:flex-end;gap:8px;justify-content:center;margin:6px 0 10px}
+#ov .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#ov .bub{position:relative;background:#fff;border:2px solid #f0d58a;border-radius:14px;padding:8px 10px;font-weight:900;font-size:14px;text-align:left;max-width:190px}
+#ov h2{margin:0;font-size:20px}#ov .st{font-size:28px;color:#f0b429;letter-spacing:2px;margin:4px 0}#ov .st i{font-style:normal;color:#d8c9b0}
+#ov p{margin:4px 0 10px;font-size:13px;font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../">ラボ</a><h1>ビリビリ迷路 <span class="tag">叩き台</span></h1></div>
+<div class="dogs"><button id="dC"><img src="../../img/colon.webp" alt="">コロン</button><button id="dM"><img src="../../img/moon.webp" alt="">ムーン</button></div>
+<div class="stg" id="stg"></div>
+<div class="info"><div>ステージ<b id="iS">1</b></div><div>タイム<b id="iT">0.0</b></div><div>ビリッ<b id="iH">0</b></div><div>ライフ<b id="iL">♥♥♥</b></div></div>
+<canvas id="c" width="360" height="560"></canvas>
+<div class="msg" id="m">画面のどこでもOK。指をすべらせるとワンコが同じだけ動くよ。</div>
+<div class="row"><button class="btn sub" id="re">やりなおす</button></div>
+</div>
+<div id="ov"><div class="bx"><h2 id="oT"></h2><div class="st" id="oS"></div><div class="who"><img id="oI" alt=""><div class="bub" id="oB"></div></div><p id="oP"></p><div class="row"><button class="btn sub" id="oR">もういちど</button><button class="btn" id="oN">つぎへ</button></div></div></div>
+<script src="../../sfx.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),x=cv.getContext('2d'),$=id=>document.getElementById(id),W=360,H=560,R=10;
+const sfx=n=>{try{SFX[n]()}catch(e){}};
+// ===== ステージ =====
+// p: 道の折れ点, w: 道はば, cp: チェックポイント(点の番号), ob: しかけ
+const wave=[];for(let i=0;i<=40;i++){const t=i/40;wave.push([180+125*Math.sin(t*Math.PI*3.2),525-t*485])}
+const S=[
+ {n:'はじめのみち',w:60,p:[[40,510],[320,510],[320,400],[40,400],[40,290],[320,290],[320,180],[40,180],[40,60],[320,60]],cp:[5],ob:[]},
+ {n:'ジグザグ',w:46,p:[[30,525],[330,455],[30,385],[330,315],[30,245],[330,175],[30,105],[180,40],[330,40]],cp:[4],ob:[]},
+ {n:'ぐるぐる',w:44,p:[[30,530],[330,530],[330,30],[30,30],[30,450],[250,450],[250,110],[110,110],[110,370],[180,370],[180,190]],cp:[3,6],ob:[]},
+ {n:'くるくるバー',w:58,p:[[40,510],[320,510],[320,380],[40,380],[40,250],[320,250],[320,120],[180,120],[180,40]],cp:[2,4],ob:[{t:'rot',x:180,y:510,l:24,v:1.3},{t:'rot',x:180,y:380,l:24,v:-1.5},{t:'rot',x:180,y:250,l:24,v:1.8}]},
+ {n:'うごくトゲ',w:60,p:[[40,510],[320,510],[320,400],[40,400],[40,290],[320,290],[320,180],[40,180],[40,60],[320,60]],cp:[3,5,7],ob:[{t:'mov',x:120,y:510,a:22,ax:'y',v:2.2},{t:'mov',x:240,y:510,a:22,ax:'y',v:2.6,ph:1},{t:'mov',x:180,y:400,a:22,ax:'y',v:3},{t:'mov',x:120,y:290,a:22,ax:'y',v:2.4,ph:2},{t:'mov',x:240,y:290,a:22,ax:'y',v:2.4},{t:'mov',x:180,y:180,a:22,ax:'y',v:3.4},{t:'mov',x:180,y:60,a:22,ax:'y',v:3.6,ph:1}]},
+ {n:'ほそみち',w:36,p:wave,cp:[13,27],ob:[]}
+];
+let save={};try{save=JSON.parse(localStorage.getItem('mcir_st')||'{}')}catch(e){}
+let dog='colon';try{dog=localStorage.getItem('mcir_dog')||'colon'}catch(e){}
+const img={colon:new Image(),moon:new Image(),coin:new Image()};img.colon.src='../../img/colon.webp';img.moon.src='../../img/moon.webp';img.coin.src='../../img/coin_paw.webp';
+let si=0,st,cur,cpI,lives,hits,t0,tm,state,stun,shake,flash,ob,bg,start;
+// ===== 計算 =====
+function dSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((px-a[0])*dx+(py-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-px,ey=a[1]+t*dy-py;return Math.hypot(ex,ey)}
+function dPath(px,py){let m=1e9;for(let i=0;i<st.p.length-1;i++)m=Math.min(m,dSeg(px,py,st.p[i],st.p[i+1]));return m}
+function obPos(o,tt){if(o.t==='rot'){const a=tt*o.v;return[[o.x-Math.cos(a)*o.l,o.y-Math.sin(a)*o.l],[o.x+Math.cos(a)*o.l,o.y+Math.sin(a)*o.l]]}const s=Math.sin(tt*o.v+(o.ph||0))*o.a;return o.ax==='y'?[o.x,o.y+s]:[o.x+s,o.y]}
+function hitOb(px,py,tt){for(const o of st.ob){const q=obPos(o,tt);if(o.t==='rot'){if(dSeg(px,py,q[0],q[1])<R+3)return true}else if(Math.hypot(px-q[0],py-q[1])<R+9)return true}return false}
+function wall(px,py){return dPath(px,py)>st.w/2-R}
+// ===== 準備 =====
+function load(i){si=i;st=S[i];lives=3;hits=0;cpI=0;state='ready';stun=0;shake=0;flash=0;tm=0;t0=0;cur={x:st.p[0][0],y:st.p[0][1]};start={x:cur.x,y:cur.y};
+ bg=document.createElement('canvas');bg.width=W;bg.height=H;const g=bg.getContext('2d');
+ g.fillStyle='#3b2a20';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.04)';g.lineWidth=2;for(let y=8;y<H;y+=14){g.beginPath();g.moveTo(0,y);g.bezierCurveTo(120,y+5,240,y-5,W,y);g.stroke()}
+ const path=()=>{g.beginPath();g.moveTo(st.p[0][0],st.p[0][1]);st.p.forEach(q=>g.lineTo(q[0],q[1]))};g.lineJoin=g.lineCap='round';
+ path();g.strokeStyle='#ffd34d';g.lineWidth=st.w+10;g.shadowColor='#ffd34d';g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+ path();g.strokeStyle='#f7ead0';g.lineWidth=st.w;g.stroke();
+ path();g.strokeStyle='rgba(160,120,80,.25)';g.lineWidth=2;g.setLineDash([6,8]);g.stroke();g.setLineDash([]);
+ const s=st.p[0],e=st.p[st.p.length-1];
+ g.fillStyle='#5c8858';g.beginPath();g.arc(s[0],s[1],st.w/2-4,0,7);g.fill();g.fillStyle='#fff';g.font='900 10px "Zen Maru Gothic",sans-serif';g.textAlign='center';g.fillText('START',s[0],s[1]-st.w/2+14);
+ g.fillStyle='#e26080';g.beginPath();g.arc(e[0],e[1],st.w/2-4,0,7);g.fill();g.fillStyle='#fff';g.font='900 11px "Zen Maru Gothic",sans-serif';g.fillText('GOAL',e[0],e[1]+4);
+ ui();$('m').textContent=st.n+'：スタートから指をすべらせてね。かべにさわるとビリッ！';$('ov').style.display='none'}
+function ui(){$('iS').textContent=si+1;$('iH').textContent=hits;$('iL').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('iT').textContent=tm.toFixed(1);
+ $('stg').innerHTML=S.map((s,i)=>{const v=save[i];return`<button data-i="${i}" class="${i===si?'on':''}">${i+1}<small>${v?'★'.repeat(v.s)+'☆'.repeat(3-v.s):'　'}</small></button>`}).join('');
+ $('dC').className=dog==='colon'?'on':'';$('dM').className=dog==='moon'?'on':''}
+// ===== ビリッ =====
+function zap(){hits++;lives--;flash=1;shake=10;stun=.8;sfxZap();try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}
+ const c=cpI?st.p[st.cp[cpI-1]]:st.p[0];cur={x:c[0],y:c[1]};ui();
+ if(lives<=0){state='over';setTimeout(()=>result(false),700)}else $('m').textContent=['ビリッ！','いたた…','ビリビリ〜！'][hits%3]+' チェックポイントから再スタート'}
+let ac;function sfxZap(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(140,ac.currentTime);o.frequency.linearRampToValueAtTime(70,ac.currentTime+.3);g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.36)}catch(e){}}
+// ===== 操作（ずらし操作：指の動いた分だけワンコが動く） =====
+let lp=null;const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);lp=pt(e);if(state==='ready'){state='play';$('m').textContent='そ〜っと…'}};
+cv.onpointermove=e=>{if(!lp)return;const p=pt(e),dx=p.x-lp.x,dy=p.y-lp.y;lp=p;if(state!=='play'||stun>0)return;move(dx,dy)};
+cv.onpointerup=cv.onpointercancel=()=>{lp=null};
+function move(dx,dy){const L=Math.hypot(dx,dy),n=Math.ceil(L/2);for(let i=0;i<n;i++){cur.x+=dx/n;cur.y+=dy/n;
+  if(!t0&&Math.hypot(cur.x-start.x,cur.y-start.y)>st.w/2)t0=performance.now();
+  if(wall(cur.x,cur.y)||hitOb(cur.x,cur.y,tt())){zap();return}
+  if(cpI<st.cp.length){const c=st.p[st.cp[cpI]];if(Math.hypot(cur.x-c[0],cur.y-c[1])<st.w/2){cpI++;sfx('notify');$('m').textContent='チェックポイント！'}}
+  const e=st.p[st.p.length-1];if(Math.hypot(cur.x-e[0],cur.y-e[1])<st.w/2-R){state='clear';tm=t0?(performance.now()-t0)/1000:0;result(true);return}}}
+// ===== 結果 =====
+const SAY={win:['ビリッとしなかったね！すごい！','手がふるえなかった？名人だね！','いい集中力！おやつあげたい！'],ok:['ゴール！ちょっとビリッとしたけどナイス！','あきらめなかったのがえらい！'],lose:['ビリビリしすぎちゃった…もう一回！','深呼吸して、ゆ〜っくりね','次はきっといけるよ！']};
+function result(ok){const s=ok?(hits===0?3:hits===1?2:1):0;if(ok){const v=save[si];if(!v||s>v.s||(s===v.s&&tm<v.t))save[si]={s,t:+tm.toFixed(1)};try{localStorage.setItem('mcir_st',JSON.stringify(save))}catch(e){}sfx('win')}else sfx('lose');
+ const pick=a=>a[Math.random()*a.length|0];
+ $('oT').textContent=ok?'ゴール！':'ゲームオーバー';$('oS').innerHTML=ok?'★'.repeat(s)+'<i>'+'★'.repeat(3-s)+'</i>':'';
+ $('oI').src=img[dog].src;$('oB').textContent=pick(ok?(s===3?SAY.win:SAY.ok):SAY.lose);
+ $('oP').textContent=ok?`タイム ${tm.toFixed(1)}秒 ／ ビリッ ${hits}回`:'';$('oN').style.display=ok&&si<S.length-1?'':'none';$('ov').style.display='flex';ui()}
+// ===== 描画 =====
+let base=performance.now(),last=base;const tt=()=>(performance.now()-base)/1000;
+function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(state==='play'){if(t0)tm=(now-t0)/1000;$('iT').textContent=tm.toFixed(1);if(stun>0)stun-=dt;else if(st.ob.length&&hitOb(cur.x,cur.y,tt()))zap()}
+ x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
+ x.drawImage(bg,0,0);
+ // チェックポイント
+ st.cp.forEach((k,i)=>{const c=st.p[k];x.globalAlpha=i<cpI?.35:1;if(img.coin.complete&&img.coin.naturalWidth)x.drawImage(img.coin,c[0]-13,c[1]-13,26,26);else{x.fillStyle='#f0b429';x.beginPath();x.arc(c[0],c[1],11,0,7);x.fill()}x.globalAlpha=1});
+ // しかけ
+ const T=tt();st.ob.forEach(o=>{const q=obPos(o,T);if(o.t==='rot'){x.strokeStyle='#ffd34d';x.lineWidth=6;x.lineCap='round';x.shadowColor='#ffd34d';x.shadowBlur=12;x.beginPath();x.moveTo(q[0][0],q[0][1]);x.lineTo(q[1][0],q[1][1]);x.stroke();x.shadowBlur=0;x.fillStyle='#5a3d2b';x.beginPath();x.arc(o.x,o.y,5,0,7);x.fill()}
+  else{x.fillStyle='#c0392b';x.beginPath();for(let k=0;k<16;k++){const a=k/16*Math.PI*2+T*3,r=k%2?7:11;x.lineTo(q[0]+Math.cos(a)*r,q[1]+Math.sin(a)*r)}x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(q[0]-2,q[1]-2,2,0,7);x.fill()}});
+ // かべが光る
+ if(flash>0){x.fillStyle=`rgba(255,60,60,${flash*.35})`;x.fillRect(0,0,W,H);flash-=dt*2.5}
+ // ワンコ
+ const im=img[dog],blink=stun>0&&(now/80|0)%2;if(!blink){x.save();x.beginPath();x.arc(cur.x,cur.y,R+1,0,7);x.clip();if(im.complete&&im.naturalWidth)x.drawImage(im,cur.x-R-1,cur.y-R-1,R*2+2,R*2+2);else{x.fillStyle='#f4b77e';x.fill()}x.restore();
+  x.strokeStyle=stun>0?'#ff5050':'#fff';x.lineWidth=2.5;x.beginPath();x.arc(cur.x,cur.y,R+1,0,7);x.stroke()}
+ if(state==='ready'){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(40,H/2-26,W-80,52);x.fillStyle='#fff';x.font='900 15px "Zen Maru Gothic",sans-serif';x.textAlign='center';x.fillText('画面にさわってスタート',W/2,H/2+5)}
+ x.restore();requestAnimationFrame(draw)}
+// ===== ボタン =====
+$('stg').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)};
+$('re').onclick=()=>load(si);$('oR').onclick=()=>load(si);$('oN').onclick=()=>load(si+1);
+const setDog=d=>{dog=d;try{localStorage.setItem('mcir_dog',d)}catch(e){}ui()};$('dC').onclick=()=>setDog('colon');$('dM').onclick=()=>setDog('moon');
+load(0);requestAnimationFrame(draw);
+}
+</script></body></html>
