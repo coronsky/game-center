@@ -26,7 +26,7 @@ button.b:disabled{opacity:.4}
 .ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* タイトル */
 #scTitle .logo{text-align:center;padding:26px 0 8px}
-#scTitle .logo .big{font-size:54px;line-height:1}
+img.ei{height:1.75em!important;width:auto!important;max-width:none!important;display:inline-block;vertical-align:middle;margin:-3px .25em -3px 0}#scTitle .logo .big img.ei{height:64px!important;margin:0}#scTitle .logo .big{font-size:54px;line-height:1}
 #scTitle .logo b{display:block;font-size:24px;color:var(--acc);margin-top:8px}
 #scTitle .logo small{display:block;font-size:12px;color:var(--sub);margin-top:4px}
 .menu{display:flex;flex-direction:column;gap:10px;width:min(100%,300px);margin:6px auto 0}
@@ -293,7 +293,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
 
  <!-- タイトル -->
  <div class="sc on" id="scTitle">
-  <div class="logo"><div class="big">⚓</div><b>レーダー海戦</b><small>てきの艦隊をさがして、ぜんぶ撃沈しよう！</small></div>
+  <div class="logo"><div class="big"><img class="ei" src="../img/rd/ic/anchor.webp" alt=""></div><b>レーダー海戦</b><small>てきの艦隊をさがして、ぜんぶ撃沈しよう！</small></div>
   <div class="dogs"><i style="background-image:url(../img/colon.webp)"></i><i style="background-image:url(../img/moon.webp)"></i></div>
   <div class="menu">
    <button class="b pri" data-go="stage"><i class="mi" style="background-image:url(../img/rd/mi_stage.webp?v=10)"></i><span class="tx">ステージ<small id="tStage">30ステージ</small></span><span></span></button>
@@ -319,7 +319,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
    <div class="row">盤の大きさ<div class="ctl" id="fSz"><button class="b" data-v="6">6×6</button><button class="b" data-v="8">8×8</button><button class="b" data-v="10">10×10</button></div></div>
    <div class="row" style="font-weight:normal;font-size:11px;color:var(--sub)" id="fFleet"></div>
   </div>
-  <div class="ctl"><button class="b" data-go="title">◀ もどる</button><button class="b pri" id="fStart">⚔️ はじめる</button></div>
+  <div class="ctl"><button class="b" data-go="title">◀ もどる</button><button class="b pri" id="fStart"><img class="ei" src="../img/rd/ic/start.webp" alt="">はじめる</button></div>
  </div>
 
  <!-- せいせき -->
@@ -347,7 +347,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   <div id="gInfo"></div>
   <div id="status"></div>
   <div class="sec" id="eSec">
-   <div class="hd"><b>🎯 敵の海域</b><div class="pills" id="eStat"></div></div>
+   <div class="hd"><b><img class="ei" src="../img/rd/ic/enemy.webp" alt="">敵の海域</b><div class="pills" id="eStat"></div></div>
    <div class="bw"><div class="grid" id="eGrid"></div></div>
   </div>
   <div id="skTip"></div>
@@ -357,17 +357,17 @@ body[data-vt=natural] #mStage button.b{color:#fff}
    <button class="sk" id="skM"><i style="background-image:url(../img/rd/item_cannon.svg?v=1)"></i><span><b>どーん砲</b><small id="skMn"></small></span></button>
   </div>
   <div class="sec" id="pSec">
-   <div class="hd"><b>🛡️ 味方の海域</b><div class="pills" id="pStat"></div></div>
+   <div class="hd"><b><img class="ei" src="../img/rd/ic/ally.webp" alt="">味方の海域</b><div class="pills" id="pStat"></div></div>
    <div class="bw mini"><div class="grid mini" id="pGrid"></div></div>
    <div class="tray" id="tray"></div>
    <div class="hint" id="setupHint">下の艦をタップすると海に置けるよ。ドラッグで移動、置いた艦をタップで タテ⇔ヨコ 回転</div>
   </div>
   <div class="ctl" id="setupCtl">
-   <button class="b" id="clrBtn">🧺 ぜんぶもどす</button>
-   <button class="b" id="rndBtn">🎲 ランダム配置</button>
-   <button class="b pri" id="startBtn">🚀 出撃開始！</button>
+   <button class="b" id="clrBtn"><img class="ei" src="../img/rd/ic/clear.webp" alt="">ぜんぶもどす</button>
+   <button class="b" id="rndBtn"><img class="ei" src="../img/rd/ic/rand.webp" alt="">ランダム配置</button>
+   <button class="b pri" id="startBtn"><img class="ei" src="../img/rd/ic/go.webp" alt="">出撃開始！</button>
   </div>
-  <div class="ctl"><button class="b" id="menuBtn">🏠 メニュー</button><button class="b" id="resetBtn">🔄 やりなおす</button></div>
+  <div class="ctl"><button class="b" id="menuBtn"><img class="ei" src="../img/rd/ic/menu.webp" alt="">メニュー</button><button class="b" id="resetBtn"><img class="ei" src="../img/rd/ic/retry.webp" alt="">やりなおす</button></div>
  </div>
 </div>
 
@@ -424,7 +424,8 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     const s3 = Math.round(cells + (N-cells)*0.38), s2 = Math.round(cells + (N-cells)*0.6);
     return { no:i+1, size:d[0], lv:d[1], radar:d[2], cannon:d[3], rapid:1, lens, s3, s2, lim:Math.round(s2*1.25) };
   });
-  const CHAPTERS = [[0,'🏝️ 1〜10　小さな入り江（6×6）'],[10,'🌊 11〜20　ひろい海（8×8）'],[20,'🌀 21〜30　大海原（10×10）']];
+  const EI = n => `<img class="ei" src="../img/rd/ic/${n}.webp" alt="">`;
+  const CHAPTERS = [[0,EI('cove')+' 1〜10　小さな入り江（6×6）'],[10,EI('sea')+' 11〜20　ひろい海（8×8）'],[20,EI('ocean')+' 21〜30　大海原（10×10）']];
   // ===== ミッション（★2の条件）・仕掛け・称号 =====
   const MISSION = [
     ['both'],['nosk'],['streak',2],['lose0'],['both'],['nosk'],['streak',3],['dmg',5],['both'],['lose1'],
@@ -475,7 +476,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   const RANKS = [[0,'見習い水夫'],[3,'水夫'],[8,'一等水夫'],[15,'航海士'],[24,'砲術長'],[34,'副船長'],[46,'船長'],[60,'艦長'],[75,'提督'],[88,'伝説の大海賊']];
   const totalStars = () => Object.values(SAVE.stars).reduce((a, b) => a+b, 0);
   const rankOf = t => { let i = 0; RANKS.forEach((r, k) => { if (t >= r[0]) i = k; }); const nx = RANKS[i+1]; return { lv:i+1, name:RANKS[i][1], need: nx ? nx[0]-t : 0, next: nx ? nx[1] : '' }; };
-  const rankHtml = t => { const r = rankOf(t); return `🎖️ 称号 <b>${r.name}</b>（Lv${r.lv}/10）` + (r.need ? `<br><small>次の「${r.next}」まで ★あと${r.need}</small>` : '<br><small>最高の称号です！</small>'); };
+  const rankHtml = t => { const r = rankOf(t); return `${EI('medal')}称号 <b>${r.name}</b>（Lv${r.lv}/10）` + (r.need ? `<br><small>次の「${r.next}」まで ★あと${r.need}</small>` : '<br><small>最高の称号です！</small>'); };
   const unlocked = i => i === 0 || (SAVE.stars[i] || 0) > 0 || (SAVE.stars[i-1] || 0) > 0;
 
   // ===== 画面切り替え =====
@@ -517,9 +518,9 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     $('msL').innerHTML = row('★1', '敵の艦隊を、ぜんぶ沈めて勝つ', won)
       + row('★2', mLabel(MISSION[i]), !!SAVE.sm[i])
       + row('★3', `砲撃${st.s3}回以内で勝つ`, !!SAVE.sp[i])
-      + (BOSS[i] ? row('👑', `ボス戦！ 旗艦「海賊王」は${BOSS[i]}ターンごとに、命中のマスが1つ回復する`, false, 'gm') : '')
-      + (g ? row('⚠', gLabel(g, st), false, 'gm') : '')
-      + `<div class="mr skr"><b>🐶</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回／連射砲 ${st.rapid}回</span><i></i></div>`;
+      + (BOSS[i] ? row(EI('boss'), `ボス戦！ 旗艦「海賊王」は${BOSS[i]}ターンごとに、命中のマスが1つ回復する`, false, 'gm') : '')
+      + (g ? row(EI('warn'), gLabel(g, st), false, 'gm') : '')
+      + `<div class="mr skr"><b>${EI('turn')}</b><span>とくぎ：くんくん ${st.radar}回／どーん砲 ${st.cannon}回／連射砲 ${st.rapid}回</span><i></i></div>`;
     $('mStage').classList.add('on');
     $('msNo').onclick = () => { $('mStage').classList.remove('on'); S('ui_back'); };
     $('msGo').onclick = () => { $('mStage').classList.remove('on'); S('ui_ok'); startGame({ stage:i }); };
@@ -593,7 +594,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     $('eGrid').style.fontSize = size >= 10 ? '11px' : '';
     $('gTitle').textContent = st ? `ステージ ${st.no}　CPU：${LV[lv]}` : `フリー対戦　CPU：${LV[lv]}`;
     $('gGoal').innerHTML = '';
-    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.boss ? `<div class="gm">👑 ボス戦！ 旗艦は${G.boss}ターンごとに、命中のマスが1つ回復する</div>` : '') + (G.gim ? `<div class="gm">⚠ ${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') + '<div class="gc" id="gCnt"></div>' : '';
+    $('gInfo').innerHTML = st ? `<div>★2　${mLabel(G.mission)}</div><div>★3　砲撃${st.s3}回以内</div>` + (G.boss ? `<div class="gm">${EI('boss')}ボス戦！ 旗艦は${G.boss}ターンごとに、命中のマスが1つ回復する</div>` : '') + (G.gim ? `<div class="gm">${EI('warn')}${gLabel(G.gim, st)}<span id="gLim"></span></div>` : '') + '<div class="gc" id="gCnt"></div>' : '';
     $('gInfo').style.display = st ? 'block' : 'none'; updLim();
     $('setupCtl').style.display = 'flex'; $('setupHint').style.display = 'block';
     $('scGame').classList.add('setup');
@@ -605,7 +606,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   function updCnt() {
     const e = $('gCnt'); if (!e || !G || G.stage == null) return;
     const st = STAGES[G.stage], n = G.shots, left = st.s3 - n, m = G.mission[0];
-    let t = `🎯 砲撃 <b>${n}</b> 回　★3まで ` + (left >= 0 ? `あと <b>${left}</b> 回` : '<b>超過</b>');
+    let t = `${EI('target')}砲撃 <b>${n}</b> 回　★3まで ` + (left >= 0 ? `あと <b>${left}</b> 回` : '<b>超過</b>');
     if (m === 'dmg') t += `　／　被弾 <b>${G.dmg}</b>/${G.mission[1]}`;
     if (m === 'streak') t += `　／　連続命中 <b>${G.streak}</b>/${G.mission[1]}`;
     e.innerHTML = t; e.classList.toggle('ng', left < 0);
@@ -957,14 +958,14 @@ body[data-vt=natural] #mStage button.b{color:#fff}
     setStatus(win ? '🎉 勝利！ 敵艦隊をすべて撃沈！' : (G.limOut ? '💀 敗北… 砲弾がつきた' : '💀 敗北… 味方艦隊が全滅'), win ? 'your' : 'enemy');
     setTimeout(() => {
       S(win ? (stars === 3 || G.rankUp ? 'puzzle_complete' : 'win') : 'lose');
-      $('rTitle').textContent = win ? (st ? `🎉 ステージ ${st.no} クリア！` : '🎉 勝利！') : '💀 まけちゃった…';
+      $('rTitle').innerHTML = win ? EI('win') + (st ? `ステージ ${st.no} クリア！` : '勝利！') : EI('lose') + 'まけちゃった…';
       $('rStars').textContent = st && win ? '★'.repeat(stars) + '☆'.repeat(3-stars) : '';
       const acc = G.tries ? Math.round(G.hits/G.tries*100) : 0;
       $('rMsg').innerHTML = win
-        ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>✨ じこベスト更新！' : '')
+        ? `砲撃 ${G.shots} 回・命中率 ${acc}%` + (G.rec ? '<br>'+EI('best')+'じこベスト更新！' : '')
           + (st ? `<br>★1 勝利 ✓<br>★2 ${mLabel(G.mission)} ${G.okM ? '✓' : '✗'}<br>★3 砲撃${st.s3}回以内 ${G.okP ? '✓' : '✗'}` : '')
-          + (G.boss ? '<br>👑 ボス撃破！ 海賊王の旗艦を沈めた！' : '')
-          + (G.rankUp ? `<br>🎖️ 称号アップ！ 「${G.rankUp}」になった！` : '')
+          + (G.boss ? '<br>'+EI('boss')+'ボス撃破！ 海賊王の旗艦を沈めた！' : '')
+          + (G.rankUp ? `<br>${EI('rankup')}称号アップ！ 「${G.rankUp}」になった！` : '')
         : (G.limOut ? 'ざんねん、砲弾がつきた…<br>砲撃回数の上限に達したよ' : 'ざんねん、味方艦隊が全滅…<br>もういちど挑戦しよう！');
       const btns = [];
       if (st && win && G.stage < STAGES.length-1) btns.push(['pri', 'つぎのステージ ▶', () => startGame({ stage:G.stage+1 })]);
