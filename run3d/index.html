@@ -178,7 +178,7 @@ addEventListener('resize',size);size();
 const LW=1.1,RW=1.75,GR=-30;
 let ovRec=0;const TXO=new Image(),TXR=new Image();TXO.src='img/txt_over.webp';TXR.src='img/txt_rec.webp';let spAir=0,wasInv=0,endAt=-9,ovTm=0,ovTb=0,ovAir=0,stopT=0,rampT=0,goT=0,nb=0,st='title',dog,ents,nextZ,speed,t0,coins,lives,inv,shake,flyT,skyEnd,combo,dist,time,last,shakeT,hitMsg,magT,dashT,pts,msg,msgT,mile,shower,sgi=0,fade=0,starT=0,slowT=0,glT=0,glW=4,landT=0,stT=0,spT=0,revT=0,celT=0,celP='',compT=0,flyEnd=0,kbT=0,kbN='',boss=null,bossN=0,jumpN=0,bossRun=0,cmile=1,popT=0,popN=0,fallT=0,fallZ=0,fallL=null,bossNext=450;const fr={x:0,tx:0};
 function reset(){cmbMax=0;starRun=0;hitsRun=0;cbAcc=0;hLv=-1;lastLo=-1e9;spAir=0;stopT=0;rampT=0;kbT=0;spT=0;revT=0;celT=0;dog={x:0,lane:0,y:0,vy:0,z:0,air:false,slideT:0};ents=[];nextZ=14;speed=9;coins=0;lives=3;inv=0;shake=0;flyT=0;skyEnd=-1;combo=0;dist=0;time=0;shakeT=0;magT=0;dashT=0;pts=0;msg='';msgT=0;mile=1;shower=false;sgi=0;fade=0;starT=0;slowT=0;glT=0;glW=4;landT=0;stT=0;compT=0;boss=null;bossN=0;jumpN=0;bossRun=0;cmile=1;popT=0;fallT=0;brk=[];stgZ=0;stgC=0;bossNext=DBG?1e9:800;if(DBG){brk=Array(DST).fill(0);dog.z=DST*450;nextZ=dog.z+14;lives=9;dbgN=0}hud()}
-const mult=()=>Math.min(5,1+Math.floor(combo/10));const score=()=>Math.floor(dog.z)+pts;function note(t){msg=t;msgT=2}
+const mult=()=>1;const score=()=>Math.floor(dog.z)+pts;function note(t){msg=t;msgT=2}
 function hud(){if(coins>=cmile*100){popN=Math.floor(coins/100)*100;cmile=Math.floor(coins/100)+1;popT=.9;celT=.6;celP='k'+Math.floor(Math.random()*6);se('c100',1,()=>tone(1175,.4,'triangle',.09))}hudFx()}
 let hCo=0,hLv=-1,hAcc=0,hLP=0;
 function hudFx(){const cw=$('hcw'),n=Math.max(0,lives);$('hc').textContent=coins;$('hx').textContent='';$('hd').textContent=Math.floor(dog.z);$('hk').textContent='🔥'.repeat(hardLv());if(st==='play')dcCheck();
@@ -267,7 +267,7 @@ function update(dt){time+=dt;for(const e of ents)if(e.fy!=null&&!e.done)e.y=e.fy
   if(e.done)continue;
   if(e.k==='coin'&&magT>0){const dz=e.z-dog.z;if(dz>-1&&dz<9&&Math.abs(e.x-dog.x)<3.4){const k=Math.min(1,dt*9);e.x+=(dog.x-e.x)*k;e.y+=(dog.y+.6-e.y)*k;e.z+=(dog.z-e.z)*k*.8}}
   const dz=e.z-dog.z;if(Math.abs(dz)>.8)continue;const dx=Math.abs(e.x-dog.x);
-  if(e.k==='coin'&&dx<.8&&Math.abs(e.y-(dog.y+.6))<1){e.done=1;coins++;if(hardLv()){cbAcc+=.25*hardLv();if(cbAcc>=1){cbAcc-=1;coins++}}combo++;pts+=10*mult();se('coin',.8,()=>tone(900+Math.min(combo,12)*55,.08,'sine',.06),1+Math.min(combo,12)*.025);hud()}
+  if(e.k==='coin'&&dx<.8&&Math.abs(e.y-(dog.y+.6))<1){e.done=1;coins++;combo++;pts+=10*mult();se('coin',.8,()=>tone(900+Math.min(combo,12)*55,.08,'sine',.06),1+Math.min(combo,12)*.025);hud()}
   else if(e.k==='item'&&dx<.85&&dog.y<1.5){e.done=1;se(({wing:'wings',balloon:'wings',magnet:'magnet',dash:'dash',heart:'heart',can:'heart',star:'star',spring:'spring'})[e.t]||'item',1,()=>tone(700,.4,'triangle',.08));
    if(e.t==='wing'){const fd=who==='moon'?8.5:5;flyT=fd;flyEnd=dog.z+speed*fd;skyEnd=flyEnd+9;nextZ=dog.z+10;ents=ents.filter(o=>o.z<dog.z+6||o.done);note('はね！ カラスに ちゅうい')}
    else if(e.t==='magnet'){magT=who==='moon'?9.5:5.5;note('じしゃく！ コインが あつまる')}
@@ -399,7 +399,7 @@ function xup(dt){if(popT>0)popT-=dt;if(spT>0)spT-=dt;if(revT>0)revT-=dt;if(celT>
  else if(!dog.air&&dog.y<=.1&&flyT<=0){const nl=Math.max(-1,Math.min(1,Math.round(dog.x/LW))),offB=Math.abs(dog.x-nl*LW)<.45;for(const e of ents){if((e.k==='gap'&&dog.z>e.z+.6&&dog.z<e.z+e.len-.5)||(e.k==='bridge'&&dog.z>e.z+.3&&dog.z<e.z+e.len&&offB&&!e.safe.includes(nl))){fallT=.9;fallL=e.k==='bridge'?e.safe[0]:null;fallZ=e.k==='bridge'?dog.z+2:e.z+e.len+1.5;lives--;combo=0;shakeT=.3;se('fall',1,()=>tone(520,.5,'sawtooth',.08));note('おちちゃった！');hud();if(lives<=0){over();return true}break}}}
  if(compT>0){compT-=dt;let bl=-9,bd=99;for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.x-dog.x)>.6){const d=e.z-dog.z;if(d>.5&&d<11&&d<bd){bd=d;bl=e.x}}}
   fr.tx=bl>-9?bl:(dog.lane<=0?LW:-LW);fr.x+=(fr.tx-fr.x)*Math.min(1,dt*6);
-  for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.z-(dog.z+.6))<.9&&Math.abs(e.x-fr.x)<.8&&e.y<1.6){e.done=1;coins++;if(hardLv()){cbAcc+=.25*hardLv();if(cbAcc>=1){cbAcc-=1;coins++}}combo++;pts+=10*mult();se('coin',.6,()=>tone(900+Math.min(combo,12)*55,.08,'sine',.05),1+Math.min(combo,12)*.025);hud()}}}
+  for(const e of ents){if(e.k==='coin'&&!e.done&&Math.abs(e.z-(dog.z+.6))<.9&&Math.abs(e.x-fr.x)<.8&&e.y<1.6){e.done=1;coins++;combo++;pts+=10*mult();se('coin',.6,()=>tone(900+Math.min(combo,12)*55,.08,'sine',.05),1+Math.min(combo,12)*.025);hud()}}}
  if(!boss&&bossNext<1e8){const d0=dog.z-stgZ,r0=(coins-stgC)/Math.max(150,d0);bossNext=stgZ+Math.max(500,800-300*Math.min(1,Math.max(0,(r0-.2)/.25)))}
  if(!boss&&dog.z>=bossNext&&flyT<=0&&!ents.some(e=>(e.k==='bridge'||e.k==='gap')&&dog.z>e.z-20&&dog.z<e.z+e.len+14)){se('boss_in');bossNext=1e9;const kd=['crow','pelican','pigeon','hawk','owl','penguin','eagle'][stageOf(dog.z)],hp0=kd==='eagle'?5:3;boss={ph:'in',t:0,n:0,hp:hp0,hp0,kind:kd,dod:0,lane:0,bx:W/2,imp:0};note('ボス'+BN[kd]+'！ ちゅうい')}
  if(boss){const b=boss;b.t+=dt;
