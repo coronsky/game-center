@@ -42,9 +42,10 @@ function save(d){try{localStorage.setItem('mcicon_done',JSON.stringify(d))}catch
 const done=load(),root=document.getElementById('sheets');
 SH.forEach((s,i)=>{
  const items=s[2],list=items.map(t=>'・'+t).join('\n');
- const txt=PRE+'\n\n次の6個を、左上から右へ、上段→下段の順に並べてください。\n'+items.map((t,k)=>(k+1)+'. '+t).join('\n');
+ const mg=['メモ・カードなど','食べもの','季節・自然'].includes(s[0]);const PR=mg?PRE.replace('緑 #00B140','マゼンタ（ピンク紫）#FF00FF').replace('緑の背景色','マゼンタの背景色'):PRE;
+ const txt=PR+'\n\n次の6個を、左上から右へ、上段→下段の順に並べてください。\n'+items.map((t,k)=>(k+1)+'. '+t).join('\n');
  const c=document.createElement('div');c.className='card'+(done[i]?' done':'');
- c.innerHTML='<h2>シート'+(i+1)+' <small>'+s[0]+(s[1]==='radar'?'（レーダー海戦）':'')+'</small></h2><ol>'+items.map(t=>'<li>'+t.split('：')[0]+'</li>').join('')+'</ol><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ c.innerHTML='<h2>シート'+(i+1)+' <small>'+s[0]+(s[1]==='radar'?'（レーダー海戦）':'')+(mg?'（背景マゼンタ）':'')+'</small></h2><ol>'+items.map(t=>'<li>'+t.split('：')[0]+'</li>').join('')+'</ol><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
  const ta=c.querySelector('textarea');ta.value=txt;
  const b=c.querySelector('button');b.onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
  const ck=c.querySelector('input');ck.checked=!!done[i];ck.onchange=()=>{done[i]=ck.checked;c.classList.toggle('done',ck.checked);save(done)};
