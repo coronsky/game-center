@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>アイコン画像プロンプトシート</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:12.5px;color:#8a6a45;line-height:1.6;margin:0 0 10px}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.6}
+.card h2{font-size:15px;margin:0 0 6px;display:flex;gap:8px;align-items:center}.card h2 small{font-weight:400;color:#8a6a45}
+ol{margin:4px 0 8px;padding-left:22px;font-size:13px;line-height:1.7}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button.sub{background:#e8d9bb;color:#6b4a22;box-shadow:none;font-size:13px;padding:8px 14px}
+button:active{transform:scale(.97)}label{font-size:13px}
+.steps li{margin-bottom:2px}
+</style></head><body>
+<h1>🖼 アイコン画像プロンプトシート</h1>
+<p class="hint">1回のプロンプトで<b>画像6枚</b>（横3×縦2）をChatGPTに作ってもらいます。<br>「コピー」→ChatGPTに貼る→できた画像を保存、の順で進めます。終わったシートは「できた」にチェック。</p>
+<div class="card"><h2>進め方</h2><ol class="steps"><li>シート1の「コピー」を押して、ChatGPTに貼って送る</li><li>気に入らない時は「もう一度、別の案で」と送る</li><li>2枚目以降は、前の完成画像も一緒に添付すると、絵のタッチがそろう</li><li>できた画像はそのままこちらのチャットに送る（緑は私が透明にして切り出します）</li></ol></div>
+<div id="sheets"></div>
+<script>
+const PRE=`かわいい絵本風の3Dイラスト調で、つやのあるゴールドの縁取りがついたスマホゲーム用アイコン素材を作ってください。
+犬（ビションフリーゼとトイプードル）が主役のほのぼのした世界観。やわらかい光、あたたかい配色、輪郭は太め。
+背景は完全に単色の緑 #00B140（クロマキー用）。影・地面・文字・数字は入れない。
+アイコンは正方形のマスの中央に1つずつ、横3列×縦2行の合計6個で並べ、間に十分な余白をあける。各アイコンの見た目の大きさと高さをそろえ、緑の背景色が絵の中に混ざらないようにする。
+画像は1枚（3×2の6個入り）で出力してください。`;
+const SH=[
+['海のステージ・見出し','radar',['小さな入り江：ヤシの木が1本ある、ちいさな丸い島と青い浅瀬','ひろい海：やさしい丸い波が2つ重なった、おだやかな青い海（津波に見えない）','大海原：大きな帆船とカモメが浮かぶ、広い青い水平線','称号：リボンつきの金メダル（ワンコの肉球のマーク入り）','敵の海域：レーダー画面（紺色の画面に水色の円と走査線、赤い光点。緑色は使わない）','味方の海域：錨と小さな青い旗がついた、船の形の丸いバッジ']],
+['戦闘マーク','radar',['命中：かわいい爆発のオレンジの星形（顔なし）','沈没：沈んでいく小さな船と水しぶき','ハズレ：白い水しぶきの輪','ボス：海賊の帽子をかぶった金色の王冠','連射砲：小さな大砲が3発つづけて弾を出している','どーん砲：丸い大きな爆弾（導火線に火）']],
+['ターン・警告など','radar',['警告：黄色い三角のかわいい注意マーク','海流：青いうずまきの矢印','錨：金色の錨（ロゴ・敵のターン用）','あなたのターン：肉球のマークが入った丸いバッジ','海賊旗：かわいい骨の十字がついた、黒い海賊旗','砲撃回数：的の形（赤と白の同心円）に小さな砲弾']],
+['ボタン','radar',['出撃：小さな船が前に進む絵（波しぶき）','ランダム配置：さいころ（目が肉球）','ぜんぶもどす：かごに入った戻る矢印','メニュー：ワンコ小屋の形','やりなおす：ぐるっと回る金色の矢印','はじめる：交差した2本の旗']],
+['結果・ごほうび','radar',['勝利：王冠とクラッカー','敗北：しょんぼり顔の雲（涙）','ベスト更新：金色のトロフィーとキラキラ','称号アップ：メダルに金色の上向き矢印','ステージクリア：ゴールの旗','星3つ：金色の星が3つ並んだ評価バッジ']],
+['全ゲーム共通 基本①','common',['肉球：金色のふちのかわいい肉球','キラキラ：金色の4方向の星3つ','ハート：つやのある赤いハート','王冠：宝石つきの金の王冠','音符：金色の8分音符','パレット：絵の具のパレット（テーマ切り替え用）']],
+['全ゲーム共通 基本②','common',['本：開いた本（あそびかた用）','稲妻：金色のいなずま（ブースト）','カメ：かわいい小さなカメ（ゆっくり）','指：タップするやわらかい手の指','電球：ひらめきの電球（ヒント）','歯車：金色の歯車（せってい）']]];
+function load(){try{return JSON.parse(localStorage.getItem('mcicon_done')||'{}')}catch(e){return{}}}
+function save(d){try{localStorage.setItem('mcicon_done',JSON.stringify(d))}catch(e){}}
+const done=load(),root=document.getElementById('sheets');
+SH.forEach((s,i)=>{
+ const items=s[2],list=items.map(t=>'・'+t).join('\n');
+ const txt=PRE+'\n\n次の6個を、左上から右へ、上段→下段の順に並べてください。\n'+items.map((t,k)=>(k+1)+'. '+t).join('\n');
+ const c=document.createElement('div');c.className='card'+(done[i]?' done':'');
+ c.innerHTML='<h2>シート'+(i+1)+' <small>'+s[0]+(s[1]==='radar'?'（レーダー海戦）':'')+'</small></h2><ol>'+items.map(t=>'<li>'+t.split('：')[0]+'</li>').join('')+'</ol><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=txt;
+ const b=c.querySelector('button');b.onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!done[i];ck.onchange=()=>{done[i]=ck.checked;c.classList.toggle('done',ck.checked);save(done)};
+ root.appendChild(c)});
+</script></body></html>
