@@ -1,5 +1,6 @@
 // Coron & Moon ゲームセンター：バックアップ・データ引っ越し（全ゲーム共通）
 (()=>{
+const BASE=(document.currentScript&&document.currentScript.src||'').replace(/backup\.js.*$/,''); const EI=n=>'<img class="mcbi" src="'+BASE+'img/rd/ic/'+n+'.webp" alt="">';
 const APP='coron-moon-game-center', PREFIX=/^mc/;
 const $=id=>document.getElementById(id);
 function collect(){ const d={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(PREFIX.test(k)) d[k]=localStorage.getItem(k); } }catch(e){} return d; }
@@ -10,7 +11,7 @@ function today(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1
 function summary(data){ const n=Object.keys(data).length; let coins=null; try{ coins=JSON.parse(data.mcgc_p||'{}').coins; }catch(e){}
   return `${n}件の記録`+(coins!=null?`・コイン ${coins}`:''); }
 const css=`
-.mcb-open{display:block;width:100%;margin-top:12px;border:2px dashed #b98a52;background:rgba(255,250,240,.9);color:#5a3d2b;border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:14px;cursor:pointer}
+.mcbi{height:1.4em;width:auto;vertical-align:middle;margin:-3px 4px -3px 0}.mcb-open{display:block;width:100%;margin-top:12px;border:2px dashed #b98a52;background:rgba(255,250,240,.9);color:#5a3d2b;border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:14px;cursor:pointer}
 .mcb-m{position:fixed;inset:0;z-index:200;background:rgba(20,10,5,.55);display:none;align-items:center;justify-content:center;padding:14px}
 .mcb-m.show{display:flex}
 .mcb-c{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:#fbf6ec;color:#5a3d2b;border:3px solid #c9a06a;border-radius:22px;padding:18px 16px;font-family:"Zen Maru Gothic",sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.3)}
@@ -31,16 +32,16 @@ const css=`
 const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 const m=document.createElement('div'); m.className='mcb-m'; m.id='mcbM';
 m.innerHTML=`<div class="mcb-c">
- <h3>💾 バックアップ・データ引っ越し</h3>
+ <h3>${EI('memo')} バックアップ・データ引っ越し</h3>
  <div class="s">全部のゲームの記録（コイン・ランク・成績・★・バッジ・設定）をまとめて保存できます。<br>機種変更や、別のスマホ・パソコンへの引っ越しに使えます。</div>
  <div class="mcb-cf" id="mcbCf"></div>
  <div class="sec"><b>① ファイルで保存</b><small>記録をファイルに保存します。新しい端末で「ファイルから読み込む」を押して選びます。</small>
-  <div class="row"><button id="mcbSave">⬇️ ファイルに保存</button><button class="c" id="mcbLoad">📂 ファイルから読み込む</button></div></div>
+  <div class="row"><button id="mcbSave">${EI('down')} ファイルに保存</button><button class="c" id="mcbLoad">${EI('box')} ファイルから読み込む</button></div></div>
  <div class="sec"><b>② 引っ越しコード</b><small>コードをコピーして、LINEやメモで新しい端末に送り、貼り付けて読み込みます。</small>
   <textarea id="mcbOut" readonly placeholder="「コードを作る」を押してね"></textarea>
   <div class="row"><button id="mcbMake">🔑 コードを作る</button><button class="c" id="mcbCopy">📋 コピー</button></div>
   <textarea id="mcbIn" placeholder="ここに引っ越しコードを貼り付け" style="margin-top:8px"></textarea>
-  <div class="row"><button class="c" id="mcbRead">📥 コードを読み込む</button></div></div>
+  <div class="row"><button class="c" id="mcbRead">${EI('key')} コードを読み込む</button></div></div>
  <div class="msg" id="mcbMsg"></div>
  <div class="row"><button class="c" id="mcbClose">とじる</button></div>
  <input type="file" id="mcbFile" accept=".json,application/json" style="display:none">
@@ -68,6 +69,6 @@ $('mcbRead').onclick=()=>{ const v=$('mcbIn').value.trim(); if(!v){ msg('コー�
 $('mcbClose').onclick=close; m.addEventListener('click',e=>{if(e.target===m)close()});
 // 各ページの設定画面にボタンを追加
 const card=document.querySelector('#mSet .card');
-if(card){ const b=document.createElement('button'); b.className='mcb-open'; b.textContent='💾 データのバックアップ・引っ越し'; b.onclick=e=>{e.stopPropagation(); open();}; card.appendChild(b); }
+if(card){ const b=document.createElement('button'); b.className='mcb-open'; b.innerHTML=EI('memo')+' データのバックアップ・引っ越し'; b.onclick=e=>{e.stopPropagation(); open();}; card.appendChild(b); }
 window.MCBackup={open,collect};
 })();
