@@ -243,6 +243,7 @@ body[data-theme=neon] .card h2{font-family:"Zen Maru Gothic",sans-serif;font-wei
 .hero{overflow:visible!important;margin-top:42px}
 body[data-theme=natural] #hdrChip{background-image:url(img/ui/natural_skin.webp?v=2)}body[data-theme=retro] #hdrChip{background-image:url(img/ui/retro_skin.webp?v=2)}body[data-theme=neon] #hdrChip{background-image:url(img/ui/neon_skin.webp?v=2)}
 .rkEm{display:inline-flex;align-items:center;justify-content:center;font-size:26px;line-height:1;width:1.3em;height:1.3em}.rm .rkEm{font-size:34px}
+img.ei{display:inline-block!important;height:1.35em!important;width:auto!important;max-width:none!important;vertical-align:middle;margin:-2px 2px -2px 0}.x img.ei{height:1em!important;margin:0}.brand img.ei{height:1.4em!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="coins.js"></script></head>
 <body data-theme="natural">
@@ -253,7 +254,7 @@ body[data-theme=natural] #hdrChip{background-image:url(img/ui/natural_skin.webp?
     <div class="img" id="heroImg"></div>
     <div class="logoR"><div class="en">Coron &amp; Moon</div><div class="jp">ゲームセンター</div></div>
     <div class="retroDogs"><i style="background-image:url(img/colon.webp)"></i><i style="background-image:url(img/moon.webp)"></i></div>
-    <button class="hdrChip" id="hdrChip">🎨 スキン</button>
+    <button class="hdrChip" id="hdrChip"><img class="ei" src="img/rd/ic/palette.webp" alt=""> スキン</button>
   </div>
 
   <section class="player" id="player">
@@ -266,19 +267,19 @@ body[data-theme=natural] #hdrChip{background-image:url(img/ui/natural_skin.webp?
   </section>
 
   <section class="mis" id="mis" style="display:none"></section>
-  <div class="instBar" id="instBar"><span>📲 ホーム画面に追加すると、アプリみたいに開けるよ</span><button id="instGo">追加する</button><button class="x" id="instX">✕</button></div>
+  <div class="instBar" id="instBar"><span>📲 ホーム画面に追加すると、アプリみたいに開けるよ</span><button id="instGo">追加する</button><button class="x" id="instX"><img class="ei" src="img/rd/ic/close.webp" alt=""></button></div>
   <div class="search" id="search"><input id="q" type="search" placeholder="ゲームの名前でさがす"></div>
   <nav class="tabs" id="tabs"></nav>
   <div class="secTitle"><span id="secName"></span><span id="secCount"></span></div>
   <main class="list" id="list"></main>
-  <div class="brand">MonChien 🐾</div>
+  <div class="brand">MonChien <img class="ei" src="img/rd/ic/paw.webp" alt=""></div>
 </div>
 
 <nav class="bnav" id="bnav"></nav>
 
 <!-- 設定 -->
 <div class="modal" id="mSet"><div class="card">
-  <h2>⚙ せってい</h2>
+  <h2><img class="ei" src="img/rd/ic/gear.webp" alt=""> せってい</h2>
   <div class="lb">テーマ</div>
   <div class="themes">
     <button class="th nat" data-t="natural"><div class="pv"></div><div class="tn">ナチュラル</div></button>
@@ -289,14 +290,14 @@ body[data-theme=natural] #hdrChip{background-image:url(img/ui/natural_skin.webp?
   <input class="txt" id="nameIn" maxlength="12" placeholder="ゲスト">
   <div class="row"><span>効果音</span><button class="sw" id="swSound"></button></div>
   <button class="btn c" id="instSet" style="margin-top:10px">📲 ホーム画面に追加</button>
-  <button class="btn c" id="updSet" style="margin-top:8px">🔄 最新版に更新</button>
+  <button class="btn c" id="updSet" style="margin-top:8px"><img class="ei" src="img/rd/ic/retry.webp" alt=""> 最新版に更新</button>
   <div class="acts"><button class="btn" data-close="mSet">とじる</button></div>
 </div></div>
 
 
 <!-- ランク -->
 <div class="modal" id="mRank"><div class="card">
-  <h2>🏆 ランク</h2>
+  <h2><img class="ei" src="img/rd/ic/best.webp" alt=""> ランク</h2>
   <div class="center note" id="rkNow"></div>
   <div class="bar"><i id="rkBar"></i></div>
   <div class="center note" id="rkNext"></div>
@@ -497,7 +498,7 @@ function drawMis(){ const el=$('mis'); if(!window.MC){el.style.display='none';re
   const n=m.list.filter(x=>m.done[x.id]).length;
   el.innerHTML=`<div class="mh"><span>🎯 今日のミッション</span><small>${n} / ${m.list.length} 達成</small></div>`+
    m.list.map(x=>{const d=!!m.done[x.id], p=Math.min(m.prog[x.id]||0,x.need); return `<div class="mi ${d?'done':''}"><span class="ck">${d?'✓':''}</span><span class="mt">${x.t}</span>${x.need>1&&!d?`<span class="mp">${p}/${x.need}</span>`:''}<span class="rw">${EMO.coin}${x.rw}</span></div>`}).join('')+
-   `<div class="allb ${m.bonus?'ok':''}">${m.bonus?'🏆 全部クリア！ボーナス+30 ゲット':`全部クリアでボーナス ${EMO.coin}30`}</div>`;
+   `<div class="allb ${m.bonus?'ok':''}">${m.bonus?'<img class="ei" src="img/rd/ic/best.webp" alt=""> 全部クリア！ボーナス+30 ゲット':`全部クリアでボーナス ${EMO.coin}30`}</div>`;
 }
 // --- ホーム画面に追加 ---
 let deferredPrompt=null;
