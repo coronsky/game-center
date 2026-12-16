@@ -26,7 +26,7 @@ button.b:disabled{opacity:.4}
 .ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* タイトル */
 #scTitle .logo{text-align:center;padding:26px 0 8px}
-img.ei{height:1.75em!important;width:auto!important;max-width:none!important;display:inline-block;vertical-align:middle;margin:-3px .25em -3px 0}#scTitle .logo .big img.ei{height:64px!important;margin:0}#scTitle .logo .big{font-size:54px;line-height:1}
+.hp img.ei{height:1.35em!important}img.ei{height:1.75em!important;width:auto!important;max-width:none!important;display:inline-block;vertical-align:middle;margin:-3px .25em -3px 0}#scTitle .logo .big img.ei{height:64px!important;margin:0}#scTitle .logo .big{font-size:54px;line-height:1}
 #scTitle .logo b{display:block;font-size:24px;color:var(--acc);margin-top:8px}
 #scTitle .logo small{display:block;font-size:12px;color:var(--sub);margin-top:4px}
 .menu{display:flex;flex-direction:column;gap:10px;width:min(100%,300px);margin:6px auto 0}
@@ -334,7 +334,7 @@ body[data-vt=natural] #mStage button.b{color:#fff}
   <h2 class="t">あそびかた</h2>
   <div class="sec help">
    <div class="hp"><i style="background-image:url(../img/rd/ic_ship.webp?v=7)"></i><p><b>① 艦をならべる</b><br>「ランダム配置」か、味方の海域をタップして1隻ずつ置こう。向きボタンでタテ／ヨコを切りかえ。</p></div>
-   <div class="hp"><i style="background-image:url(../img/rd/ic_aim.webp?v=7)"></i><p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は💥、艦がまるごと沈むと🔥になるよ。敵と1回ずつ交代で撃ちあうよ。</p></div>
+   <div class="hp"><i style="background-image:url(../img/rd/ic_aim.webp?v=7)"></i><p><b>② 砲撃する</b><br>敵の海域のマスをタップ。ハズレは●、命中は<img class="ei" src="../img/rd/ic/hit.webp" alt="">、艦がまるごと沈むと<img class="ei" src="../img/rd/ic/sunk.webp" alt="">になるよ。敵と1回ずつ交代で撃ちあうよ。</p></div>
    <div class="hp"><i style="background-image:url(../img/rd/ic_paw.webp?v=7)"></i><p><b>③ ワンコのとくぎ</b><br><b>コロンのくんくんレーダー</b>：えらんだマスのまわり3×3に、まだ当たっていない艦のマスがいくつあるか数字でわかる。ターンは使わないよ。<br><b>ムーンのどーん砲</b>：えらんだマスと上下左右の5マスをいっぺんに砲撃（1回分の砲撃として数える）。<br><b>連射砲</b>：1ターンで3発つづけて撃てる。1発ごとに撃つマスをえらべるよ。</p></div>
    <div class="hp"><i style="background-image:url(../img/rd/ic_chest.webp?v=7)"></i><p><b>④ ステージ</b><br>勝てば★1、砲撃回数が少ないほど★2・★3。前のステージに勝つと次がひらくよ。</p></div>
   </div>
