@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】かべよけぼう</title><link rel="stylesheet" href="../lab.css"><style>
+#cv{display:block;width:100%;max-width:480px;margin:0 auto;border-radius:16px;border:3px solid #e2cfb2;touch-action:none;background:#fff}
+.hud{display:flex;gap:6px;max-width:480px;margin:0 auto 6px}.hud div{flex:1;background:#fffaf1;border:2px solid #e2cfb2;border-radius:12px;text-align:center;padding:3px;font-size:11px;font-weight:700}.hud b{display:block;font-size:16px}
+.pk{display:flex;gap:10px;justify-content:center;margin:8px 0}.pk button{border:3px solid #e2cfb2;background:#fffaf1;border-radius:16px;padding:6px 14px;font:inherit;font-weight:900;color:#5a3d2b;cursor:pointer;display:flex;align-items:center;gap:8px}.pk button.on{border-color:#56705a;background:#e6f2dc}.pk img{width:40px;height:40px;border-radius:50%}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>かべよけぼう <span class="tag">叩き台</span></h1></div>
+<div class="pk" id="pk"><button data-c="colon" class="on"><img src="../../img/colon.webp" alt="">コロン</button><button data-c="moon"><img src="../../img/moon.webp" alt="">ムーン</button></div>
+<div class="hud"><div>きょり<b id="sc">0</b></div><div>ほね<b id="bn">0</b></div><div>ベスト<b id="bs">0</b></div></div>
+<canvas id="cv" width="480" height="300"></canvas>
+<p style="font-size:11px;opacity:.75;text-align:center">棒はほぼ同じ高さ。画面を上下になぞると少しだけ動きます。流れてくる壁のすき間を通り抜けよう！🦴を集めるとボーナス。</p></div>
+<script>
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=480,H=300,$=id=>document.getElementById(id);
+let who='colon',best=+(localStorage.getItem('mcwb_best')||0);$('bs').textContent=best;
+const img={};['colon','moon'].forEach(n=>{const i=new Image();i.src='../../img/'+n+'.webp';img[n]=i});
+document.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{who=b.dataset.c;document.querySelectorAll('#pk button').forEach(x=>x.classList.toggle('on',x===b))});
+const PX=80,MID=H/2,RANGE=34,BL=64;   // 棒のx位置・中心・上下に動ける幅・棒の長さ
+let S='title',y,ty,walls,bones,dist,spd,nb,t,fx=[],bg=0,gap0;
+function start(){y=ty=MID;walls=[];bones=[];dist=0;spd=2.6;nb=0;t=0;fx=[];S='play';gap0=170;nextX=W+40;ui()}
+let nextX=W;
+function ui(){$('sc').textContent=Math.floor(dist/10)+'m';$('bn').textContent=nb}
+function addWall(){const lv=Math.min(1,dist/6000);
+ const gap=Math.max(BL+34,gap0-lv*70);                        // すき間（だんだん狭く）
+ const c=MID+(Math.random()*2-1)*RANGE*1.3;                    // すき間の中心は棒の可動域付近
+ const kind=Math.random()<.25+lv*.3?1:0;                       // 1=上下にゆれる壁
+ const w={x:nextX,w:46,c,gap,k:kind,ph:Math.random()*6};walls.push(w);
+ if(Math.random()<.6)bones.push({x:nextX+23,y:c+(Math.random()-.5)*(gap-40)});
+ nextX+=190-lv*40+Math.random()*50}
+function over(){S='over';const m=Math.floor(dist/10);if(m>best){best=m;localStorage.setItem('mcwb_best',best);$('bs').textContent=best}
+ try{window.MC&&MC.report('wallbar','lose',{lv:1})}catch(e){}}
+function pos(e){const r=cv.getBoundingClientRect(),q=e.touches?e.touches[0]:e;return (q.clientY-r.top)*H/r.height}
+let dr=false,oy=0;
+function down(e){e.preventDefault();if(S!=='play'){start();return}dr=true;oy=ty-pos(e)}
+function move(e){if(!dr)return;e.preventDefault();ty=Math.max(MID-RANGE,Math.min(MID+RANGE,pos(e)+oy))}
+cv.addEventListener('touchstart',down,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',()=>dr=false);
+cv.addEventListener('mousedown',down);addEventListener('mousemove',move);addEventListener('mouseup',()=>dr=false);
+const K={};addEventListener('keydown',e=>{K[e.key]=1;if(e.key===' '&&S!=='play')start()});addEventListener('keyup',e=>K[e.key]=0);
+function wallY(w){return w.c+(w.k?Math.sin(t*.04+w.ph)*16:0)}
+function step(){t++;if(K.ArrowUp)ty=Math.max(MID-RANGE,ty-4);if(K.ArrowDown)ty=Math.min(MID+RANGE,ty+4);
+ y+=(ty-y)*.4;dist+=spd;spd=Math.min(6,2.6+dist/2500);bg=(bg+spd*.3)%80;
+ nextX-=spd;if(nextX<W+200&&walls.length<8)addWall();
+ walls.forEach(w=>w.x-=spd);bones.forEach(b=>b.x-=spd);
+ walls=walls.filter(w=>w.x>-60);bones=bones.filter(b=>b.x>-20);
+ const top=y-BL/2,bot=y+BL/2;
+ walls.forEach(w=>{if(PX+8>w.x&&PX-8<w.x+w.w){const c=wallY(w);if(top<c-w.gap/2||bot>c+w.gap/2)hit()}});
+ bones.forEach(b=>{if(!b.dead&&Math.abs(b.x-PX)<18&&b.y>top-10&&b.y<bot+10){b.dead=1;nb++;dist+=60;for(let i=0;i<6;i++)fx.push({x:b.x,y:b.y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,l:18})}});
+ bones=bones.filter(b=>!b.dead);fx.forEach(f=>{f.x+=f.vx;f.y+=f.vy;f.l--});fx=fx.filter(f=>f.l>0);ui()}
+let shake=0;function hit(){shake=14;for(let i=0;i<14;i++)fx.push({x:PX,y,vx:(Math.random()-.5)*7,vy:(Math.random()-.5)*7,l:24});over()}
+function draw(){const sx=shake>0?(Math.random()-.5)*8:0;if(shake>0)shake--;cx.save();cx.translate(sx,0);
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fdf1d8');g.addColorStop(1,'#f3d9a8');cx.fillStyle=g;cx.fillRect(-10,0,W+20,H);
+ cx.strokeStyle='rgba(180,130,70,.18)';cx.lineWidth=2;for(let x=-bg;x<W;x+=80){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}
+ cx.fillStyle='rgba(86,112,90,.08)';cx.fillRect(0,MID-RANGE-BL/2,W,RANGE*2+BL);
+ (walls||[]).forEach(w=>{const c=wallY(w),t0=c-w.gap/2,b0=c+w.gap/2;
+  const gr=cx.createLinearGradient(w.x,0,w.x+w.w,0);gr.addColorStop(0,'#8a6a4a');gr.addColorStop(1,'#5f4630');cx.fillStyle=gr;
+  cx.fillRect(w.x,-5,w.w,t0+5);cx.fillRect(w.x,b0,w.w,H-b0+5);
+  cx.fillStyle='#caa070';cx.fillRect(w.x-3,t0-8,w.w+6,8);cx.fillRect(w.x-3,b0,w.w+6,8);
+  if(w.k){cx.fillStyle='#fff';cx.font='900 11px sans-serif';cx.textAlign='center';cx.fillText('↕',w.x+w.w/2,t0-14)}});
+ cx.font='22px serif';cx.textAlign='center';(bones||[]).forEach(b=>cx.fillText('🦴',b.x,b.y+8));
+ fx.forEach(f=>{cx.globalAlpha=f.l/24;cx.fillStyle='#ffb703';cx.fillRect(f.x-2,f.y-2,4,4)});cx.globalAlpha=1;
+ if(S!=='over'||shake>0){ // 棒＋ワンコ
+  cx.save();cx.translate(PX,y);cx.fillStyle='#d94f4f';cx.strokeStyle='#fff';cx.lineWidth=3;
+  rr(-7,-BL/2,14,BL,7);cx.stroke();cx.fill();cx.fillStyle='#fff';for(let i=-1;i<=1;i+=2){cx.fillRect(-7,i*18-3,14,6)}
+  cx.beginPath();cx.arc(0,0,17,0,7);cx.fillStyle='#fff';cx.fill();cx.save();cx.beginPath();cx.arc(0,0,15,0,7);cx.clip();if(img[who].complete)cx.drawImage(img[who],-15,-15,30,30);cx.restore();cx.restore()}
+ if(S==='title'){txt('かべよけぼう',120,34,'#fff','#8a5a30');txt('タップでスタート',230,20,'#fff','#e07a2a')}
+ if(S==='over'){cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H);txt('ゲームオーバー',110,32,'#fff','#c0392b');txt(Math.floor(dist/10)+'m　ほね'+nb,160,22,'#fff','#555');txt('ベスト '+best+'m',195,16,'#fff','#555');txt('タップでもう一回',250,20,'#fff','#e07a2a')}
+ cx.restore()}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function txt(s,yy,sz,c,sc){cx.font='900 '+sz+'px "Zen Maru Gothic",sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle=sc;cx.lineJoin='round';cx.strokeText(s,W/2,yy);cx.fillStyle=c;cx.fillText(s,W/2,yy)}
+y=ty=MID;walls=[];bones=[];
+(function loop(){requestAnimationFrame(loop);if(S==='play')step();draw()})();
+</script></body></html>
