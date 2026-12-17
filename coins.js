@@ -3,7 +3,8 @@
 const CIMG=((document.currentScript&&document.currentScript.src)||'').replace(/coins\.js.*$/,'')+'img/coin_paw.webp', CI=`<img src="${CIMG}" alt="コイン" style="height:1.15em;vertical-align:middle">`;
 const PK='mcgc_p', MK='mcgc_m', CAP=300;
 const GN={reversi:'リバーシ',shogi:'将棋',wanko:'ワンコしょうぎ',gomoku:'五目ならべ',connectfour:'4目ならべ',memory:'神経衰弱',escape:'箱入りワンコ',rings:'知恵の輪',peg:'ペグソリティア',slide:'スライドパズル',hanoi:'ハノイの塔',run3d:'お散歩ダッシュ'};
-const BATTLE=['reversi','shogi','wanko','gomoku','connectfour','memory'], PUZZLE=['escape','peg','slide','hanoi'];
+// ミッションに出すのは本番（ホーム一覧）に公開済みのゲームだけ。ラボのゲームは本番に移したらここに追加する
+const BATTLE=['reversi','shogi','wanko','gomoku','memory'], PUZZLE=['escape','peg','slide','hanoi'];
 const RANKS=[{n:'ルーキー',c:0},{n:'ブロンズ',c:120},{n:'シルバー',c:600},{n:'ゴールド',c:1800},{n:'プラチナ',c:4800},{n:'ダイヤ',c:9600},{n:'マスター',c:18000}];
 const rankOf=c=>{let r=RANKS[0]; for(const x of RANKS) if(c>=x.c) r=x; return r};
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -19,7 +20,7 @@ function makeMissions(d){
 }
 function state(){
   let m=get(MK,null); const d=today();
-  if(!m||m.d!==d||m.list.some(x=>x.g==='rings'||x.g==='wire')) { m={d,list:makeMissions(d),prog:{},done:{},kinds:[],earned:0,bonus:false}; put(MK,m); }
+  if(!m||m.d!==d||m.list.some(x=>x.g&&!BATTLE.includes(x.g)&&!PUZZLE.includes(x.g))) { m={d,list:makeMissions(d),prog:{},done:{},kinds:[],earned:0,bonus:false}; put(MK,m); }
   return m;
 }
 function addCoins(n){ const P=get(PK,{}); const sp=P.spent||0; const before=rankOf((P.coins||0)+sp); P.coins=(P.coins||0)+n; put(PK,P); const after=rankOf(P.coins+sp); return {coins:P.coins,up:after.c>before.c?after:null}; }
