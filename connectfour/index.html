@@ -287,6 +287,26 @@ body[data-vt=natural] .pl{filter:brightness(.88) contrast(1.06)}
 body[data-vt=natural] .col.hint{background:none;animation:none}
 body[data-vt=natural] .col.hint::after{content:"";position:absolute;inset:0;z-index:3;background:rgba(255,215,90,.38);border-radius:10px;pointer-events:none;animation:hp 1s infinite}
 html body[data-vt=natural] .card{background:none!important;border:0!important;box-shadow:none!important;border-style:solid!important;border-color:transparent!important;border-width:40px 36px 40px 36px!important;border-image:url(../img/c4/natural_panel.webp) 140 fill / 40px 36px 40px 36px stretch!important;padding:10px 8px!important;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+/* ---- 4目ならべ：画像の盤面（3テーマ共通・穴あき前板の後ろにコマ） ---- */
+html body .boardWrap{margin:10px 4px 0!important}
+html body .bwF{position:relative!important;border:0!important;border-image:none!important;height:auto!important;margin:0 auto!important;width:100%!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+html body .bwF::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:center/100% 100% no-repeat}
+html body #gb{position:absolute!important;padding:0!important;border-radius:4px!important;box-shadow:none!important;overflow:visible;aspect-ratio:auto!important}
+html body .pt::before,html body .pl{display:none!important}
+html body .st{inset:9.5%!important;background:none!important;box-shadow:none!important;filter:none!important}
+html body .st::before{content:"";position:absolute;inset:0;border-radius:50%;background:center/100% 100% no-repeat}
+html body .st .fc,html body .st.last::after{display:none!important}
+html body .st.win{animation:none}
+html body .pt:has(>.st.win)::after{content:"";position:absolute;inset:-4%;z-index:4;pointer-events:none;background:center/contain no-repeat;animation:c4w .6s ease-in-out infinite alternate}
+@keyframes c4w{from{transform:scale(.92);opacity:.75}to{transform:scale(1.06);opacity:1}}
+html body .col.hint{background:none!important;animation:none!important}
+html body .col.hint::after{display:none!important}
+html body .col.hint::before{content:"";position:absolute;left:18%;right:18%;top:-15%;height:13%;z-index:4;pointer-events:none;background:center/contain no-repeat;animation:c4a .6s ease-in-out infinite alternate}
+@keyframes c4a{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+html body .bwO{padding-top:16%}
+html body[data-vt=natural] .bwF{aspect-ratio:1572/1413}html body[data-vt=natural] .bwF::after{background-image:url(../img/c4/natural_board.webp?v=2)}html body[data-vt=natural] #gb{left:5.471%;top:7.573%;width:89.059%;height:84.926%;background:#3b2a22!important}html body[data-vt=natural] .st.B::before{background-image:url(../img/c4/natural_colon.webp?v=2);filter:none}html body[data-vt=natural] .st.W::before{background-image:url(../img/c4/natural_moon.webp?v=2);filter:none}html body[data-vt=natural] .pt:has(>.st.win)::after{background-image:url(../img/c4/natural_ring.webp)}html body[data-vt=natural] .col.hint::before{background-image:url(../img/c4/natural_arrow.webp)}
+html body[data-vt=retro] .bwF{aspect-ratio:1594/1613}html body[data-vt=retro] .bwF::after{background-image:url(../img/c4/retro_board.webp?v=2)}html body[data-vt=retro] #gb{left:6.085%;top:15.871%;width:87.829%;height:74.396%;background:#2a0c06!important}html body[data-vt=retro] .st.B::before{background-image:url(../img/c4/retro_colon.webp?v=2);filter:none}html body[data-vt=retro] .st.W::before{background-image:url(../img/c4/retro_moon.webp?v=2);filter:none}html body[data-vt=retro] .pt:has(>.st.win)::after{background-image:url(../img/c4/retro_ring.webp)}html body[data-vt=retro] .col.hint::before{background-image:url(../img/c4/retro_arrow.webp)}
+html body[data-vt=neon] .bwF{aspect-ratio:1574/1380}html body[data-vt=neon] .bwF::after{background-image:url(../img/c4/neon_board.webp?v=2)}html body[data-vt=neon] #gb{left:5.527%;top:2.246%;width:88.945%;height:86.957%;background:#0b0626!important}html body[data-vt=neon] .st.B::before{background-image:url(../img/c4/neon_colon.webp?v=2);filter:none}html body[data-vt=neon] .st.W::before{background-image:url(../img/c4/neon_moon.webp?v=2);filter:none}html body[data-vt=neon] .pt:has(>.st.win)::after{background-image:url(../img/c4/neon_ring.webp)}html body[data-vt=neon] .col.hint::before{background-image:url(../img/c4/neon_arrow.webp)}
 </style>
 <script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
@@ -460,7 +480,7 @@ function buildUI(){
     for(let r=0;r<R;r++){ const pt=document.createElement('div'); pt.className='pt'; pt.innerHTML='<i class="pl"></i>'; col.appendChild(pt); cells[r*C+c]=pt; }
     g.appendChild(col); cols.push(col); }
 }
-window._pl=['../img/c4/natural_colon.webp','../img/c4/natural_moon.webp','../img/c4/natural_cell.webp'].map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
+window._pl=['natural','retro','neon'].flatMap(t=>['colon','moon'].map(n=>'../img/c4/'+t+'_'+n+'.webp?v=2')).map(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});return i});
 ['--colon','--moon'].forEach(v=>{const m=getComputedStyle(document.documentElement).getPropertyValue(v)||getComputedStyle(document.body).getPropertyValue(v);const u=(m.match(/url\(["']?([^"')]+)/)||[])[1];if(u){const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});window._pl.push(i)}});
 function stoneHTML(p,cls=''){ return `<span class="st ${p===1?'B':'W'} ${cls}"><span class="fc"></span></span>`; }
 function render(){
