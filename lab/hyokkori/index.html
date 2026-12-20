@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】ひょっこりワンコ</title><link rel="stylesheet" href="../lab.css"><style>
+#field{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;max-width:360px;margin:8px auto 0;padding:16px 12px;border-radius:22px;background:linear-gradient(#a7cf7e,#7fb35b);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.h{position:relative;aspect-ratio:1;touch-action:manipulation;cursor:pointer}.h .cl{position:absolute;left:0;right:0;top:-30%;bottom:17%;overflow:hidden;z-index:1;pointer-events:none}.h:before{content:"";position:absolute;left:4%;right:4%;bottom:2%;height:30%;border-radius:50%;clip-path:inset(50% 0 0 0);background:#8fbf68;border-bottom:5px solid #6b4527;z-index:2}
+.h:after{content:"";position:absolute;left:4%;right:4%;bottom:2%;height:30%;border-radius:50%;background:radial-gradient(#3a2414 50%,#6b4527);box-shadow:0 3px 0 #5b8a3f;z-index:0}
+.p{position:absolute;left:14%;width:72%;bottom:-110%;transition:bottom .16s ease-out;z-index:1;pointer-events:none;text-align:center}
+.p img{width:100%;display:block;border-radius:50%;border:3px solid #fff;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.p .e{font-size:44px;line-height:1.5}
+.h.up .p{bottom:-4%}
+.p.zz img{filter:grayscale(.3) brightness(.92)}
+.p .z{position:absolute;right:-4px;top:-4px;font-size:18px}
+.fx{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-weight:900;font-size:18px;z-index:3;pointer-events:none;animation:fx .7s ease-out forwards;white-space:nowrap;text-shadow:0 1px 0 #fff}
+@keyframes fx{to{top:-10%;opacity:0}}
+#ov{position:fixed;inset:0;background:rgba(40,25,15,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+#ov .bx{background:#fffaf1;border:3px solid #e2cfb2;border-radius:22px;padding:18px;max-width:330px;width:100%;text-align:center}
+#ov h2{margin:0 0 8px;font-size:20px}#ov p{font-size:13px;line-height:1.7;margin:6px 0 12px;text-align:left}
+#ov .lg{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:13px;text-align:left;margin-bottom:12px}
+#ov .lg img{width:34px}#ov .lg span.e{font-size:26px;text-align:center}
+.pk{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.pk button{flex:1;border:2px solid #e2cfb2;background:#fff;border-radius:14px;padding:6px;font:inherit;font-weight:900;color:#5a3d2b}.pk button.on{border-color:#f0b429;box-shadow:0 0 0 3px #f6c94c88}.pk img{width:56px;display:block;margin:0 auto}
+#bar{height:8px;border-radius:4px;background:#e2cfb2;max-width:360px;margin:6px auto 0;overflow:hidden}#bar i{display:block;height:100%;background:#f0b429;width:100%;transition:width .2s linear}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ひょっこりワンコ <span class="tag">叩き台</span></h1></div>
+<div class="info"><div>のこり<b id="t">45</b></div><div>なでなで<b id="s">0</b></div><div>コンボ<b id="c">0</b></div><div>ベスト<b id="b">0</b></div></div>
+<div id="bar"><i id="bi"></i></div>
+<div id="field"></div>
+<div class="msg" id="m">ひょっこり出てきたワンコを なでなでしよう</div>
+<div id="ov"><div class="bx" id="bx"></div></div>
+</div><script>
+const $=id=>document.getElementById(id),IMG='../../img/',KEY='mchy_best';
+let pick='colon',holes=[],score=0,combo=0,left=45,run=false,tm=0,spawnT=0,ac;
+const best=()=>+(localStorage.getItem(KEY)||0);$('b').textContent=best();
+function tone(f,d,t,v,w){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.06;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+(w||0);g.gain.setValueAtTime(v||.06,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+for(let i=0;i<9;i++){const h=document.createElement('div');h.className='h';h.innerHTML='<div class="cl"><div class="p"></div></div>';h.addEventListener('pointerdown',e=>{e.preventDefault();tap(i)});$('field').appendChild(h);holes.push({el:h,k:null,to:0})}
+function other(){return pick==='colon'?'moon':'colon'}
+function kinds(){const r=Math.random();if(r<.12)return'zz';if(r<.2)return'bone';return Math.random()<.6?pick:other()}
+function show(i){const H=holes[i],k=kinds(),p=H.el.querySelector('.p');H.k=k;p.className='p'+(k==='zz'?' zz':'');
+ p.innerHTML=k==='bone'?'<div class="e">🦴</div>':k==='zz'?'<img src="'+IMG+(Math.random()<.5?'colon':'moon')+'.webp" alt=""><span class="z">💤</span>':'<img src="'+IMG+k+'.webp" alt="">';
+ H.el.classList.add('up');const stay=Math.max(520,1100-(45-left)*12)+(k==='zz'?300:0);H.to=setTimeout(()=>hide(i,true),stay)}
+function hide(i,missed){const H=holes[i];clearTimeout(H.to);if(missed&&H.k&&H.k!=='zz'&&H.k!=='bone'){combo=0;upd()}H.k=null;H.el.classList.remove('up')}
+function fx(i,txt,col){const d=document.createElement('div');d.className='fx';d.textContent=txt;d.style.color=col;holes[i].el.appendChild(d);setTimeout(()=>d.remove(),700)}
+function tap(i){if(!run)return;const H=holes[i],k=H.k;if(!k||!H.el.classList.contains('up'))return;
+ if(k==='zz'){score=Math.max(0,score-3);combo=0;fx(i,'おこしちゃった… -3','#7a6a5a');tone(220,.25,'triangle',.07);$('m').textContent='ねているワンコは そっとしておこう 💤'}
+ else if(k==='bone'){left=Math.min(60,left+3);score+=3;fx(i,'+3 じかん+3','#d9961a');[784,988,1175].forEach((f,n)=>tone(f,.12,'triangle',.06,n*.05))}
+ else{combo++;const pt=(k===pick?2:1)+(combo>=10?2:combo>=5?1:0);score+=pt;fx(i,(k===pick?'💕':'♡')+' +'+pt,'#e0567a');tone(660+Math.min(combo,12)*40,.1,'sine',.07);$('m').textContent=combo>=5?combo+'コンボ！なでなで上手！':(k===pick?'なかよしボーナス！':'なでなで♪')}
+ hide(i,false);upd()}
+function upd(){$('s').textContent=score;$('c').textContent=combo;$('t').textContent=Math.ceil(left);$('bi').style.width=Math.min(100,left/45*100)+'%'}
+function loop(){if(!run)return;left-=.1;spawnT-=.1;
+ if(spawnT<=0){const free=holes.map((h,i)=>h.k?-1:i).filter(i=>i>=0);const n=left<15?2:1;for(let j=0;j<n&&free.length;j++)show(free.splice(Math.random()*free.length|0,1)[0]);spawnT=Math.max(.45,1.0-(45-left)*.012)}
+ upd();if(left<=0)end()}
+function start(){score=0;combo=0;left=45;spawnT=.6;holes.forEach((h,i)=>hide(i,false));run=true;$('ov').style.display='none';$('m').textContent='ひょっこり出てきたワンコを なでなでしよう';upd();clearInterval(tm);tm=setInterval(loop,100)}
+function end(){run=false;clearInterval(tm);holes.forEach((h,i)=>hide(i,false));const nb=score>best();if(nb)localStorage.setItem(KEY,score);$('b').textContent=best();
+ [523,659,784,1047].forEach((f,n)=>tone(f,.18,'triangle',.07,n*.09));
+ $('bx').innerHTML='<h2>おしまい！</h2><div style="font-size:15px;font-weight:900;margin-bottom:6px">なでなで '+score+' かい'+(nb?'<br>🎉 ベスト更新！':'')+'</div><img src="'+IMG+pick+'.webp" style="width:90px"><div style="font-size:13px;margin:6px 0 12px">'+(score>=60?'すごい！ワンコたちも大満足！':score>=30?'たくさんなでてくれてありがとう！':'つぎはもっとなでてね！')+'</div><button class="btn" id="go">もういちど</button> <button class="btn sub" id="tt">タイトル</button>';
+ $('ov').style.display='flex';$('go').onclick=start;$('tt').onclick=title}
+function title(){$('bx').innerHTML='<h2>🐾 ひょっこりワンコ</h2><p>あなから ひょっこり出てくるワンコを タッチして なでなでしよう。45びょうで 何回なでられるかな？</p><div class="lg"><img src="'+IMG+'colon.webp"><span>タッチでなでなで（えらんだ子は ＋2）</span><span class="e">🦴</span><span>きんのほね：じかん ＋3びょう</span><span class="e">💤</span><span>おひるねちゅう：さわらないでね（−3）</span></div><div style="font-weight:900;font-size:13px;margin-bottom:6px">なかよしの子をえらんでね</div><div class="pk"><button data-c="colon">'+'<img src="'+IMG+'colon.webp">コロン</button><button data-c="moon"><img src="'+IMG+'moon.webp">ムーン</button></div><button class="btn" id="go">スタート！</button>';
+ $('ov').style.display='flex';const bs=$('bx').querySelectorAll('.pk button');bs.forEach(b=>{b.classList.toggle('on',b.dataset.c===pick);b.onclick=()=>{pick=b.dataset.c;bs.forEach(x=>x.classList.toggle('on',x===b))}});$('go').onclick=start}
+title();
+</script></body></html>
