@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】リードでおさんぽ</title><link rel="stylesheet" href="../lab.css"><style>
+#bd{display:block;margin:6px auto 0;touch-action:none;background:#fffaf1;border:3px solid #e2cfb2;border-radius:16px;max-width:100%}
+.row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#sel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+#sel button{aspect-ratio:1;border:2px solid #e2cfb2;background:#fffaf1;border-radius:14px;font:inherit;font-weight:900;font-size:16px;color:#5a3d2b;padding:0}
+#sel button small{display:block;font-size:10px;color:#f0b429;letter-spacing:-1px}
+#sel h3{grid-column:1/-1;margin:8px 0 0;font-size:14px}
+#ov{position:fixed;inset:0;background:rgba(40,25,15,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+#ov .bx{background:#fffaf1;border:3px solid #e2cfb2;border-radius:22px;padding:18px;max-width:320px;width:100%;text-align:center}
+#ov h2{margin:0 0 6px}#ov .st{font-size:30px;color:#f0b429;letter-spacing:4px}
+.how{font-size:12px;line-height:1.7;background:#fffaf1;border:2px solid #e2cfb2;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+</style></head><body><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>リードでおさんぽ <span class="tag">叩き台</span></h1></div>
+<div id="menu"><div class="how">🐶と🧑を、<b>おなじ色のリード</b>でつなごう。リードは交差できないよ。<br>ぜんぶつないだらクリア！ マスを<b>ぜんぶうめたら★3</b>。</div><div id="sel"></div></div>
+<div id="game" style="display:none"><div class="info"><div>ステージ<b id="lv">1</b></div><div>つないだ<b id="cn">0/0</b></div><div>うめた<b id="fl">0%</b></div></div>
+<canvas id="bd"></canvas><div class="msg" id="m">ワンコからドラッグしてリードをのばそう</div>
+<div class="row"><button class="btn sub" id="bk">ステージ</button><button class="btn sub" id="rs">やりなおし</button><button class="btn" id="nx" style="display:none">つぎへ</button></div></div>
+<div id="ov"><div class="bx" id="bx"></div></div>
+</div><script>
+const $=id=>document.getElementById(id),KEY='mcld_stars',N_ST=30;
+const COL=['#e0567a','#3a8fd9','#f0a020','#4caf50','#9b59b6','#e67e22','#16a2a2','#8d6e63','#c0392b'];
+let stars={};try{stars=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let ac;function tone(f,d,t,v,w){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+(w||0);g.gain.setValueAtTime(v||.06,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cfg(s){return s<=10?{n:5,k:3+(s>5?1:0)}:s<=20?{n:6,k:4+(s>15?1:0)}:{n:7,k:5+(s>25?1:0)}}
+// 解ける盤面を作る：ハミルトン路をbackbiteでランダム化 → k本に分割
+function gen(s){const {n,k}=cfg(s),R=rng(s*7919+13);let p=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)p.push(y%2?[n-1-x,y]:[x,y]);
+ const nb=([x,y])=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n);
+ for(let it=0;it<n*n*60;it++){if(R()<.5)p.reverse();const e=p[0],ns=nb(e),c=ns[R()*ns.length|0],i=p.findIndex(q=>q[0]===c[0]&&q[1]===c[1]);if(i<=1)continue;p=p.slice(0,i).reverse().concat(p.slice(i))}
+ // 長さをばらつかせて分割（各3マス以上）
+ const L=n*n,cut=[];let tries=0;while(tries++<500){cut.length=0;const c=new Set();while(c.size<k-1)c.add(3+(R()*(L-5)|0));const a=[0,...[...c].sort((x,y)=>x-y),L];let ok=true;for(let i=1;i<a.length;i++)if(a[i]-a[i-1]<3)ok=false;if(ok){cut.push(...a);break}}
+ const pairs=[],sol=[];for(let i=0;i<k;i++){const seg=p.slice(cut[i],cut[i+1]);sol.push(seg);pairs.push([seg[0],seg[seg.length-1]])}
+ // 簡単すぎ（となり同士）の組をなるべく避ける
+ return{n,pairs,sol}}
+let st=1,B,paths,cur=-1,cs,done=false;
+const cv=$('bd'),cx=cv.getContext('2d');
+function endAt(x,y){for(let i=0;i<B.pairs.length;i++)for(let j=0;j<2;j++){const e=B.pairs[i][j];if(e[0]===x&&e[1]===y)return[i,j]}return null}
+function owner(x,y){for(let i=0;i<paths.length;i++){const k=paths[i].findIndex(c=>c[0]===x&&c[1]===y);if(k>=0)return[i,k]}return null}
+function complete(i){const p=paths[i];if(p.length<2)return false;const a=p[0],b=p[p.length-1],[e0,e1]=B.pairs[i];const is=(c,e)=>c[0]===e[0]&&c[1]===e[1];return(is(a,e0)&&is(b,e1))||(is(a,e1)&&is(b,e0))}
+function load(s){st=s;B=gen(s);paths=B.pairs.map(()=>[]);cur=-1;done=false;$('menu').style.display='none';$('game').style.display='';$('nx').style.display='none';$('lv').textContent=s;$('m').textContent='ワンコからドラッグしてリードをのばそう';size();draw()}
+function size(){const w=Math.min(innerWidth-26,420);cs=Math.floor(w/B.n);const d=devicePixelRatio||1;cv.width=cs*B.n*d;cv.height=cs*B.n*d;cv.style.width=cs*B.n+'px';cv.style.height=cs*B.n+'px';cx.setTransform(d,0,0,d,0,0)}
+function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
+ for(let i=0;i<paths.length;i++)for(const [x,y] of paths[i]){cx.fillStyle=COL[i]+'2a';cx.fillRect(x*cs,y*cs,cs,cs)}
+ cx.strokeStyle='#e8d9bf';cx.lineWidth=1;for(let i=1;i<n;i++){cx.beginPath();cx.moveTo(i*cs,0);cx.lineTo(i*cs,n*cs);cx.stroke();cx.beginPath();cx.moveTo(0,i*cs);cx.lineTo(n*cs,i*cs);cx.stroke()}
+ cx.lineCap='round';cx.lineJoin='round';
+ for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;cx.strokeStyle=COL[i];cx.lineWidth=cs*.22;cx.setLineDash(complete(i)?[]:[]);cx.beginPath();p.forEach(([x,y],k)=>{const X=x*cs+cs/2,Y=y*cs+cs/2;k?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=cs*.05;cx.setLineDash([cs*.12,cs*.12]);cx.stroke();cx.setLineDash([])}
+ cx.textAlign='center';cx.textBaseline='middle';
+ B.pairs.forEach((pr,i)=>pr.forEach(([x,y],j)=>{const X=x*cs+cs/2,Y=y*cs+cs/2;cx.fillStyle=COL[i];cx.beginPath();cx.arc(X,Y,cs*.4,0,7);cx.fill();cx.strokeStyle=complete(i)?'#fff':'rgba(255,255,255,.7)';cx.lineWidth=complete(i)?4:2;cx.stroke();cx.font=Math.floor(cs*.46)+'px sans-serif';cx.fillText(j?'🧑':'🐶',X,Y+1)}));
+ let c=0,f=0;paths.forEach((p,i)=>{if(complete(i))c++;f+=p.length});const pct=Math.round(f/(n*n)*100);
+ $('cn').textContent=c+'/'+B.pairs.length;$('fl').textContent=pct+'%'}
+function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
+cv.addEventListener('pointerdown',e=>{if(done)return;const c=cell(e);if(!c)return;cv.setPointerCapture(e.pointerId);const en=endAt(...c);
+ if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);if(!o)return;cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}tone(520,.05,'sine',.04);draw()});
+cv.addEventListener('pointermove',e=>{if(cur<0||done)return;const c=cell(e);if(!c)return;const p=paths[cur],last=p[p.length-1];if(c[0]===last[0]&&c[1]===last[1])return;
+ if(Math.abs(c[0]-last[0])+Math.abs(c[1]-last[1])!==1)return;
+ const bi=p.findIndex(q=>q[0]===c[0]&&q[1]===c[1]);if(bi>=0){paths[cur]=p.slice(0,bi+1);draw();return}
+ if(complete(cur))return;
+ const en=endAt(...c);if(en&&en[0]!==cur)return;
+ if(en&&en[0]===cur&&p[0][0]===c[0]&&p[0][1]===c[1])return;
+ const o=owner(...c);if(o&&o[0]!==cur){paths[o[0]]=paths[o[0]].slice(0,o[1])}
+ p.push(c);if(complete(cur))tone(880,.12,'triangle',.07);else tone(600+p.length*15,.03,'sine',.03);draw()});
+const up=()=>{if(cur<0)return;cur=-1;check()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function check(){if(!paths.every((p,i)=>complete(i)))return;const f=paths.reduce((a,p)=>a+p.length,0),full=f===B.n*B.n,s=full?3:2;done=true;
+ if((stars[st]||0)<s){stars[st]=s;try{localStorage.setItem(KEY,JSON.stringify(stars))}catch(e){}}
+ [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=full?'みんなでおさんぽに しゅっぱーつ！':'しゅっぱつ！ マスをぜんぶうめると★3';
+ $('bx').innerHTML='<h2>おさんぽ しゅっぱつ！</h2><div class="st">'+'★'.repeat(s)+'<span style="color:#ddd">'+'★'.repeat(3-s)+'</span></div><div style="font-size:13px;margin:6px 0 12px">'+(full?'マスもぜんぶうまったね！':'あいているマスがあるよ。ぜんぶうめると★3！')+'</div>'+(full?'':'<button class="btn sub" id="ag">もういちど</button> ')+(st<N_ST?'<button class="btn" id="gn">つぎへ</button>':'<button class="btn" id="gm">ステージ</button>');
+ $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{$('ov').style.display='none';load(st)};if(g)g.onclick=()=>{$('ov').style.display='none';load(st+1)};if(m)m.onclick=()=>{$('ov').style.display='none';menu()};if(st<N_ST)$('nx').style.display=''}
+function menu(){$('game').style.display='none';$('menu').style.display='';let h='';for(let s=1;s<=N_ST;s++){if(s===1)h+='<h3>5×5</h3>';if(s===11)h+='<h3>6×6</h3>';if(s===21)h+='<h3>7×7</h3>';const v=stars[s]||0;h+='<button data-s="'+s+'">'+s+'<small>'+'★'.repeat(v)+'<span style="color:#ddd">'+'★'.repeat(3-v)+'</span></small></button>'}
+ $('sel').innerHTML=h;$('sel').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.s))}
+$('rs').onclick=()=>load(st);$('bk').onclick=menu;$('nx').onclick=()=>load(st+1);addEventListener('resize',()=>{if(B){size();draw()}});
+menu();
+</script></body></html>
