@@ -1,109 +1,107 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>お散歩リードパズル 画像プロンプトシート</title>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>お散歩リードパズル 画像プロンプト集（色えんぴつ版）</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
-h1{font-size:19px;margin:6px 0}.hint{font-size:12.5px;color:#8a6a45;line-height:1.6;margin:0 0 10px}
-.tabs{display:flex;gap:6px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}.tabs button{flex:1;padding:9px 0;font-size:13px}.tabs button.on{background:#4a6342;box-shadow:0 2px 0 #2f4229}
+h1{font-size:19px;margin:6px 0}.hint{font-size:12.5px;color:#7a5a35;line-height:1.7;margin:0 0 10px;background:#fffaf0;border:2px dashed #e3d2b3;border-radius:12px;padding:8px 10px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}
+h3{font-size:14px;margin:18px 0 8px;color:#6b4a2a}
 .card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
 .card h2{font-size:15px;margin:0 0 6px}.card h2 small{font-weight:400;color:#8a6a45;font-size:12px}
-.fl{font-size:12px;line-height:1.7;background:#fbf6ea;border-radius:8px;padding:6px 10px;margin:0 0 8px}.fl code{background:#efe3cc;border-radius:4px;padding:0 4px;font-size:11px}
 textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
 .row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
 button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px}
-.prog{font-size:12px;font-weight:700;margin:0 0 8px}
-ul.skip{font-size:12.5px;line-height:1.8;margin:4px 0;padding-left:20px}
+.ok{display:inline-block;font-size:11px;font-weight:700;background:#4a6342;color:#fff;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 </style></head><body>
-<h1>🦮 お散歩リードパズル 画像プロンプトシート</h1>
-<p class="hint">本番用の画像を、ナチュラル・レトロ・ネオンの3スキン分そろえるためのシートです。<br>「コピー」→ChatGPTに貼る→できた画像をこちらのチャットに送る、の順で進めてください。緑の背景は私が透明にして切り出します。<br>2枚目以降は、そのスキンで前に作った画像も添付すると、絵のタッチがそろいます。</p>
-<div class="tabs"><button data-t="natural">ナチュラル</button><button data-t="retro">レトロ</button><button data-t="neon">ネオン</button><button data-t="info">一覧・メモ</button></div>
+<h1>🖍 お散歩リードパズル 画像プロンプト集</h1>
+<div class="hint">このゲームは<b>ナチュラル（色えんぴつ・手描き風）1本</b>で作ります。<br>
+<b>毎回、完成イメージ図（公園の盤面の絵）を添付して</b>から、プロンプトを貼ってください。画風がそろいます。<br>
+できた画像はこちらのチャットに送ってください。緑の背景は私が抜いて切り出します。</div>
 <div class="prog" id="prog"></div>
 <div id="sheets"></div>
 <script>
-const SK={
- natural:{n:'ナチュラル',s:'木のぬくもりとアンティーク調の、やさしいナチュラル絵本風。手描き感のある3Dイラスト、ブラウン・生成り・くすんだグリーンのやわらかい配色、つやは控えめ、ふんわりした光。'},
- retro:{n:'レトロ',s:'昭和レトロなゲームセンター風。あたたかい電球色の光、赤・からし色・クリーム・こげ茶の配色、ブリキのおもちゃやホーロー看板のような質感、輪郭は太め。'},
- neon:{n:'ネオン',s:'サイバーネオン風。ピンク・水色・紫に光るネオン管のような発光、つやのあるメタル質感、くっきりした輪郭。'}};
-const GRID=s=>`スマホのパズルゲーム「お散歩リードパズル」（ワンコと飼い主さんを同じ色のリードでつなぐゲーム）用の素材画像を作ってください。
-画風：${s}
-背景は完全に単色の緑 #00B140（クロマキー用）。影・地面・文字・数字は入れない。
-素材は正方形のマスの中央に1つずつ、横3列×縦2行の合計6個で並べ、間に十分な余白をあける。各素材の見た目の大きさをそろえ、緑の背景色が絵の中に混ざらないようにする。
-画像は1枚（3×2の6個入り）で出力してください。
-
-次の6個を、左上から右へ、上段→下段の順に並べてください。`;
-const P=(sk)=>{const s=SK[sk].s,k=sk;return[
- {t:'シート1 盤面パーツ',g:1,f:['wan','kai','pud','bone','bone_on','tile'],items:[
-  'ワンコのコマ：白一色のシンプルな犬の顔マーク（たれ耳・まるい輪郭）。色はゲーム側でつけるので白だけで描く',
-  '飼い主さんのコマ：白一色のシンプルな人の顔マーク（やさしい笑顔・まるい輪郭）。色はゲーム側でつけるので白だけで描く',
-  '水たまり：真上から見た小さな水たまり（正方形のマスにちょうど収まる楕円）',
-  '寄り道のほね：ワンコのおやつのほね（横向き）',
-  'ひろったほね：きらきら光ってうれしそうなほね（4と同じ形で、光の演出つき）',
-  '空きマスのタイル：真上から見た正方形の床タイル1枚（'+(k==='natural'?'明るい芝生と木の板':k==='retro'?'クリーム色のレトロなタイル':'濃い紺色に光る細いグリッド線')+'）。四角いマスいっぱいに描く']},
- {t:'シート2 やり込み・ランキング',g:1,f:['ic_daily','ic_streak','ic_time','md_gold','md_silver','md_bronze'],items:[
-  'きょうのおさんぽ：日めくりカレンダーに肉球マーク',
-  'れんぞく記録：炎の中に肉球マーク',
-  'タイム：ストップウォッチ',
-  'ランキング1位：金のメダル（肉球の刻印、リボンつき）',
-  'ランキング2位：銀のメダル（1と同じ形）',
-  'ランキング3位：銅のメダル（1と同じ形）']},
- {t:'シート3 クリア・ごほうび',g:1,f:['ic_trophy','ic_crown','ic_handle','ic_paw','ic_party','rb_blank'],items:[
-  'トロフィー：★3を全部とったとき用の金のトロフィー（肉球の飾り）',
-  '王冠：ベストタイム更新の小さな王冠',
-  'リードの持ち手：ループになったリードの持ち手（メニューのアイコン用）',
-  '足あと：ワンコの足あと2つ（ステージ進行の目印）',
-  'クラッカー：紙ふぶきが飛び出すクラッカー（クリア演出）',
-  '見出しリボン：横長のリボン帯（文字なし・中央は無地）']},
- {t:'盤の枠',g:0,f:['frame'],p:`スマホのパズルゲーム用の、正方形の盤の枠（フレーム）を1枚作ってください。
-画風：${s}
-外側の背景と、枠の内側（盤面が入る部分）は、どちらも完全に単色の緑 #00B140（クロマキー用）にする。
-枠の太さは細め（全体の幅の5％くらい）。四隅にだけ小さな肉球の飾り。文字・数字・影は入れない。
-正方形・1枚で出力してください。`},
- {t:'背景（スマホ縦長）',g:0,f:['bg'],p:`スマホのパズルゲーム「お散歩リードパズル」の、縦長（9:16）の背景画像を1枚作ってください。
-画風：${s}
-テーマ：ワンコとおさんぽに出かける${k==='natural'?'朝の公園の小道（木立・花壇・ベンチ）':k==='retro'?'夕方の昭和の商店街（電球の看板・のれん）':'夜のネオン街の歩道（光る看板・ビル）'}。
-画面の中央には正方形の盤を重ねるので、中央はごちゃごちゃさせず、少しぼかして明るさを控えめにする。
-キャラクター・文字・数字は入れない。縦長1枚で出力してください。`},
- {t:'パネル（結果画面・メニュー）',g:0,f:['panel'],p:`スマホのパズルゲーム用の、結果画面やメニューに使う縦長のパネル（ウィンドウ枠）を1枚作ってください。
-画風：${s}
-形は角の丸い縦長の板（縦横比 4:5 くらい）。中央は文字を載せるので、無地で${k==='neon'?'暗めの紺':'明るいクリーム色'}にする。上の辺に小さな肉球の飾り。
-パネルの外側は完全に単色の緑 #00B140（クロマキー用）。文字・数字・影は入れない。1枚で出力してください。`},
- {t:'見出し文字（なくてもOK）',g:0,f:['tx_daily','tx_rank','tx_stage','tx_clear'],p:`スマホのパズルゲーム用の、見出しの文字画像を作ってください。
-画風：${s}
-次の4つの文字を、ゲームのロゴのような太くて読みやすい日本語の飾り文字で、横2列×縦2行に並べる（間に十分な余白）。
-1. きょうのおさんぽ　2. ランキング　3. ステージ　4. おさんぽ しゅっぱつ！
-文字は正確に。背景は完全に単色の緑 #00B140（クロマキー用）。1枚で出力してください。`}]};
-const NAT_ONLY=[
- {t:'サムネイル（ホーム用・ナチュラルのみ）',g:0,f:['img/thumb/lead.webp'],p:`スマホのゲーム集のホーム画面に並べる、正方形のゲームアイコン（サムネイル）を1枚作ってください。
-タイトル文字「コロン＆ムーンのお散歩リードパズル」を入れる（文字は一字ずつ正確に、太く読みやすく）。上に小さく「コロン＆ムーンの」、下に大きく「お散歩リードパズル」の2段。
-実写に近い質感で、お庭のウッドテーブルの上。背景はやわらかくぼけた明るいお庭。
-テーブルの上に、木でできた正方形のマス目のパズル盤（5×5くらい）が置いてあり、ピンク・水色・黄色・緑のリードが、マス目にそって直角に曲がりながら、交差せずに盤の上を通っている（線つなぎパズルの途中のように、ひと目でパズルだと分かる見た目）。
-キャラメル色のトイプードル（コロン）と、頭がまんまるの白いビションフリーゼ（ムーン）が、盤の手前から楽しそうにのぞきこんでいる。コロンはピンクのリード、ムーンは水色のリードをつけていて、そのリードが盤の上の線につながっている。
-添付したコロンとムーンの写真の顔と毛色に忠実に。正方形1枚で出力してください。`},
- {t:'タイトルロゴ（ナチュラルのみ）',g:0,f:['logo'],p:`スマホのパズルゲームのタイトルロゴを1枚作ってください。
+const STYLE='画風：添付の完成イメージ図と同じ、色えんぴつとクレヨンで描いたやさしい手描きイラスト。ざらっとした紙の質感、こげ茶のゆるい手描き線、ほっぺにうすいピンクのチーク、明るくあたたかい配色。';
+const BG='背景は完全に単色の緑 #00B140（クロマキー用）。絵の中に緑色は使わない。文字・影・地面は入れない。';
+const G=(cols,rows,what,list)=>`スマホのパズルゲーム「お散歩リードパズル」の${what}を作ってください。
+${STYLE}
+${BG}
+横${cols}列×縦${rows}行で、間に十分な余白。大きさをそろえる。1枚で出力してください。
+${list.map((t,i)=>(i+1)+'. '+t).join('\n')}`;
+const SETS=[
+{h:'キャラクター'},
+{t:'飼い主さん 9人（顔）',f:'o0〜o8',p:G(3,3,'飼い主さんの顔アイコン9個',[
+ 'ユウジ（お父さん・30代）：黒髪の短髪、四角いメガネ、ネイビーのシャツ。少し息切れして汗、でも笑顔',
+ 'ママ（お母さん・30代）：茶色のボブヘア、ベージュのカーディガン。やさしくほほえむ',
+ '源さん（おじいちゃん）：白髪まじり、白いひげ、茶色のハンチング帽とベスト。がんこそうだけど目は笑っている',
+ 'キヨ子さん（おばあちゃん）：グレーのおだんごヘア、丸メガネ、えんじ色の手編みカーディガン',
+ 'ソウタ（大学生のお兄さん）：くせのある明るい茶髪、白いパーカー、首にヘッドホン。ねむそうな半目でゆるく笑う',
+ 'サキ（20代のお姉さん）：黒髪ロング、からし色のニット。髪がなびいて「わっ」と驚き笑い',
+ 'リク（小学生の男の子）：青いキャップ、ボーダーのTシャツ。歯を見せた元気な笑顔',
+ 'ハル（小学生の女の子）：ツインテールにピンクのリボン、黄色い花柄のワンピース',
+ 'ひなた（幼稚園の子）：黄色い帽子、くるくるの髪、オーバーオール。目をつぶって満面の笑顔'])+`
+どの人も「顔と肩まで」を正面から描き、手や持ち物は入れない。丸いバッジにちょうど収まる大きさで、顔の大きさをそろえる。`},
+{t:'ワンコ 9匹（顔）',f:'d0〜d8',done:1,p:G(3,3,'ワンコの顔アイコン9個',[
+ 'コロン：キャラメル色のふわふわのトイプードル系ミックス','ムーン：頭がまんまるの白いビションフリーゼ','ゴン太：赤毛の柴犬',
+ 'ショコラ：ブラックタンのミニチュアダックスフンド','モコ：オレンジのポメラニアン','ブル蔵：クリーム色のフレンチブルドッグ',
+ 'レオ：ゴールデンレトリバー','ジェット：白黒のボーダーコリー','チャコ：チョコ色のチワワ'])+`
+顔だけを正面から、みんな舌を出したにっこり笑顔。耳まで入れて、丸いバッジにちょうど収まる大きさ。`},
+{t:'よろこび顔（あとでOK）',f:'つないだときの表情',p:'（ワンコ9匹・飼い主さん9人のプロンプトと同じ内容・同じ並びで）\nつながってうれしい「よろこび顔」にしてください。目をぎゅっと細めた満面の笑顔、ほっぺのチークを少し濃く、まわりに小さな音符かハートを1つだけ。\n※ワンコ用と飼い主さん用で2回に分けて作ってください。'},
+{h:'盤面'},
+{t:'盤面パーツ',f:'水たまり・ほね など',p:G(3,2,'盤面に置く小物アイコン6個',[
+ '水たまり：真上から見た小さな水色の水たまり（正方形のマスにちょうど収まる）','寄り道のほね：ワンコのおやつのビスケットのほね（横向き）',
+ 'ひろったほね：2と同じほねに、まわりに小さなキラキラ','リードの金具：ナスカン（金色の小さな留め具）を横向きで','肉球スタンプ：こげ茶の肉球マーク1つ','小さな花：白いマーガレット1輪（飾り用）'])},
+{t:'盤の枠',f:'frame',p:`スマホのパズルゲームの、正方形の盤の枠（フレーム）を1枚作ってください。
+${STYLE}
+明るい木でできた細めの枠（全体の幅の5％くらい）で、四隅に小さなこげ茶の肉球マーク。
+枠の外側と内側（盤面が入る部分）は、どちらも完全に単色の緑 #00B140（クロマキー用）。文字・影は入れない。正方形1枚で出力してください。`},
+{t:'背景（スマホ縦長）',f:'bg',p:`スマホのパズルゲームの、縦長（9:16）の背景画像を1枚作ってください。
+${STYLE}
+晴れた日の公園：上に青空と木の葉、遠くに小道とベンチ、下の方は草地と白い小花。
+画面の中央（上から20％〜80％）には正方形の盤を重ねるので、中央は草地や小道だけで、ごちゃごちゃさせない。
+キャラクター・文字・ボタンは入れない。縦長1枚で出力してください。`},
+{h:'ボタン・表示'},
+{t:'丸い木のボタン',f:'もどす・ヒント など',p:G(3,2,'丸い木のボタン6個',[
+ '1手もどす：こげ茶の左向きにくるっと曲がった矢印','ヒント：光っている黄色い電球','せってい：こげ茶の歯車',
+ 'やりなおし：ぐるっと一周する矢印','ホーム：小さなおうち','メニュー：横線3本'])+`
+どれも同じ大きさの、明るい木の丸いボタン（ふちが少し立体的）の真ん中に、色えんぴつで描いたマークを1つ。`},
+{t:'上の表示のアイコン',f:'タイマー・ほね・星 など',p:G(3,2,'画面上の表示に使う小さなアイコン6個',[
+ 'ストップウォッチ（赤いふち）','ビスケットのほね','黄色い星（★）','からっぽの星（線だけ・中は白）','日めくりカレンダーに肉球マーク','小さな炎の中に肉球（れんぞく記録）'])},
+{t:'表示の土台（ピル形）',f:'pill',p:`スマホのゲーム画面の上に置く、横長の角丸の表示の土台（ピル形）を1つ作ってください。
+${STYLE}
+クリーム色の紙に、こげ茶のゆるい手描きの線でふちどり。中は無地（あとから文字とアイコンを重ねる）。横:縦＝2.5:1くらい。
+${BG}1枚で出力してください。`},
+{h:'クリア・きろく'},
+{t:'ごほうびアイコン',f:'メダル・トロフィー など',p:G(3,2,'ごほうびアイコン6個',[
+ '金のメダル（肉球の刻印・赤いリボン）','銀のメダル（1と同じ形）','銅のメダル（1と同じ形）','金のトロフィー（肉球の飾り）','小さな王冠','紙ふぶきが飛び出すクラッカー'])},
+{t:'結果パネルと見出しリボン',f:'panel・ribbon',p:G(2,1,'結果画面の部品2個',[
+ '結果パネル：縦長（4:5）の、明るい木の枠にクリーム色の紙を貼ったパネル。上の辺の真ん中に肉球の飾り。中は無地',
+ '見出しリボン：横長の若草色の布のリボン（文字なし・中央は無地）'])},
+{t:'ステージボタン',f:'ステージ選択',p:G(3,1,'ステージ選択のボタン3個',[
+ 'ふつう：クリーム色の角丸の四角いタイル（中は無地）','クリア済み：1と同じ形で、うすい若草色＋すみに小さな肉球スタンプ','まだ遊べない：1と同じ形で、うすい灰色＋小さな南京錠'])+`
+数字はあとから重ねるので入れない。`},
+{h:'タイトル・ホーム'},
+{t:'タイトルロゴ',f:'logo',p:`スマホのパズルゲームのタイトルロゴを1枚作ってください。
+${STYLE}
 上に小さく「コロン＆ムーンの」、下に大きく「お散歩リードパズル」（文字は一字ずつ正確に。「散歩」は漢字）。
-木のぬくもりのあるナチュラル絵本風。ブラウンと若草色の太くて丸みのある飾り文字。
-「リード」の文字のまわりを、ピンクと水色のリードの線がマス目にそって直角に曲がりながら通り、線の端に小さな肉球マーク。文字の後ろにうっすらと正方形のマス目（パズル盤）を敷いて、パズルらしさを出す。小さな葉っぱの飾りを少しだけ。
-背景は完全に単色の緑 #00B140（クロマキー用）。横長1枚で出力してください。`},
- {t:'タイトル画面の背景（ナチュラルのみ）',g:0,f:['title_bg'],p:`スマホのパズルゲームのタイトル画面用に、縦長（9:16）の背景画像を1枚作ってください。
-実写に近いやわらかい絵本風。朝の光の公園の小道で、キャラメル色のトイプードル（コロン）と頭がまんまるの白いビションフリーゼ（ムーン）が、色違いのリードをつけてこちらを見ている。
-画面の上3分の1はロゴを重ねるので空と木立だけにし、下の方はボタンを重ねるので地面を広めにとる。
-文字は入れない。添付したコロンとムーンの写真に忠実に。縦長1枚で出力してください。`}];
-const SETS={natural:[...P('natural'),...NAT_ONLY],retro:P('retro'),neon:P('neon')};
-const KEY='mcldp_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const root=document.getElementById('sheets');let tab='natural';
-function prog(){const all=Object.entries(SETS).flatMap(([k,a])=>a.map((_,i)=>k+i));const n=all.filter(id=>done[id]).length;document.getElementById('prog').textContent='できた：'+n+' / '+all.length+' シート'}
-function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));root.innerHTML='';prog();
- if(tab==='info'){root.innerHTML=`<div class="card"><h2>作る画像の一覧</h2><div class="fl">
- <b>3スキン共通で作るもの（各スキン7シート）</b><br>・シート1 盤面パーツ（ワンコのコマ・飼い主さんのコマ・水たまり・ほね・ひろったほね・空きマス）<br>・シート2 やり込み・ランキング（きょうのおさんぽ・れんぞく・タイム・金銀銅メダル）<br>・シート3 クリア・ごほうび（トロフィー・王冠・リードの持ち手・足あと・クラッカー・見出しリボン）<br>・盤の枠／背景（縦長）／パネル／見出し文字（なくてもOK）<br><br>
- <b>ナチュラルだけで作るもの</b><br>・サムネイル（ホーム用・タイトル入り）<br>・タイトルロゴ<br>・タイトル画面の背景<br><br>合計：ナチュラル10・レトロ7・ネオン7＝24シート</div></div>
- <div class="card"><h2>作らなくていいもの（共通素材を使います）</h2><ul class="skip"><li>★（クリアの星）… 共通の星画像</li><li>ホーム・スキン・文字拡大ボタン … 共通の画像ボタン</li><li>BGM・効果音 … 共通のbgm.js・sfx.js</li><li>リードの線そのもの … ゲームの中でコードで描きます（色を9色に変えるため）</li></ul></div>
- <div class="card"><h2>コツ</h2><ul class="skip"><li>ワンコ・飼い主さんのコマは<b>白一色</b>で作ります。色の丸はゲーム側でつけます</li><li>サムネイルとタイトル画面には、コロンとムーンの写真を添付してください</li><li>気に入らないときは「もう一度、別の案で」と送ってください</li></ul></div>`;return}
- SETS[tab].forEach((s,i)=>{const id=tab+i;
-  const txt=s.g?GRID(SK[tab].s)+'\n'+s.items.map((t,k)=>(k+1)+'. '+t).join('\n'):s.p;
-  const c=document.createElement('div');c.className='card'+(done[id]?' done':'');
-  c.innerHTML='<h2>'+s.t+' <small>'+SK[tab].n+'</small></h2><div class="fl">'+(s.g?s.items.map((t,k)=>(k+1)+'. '+t.split('：')[0]+' → <code>'+s.f[k]+'</code>').join('<br>'):'保存名：'+s.f.map(f=>'<code>'+f+'</code>').join(' '))+'</div><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
-  const ta=c.querySelector('textarea');ta.value=txt;
-  const b=c.querySelector('button');b.onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
-  const ck=c.querySelector('input');ck.checked=!!done[id];ck.onchange=()=>{done[id]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
-  root.appendChild(c)})}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
-render();
+色えんぴつで塗った、丸くて太いかわいい手描き文字（こげ茶と若草色）。文字のまわりを、ピンクと水色のリードがマス目にそって直角に曲がりながら通り、端に小さな肉球。
+背景は完全に単色の緑 #00B140（クロマキー用）。絵の中に緑色は使わない。影・地面は入れない。横長1枚で出力してください。`},
+{t:'サムネイル（ホーム用）',f:'thumb',p:`スマホのゲーム集のホーム画面に並べる、正方形のゲームアイコンを1枚作ってください。
+${STYLE}
+上に「コロン＆ムーンの お散歩リードパズル」のタイトル文字（一字ずつ正確に・太く読みやすく）。
+晴れた公園を背景に、木の枠のマス目の盤の上を、ピンクと水色のリードが直角に曲がりながら通り、リードの片方の端にキャラメル色のトイプードル（コロン）と頭がまんまるの白いビションフリーゼ（ムーン）、反対の端に笑顔の飼い主さん。
+正方形1枚で出力してください。`},
+{t:'タイトル画面の背景',f:'title_bg',p:`スマホのパズルゲームのタイトル画面用に、縦長（9:16）の背景画像を1枚作ってください。
+${STYLE}
+晴れた公園の小道で、キャラメル色のトイプードル（コロン）と頭がまんまるの白いビションフリーゼ（ムーン）が、ピンクと水色のリードをつけてこちらを見て笑っている。
+上の3分の1はロゴを重ねるので空と木の葉だけ、下の方はボタンを重ねるので小道と草地を広めに。文字は入れない。縦長1枚で出力してください。`},
+];
+const KEY='mcldp2_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const root=document.getElementById('sheets');
+function prog(){const all=SETS.filter(s=>!s.h);const n=all.filter(s=>done[s.t]||s.done).length;document.getElementById('prog').textContent='できた：'+n+' / '+all.length+' 枚'}
+SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
+ const c=document.createElement('div');const d=done[s.t]||s.done;c.className='card'+(d?' done':'');
+ c.innerHTML='<h2>'+s.t+' <small>'+s.f+'</small>'+(s.done?'<span class="ok">とどいた</span>':'')+'</h2><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!d;ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+ root.appendChild(c)});
+prog();
 </script></body></html>

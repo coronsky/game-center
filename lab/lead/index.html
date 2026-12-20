@@ -45,7 +45,7 @@ body[data-vt=neon] .cl{background:rgba(255,255,255,.08)}
 .rk li img{width:26px;height:26px;object-fit:contain}.rk li .n{width:26px;text-align:center;font-weight:900}.rk li b{margin-left:auto}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin:6px 0}.stat div{background:rgba(255,255,255,.6);border-radius:10px;padding:4px}.stat b{display:block;font-size:16px}
 body[data-vt=neon] .stat div{background:rgba(255,255,255,.08)}
-</style></head><body data-vt="natural"><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>叩き台</h1><button id="sk" aria-label="スキン"></button></div>
+</style></head><body data-vt="natural"><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>叩き台</h1></div>
 <div id="menu"><img id="logo" src="img/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
 <div class="how pn">ワンコと飼い主さんを、<b>おなじ色のリード</b>でつなごう。リードは交差できないよ。水たまりは通れない。<br>★1 ぜんぶつなぐ／★2 ほねを<b>おなじ色のリード</b>でひろう／★3 マスをぜんぶうめる</div>
 <div class="mrow"><button id="daily" class="pn"></button></div><button id="rkb" class="pn"></button><div id="sel"></div></div>
@@ -60,14 +60,14 @@ const CH={};for(let i=0;i<9;i++)['d','o'].forEach(p=>{const im=new Image();im.sr
 function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return'rgb('+Math.min(255,r)+','+Math.min(255,g)+','+Math.min(255,b)+')'}
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let stars=ld('mcld_stars',{}),times=ld('mcld_time',{}),daily=ld('mcld_daily',{last:'',streak:0,best:{}});
-let vt=(()=>{try{const v=localStorage.getItem('mc_vt');return VTS.includes(v)?v:'natural'}catch(e){return'natural'}})();
+let vt='natural';// このゲームはナチュラル1本
 const IMG={},STI=()=>({natural:'n',retro:'r',neon:'x'})[vt];
 const I=n=>'img/'+vt+'/'+n+'.webp',star=on=>'<img src="../../img/ui/star_'+STI()+(on?'':'0')+'.webp" alt="">';
-function setVt(v){vt=v;COL=PAL[v];if(B&&$('game').style.display!=='none')size();document.body.dataset.vt=v;try{localStorage.setItem('mc_vt',v)}catch(e){}$('sk').style.backgroundImage='url(../../img/ui/'+v+'_skin.webp)';
+function setVt(v){v='natural';vt=v;COL=PAL[v];if(B&&$('game').style.display!=='none')size();document.body.dataset.vt=v;
  document.querySelectorAll('img[data-i]').forEach(e=>e.src=I(e.dataset.i));
  ['wan','kai','pud','bone','bone_on','tile'].forEach(n=>{const im=new Image();im.onload=()=>{if(B&&$('game').style.display!=='none')draw()};im.src=I(n);IMG[n]=im});
  if($('menu').style.display!=='none')menu();else if(B)draw()}
-$('sk').onclick=()=>setVt(VTS[(VTS.indexOf(vt)+1)%3]);
+
 let ac;function tone(f,d,t,v,w){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+(w||0);g.gain.setValueAtTime(v||.06,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const TIERS=[{a:1,b:10,n:5,k:[3,4],pd:[0,0],bn:0},{a:11,b:25,n:6,k:[4,5],pd:[0,0],bn:1},{a:26,b:45,n:7,k:[5,6],pd:[1,2],bn:1},{a:46,b:70,n:8,k:[6,7],pd:[2,3],bn:2},{a:71,b:100,n:9,k:[7,9],pd:[3,4],bn:3}];
