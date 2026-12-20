@@ -24,6 +24,8 @@ body[data-vt=neon] .info div{background:rgba(16,14,48,.9);border-color:#c06bff;c
 #bw:after{content:"";position:absolute;inset:-6.3% -6.3% -6.3% -6.5%;background:center/100% 100% no-repeat;pointer-events:none}
 body[data-vt=natural] #bw:after{background-image:url(img/natural/frame.webp)}body[data-vt=retro] #bw:after{background-image:url(img/retro/frame.webp)}body[data-vt=neon] #bw:after{background-image:url(img/neon/frame.webp);inset:-10.8% -7% -11% -10.8%}body[data-vt=retro] #bw:after{inset:-6.9%}
 #bd{display:block;touch-action:none}
+.tb{position:absolute;z-index:3;transform:translate(-50%,-100%);background:#fff;color:#4a3320;border:3px solid;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:tb 1.9s ease-out forwards;box-shadow:0 3px 8px rgba(0,0,0,.25)}.tb b{display:block;font-size:10px}.tb:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
+@keyframes tb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 #gwrap{padding:26px 4% 0}body[data-vt=neon] #gwrap{padding-top:44px}body[data-vt=neon] .msg{margin-top:44px}
 .msg{border-radius:12px;margin-top:26px}
 body[data-vt=neon] .msg{background:rgba(16,14,48,.9);color:#e9e4ff;border-color:#c06bff}
@@ -80,7 +82,19 @@ function gen(seed,c){const {n,k,pd,bn}=c,R=rng(seed);let p=[];for(let y=0;y<n;y+
  const pud=[];for(let t=0;t<200&&pud.length<pd;t++){const i=R()*k|0,s=sol[i];if(s.length<5)continue;pud.push(R()<.5?s.shift():s.pop())}
  const bones=[];for(let t=0;t<200&&bones.length<bn;t++){const i=R()*k|0,s=sol[i];if(s.length<5)continue;const c=s[1+(R()*(s.length-2)|0)];if(bones.some(b=>b.x===c[0]&&b.y===c[1]))continue;bones.push({x:c[0],y:c[1],c:i})}
  const sh=()=>{const a=[0,1,2,3,4,5,6,7,8];for(let i=8;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
- return{n,pairs:sol.map(s=>[s[0],s[s.length-1]]),sol,pud,bones,dg:sh(),ow:sh()}}
+ const rest=sh().filter(v=>v>1),ch=[0,1,...rest].slice(0,k);for(let i=k-1;i>0;i--){const j=R()*(i+1)|0;[ch[i],ch[j]]=[ch[j],ch[i]]}
+ return{n,pairs:sol.map(s=>[s[0],s[s.length-1]]),sol,pud,bones,ch}}
+const PAIRS=[
+ {d:0,o:1,dn:'コロン',on:'ママ',t:[['コロン','おやつ… じゃなくて、おさんぽだね！'],['ママ','コロン、今日もいいお顔ね'],['コロン','ママといっしょが いちばん！']]},
+ {d:1,o:7,dn:'ムーン',on:'ハル',t:[['ハル','ムーン、リボンにあうね！'],['ムーン','まんまる頭、きまってる？'],['ハル','かわいく歩こうね♪']]},
+ {d:2,o:2,dn:'ゴン太',on:'源さん',t:[['源さん','…いつもの道で行くぞ'],['ゴン太','ワン。（それでいい）'],['源さん','寄り道はせんぞ、ゴン太']]},
+ {d:3,o:0,dn:'ショコラ',on:'ユウジ',t:[['ユウジ','はぁはぁ… ショコラ、はやいよ'],['ショコラ','足は短いけど 体力はあるよ！'],['ユウジ','きょうは 一周だけな…？']]},
+ {d:4,o:3,dn:'モコ',on:'キヨ子さん',t:[['キヨ子さん','モコちゃん、新しいセーター似合うねぇ'],['モコ','キャンキャン！ キャン！'],['キヨ子さん','ゆっくり行こうねぇ']]},
+ {d:5,o:4,dn:'ブル蔵',on:'ソウタ',t:[['ソウタ','ブル蔵、起きてる？'],['ブル蔵','グゥ…（まだねむい）'],['ソウタ','帰ったら いっしょに昼寝な']]},
+ {d:6,o:5,dn:'レオ',on:'サキ',t:[['サキ','レオ、ひっぱらないで〜！'],['レオ','はやく行こうよ！'],['サキ','あしたも筋肉痛かも…']]},
+ {d:7,o:6,dn:'ジェット',on:'リク',t:[['リク','宿題より おさんぽだ！'],['ジェット','フリスビー、持った？'],['リク','ジェットは かしこいなぁ']]},
+ {d:8,o:8,dn:'チャコ',on:'ひなた',t:[['ひなた','チャコ、こわくないよ'],['チャコ','ひなたが いっしょなら へいき'],['ひなた','おててつないで いこうね']]}];
+const CL=i=>COL[B.ch[i]];
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0;
 const cv=$('bd'),cx=cv.getContext('2d');
 const eq=(a,x,y)=>a[0]===x&&a[1]===y;
@@ -92,7 +106,7 @@ const boneGot=b=>paths[b.c].some(c=>eq(c,b.x,b.y));
 function load(s,m){mode=m||'stage';st=s;
  if(mode==='daily'){const d=todayStr(),sd=+d.replace(/-/g,'');B=gen(sd*31+7,{n:7,k:6,pd:2,bn:2});$('lvh').innerHTML='きょう<b>'+d.slice(5).replace('-','/')+'</b>'}
  else{B=gen(s*7919+13,cfg(s));$('lvh').innerHTML='ステージ<b>'+s+'</b>'}
- paths=B.pairs.map(()=>[]);cur=-1;done=false;hist=[];anims=[];$('menu').style.display='none';$('game').style.display='';$('nx').style.display='none';
+ paths=B.pairs.map(()=>[]);cur=-1;done=false;hist=[];anims=[];document.querySelectorAll('.tb').forEach(x=>x.remove());$('menu').style.display='none';$('game').style.display='';$('nx').style.display='none';
  $('m').textContent=B.pud.length?'水たまりはよけてね':B.bones.length?'ほねは おなじ色のリードで ひろおう':'ワンコからドラッグして、おなじ色の飼い主さんまでリードをのばそう';
  t0=0;el=0;$('tm').textContent='0.0';clearInterval(tick);size();draw();scrollTo(0,0)}
 function startClock(){if(t0||done)return;t0=performance.now();tick=setInterval(()=>{el=(performance.now()-t0)/1000;$('tm').textContent=el.toFixed(1)},100)}
@@ -105,16 +119,16 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);cx.textAlign='center';cx
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){cx.fillStyle=BT[1];cx.beginPath();cx.roundRect(x*cs+g,y*cs+g,cs-g*2,cs-g*2,cs*.12);cx.fill()}
  if(vt==='neon'){cx.strokeStyle='rgba(58,209,255,.18)';cx.lineWidth=1;for(let y=0;y<n;y++)for(let x=0;x<n;x++){cx.beginPath();cx.roundRect(x*cs+g,y*cs+g,cs-g*2,cs-g*2,cs*.12);cx.stroke()}}
  const PA=vt==='neon'?'70':'66';
- for(let i=0;i<paths.length;i++)for(const [x,y] of paths[i]){cx.fillStyle=COL[i]+PA;cx.beginPath();cx.roundRect(x*cs+g,y*cs+g,cs-g*2,cs-g*2,cs*.12);cx.fill()}
+ for(let i=0;i<paths.length;i++)for(const [x,y] of paths[i]){cx.fillStyle=CL(i)+PA;cx.beginPath();cx.roundRect(x*cs+g,y*cs+g,cs-g*2,cs-g*2,cs*.12);cx.fill()}
  for(const [x,y] of B.pud){if(!pic('pud',x*cs+cs/2,y*cs+cs/2,cs*.9)){cx.fillStyle='#8ccbe9';cx.beginPath();cx.ellipse(x*cs+cs/2,y*cs+cs/2,cs*.36,cs*.24,0,0,7);cx.fill()}}
- for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2,g=boneGot(b);cx.fillStyle=g?COL[b.c]+'aa':'rgba(255,255,255,.85)';cx.beginPath();cx.arc(X,Y,cs*.36,0,7);cx.fill();cx.strokeStyle=COL[b.c];cx.lineWidth=Math.max(3,cs*.07);cx.stroke()}
+ for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2,g=boneGot(b);cx.fillStyle=g?CL(b.c)+'aa':'rgba(255,255,255,.85)';cx.beginPath();cx.arc(X,Y,cs*.36,0,7);cx.fill();cx.strokeStyle=CL(b.c);cx.lineWidth=Math.max(3,cs*.07);cx.stroke()}
  cx.lineCap='round';cx.lineJoin='round';const now=performance.now();
  const trace=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]);cx.beginPath();cx.moveTo(...P[0]);for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];cx.quadraticCurveTo(P[k][0],P[k][1],m[0],m[1])}cx.lineTo(...P[P.length-1])};
  const dense=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]),out=[P[0]];let prev=P[0];
   for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];
    for(let t=1;t<=8;t++){const u=t/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;out.push([a*prev[0]+b*P[k][0]+c*m[0],a*prev[1]+b*P[k][1]+c*m[1]])}prev=m}
   out.push(P[P.length-1]);return out};
- for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const C=COL[i],hw=cs*.12;
+ for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const C=CL(i),hw=cs*.12;
   if(vt==='neon'){cx.shadowColor=C;cx.shadowBlur=12}
   trace(p);cx.strokeStyle=shade(C,.5);cx.lineWidth=cs*.29;cx.stroke();cx.shadowBlur=0;
   cx.strokeStyle=C;cx.lineWidth=cs*.24;cx.stroke();
@@ -138,11 +152,11 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);cx.textAlign='center';cx
  for(const a of anims){const p=paths[a.i];if(!p||p.length<2)continue;const t=(now-a.t)/600,k=Math.min(p.length-1,t*(p.length-1)),i0=Math.floor(k),f=k-i0,q0=p[i0],q1=p[Math.min(i0+1,p.length-1)];
   const X=(q0[0]+(q1[0]-q0[0])*f)*cs+cs/2,Y=(q0[1]+(q1[1]-q0[1])*f)*cs+cs/2;const g=cx.createRadialGradient(X,Y,0,X,Y,cs*.45);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,cs*.45,0,7);cx.fill()}
  const tgt=(cur>=0&&!complete(cur)&&paths[cur].length)?(()=>{const s0=paths[cur][0],[e0,e1]=B.pairs[cur];return eq(s0,...e0)?e1:e0})():null;
- B.pairs.forEach((pr,i)=>pr.forEach(([x,y],j)=>{const X=x*cs+cs/2,Y=y*cs+cs/2,C=COL[i];const an=anims.find(a=>a.i===i);const bo=an?1+.18*Math.sin(Math.min(1,(now-an.t)/500)*Math.PI):1;const r=cs*.45*bo;
+ B.pairs.forEach((pr,i)=>pr.forEach(([x,y],j)=>{const X=x*cs+cs/2,Y=y*cs+cs/2,C=CL(i);const an=anims.find(a=>a.i===i);const bo=an?1+.18*Math.sin(Math.min(1,(now-an.t)/500)*Math.PI):1;const r=cs*.45*bo;
   if(tgt&&eq(tgt,x,y)){const pl=.5+.5*Math.sin(now/160);cx.strokeStyle=C;cx.globalAlpha=.35+.45*pl;cx.lineWidth=cs*.1;cx.beginPath();cx.arc(X,Y,r+cs*.06+pl*cs*.05,0,7);cx.stroke();cx.globalAlpha=1}
   if(vt==='neon'){cx.shadowColor=C;cx.shadowBlur=12}
   cx.fillStyle=vt==='neon'?'#1a1640':'#fff';cx.beginPath();cx.arc(X,Y,r,0,7);cx.fill();cx.shadowBlur=0;
-  const im=CH[(j?'o':'d')+(j?B.ow:B.dg)[i]];
+  const P=PAIRS[B.ch[i]],im=CH[j?'o'+P.o:'d'+P.d];
   cx.save();cx.beginPath();cx.arc(X,Y,r*.86,0,7);cx.clip();cx.fillStyle=shade(C,1.55);cx.fillRect(X-r,Y-r,r*2,r*2);
   if(ok(im)){const iw=im.naturalWidth,ih=im.naturalHeight,sc=r*1.75/Math.max(iw,ih);cx.drawImage(im,X-iw*sc/2,Y-ih*sc/2+(j?r*.08:0),iw*sc,ih*sc)}cx.restore();
   cx.strokeStyle=C;cx.lineWidth=complete(i)?cs*.12:cs*.1;cx.beginPath();cx.arc(X,Y,r*.93,0,7);cx.stroke();
@@ -153,13 +167,16 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);cx.textAlign='center';cx
 function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
 cv.addEventListener('pointerdown',e=>{if(done)return;const c=cell(e);if(!c)return;const en0=endAt(...c);if(!en0&&!owner(...c))return;hist.push(JSON.stringify(paths));if(hist.length>60)hist.shift();cv.setPointerCapture(e.pointerId);const en=endAt(...c);
  if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);if(!o)return;cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}startClock();tone(520,.05,'sine',.04);draw()});
+function talk(i){const P=PAIRS[B.ch[i]],[who,txt]=P.t[Math.random()*P.t.length|0],e=B.pairs[i][who===P.dn?0:1];
+ document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
+ const x=Math.min(Math.max(e[0]*cs+cs/2,70),B.n*cs-70);d.style.left=x+'px';d.style.top=(e[1]*cs-2)+'px';$('bw').appendChild(d);setTimeout(()=>d.remove(),2000)}
 function stepTo(c){const p=paths[cur],last=p[p.length-1];if(eq(c,...last))return false;
  const bi=p.findIndex(q=>eq(q,...c));if(bi>=0){paths[cur]=p.slice(0,bi+1);return true}
  if(complete(cur)||isPud(...c))return false;
  const en=endAt(...c);if(en&&en[0]!==cur)return false;
  const o=owner(...c);if(o&&o[0]!==cur){paths[o[0]]=paths[o[0]].slice(0,o[1])}
  p.push(c);const bo=B.bones.find(b=>b.x===c[0]&&b.y===c[1]);
- if(complete(cur)){tone(880,.12,'triangle',.07);anims.push({i:cur,t:performance.now()});try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}
+ if(complete(cur)){tone(880,.12,'triangle',.07);anims.push({i:cur,t:performance.now()});talk(cur);try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}
  else if(bo&&bo.c===cur)[988,1319].forEach((f,k)=>tone(f,.08,'triangle',.06,k*.05));else tone(600+p.length*15,.03,'sine',.03);return true}
 cv.addEventListener('pointermove',e=>{if(cur<0||done)return;const c=cell(e);if(!c)return;let moved=false;
  for(let g=0;g<20;g++){const p=paths[cur],last=p[p.length-1];if(eq(c,...last))break;const dx=c[0]-last[0],dy=c[1]-last[1];
