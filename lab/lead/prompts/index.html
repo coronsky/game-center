@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>リードでおさんぽ 画像プロンプトシート</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:12.5px;color:#8a6a45;line-height:1.6;margin:0 0 10px}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}.tabs button{flex:1;padding:9px 0;font-size:13px}.tabs button.on{background:#4a6342;box-shadow:0 2px 0 #2f4229}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
+.card h2{font-size:15px;margin:0 0 6px}.card h2 small{font-weight:400;color:#8a6a45;font-size:12px}
+.fl{font-size:12px;line-height:1.7;background:#fbf6ea;border-radius:8px;padding:6px 10px;margin:0 0 8px}.fl code{background:#efe3cc;border-radius:4px;padding:0 4px;font-size:11px}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px}
+ul.skip{font-size:12.5px;line-height:1.8;margin:4px 0;padding-left:20px}
+</style></head><body>
+<h1>🦮 リードでおさんぽ 画像プロンプトシート</h1>
+<p class="hint">本番用の画像を、ナチュラル・レトロ・ネオンの3スキン分そろえるためのシートです。<br>「コピー」→ChatGPTに貼る→できた画像をこちらのチャットに送る、の順で進めてください。緑の背景は私が透明にして切り出します。<br>2枚目以降は、そのスキンで前に作った画像も添付すると、絵のタッチがそろいます。</p>
+<div class="tabs"><button data-t="natural">ナチュラル</button><button data-t="retro">レトロ</button><button data-t="neon">ネオン</button><button data-t="info">一覧・メモ</button></div>
+<div class="prog" id="prog"></div>
+<div id="sheets"></div>
+<script>
+const SK={
+ natural:{n:'ナチュラル',s:'木のぬくもりとアンティーク調の、やさしいナチュラル絵本風。手描き感のある3Dイラスト、ブラウン・生成り・くすんだグリーンのやわらかい配色、つやは控えめ、ふんわりした光。'},
+ retro:{n:'レトロ',s:'昭和レトロなゲームセンター風。あたたかい電球色の光、赤・からし色・クリーム・こげ茶の配色、ブリキのおもちゃやホーロー看板のような質感、輪郭は太め。'},
+ neon:{n:'ネオン',s:'サイバーネオン風。ピンク・水色・紫に光るネオン管のような発光、つやのあるメタル質感、くっきりした輪郭。'}};
+const GRID=s=>`スマホのパズルゲーム「リードでおさんぽ」（ワンコと飼い主さんを同じ色のリードでつなぐゲーム）用の素材画像を作ってください。
+画風：${s}
+背景は完全に単色の緑 #00B140（クロマキー用）。影・地面・文字・数字は入れない。
+素材は正方形のマスの中央に1つずつ、横3列×縦2行の合計6個で並べ、間に十分な余白をあける。各素材の見た目の大きさをそろえ、緑の背景色が絵の中に混ざらないようにする。
+画像は1枚（3×2の6個入り）で出力してください。
+
+次の6個を、左上から右へ、上段→下段の順に並べてください。`;
+const P=(sk)=>{const s=SK[sk].s,k=sk;return[
+ {t:'シート1 盤面パーツ',g:1,f:['wan','kai','pud','bone','bone_on','tile'],items:[
+  'ワンコのコマ：白一色のシンプルな犬の顔マーク（たれ耳・まるい輪郭）。色はゲーム側でつけるので白だけで描く',
+  '飼い主さんのコマ：白一色のシンプルな人の顔マーク（やさしい笑顔・まるい輪郭）。色はゲーム側でつけるので白だけで描く',
+  '水たまり：真上から見た小さな水たまり（正方形のマスにちょうど収まる楕円）',
+  '寄り道のほね：ワンコのおやつのほね（横向き）',
+  'ひろったほね：きらきら光ってうれしそうなほね（4と同じ形で、光の演出つき）',
+  '空きマスのタイル：真上から見た正方形の床タイル1枚（'+(k==='natural'?'明るい芝生と木の板':k==='retro'?'クリーム色のレトロなタイル':'濃い紺色に光る細いグリッド線')+'）。四角いマスいっぱいに描く']},
+ {t:'シート2 やり込み・ランキング',g:1,f:['ic_daily','ic_streak','ic_time','md_gold','md_silver','md_bronze'],items:[
+  'きょうのおさんぽ：日めくりカレンダーに肉球マーク',
+  'れんぞく記録：炎の中に肉球マーク',
+  'タイム：ストップウォッチ',
+  'ランキング1位：金のメダル（肉球の刻印、リボンつき）',
+  'ランキング2位：銀のメダル（1と同じ形）',
+  'ランキング3位：銅のメダル（1と同じ形）']},
+ {t:'シート3 クリア・ごほうび',g:1,f:['ic_trophy','ic_crown','ic_handle','ic_paw','ic_party','rb_blank'],items:[
+  'トロフィー：★3を全部とったとき用の金のトロフィー（肉球の飾り）',
+  '王冠：ベストタイム更新の小さな王冠',
+  'リードの持ち手：ループになったリードの持ち手（メニューのアイコン用）',
+  '足あと：ワンコの足あと2つ（ステージ進行の目印）',
+  'クラッカー：紙ふぶきが飛び出すクラッカー（クリア演出）',
+  '見出しリボン：横長のリボン帯（文字なし・中央は無地）']},
+ {t:'盤の枠',g:0,f:['frame'],p:`スマホのパズルゲーム用の、正方形の盤の枠（フレーム）を1枚作ってください。
+画風：${s}
+外側の背景と、枠の内側（盤面が入る部分）は、どちらも完全に単色の緑 #00B140（クロマキー用）にする。
+枠の太さは細め（全体の幅の5％くらい）。四隅にだけ小さな肉球の飾り。文字・数字・影は入れない。
+正方形・1枚で出力してください。`},
+ {t:'背景（スマホ縦長）',g:0,f:['bg'],p:`スマホのパズルゲーム「リードでおさんぽ」の、縦長（9:16）の背景画像を1枚作ってください。
+画風：${s}
+テーマ：ワンコとおさんぽに出かける${k==='natural'?'朝の公園の小道（木立・花壇・ベンチ）':k==='retro'?'夕方の昭和の商店街（電球の看板・のれん）':'夜のネオン街の歩道（光る看板・ビル）'}。
+画面の中央には正方形の盤を重ねるので、中央はごちゃごちゃさせず、少しぼかして明るさを控えめにする。
+キャラクター・文字・数字は入れない。縦長1枚で出力してください。`},
+ {t:'パネル（結果画面・メニュー）',g:0,f:['panel'],p:`スマホのパズルゲーム用の、結果画面やメニューに使う縦長のパネル（ウィンドウ枠）を1枚作ってください。
+画風：${s}
+形は角の丸い縦長の板（縦横比 4:5 くらい）。中央は文字を載せるので、無地で${k==='neon'?'暗めの紺':'明るいクリーム色'}にする。上の辺に小さな肉球の飾り。
+パネルの外側は完全に単色の緑 #00B140（クロマキー用）。文字・数字・影は入れない。1枚で出力してください。`},
+ {t:'見出し文字（なくてもOK）',g:0,f:['tx_daily','tx_rank','tx_stage','tx_clear'],p:`スマホのパズルゲーム用の、見出しの文字画像を作ってください。
+画風：${s}
+次の4つの文字を、ゲームのロゴのような太くて読みやすい日本語の飾り文字で、横2列×縦2行に並べる（間に十分な余白）。
+1. きょうのおさんぽ　2. ランキング　3. ステージ　4. おさんぽ しゅっぱつ！
+文字は正確に。背景は完全に単色の緑 #00B140（クロマキー用）。1枚で出力してください。`}]};
+const NAT_ONLY=[
+ {t:'サムネイル（ホーム用・ナチュラルのみ）',g:0,f:['img/thumb/lead.webp'],p:`スマホのゲーム集のホーム画面に並べる、正方形のゲームアイコン（サムネイル）を1枚作ってください。
+タイトル文字「コロン＆ムーンのリードでおさんぽ」を入れる（文字は正確に、読みやすく）。
+実写に近い質感で、お庭のウッドテーブルの上、背景はやわらかくぼけたお庭。
+テーブルの上に、色とりどりのリードが線でつながったパズルの盤が置いてあり、
+キャラメル色のトイプードル（コロン）と、頭がまんまるの白いビションフリーゼ（ムーン）が、それぞれ違う色のリードをつけて楽しそうに盤をのぞきこんでいる。
+添付したコロンとムーンの写真の顔と毛色に忠実に。正方形1枚で出力してください。`},
+ {t:'タイトルロゴ（ナチュラルのみ）',g:0,f:['logo'],p:`スマホのパズルゲームのタイトルロゴを1枚作ってください。
+上に小さく「コロン＆ムーンの」、下に大きく「リードでおさんぽ」（文字は正確に）。
+木のぬくもりのあるナチュラル絵本風。ブラウンと若草色の太い飾り文字で、文字のまわりにリードの線がくるっと巻きつき、肉球と小さな葉っぱの飾り。
+背景は完全に単色の緑 #00B140（クロマキー用）。横長1枚で出力してください。`},
+ {t:'タイトル画面の背景（ナチュラルのみ）',g:0,f:['title_bg'],p:`スマホのパズルゲームのタイトル画面用に、縦長（9:16）の背景画像を1枚作ってください。
+実写に近いやわらかい絵本風。朝の光の公園の小道で、キャラメル色のトイプードル（コロン）と頭がまんまるの白いビションフリーゼ（ムーン）が、色違いのリードをつけてこちらを見ている。
+画面の上3分の1はロゴを重ねるので空と木立だけにし、下の方はボタンを重ねるので地面を広めにとる。
+文字は入れない。添付したコロンとムーンの写真に忠実に。縦長1枚で出力してください。`}];
+const SETS={natural:[...P('natural'),...NAT_ONLY],retro:P('retro'),neon:P('neon')};
+const KEY='mcldp_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const root=document.getElementById('sheets');let tab='natural';
+function prog(){const all=Object.entries(SETS).flatMap(([k,a])=>a.map((_,i)=>k+i));const n=all.filter(id=>done[id]).length;document.getElementById('prog').textContent='できた：'+n+' / '+all.length+' シート'}
+function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));root.innerHTML='';prog();
+ if(tab==='info'){root.innerHTML=`<div class="card"><h2>作る画像の一覧</h2><div class="fl">
+ <b>3スキン共通で作るもの（各スキン7シート）</b><br>・シート1 盤面パーツ（ワンコのコマ・飼い主さんのコマ・水たまり・ほね・ひろったほね・空きマス）<br>・シート2 やり込み・ランキング（きょうのおさんぽ・れんぞく・タイム・金銀銅メダル）<br>・シート3 クリア・ごほうび（トロフィー・王冠・リードの持ち手・足あと・クラッカー・見出しリボン）<br>・盤の枠／背景（縦長）／パネル／見出し文字（なくてもOK）<br><br>
+ <b>ナチュラルだけで作るもの</b><br>・サムネイル（ホーム用・タイトル入り）<br>・タイトルロゴ<br>・タイトル画面の背景<br><br>合計：ナチュラル10・レトロ7・ネオン7＝24シート</div></div>
+ <div class="card"><h2>作らなくていいもの（共通素材を使います）</h2><ul class="skip"><li>★（クリアの星）… 共通の星画像</li><li>ホーム・スキン・文字拡大ボタン … 共通の画像ボタン</li><li>BGM・効果音 … 共通のbgm.js・sfx.js</li><li>リードの線そのもの … ゲームの中でコードで描きます（色を9色に変えるため）</li></ul></div>
+ <div class="card"><h2>コツ</h2><ul class="skip"><li>ワンコ・飼い主さんのコマは<b>白一色</b>で作ります。色の丸はゲーム側でつけます</li><li>サムネイルとタイトル画面には、コロンとムーンの写真を添付してください</li><li>気に入らないときは「もう一度、別の案で」と送ってください</li></ul></div>`;return}
+ SETS[tab].forEach((s,i)=>{const id=tab+i;
+  const txt=s.g?GRID(SK[tab].s)+'\n'+s.items.map((t,k)=>(k+1)+'. '+t).join('\n'):s.p;
+  const c=document.createElement('div');c.className='card'+(done[id]?' done':'');
+  c.innerHTML='<h2>'+s.t+' <small>'+SK[tab].n+'</small></h2><div class="fl">'+(s.g?s.items.map((t,k)=>(k+1)+'. '+t.split('：')[0]+' → <code>'+s.f[k]+'</code>').join('<br>'):'保存名：'+s.f.map(f=>'<code>'+f+'</code>').join(' '))+'</div><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+  const ta=c.querySelector('textarea');ta.value=txt;
+  const b=c.querySelector('button');b.onclick=async()=>{try{await navigator.clipboard.writeText(txt)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+  const ck=c.querySelector('input');ck.checked=!!done[id];ck.onchange=()=>{done[id]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+  root.appendChild(c)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+render();
+</script></body></html>
