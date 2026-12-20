@@ -108,12 +108,29 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);cx.textAlign='center';cx
  for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2,g=boneGot(b);cx.fillStyle=g?COL[b.c]+'aa':'rgba(255,255,255,.85)';cx.beginPath();cx.arc(X,Y,cs*.36,0,7);cx.fill();cx.strokeStyle=COL[b.c];cx.lineWidth=Math.max(3,cs*.07);cx.stroke()}
  cx.lineCap='round';cx.lineJoin='round';const now=performance.now();
  const trace=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]);cx.beginPath();cx.moveTo(...P[0]);for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];cx.quadraticCurveTo(P[k][0],P[k][1],m[0],m[1])}cx.lineTo(...P[P.length-1])};
- for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const C=COL[i];
+ const dense=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]),out=[P[0]];let prev=P[0];
+  for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];
+   for(let t=1;t<=8;t++){const u=t/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;out.push([a*prev[0]+b*P[k][0]+c*m[0],a*prev[1]+b*P[k][1]+c*m[1]])}prev=m}
+  out.push(P[P.length-1]);return out};
+ for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const C=COL[i],hw=cs*.12;
   if(vt==='neon'){cx.shadowColor=C;cx.shadowBlur=12}
-  trace(p);cx.strokeStyle=shade(C,.62);cx.lineWidth=cs*.3;cx.stroke();cx.shadowBlur=0;
-  cx.strokeStyle=C;cx.lineWidth=cs*.22;cx.stroke();
-  cx.save();cx.translate(-cs*.03,-cs*.03);trace(p);cx.strokeStyle='rgba(255,255,255,.38)';cx.lineWidth=cs*.06;cx.stroke();cx.restore();
-  trace(p);cx.strokeStyle=shade(C,1.35);cx.lineWidth=Math.max(1,cs*.025);cx.setLineDash([cs*.09,cs*.07]);cx.stroke();cx.setLineDash([])}
+  trace(p);cx.strokeStyle=shade(C,.5);cx.lineWidth=cs*.29;cx.stroke();cx.shadowBlur=0;
+  cx.strokeStyle=C;cx.lineWidth=cs*.24;cx.stroke();
+  // パラコード風の編み目（進む向きに合わせたヘリンボーン）
+  const D=dense(p),step=cs*.085,sk=cs*.07,dk=shade(C,.62),lt=shade(C,1.45),tr=vt==='neon'?'#ffffff':(vt==='retro'?'#fff3d6':'#fffaf0');
+  let acc=0,n=0;cx.lineCap='round';
+  for(let k=1;k<D.length;k++){const x0=D[k-1][0],y0=D[k-1][1],dx=D[k][0]-x0,dy=D[k][1]-y0,L=Math.hypot(dx,dy);if(!L)continue;const tx=dx/L,ty=dy/L,nx=-ty,ny=tx;
+   while(acc<=L){const X=x0+tx*acc,Y=y0+ty*acc,odd=n%2;
+    const ax=X+nx*hw*(odd?1:-1),ay=Y+ny*hw*(odd?1:-1),bx=X+tx*sk,by=Y+ty*sk;
+    cx.strokeStyle=dk;cx.lineWidth=cs*.035;cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(bx,by);cx.stroke();
+    cx.strokeStyle=(n%6<2)?tr:lt;cx.globalAlpha=(n%6<2)?.85:.55;cx.lineWidth=cs*.018;cx.beginPath();cx.moveTo(ax+tx*cs*.012,ay+ty*cs*.012);cx.lineTo(bx+tx*cs*.012,by+ty*cs*.012);cx.stroke();cx.globalAlpha=1;
+    acc+=step/2;n++}
+   acc-=L}
+  cx.save();cx.translate(-cs*.025,-cs*.03);trace(p);cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=cs*.05;cx.stroke();cx.restore();
+  // ナスカン（ワンコ側の金具）
+  const dEnd=eq(p[0],...B.pairs[i][0])?D[0]:(eq(p[p.length-1],...B.pairs[i][0])?D[D.length-1]:null);
+  if(dEnd&&D.length>2){const q=dEnd===D[0]?D[3]||D[1]:D[D.length-4]||D[D.length-2],ang=Math.atan2(q[1]-dEnd[1],q[0]-dEnd[0]);cx.save();cx.translate(dEnd[0]+Math.cos(ang)*cs*.5,dEnd[1]+Math.sin(ang)*cs*.5);cx.rotate(ang);
+   cx.fillStyle=vt==='neon'?'#cfd8ff':'#c9a24a';cx.strokeStyle=vt==='neon'?'#6b7bd6':'#7a5a20';cx.lineWidth=1.2;cx.beginPath();cx.roundRect(-cs*.09,-cs*.1,cs*.18,cs*.2,cs*.05);cx.fill();cx.stroke();cx.restore()}}
  for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2;pic(boneGot(b)?'bone_on':'bone',X,Y,cs*(boneGot(b)?.82:.62))}
  anims=anims.filter(a=>now-a.t<700);
  for(const a of anims){const p=paths[a.i];if(!p||p.length<2)continue;const t=(now-a.t)/600,k=Math.min(p.length-1,t*(p.length-1)),i0=Math.floor(k),f=k-i0,q0=p[i0],q1=p[Math.min(i0+1,p.length-1)];
