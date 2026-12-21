@@ -30,7 +30,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 #bd{display:block;touch-action:none}
 .msg{margin-top:5.5%;height:46px;font-size:13px}
 .bar{display:flex;justify-content:center;gap:10px;margin-top:8px}
-.tb{position:absolute;z-index:3;transform:translate(-50%,-100%);background:#fffaf0;color:#5a3d22;border:3px solid;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:tb 1.9s ease-out forwards;box-shadow:0 3px 8px rgba(80,50,20,.25)}.tb b{display:block;font-size:10px}
+.tb{position:absolute;z-index:3;animation-duration:3.2s!important;transform:translate(-50%,-100%);background:#fffaf0;color:#5a3d22;border:3px solid;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:tb 1.9s ease-out forwards;box-shadow:0 3px 8px rgba(80,50,20,.25)}.tb b{display:block;font-size:10px}
 .tb:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
 @keyframes tb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 #ov{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -168,10 +168,10 @@ cv.addEventListener('pointerdown',e=>{if(done)return;const c=cell(e);if(!c)retur
  if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}startClock();tone(520,.05,'sine',.04);draw()});
 function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,txt]=L[Math.random()*L.length|0],e=B.pairs[i][who===P.dn?0:1];
  if(!multi)document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
- const x=Math.min(Math.max(e[0]*cs+cs/2,70),B.n*cs-70);d.style.left=x+'px';d.style.top=(e[1]*cs-2)+'px';$('bw').appendChild(d);setTimeout(()=>d.remove(),2000)}
-let ptm=0;function party(){stopParty();let k=0;const go=()=>{if(!B)return;const n=B.pairs.length;for(let r=0;r<(k<2?2:1);r++){const i=Math.random()*n|0;talk(i,true,true);anims.push({i,t:performance.now()})}k++;draw();
- if(document.querySelectorAll('.tb').length>4)document.querySelector('.tb').remove()};go();ptm=setInterval(go,650)}
-function stopParty(){clearInterval(ptm);ptm=0;document.querySelectorAll('.tb').forEach(x=>x.remove())}
+ const x=Math.min(Math.max(e[0]*cs+cs/2,70),B.n*cs-70);d.style.left=x+'px';d.style.top=(e[1]*cs-2)+'px';$('bw').appendChild(d);setTimeout(()=>d.remove(),multi?3300:2000)}
+let ptm=[];function party(){stopParty();const n=B.pairs.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);
+ ord.forEach((i,k)=>ptm.push(setTimeout(()=>{talk(i,true,true);anims.push({i,t:performance.now()});draw()},300+k*320)))}
+function stopParty(){ptm.forEach(clearTimeout);ptm=[];document.querySelectorAll('.tb').forEach(x=>x.remove())}
 function stepTo(c){const p=paths[cur],last=p[p.length-1];if(eq(c,...last))return false;
  const bi=p.findIndex(q=>eq(q,...c));if(bi>=0){paths[cur]=p.slice(0,bi+1);return true}
  if(complete(cur)||isPud(...c))return false;
