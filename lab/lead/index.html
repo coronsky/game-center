@@ -43,7 +43,8 @@ body.ttl{background-image:none;background-color:#cfe6a8;position:fixed;inset:0;w
 #bw{position:relative;margin:4.5% auto 0;width:fit-content}
 #bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp) center/100% 100% no-repeat;pointer-events:none}
 #bd{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
-html,body{overscroll-behavior:none}
+html,body{overscroll-behavior:none;overflow-x:hidden}
+#game{overflow-x:clip}#mid{overflow:visible}
 .msg{margin-top:calc(6% + 16px);height:46px;font-size:14px;transition:transform .15s}.msg.pop{animation:mpop .45s ease-out}@keyframes mpop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .bar{display:flex;justify-content:center;gap:10px;margin-top:8px}
 .tb{position:absolute;z-index:3;animation-duration:3.2s!important;transform:translate(-50%,-100%);background:#fffaf0;color:#5a3d22;border:3px solid;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:tb 1.9s ease-out forwards;box-shadow:0 3px 8px rgba(80,50,20,.25)}.tb b{display:block;font-size:10px}
@@ -254,13 +255,13 @@ function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,t
 let ptm=[];function party(){stopParty();const n=B.pairs.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);
  ord.forEach((i,k)=>ptm.push(setTimeout(()=>{talk(i,true,true);anims.push({i,t:performance.now()});draw()},300+k*320)))}
 function sparkle(){const bw=$('bw');bw.classList.add('glow');const W=bw.offsetWidth,H=bw.offsetHeight,pad=W*.075,CC=['#fff','#ffe27a','#ffd0e6','#cfeaff','#fff6c8'];
- for(let k=0;k<44;k++){const d=document.createElement('i');d.className='spk';const t=(k+Math.random()*.6)/44*4,side=Math.floor(t)%4,f=t-Math.floor(t);let x,y;
+ for(let k=0;k<26;k++){const d=document.createElement('i');d.className='spk';const t=(k+Math.random()*.6)/26*4,side=Math.floor(t)%4,f=t-Math.floor(t);let x,y;
   if(side===0){x=-pad+f*(W+2*pad);y=-pad}else if(side===1){x=W+pad;y=-pad+f*(H+2*pad)}else if(side===2){x=W+pad-f*(W+2*pad);y=H+pad}else{x=-pad;y=H+pad-f*(H+2*pad)}
   x+=(Math.random()-.5)*14;y+=(Math.random()-.5)*14;d.style.left=x+'px';d.style.top=y+'px';d.style.animationDelay=(Math.random()*1.2)+'s';d.style.animationDuration=(.8+Math.random()*.8)+'s';
   const sz=14+Math.random()*22;d.style.width=d.style.height=sz+'px';d.style.setProperty('--c',CC[k%CC.length]);bw.appendChild(d)}
- for(let k=0;k<14;k++){const d=document.createElement('i');d.className='spk in';d.style.left=(8+Math.random()*84)+'%';d.style.top=(8+Math.random()*84)+'%';d.style.animationDelay=(Math.random()*1.5)+'s';const sz=10+Math.random()*14;d.style.width=d.style.height=sz+'px';d.style.setProperty('--c',CC[k%CC.length]);bw.appendChild(d)}
+ for(let k=0;k<6;k++){const d=document.createElement('i');d.className='spk in';d.style.left=(8+Math.random()*84)+'%';d.style.top=(8+Math.random()*84)+'%';d.style.animationDelay=(Math.random()*1.5)+'s';const sz=10+Math.random()*14;d.style.width=d.style.height=sz+'px';d.style.setProperty('--c',CC[k%CC.length]);bw.appendChild(d)}
  const CF=['#e8553f','#2f7fd6','#f0b000','#3fae4a','#9b5fd0','#ff8a1f','#e2508f'];
- for(let k=0;k<34;k++){const d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'%';d.style.background=CF[k%CF.length];d.style.animationDelay=(Math.random()*.9)+'s';d.style.animationDuration=(1.6+Math.random()*1.2)+'s';d.style.setProperty('--dx',((Math.random()-.5)*60)+'px');d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.setProperty('--dy',(H*(.7+Math.random()*.4))+'px');bw.appendChild(d)}
+ for(let k=0;k<16;k++){const d=document.createElement('i');d.className='cf';d.style.left=(Math.random()*100)+'%';d.style.background=CF[k%CF.length];d.style.animationDelay=(Math.random()*.9)+'s';d.style.animationDuration=(1.6+Math.random()*1.2)+'s';d.style.setProperty('--dx',((Math.random()-.5)*60)+'px');d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.setProperty('--dy',(H*(.7+Math.random()*.4))+'px');bw.appendChild(d)}
  ptm.push(setTimeout(clearSpark,5200))}
 function clearSpark(){const bw=$('bw');bw.classList.remove('glow');bw.querySelectorAll('.spk,.cf').forEach(x=>x.remove())}
 function stopParty(){clearSpark();ptm.forEach(clearTimeout);ptm=[];document.querySelectorAll('.tb').forEach(x=>x.remove())}
