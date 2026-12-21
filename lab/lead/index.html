@@ -2,7 +2,14 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Rounded Mplus 1c",sans-serif;color:#5a3d22;background:#cfe6a8 url(img/n/bg.webp) center/cover fixed no-repeat;min-height:100vh;user-select:none;-webkit-user-select:none}
-body.ttl{background-image:url(img/n/title_bg.webp)}
+body.ttl{background-image:none;background-color:#cfe6a8}
+#tscene{position:fixed;z-index:0;pointer-events:none;overflow:hidden}#tscene img{position:absolute;display:block}
+#tscene .tbg{left:0;top:0;width:100%;height:100%}
+#tscene .tsw{animation:sway 4.2s ease-in-out infinite}#tscene .tsw2{animation:sway2 5.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.4deg) scale(1.03)}50%{transform:rotate(1.2deg) scale(1.03)}}@keyframes sway2{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+#tscene .bl{opacity:0}#tscene .bl.on{opacity:1}
+#title .logoW,#title .btns{z-index:2}#title .logoW{position:relative}
+@media (prefers-reduced-motion:reduce){#tscene .tsw,#tscene .tsw2{animation:none}}
 .wrap{position:relative;max-width:460px;margin:0 auto;padding:44px 12px 24px;min-height:100vh}
 #mcBgm{left:10px!important;top:8px!important}#mcSizeBtn{right:10px!important;top:6px!important}
 .pill{background:url(img/n/pill.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
@@ -42,7 +49,8 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .tb:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
 @keyframes tb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 #ov{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-#ov .bx{width:100%;max-width:330px;text-align:center;padding:17% 10% 12%;background:url(img/n/panel.webp) center/100% 100% no-repeat;position:relative}
+#ov .bx{width:100%;max-width:340px;text-align:center;padding:56px 30px 30px;border:0 solid transparent;border-image:url(img/n/panel.webp) 64 44 44 44 fill / 46px 31px 31px 31px stretch;position:relative}
+#ov .bx.wide{max-width:min(460px,98vw);padding:56px 22px 26px}#ov .bx.wide .rb{width:78%;margin:-2% auto 4%;font-size:18px}
 .rb{width:112%;margin:-2% -6% 4%;aspect-ratio:2.9;background:url(img/n/ribbon.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:5%;font-weight:900;font-size:17px;color:#4a5a22}
 .bigst{display:flex;justify-content:center;gap:4px;margin:0 0 4px}.bigst img{width:46px;height:46px}
 .aw{display:flex;justify-content:center;gap:8px;min-height:10px}.aw img{width:50px;height:50px;object-fit:contain;animation:pop .5s ease-out}
@@ -73,7 +81,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .lk2{display:block;margin:6px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#8a5a2a;text-decoration:underline;cursor:pointer}
 
 .coinrow{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:15px;margin:-4px 0 6px}.coinrow img{width:22px}
-.sk{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:44vh;overflow:auto;padding:2px}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:52vh;overflow:auto;padding:2px 2px 4px}
 .skc{background:rgba(255,255,255,.65);border:2px solid transparent;border-radius:12px;padding:4px;font-size:12px}.skc.use{border-color:#f0a020}
 .skc canvas{width:100%;height:auto;border-radius:8px;display:block}.skc b{display:block;margin:2px 0}
 .skc button{border:0;font:inherit;font-weight:900;font-size:12px;height:30px;width:100%;color:#5a3d22;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}.skc button img{width:16px}
@@ -87,7 +95,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 #bw.glow:before{content:"";position:absolute;inset:-7%;border-radius:18px;box-shadow:0 0 0 5px rgba(255,214,90,.95),0 0 34px 14px rgba(255,210,70,.9);animation:glw 1s ease-in-out infinite;pointer-events:none;z-index:3}
 @keyframes glw{50%{box-shadow:0 0 0 8px rgba(255,236,150,1),0 0 56px 24px rgba(255,220,100,.95)}}
 </style></head><body class="ttl"><div class="wrap">
-<div id="title"><div class="pill cpill" id="tCoin"></div><div class="logoW"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル"><img class="logoL" src="img/n/logo_lead.webp" alt=""><i class="shine"></i></div>
+<div id="title"><div id="tscene"><img class="tbg" src="img/n/title_bg.webp" alt=""><img class="tsw" src="img/n/tree_l.webp" style="left:0.000%;top:0.000%;width:34.722%;height:13.683%;transform-origin:0% 70%" alt=""><img class="tsw" src="img/n/tree_r.webp" style="left:66.667%;top:0.000%;width:33.333%;height:13.683%;transform-origin:100% 70%;animation-delay:-1.3s" alt=""><img class="tsw2" src="img/n/tree_l2.webp" style="left:0.000%;top:22.283%;width:23.611%;height:12.901%;transform-origin:40% 100%" alt=""><img class="tsw2" src="img/n/tree_r2.webp" style="left:80.556%;top:20.328%;width:19.444%;height:13.292%;transform-origin:60% 100%;animation-delay:-1.3s" alt=""><img class="bl bc" src="img/n/blink_c1.webp" style="left:19.861%;top:42.846%;width:7.778%;height:3.597%" alt=""><img class="bl bc" src="img/n/blink_c2.webp" style="left:32.639%;top:42.064%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m1.webp" style="left:60.556%;top:41.986%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m2.webp" style="left:72.361%;top:42.611%;width:7.778%;height:3.597%" alt=""></div><div class="pill cpill" id="tCoin"></div><div class="logoW"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル"><img class="logoL" src="img/n/logo_lead.webp" alt=""><i class="shine"></i></div>
  <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp" alt="">なかまノート</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
 <div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
@@ -165,7 +173,7 @@ function drawLead(c,P,C,cs,sk){const D=dense2(P),hw=cs*.12;c.lineCap='round';c.l
  return D}
 const coinsNow=()=>{try{return (JSON.parse(localStorage.getItem('mcgc_p'))||{}).coins||0}catch(e){return 0}};
 function spend(n){try{const P=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((P.coins||0)<n)return false;P.coins-=n;P.spent=(P.spent||0)+n;localStorage.setItem('mcgc_p',JSON.stringify(P));return true}catch(e){return false}}
-function shop(){const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow">もっているコイン<img src="../../img/coin_paw.webp" alt=""><b>'+coinsNow()+'</b>まい</div><div class="sk">'+
+function shop(){$('bx').classList.add('wide');const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow">もっているコイン<img src="../../img/coin_paw.webp" alt=""><b>'+coinsNow()+'</b>まい</div><div class="sk">'+
   SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+(!own&&coinsNow()<k.pr?' ng':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp" alt="">'+k.pr+(coinsNow()<k.pr?'<small>あと'+(k.pr-coinsNow())+'</small>':''))+'</button></div>'}).join('')+
   '</div><div class="sub">コインは ゲームセンターの ゲームを クリアすると たまるよ</div><div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';
   $('bx').querySelectorAll('.skc canvas').forEach(cv2=>{const c=cv2.getContext('2d'),k=cv2.dataset.k;c.fillStyle='#fbf3df';c.fillRect(0,0,200,110);drawLead(c,[[22,30],[100,30],[100,80],[178,80]],'#e8553f',90,k)});
@@ -267,7 +275,7 @@ function hint(){if(done)return;if(hintsLeft<=0){$('m').textContent='ヒントは
  paths.forEach((p,k)=>{if(k===i)return;const c=p.findIndex(q=>sol.some(s=>eq(s,...q)));if(c>=0)paths[k]=p.slice(0,c)});paths[i]=sol.map(c=>[c[0],c[1]]);
  hinted=true;hintsLeft--;hb();startClock();anims.push({i,t:performance.now()});talk(i);tone(700,.15,'triangle',.06);draw();$('m').textContent='ヒントを使ったよ（このステージは★2まで）';check()}
 const fmt=s=>s<60?s.toFixed(1)+'びょう':Math.floor(s/60)+'ふん'+(s%60).toFixed(1)+'びょう';
-const hide=()=>$('ov').style.display='none';
+const hide=()=>{$('ov').style.display='none';$('bx').classList.remove('wide')};
 function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInterval(tick);el=t0?(performance.now()-t0)/1000:0;$('tm').textContent=el.toFixed(1);
  const f=paths.reduce((a,p)=>a+p.length,0),full=f===B.n*B.n-B.pud.length,bok=B.bones.every(boneGot);let s=1+(bok?1:0)+(full?1:0);if(hinted)s=Math.min(s,2);
  let nb=false,best,extra='';
@@ -333,6 +341,11 @@ $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop()
 $('bHint').onclick=hint;$('bReset').onclick=()=>load(st,mode);$('bSet').onclick=settings;
 addEventListener('resize',()=>{if(B&&$('game').style.display!=='none'){size();draw()}});
 new MutationObserver(()=>{if(B&&$('game').style.display!=='none'){size();draw()}}).observe(document.body,{attributes:true,attributeFilter:['style']});
-title();MCPill('.pill');
+
+function scene(){const sc=$('tscene');if(!sc)return;const z=parseFloat(document.body.style.zoom)||1,vw=innerWidth/z,vh=innerHeight/z,k=Math.max(vw/720,vh/1279),w=720*k,h=1279*k;sc.style.width=w+'px';sc.style.height=h+'px';sc.style.left=(vw-w)/2+'px';sc.style.top=(vh-h)/2+'px'}
+addEventListener('resize',scene);new MutationObserver(scene).observe(document.body,{attributes:true,attributeFilter:['style']});
+(function blink(){const go=k=>{document.querySelectorAll('#tscene .b'+k).forEach(e=>e.classList.add('on'));setTimeout(()=>document.querySelectorAll('#tscene .b'+k).forEach(e=>e.classList.remove('on')),140)};
+ setTimeout(()=>{if($('title').style.display!=='none'){const k=Math.random()<.5?'c':'m';go(k);if(Math.random()<.3)setTimeout(()=>go(k),260);if(Math.random()<.35)setTimeout(()=>go(k==='c'?'m':'c'),500)}blink()},2200+Math.random()*3200)})();
+scene();title();MCPill('.pill');
 </script><script src="../../fit.js" defer></script><script src="../../bgm.js" data-mount=".wrap" defer></script>
 </body></html>
