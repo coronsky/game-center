@@ -21,7 +21,10 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .tile{position:relative;aspect-ratio:1.05;border:0;background:center/100% 100% no-repeat;font:inherit;color:#5a3d22;font-weight:900;font-size:19px;padding:0 0 18% 0;cursor:pointer}
 .tile .ss{position:absolute;left:0;right:0;bottom:9%;display:flex;justify-content:center;gap:0}.tile .ss img{width:15px;height:15px}
 .tile.lk{color:#9a9a9a;cursor:default}
-.top{display:flex;align-items:center;gap:6px}.top .pill{flex:1;height:42px;font-size:14px;padding:0 8px}
+#game{flex-direction:column;min-height:calc(100vh - 34px)}#mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;align-items:center;gap:4px}.top .pill{flex:1;height:40px;font-size:13px;padding:0 6px;gap:3px}.top .pill img{width:22px;height:22px}.wb.sm{width:42px;height:42px}
+.wb{position:relative}.wb .cnt{position:absolute;right:-2px;top:-2px;min-width:20px;height:20px;border-radius:10px;background:#e8553f;color:#fff;font-size:12px;font-weight:900;line-height:20px;border:2px solid #fff}.wb.off{filter:grayscale(1) opacity(.5)}
+.nxt{max-width:300px;margin:10px auto 0;display:block;font-size:20px;animation:pp 1s ease-in-out infinite}
 #bw{position:relative;margin:4.5% auto 0;width:fit-content}
 #bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp) center/100% 100% no-repeat;pointer-events:none}
 #bd{display:block;touch-action:none}
@@ -50,12 +53,13 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
  <div class="btns"><button class="pill pbtn" id="tStart"></button><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button>
  <div style="display:flex;gap:8px"><button class="pill pbtn" id="tRank" style="font-size:15px"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet" style="font-size:15px"><img src="img/n/b_set.webp" alt="">せってい</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
-<div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_home.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
+<div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
 <div id="game" style="display:none">
- <div class="top"><button class="wb" id="gHome" style="background-image:url(img/n/b_home.webp);width:48px;height:48px" aria-label="タイトル"></button><div class="pill" id="lvh"></div><div class="pill"><img src="img/n/i_time.webp" alt=""><span id="tm">0.0</span></div><div class="pill" id="bnp"><img src="img/n/i_bone.webp" alt=""><span id="bn">-</span></div></div>
- <div id="bw"><canvas id="bd"></canvas></div>
- <div class="pill msg" id="m"></div>
- <div class="bar"><button class="wb" id="bUndo" style="background-image:url(img/n/b_undo.webp)" aria-label="1手もどす"></button><button class="wb" id="bHint" style="background-image:url(img/n/b_hint.webp)" aria-label="ヒント"></button><button class="wb" id="bReset" style="background-image:url(img/n/b_reset.webp)" aria-label="やりなおし"></button><button class="wb" id="bMenu" style="background-image:url(img/n/b_menu.webp)" aria-label="ステージ"></button><button class="wb" id="bSet" style="background-image:url(img/n/b_set.webp)" aria-label="せってい"></button></div>
+ <div class="top"><button class="wb sm" id="gHome" style="background-image:url(img/n/b_home.webp)" aria-label="ホーム"></button><button class="wb sm" id="gTitle" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="lvh"></div><div class="pill"><img src="img/n/i_time.webp" alt=""><span id="tm">0.0</span></div><div class="pill" id="bnp"><img src="img/n/i_bone.webp" alt=""><span id="bn">-</span></div></div>
+ <div id="mid"><div id="bw"><canvas id="bd"></canvas></div>
+ <div class="pill msg" id="m"></div></div>
+ <div class="bar" id="bar"><button class="wb" id="bUndo" style="background-image:url(img/n/b_undo.webp)" aria-label="1手もどす"></button><button class="wb" id="bHint" style="background-image:url(img/n/b_hint.webp)" aria-label="ヒント"><span class="cnt" id="hc">2</span></button><button class="wb" id="bReset" style="background-image:url(img/n/b_reset.webp)" aria-label="やりなおし"></button><button class="wb" id="bSet" style="background-image:url(img/n/b_set.webp)" aria-label="せってい"></button></div>
+ <button class="pill pbtn nxt" id="nxt" style="display:none">つぎへ ▶</button>
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 </div><script>
@@ -84,16 +88,17 @@ function gen(seed,c){const {n,k,pd,bn}=c,R=rng(seed);let p=[];for(let y=0;y<n;y+
  const rest=sh().filter(v=>v>1),ch=[0,1,...rest].slice(0,k);for(let i=k-1;i>0;i--){const j=R()*(i+1)|0;[ch[i],ch[j]]=[ch[j],ch[i]]}
  return{n,pairs:sol.map(s=>[s[0],s[s.length-1]]),sol,pud,bones,ch}}
 const PAIRS=[
- {d:0,o:1,dn:'コロン',on:'ママ',t:[['コロン','おやつ… じゃなくて、おさんぽだね！'],['ママ','コロン、今日もいいお顔ね'],['コロン','ママといっしょが いちばん！']]},
- {d:1,o:7,dn:'ムーン',on:'ハル',t:[['ハル','ムーン、フリスビーしよ！'],['ムーン','まんまる頭、きまってる？'],['ハル','かわいく歩こうね♪']]},
- {d:2,o:2,dn:'ゴン太',on:'源さん',t:[['源さん','…いつもの道で行くぞ'],['ゴン太','ワン。（それでいい）'],['源さん','寄り道はせんぞ、ゴン太']]},
- {d:3,o:0,dn:'ショコラ',on:'ユウジ',t:[['ユウジ','はぁはぁ… ショコラ、はやいよ'],['ショコラ','足は短いけど 体力はあるよ！'],['ユウジ','きょうは 一周だけな…？']]},
- {d:4,o:3,dn:'モコ',on:'キヨ子さん',t:[['キヨ子さん','モコちゃん、新しいセーター似合うねぇ'],['モコ','キャンキャン！ キャン！'],['キヨ子さん','ゆっくり行こうねぇ']]},
- {d:5,o:4,dn:'ブル蔵',on:'ソウタ',t:[['ソウタ','ブル蔵、起きてる？'],['ブル蔵','グゥ…（まだねむい）'],['ソウタ','帰ったら いっしょに昼寝な']]},
- {d:6,o:5,dn:'レオ',on:'サキ',t:[['サキ','レオ、ひっぱらないで〜！'],['レオ','はやく行こうよ！'],['サキ','あしたも筋肉痛かも…']]},
- {d:7,o:6,dn:'ジェット',on:'リク',t:[['リク','宿題より おさんぽだ！'],['ジェット','ボール、投げて投げて！'],['リク','ジェットは かしこいなぁ']]},
- {d:8,o:8,dn:'チャコ',on:'マルさん',t:[['マルさん','焼きたてパンの においがするね'],['チャコ','マルさんの ごはん だいすき！'],['マルさん','お店の前まで 歩こうか']]}];
+ {d:0,o:1,dn:'コロン',on:'ママ',t:[['コロン','おやつ… じゃなくて、おさんぽだね！'],['ママ','コロン、今日もいいお顔ね'],['コロン','ママといっしょが いちばん！'],['ママ','ゆっくりでいいのよ'],['コロン','あっ、ちょうちょ！'],['ママ','帰ったら ブラッシングしようね']],c:[['コロン','しゅっぱーつ！'],['ママ','いい天気ねぇ'],['コロン','ムーン、まってー！']]},
+ {d:1,o:7,dn:'ムーン',on:'ハル',t:[['ハル','ムーン、フリスビーしよ！'],['ムーン','まんまる頭、きまってる？'],['ハル','かわいく歩こうね♪'],['ムーン','ふわふわ、くずれてない？'],['ハル','ムーンは 雲みたい！'],['ムーン','ハルちゃん、だっこして〜']],c:[['ムーン','コロンも いっしょだね！'],['ハル','公園まで競争だよ！'],['ムーン','るんるん♪']]},
+ {d:2,o:2,dn:'ゴン太',on:'源さん',t:[['源さん','…いつもの道で行くぞ'],['ゴン太','ワン。（それでいい）'],['源さん','寄り道はせんぞ、ゴン太'],['ゴン太','（…でも あのベンチは寄る）'],['源さん','おやつは 帰ってからだ'],['ゴン太','フン。']],c:[['源さん','たまには にぎやかなのも いいな'],['ゴン太','ワン！（しかたないな）'],['源さん','ほれ、行くぞ']]},
+ {d:3,o:0,dn:'ショコラ',on:'ユウジ',t:[['ユウジ','はぁはぁ… ショコラ、はやいよ'],['ショコラ','足は短いけど 体力はあるよ！'],['ユウジ','きょうは 一周だけな…？'],['ショコラ','もう一周！ もう一周！'],['ユウジ','パパ、運動不足かも…'],['ショコラ','においチェック中です']],c:[['ユウジ','みんな元気だなぁ…'],['ショコラ','いちばん前は ショコラ！'],['ユウジ','よし、パパも がんばるぞ']]},
+ {d:4,o:3,dn:'モコ',on:'キヨ子さん',t:[['キヨ子さん','モコちゃん、新しいセーター似合うねぇ'],['モコ','キャンキャン！ キャン！'],['キヨ子さん','ゆっくり行こうねぇ'],['モコ','おしゃべり だいすき！'],['キヨ子さん','あとで ブラシしようねぇ'],['モコ','ふわもこ ポメです！']],c:[['キヨ子さん','あらあら、みんなおそろいで'],['モコ','キャン！（みんなに あいさつ）'],['キヨ子さん','お茶でも 持ってくればよかったねぇ']]},
+ {d:5,o:4,dn:'ブル蔵',on:'ソウタ',t:[['ソウタ','ブル蔵、起きてる？'],['ブル蔵','グゥ…（まだねむい）'],['ソウタ','帰ったら いっしょに昼寝な'],['ブル蔵','フガッ！（起きた）'],['ソウタ','このロープ、好きだろ？'],['ブル蔵','グゥ…グゥ…']],c:[['ソウタ','おー、にぎやかだな'],['ブル蔵','フガフガ！（たのしい）'],['ソウタ','ブル蔵が 走ってる…！']]},
+ {d:6,o:5,dn:'レオ',on:'サキ',t:[['サキ','レオ、ひっぱらないで〜！'],['レオ','はやく行こうよ！'],['サキ','あしたも筋肉痛かも…'],['レオ','あっちに いいにおい！'],['サキ','リード、しっかり持たなきゃ'],['レオ','サキちゃん だいすき！']],c:[['レオ','みんなで走ろう！'],['サキ','わっ、レオ まって〜！'],['レオ','ワンワン！']]},
+ {d:7,o:6,dn:'ジェット',on:'リク',t:[['リク','宿題より おさんぽだ！'],['ジェット','ボール、投げて投げて！'],['リク','ジェットは かしこいなぁ'],['ジェット','ボクが 道案内するね'],['リク','よーし、ダッシュだ！'],['ジェット','右、左、まっすぐ！']],c:[['リク','みんなで 公園いこうぜ！'],['ジェット','列を ととのえて〜！'],['リク','ボール持ってきた！']]},
+ {d:8,o:8,dn:'チャコ',on:'マルさん',t:[['マルさん','焼きたてパンの においがするね'],['チャコ','マルさんの ごはん だいすき！'],['マルさん','お店の前まで 歩こうか'],['チャコ','ちょっと こわいけど…がんばる'],['マルさん','チャコは お店の看板犬だね'],['チャコ','プルプル…（さむい）']],c:[['マルさん','あとで みんなに パンを配ろう'],['チャコ','みんな いっしょなら こわくない！'],['マルさん','いい おさんぽ日和だ']]}];
 const CL=i=>COL[B.ch[i]];
+let hintsLeft=2;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0,hinted=false;
 const cv=$('bd'),cx=cv.getContext('2d');
 const eq=(a,x,y)=>a[0]===x&&a[1]===y;
@@ -103,14 +108,14 @@ function owner(x,y){for(let i=0;i<paths.length;i++){const k=paths[i].findIndex(c
 function complete(i){const p=paths[i];if(p.length<2)return false;const a=p[0],b=p[p.length-1],[e0,e1]=B.pairs[i];return(eq(a,...e0)&&eq(b,...e1))||(eq(a,...e1)&&eq(b,...e0))}
 const boneGot=b=>paths[b.c].some(c=>eq(c,b.x,b.y));
 const unlocked=s=>s===1||(stars[s-1]||0)>0||(stars[s]||0)>0;
-function show(id){['title','sel','game'].forEach(k=>$(k).style.display=k===id?'':'none');document.body.classList.toggle('ttl',id==='title');clearInterval(tick);scrollTo(0,0)}
-function load(s,m){mode=m||'stage';st=s;hinted=false;
+function show(id){if(id!=='game')stopParty();['title','sel','game'].forEach(k=>$(k).style.display=k===id?(k==='game'?'flex':''):'none');document.body.classList.toggle('ttl',id==='title');clearInterval(tick);scrollTo(0,0)}
+function load(s,m){stopParty();mode=m||'stage';st=s;hinted=false;hintsLeft=2;
  if(mode==='daily'){const d=todayStr(),sd=+d.replace(/-/g,'');B=gen(sd*31+7,{n:7,k:6,pd:2,bn:2});$('lvh').textContent='きょう '+d.slice(5).replace('-','/')}
  else{B=gen(s*7919+13,cfg(s));$('lvh').textContent='ステージ '+s}
  paths=B.pairs.map(()=>[]);cur=-1;done=false;hist=[];anims=[];document.querySelectorAll('.tb').forEach(x=>x.remove());show('game');
  $('bnp').style.opacity=B.bones.length?1:.45;
  $('m').textContent=B.pud.length?'水たまりはよけてね':B.bones.length?'ほねは おなじ色のリードで ひろおう':'ワンコから 飼い主さんまで リードをのばそう';
- t0=0;el=0;$('tm').textContent='0.0';size();draw()}
+ t0=0;el=0;$('tm').textContent='0.0';$('bar').style.display='';$('nxt').style.display='none';hb();size();draw()}
 function startClock(){if(t0||done)return;t0=performance.now();tick=setInterval(()=>{el=(performance.now()-t0)/1000;$('tm').textContent=el.toFixed(1)},100)}
 function size(){const w=Math.min(innerWidth*.84,400);cs=Math.floor(w/B.n);const d=devicePixelRatio||1;cv.width=cs*B.n*d;cv.height=cs*B.n*d;cv.style.width=cs*B.n+'px';cv.style.height=cs*B.n+'px';cx.setTransform(d,0,0,d,0,0)}
 const ok=im=>im&&im.complete&&im.naturalWidth;
@@ -161,9 +166,12 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
 function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
 cv.addEventListener('pointerdown',e=>{if(done)return;const c=cell(e);if(!c)return;const en0=endAt(...c);if(!en0&&!owner(...c))return;hist.push(JSON.stringify(paths));if(hist.length>60)hist.shift();cv.setPointerCapture(e.pointerId);const en=endAt(...c);
  if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}startClock();tone(520,.05,'sine',.04);draw()});
-function talk(i){const P=PAIRS[B.ch[i]],[who,txt]=P.t[Math.random()*P.t.length|0],e=B.pairs[i][who===P.dn?0:1];
- document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
+function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,txt]=L[Math.random()*L.length|0],e=B.pairs[i][who===P.dn?0:1];
+ if(!multi)document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
  const x=Math.min(Math.max(e[0]*cs+cs/2,70),B.n*cs-70);d.style.left=x+'px';d.style.top=(e[1]*cs-2)+'px';$('bw').appendChild(d);setTimeout(()=>d.remove(),2000)}
+let ptm=0;function party(){stopParty();let k=0;const go=()=>{if(!B)return;const n=B.pairs.length;for(let r=0;r<(k<2?2:1);r++){const i=Math.random()*n|0;talk(i,true,true);anims.push({i,t:performance.now()})}k++;draw();
+ if(document.querySelectorAll('.tb').length>4)document.querySelector('.tb').remove()};go();ptm=setInterval(go,650)}
+function stopParty(){clearInterval(ptm);ptm=0;document.querySelectorAll('.tb').forEach(x=>x.remove())}
 function stepTo(c){const p=paths[cur],last=p[p.length-1];if(eq(c,...last))return false;
  const bi=p.findIndex(q=>eq(q,...c));if(bi>=0){paths[cur]=p.slice(0,bi+1);return true}
  if(complete(cur)||isPud(...c))return false;
@@ -178,9 +186,9 @@ cv.addEventListener('pointermove',e=>{if(cur<0||done)return;const c=cell(e);if(!
   if(!stepTo(nx)){const alt=Math.abs(dx)>=Math.abs(dy)?(dy?[last[0],last[1]+Math.sign(dy)]:null):(dx?[last[0]+Math.sign(dx),last[1]]:null);if(!alt||!stepTo(alt))break}moved=true}
  if(moved)draw()});
 const up=()=>{if(cur<0)return;cur=-1;draw();check()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-function hint(){if(done)return;const i=B.pairs.findIndex((_,k)=>!complete(k));if(i<0)return;hist.push(JSON.stringify(paths));const sol=B.sol[i];
+function hint(){if(done)return;if(hintsLeft<=0){$('m').textContent='ヒントは 1ステージ2回までだよ';tone(300,.1,'square',.03);return}const i=B.pairs.findIndex((_,k)=>!complete(k));if(i<0)return;hist.push(JSON.stringify(paths));const sol=B.sol[i];
  paths.forEach((p,k)=>{if(k===i)return;const c=p.findIndex(q=>sol.some(s=>eq(s,...q)));if(c>=0)paths[k]=p.slice(0,c)});paths[i]=sol.map(c=>[c[0],c[1]]);
- hinted=true;startClock();anims.push({i,t:performance.now()});talk(i);tone(700,.15,'triangle',.06);draw();$('m').textContent='ヒントを使ったよ（このステージは★2まで）';check()}
+ hinted=true;hintsLeft--;hb();startClock();anims.push({i,t:performance.now()});talk(i);tone(700,.15,'triangle',.06);draw();$('m').textContent='ヒントを使ったよ（このステージは★2まで）';check()}
 const fmt=s=>s<60?s.toFixed(1)+'びょう':Math.floor(s/60)+'ふん'+(s%60).toFixed(1)+'びょう';
 const hide=()=>$('ov').style.display='none';
 function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInterval(tick);el=t0?(performance.now()-t0)/1000:0;$('tm').textContent=el.toFixed(1);
@@ -191,12 +199,13 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  else{if((stars[st]||0)<s){stars[st]=s;sv('mcld_stars',stars)}best=times[st];if(!hinted&&(!best||el<best)){nb=!!best;times[st]=+el.toFixed(1);best=times[st];sv('mcld_time',times)}}
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
- setTimeout(()=>{$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
+ party();$('bar').style.display='none';$('nxt').style.display='';
+ $('nxt').onclick=()=>{stopParty();$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
   '<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
   '<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">もういちど</button>':'')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>';
-  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()}},450)}
+  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()}}}
 function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Object.entries(daily.best).sort((a,b)=>a[1]-b[1]).slice(0,10);
  const tot=Object.values(stars).reduce((a,b)=>a+b,0),full=Object.values(stars).filter(v=>v===3).length;
  $('bx').innerHTML='<div class="rb">きろく</div><div style="font-weight:900;font-size:13px;text-align:left;display:flex;align-items:center;gap:4px"><img src="'+N('i_daily')+'" style="width:22px">きょうのおさんぽ ベストタイム</div>'+
@@ -214,9 +223,11 @@ function select(){show('sel');let h='';const tot=Object.values(stars).reduce((a,
  for(let s=1;s<=N_ST;s++){const t=TIERS.find(t=>t.a===s);if(t)h+='<h3><img src="'+N('paw')+'" alt="">'+t.n+'×'+t.n+'<span>'+(t.bn?'ほねあり':'')+(t.pd[1]?'・水たまりあり':'')+'</span></h3>';
   const v=stars[s]||0,u=unlocked(s);h+='<button class="tile'+(u?'':' lk')+'" data-s="'+s+'" style="background-image:url('+N(u?(v?'st_c':'st_n'):'st_l')+')">'+s+(u?'<span class="ss">'+[1,2,3].map(k=>star(k<=v)).join('')+'</span>':'')+'</button>'}
  $('grid').innerHTML=h;$('grid').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(unlocked(s))load(s)})}
-$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;$('gHome').onclick=title;
+$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;
+function ask(t,yes){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:10px 0 6px">'+t+'</div><div class="sub">遊んでいる途中のステージは 保存されません</div><div class="obtn"><button class="pill pbtn" id="no">いいえ</button><button class="pill pbtn" id="yes">はい</button></div>';$('ov').style.display='flex';$('no').onclick=hide;$('yes').onclick=()=>{hide();yes()}}
+$('gHome').onclick=()=>ask('ホームに もどりますか？',()=>{location.href='../../'});$('gTitle').onclick=()=>ask('タイトルに もどりますか？',title);
 $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop());tone(400,.06,'sine',.04);draw()};
-$('bHint').onclick=hint;$('bReset').onclick=()=>load(st,mode);$('bMenu').onclick=()=>mode==='daily'?title():select();$('bSet').onclick=settings;
+$('bHint').onclick=hint;$('bReset').onclick=()=>load(st,mode);$('bSet').onclick=settings;
 addEventListener('resize',()=>{if(B&&$('game').style.display!=='none'){size();draw()}});
 title();
 </script></body></html>
