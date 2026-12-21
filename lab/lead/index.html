@@ -48,10 +48,24 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;margin:6px 0}.stat div{background:rgba(255,255,255,.6);border-radius:10px;padding:4px}.stat b{display:block;font-size:15px}.stat img{width:22px}
 .sw{display:flex;align-items:center;justify-content:space-between;font-weight:900;margin:8px 0}.sw button{font:inherit;font-weight:900;border:2px solid #c9a46a;background:#fffaf0;border-radius:999px;padding:6px 16px;color:#5a3d22}
 .how{font-size:12px;line-height:1.8;text-align:left;background:rgba(255,255,255,.6);border-radius:12px;padding:6px 10px}
+
+#nb{position:fixed;inset:0;z-index:12;background:rgba(60,40,20,.5);display:none;align-items:center;justify-content:center;padding:12px}
+.note{position:relative;width:100%;max-width:360px;background:#fffaf0;border-radius:6px 16px 16px 6px;box-shadow:0 6px 18px rgba(60,40,20,.35);padding:16px 16px 14px 34px;
+ background-image:linear-gradient(90deg,transparent 26px,#f2b8a8 26px,#f2b8a8 28px,transparent 28px),repeating-linear-gradient(#fffaf0 0 27px,#e8dcc4 27px 28px);color:#5a3d22}
+.note:before{content:"";position:absolute;left:8px;top:18px;bottom:18px;width:12px;background:radial-gradient(circle,#cdb896 4px,transparent 5px) 0 0/12px 28px repeat-y}
+.note h2{margin:0 0 4px;font-size:17px;text-align:center}.note .pg{position:absolute;right:16px;top:-1px;font-size:11px;opacity:.7}
+.tag{height:8px;border-radius:4px;margin:6px 0 8px}
+.duo{display:flex;align-items:center;justify-content:center;gap:4px}.duo .ch{flex:1;text-align:center}
+.duo .ch img{width:104px;height:104px;object-fit:contain;border-radius:50%;padding:4px;border:3px solid}.duo .hp{width:30px}
+.duo .nm{font-weight:900;font-size:16px;margin-top:2px}.duo .sb{font-size:11px;opacity:.8}
+.pf{font-size:12px;line-height:1.75;margin:6px 0 0}.pf b{display:inline-block;min-width:64px;color:#8a5a2a}
+.pf .q{display:block;background:rgba(255,255,255,.7);border-radius:10px;padding:2px 8px;margin:3px 0}
+.nnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.nnav .pbtn{height:44px;font-size:15px;margin:0;flex:1}
+.cover{text-align:center;padding:14px 0}.cover img.lg{width:100%}.cover .row9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.cover .row9 button{border:0;background:none;padding:0;font:inherit;color:inherit;font-size:11px;font-weight:700}.cover .row9 img{width:56px;height:56px;object-fit:contain}
 </style></head><body class="ttl"><div class="wrap">
 <div id="title"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
  <div class="btns"><button class="pill pbtn" id="tStart"></button><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button>
- <div style="display:flex;gap:8px"><button class="pill pbtn" id="tRank" style="font-size:15px"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet" style="font-size:15px"><img src="img/n/b_set.webp" alt="">せってい</button></div>
+ <div style="display:flex;gap:8px"><button class="pill pbtn" id="tRank" style="font-size:15px"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet" style="font-size:15px"><img src="img/n/paw.webp" alt="">あそびかた</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
 <div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
 <div id="game" style="display:none">
@@ -62,6 +76,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
  <button class="pill pbtn nxt" id="nxt" style="display:none">つぎへ ▶</button>
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
+<div id="nb"><div class="note" id="note"></div></div>
 </div><script>
 const $=id=>document.getElementById(id),N_ST=100,vt='natural';
 const COL=['#e8553f','#2f7fd6','#f0b000','#3fae4a','#9b5fd0','#ff8a1f','#10a8a0','#8a5a3a','#e2508f'];
@@ -212,9 +227,34 @@ function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Objec
   (list.length?'<ul class="rk">'+list.map(([d,t],i)=>'<li>'+(i<3?'<img src="'+N(md[i])+'" alt="">':'<span class="n">'+(i+1)+'</span>')+'<span>'+d.replace(/-/g,'/')+'</span><b>'+fmt(t)+'</b></li>').join('')+'</ul>':'<div class="sub" style="margin:8px 0">まだ記録がないよ。きょうのおさんぽに 挑戦しよう！</div>')+
   '<div class="stat"><div><img src="'+N('i_streak')+'"><br>さいこう れんぞく<b>'+(daily.max||daily.streak||0)+'日</b></div><div><img src="'+N('i_star')+'"><br>あつめた★<b>'+tot+' / '+N_ST*3+'</b></div><div><img src="'+N('trophy')+'"><br>★3のステージ<b>'+full+'</b></div><div><img src="'+N('paw')+'"><br>クリアしたステージ<b>'+Object.keys(stars).length+'</b></div></div>'+
   '<div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';$('ov').style.display='flex';$('gm').onclick=hide}
-function settings(){const r=()=>{$('bx').innerHTML='<div class="rb">せってい</div><div class="sw">効果音<button id="sd">'+(snd?'ON':'OFF')+'</button></div>'+
-  '<div class="how"><b>あそびかた</b><br>ワンコから、おなじ色の飼い主さんまで 指でなぞって リードをのばそう。リードは交差できないよ。水たまりは通れない。<br>★1 ぜんぶつなぐ／★2 ほねを おなじ色のリードで ひろう／★3 マスを ぜんぶうめる<br>💡ヒントを使うと、そのステージは★2まで。</div>'+
-  '<div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';$('sd').onclick=()=>{snd=!snd;sv('mcld_snd',{on:snd});tone(660,.08);r()};$('gm').onclick=hide};r();$('ov').style.display='flex'}
+
+const PROF=[
+ {br:'トイプードル系ミックス',dc:'あまえんぼうで、おやつの音に いちばんに 気づく。ムーンとは なかよし。',dl:'おやつ、ママのおひざ',oc:'いつも にこにこの やさしいお母さん。コロンのブラッシングが にっか。',it:'ほねのおもちゃ',co:'川ぞいの さくら並木'},
+ {br:'ビションフリーゼ',dc:'まんまる頭が じまんの、おしゃれさん。ふわふわ が くずれると ちょっと気になる。',dl:'フリスビー、ほめられること',oc:'元気いっぱいの 小学生。ムーンと フリスビーの練習中。',it:'ピンクのフリスビー',co:'公園の 芝生ひろば'},
+ {br:'柴犬',dc:'がんこで マイペース。でも 源さんのことは だれより 信じている。',dl:'いつもの道、ベンチでひと休み',oc:'むかし気質の おじいちゃん。口数は少ないけど 目は やさしい。',it:'手づくりおやつの袋',co:'毎朝 同じ時間・同じ道'},
+ {br:'ミニチュアダックスフンド',dc:'足は短いけど 体力は ばつぐん。においチェックが 大好き。',dl:'もう一周、くさのにおい',oc:'メガネの お父さん。ショコラの元気に ついていくのが せいいっぱい。',it:'あたらしい首輪',co:'住宅街を ぐるっと 二周'},
+ {br:'ポメラニアン',dc:'おしゃべりで 人なつっこい。だれにでも キャンキャンあいさつ。',dl:'手編みのセーター',oc:'編み物が とくいな おばあちゃん。モコの服は ぜんぶ手づくり。',it:'木のブラシ',co:'商店街から 神社まで'},
+ {br:'フレンチブルドッグ',dc:'いびきが大きい ねぼすけ。起きているときは けっこう はしゃぐ。',dl:'おひるね、ロープのおもちゃ',oc:'音楽好きの 大学生。ブル蔵と 昼寝の時間が いっしょ。',it:'ロープのおもちゃ',co:'近所の公園を のんびり'},
+ {br:'ゴールデンレトリバー',dc:'力持ちで 人が大好き。うれしくなると つい ひっぱってしまう。',dl:'みんなで走ること',oc:'元気な お姉さん。レオにひっぱられて 毎日 筋肉痛。',it:'赤いリード',co:'河原の 遊歩道'},
+ {br:'ボーダーコリー',dc:'かしこくて しっかり者。みんなの列を ととのえるのが とくい。',dl:'ボール遊び、道あんない',oc:'野球好きの 男の子。宿題より ジェットとの おさんぽ派。',it:'オレンジのボール',co:'小学校の まわり'},
+ {br:'チワワ',dc:'ちょっぴり こわがり。でも マルさんがいれば へっちゃら。',dl:'マルさんのごはん、パンのにおい',oc:'パン屋さんの 店長。チャコは お店の 看板犬。',it:'チャコのごはん皿',co:'パン屋さんから 駅前まで'}];
+let nbi=0;
+function noteOpen(i){nbi=i||0;noteR();$('nb').style.display='flex'}
+function noteR(){const n=PAIRS.length;let h='';
+ if(nbi===0){h='<div class="cover"><img class="lg" src="'+N('logo')+'" alt=""><h2>おさんぽ なかまノート</h2><div class="sub">いっしょに おさんぽする 9組の なかまたち</div><div class="row9">'+PAIRS.map((P,i)=>'<button data-i="'+(i+1)+'"><img src="img/chara/d'+P.d+'.webp" alt=""><br>'+P.dn+'</button>').join('')+'</div></div>'}
+ else{const i=nbi-1,P=PAIRS[i],F=PROF[i],C=COL[i];
+  h='<div class="pg">'+nbi+' / '+n+'</div><div class="tag" style="background:'+C+'"></div>'+
+  '<div class="duo"><div class="ch"><img src="img/chara/d'+P.d+'.webp" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.dn+'</div><div class="sb">'+F.br+'</div></div><img class="hp" src="'+N('paw')+'" alt=""><div class="ch"><img src="img/chara/o'+P.o+'.webp" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.on+'</div><div class="sb">飼い主さん</div></div></div>'+
+  '<div class="pf"><b>'+P.dn+'は…</b>'+F.dc+'<br><b>すきなもの</b>'+F.dl+'<br><b>'+P.on+'は…</b>'+F.oc+'<br><b>もちもの</b>'+F.it+'<br><b>おさんぽ</b>'+F.co+
+  '<span class="q">「'+P.t[0][1]+'」<small>— '+P.t[0][0]+'</small></span></div>'}
+ h+='<div class="nnav"><button class="pill pbtn" id="np">◀</button><button class="pill pbtn" id="nc">とじる</button><button class="pill pbtn" id="nn">▶</button></div>';
+ $('note').innerHTML=h;$('np').style.visibility=nbi?'visible':'hidden';$('nn').style.visibility=nbi<n?'visible':'hidden';
+ $('np').onclick=()=>{nbi--;noteR();tone(520,.04)};$('nn').onclick=()=>{nbi++;noteR();tone(620,.04)};$('nc').onclick=()=>{$('nb').style.display='none'};
+ $('note').querySelectorAll('.row9 button').forEach(b=>b.onclick=()=>{nbi=+b.dataset.i;noteR()})}
+(()=>{let sx=null;$('nb').addEventListener('pointerdown',e=>sx=e.clientX);$('nb').addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50){nbi=Math.max(0,Math.min(PAIRS.length,nbi+(d<0?1:-1)));noteR()}})})();
+function settings(){const r=()=>{$('bx').innerHTML='<div class="rb">あそびかた</div><div class="sw">効果音<button id="sd">'+(snd?'ON':'OFF')+'</button></div>'+
+  '<div class="how"><b>あそびかた</b><br>ワンコから、おなじ色の飼い主さんまで 指でなぞって リードをのばそう。リードは交差できないよ。水たまりは通れない。<br>★1 ぜんぶつなぐ／★2 ほねを おなじ色のリードで ひろう／★3 マスを ぜんぶうめる<br>💡ヒントは1ステージ2回まで。使うと★2まで。</div><button class="pill pbtn" id="nbk" style="height:50px;font-size:16px"><img src="'+N('paw')+'" alt="">なかまノートを見る</button>'+
+  '<div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';$('nbk').onclick=()=>{hide();noteOpen(0)};$('sd').onclick=()=>{snd=!snd;sv('mcld_snd',{on:snd});tone(660,.08);r()};$('gm').onclick=hide};r();$('ov').style.display='flex'}
 function nextStage(){for(let s=1;s<=N_ST;s++)if(!stars[s])return s;return N_ST}
 function title(){show('title');const d=todayStr(),y=todayStr(new Date(Date.now()-864e5)),dn=daily.last===d,sk=(daily.last===d||daily.last===y)?daily.streak:0;
  const ns=nextStage();$('tStart').innerHTML=(Object.keys(stars).length?'つづきから':'はじめる')+'<small>ステージ '+ns+'</small>';$('tStart').onclick=()=>load(ns);
