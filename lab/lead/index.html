@@ -113,7 +113,7 @@ const PAIRS=[
  {d:7,o:6,dn:'ジェット',on:'リク',t:[['リク','宿題より おさんぽだ！'],['ジェット','ボール、投げて投げて！'],['リク','ジェットは かしこいなぁ'],['ジェット','ボクが 道案内するね'],['リク','よーし、ダッシュだ！'],['ジェット','右、左、まっすぐ！']],c:[['リク','みんなで 公園いこうぜ！'],['ジェット','列を ととのえて〜！'],['リク','ボール持ってきた！']]},
  {d:8,o:8,dn:'チャコ',on:'マルさん',t:[['マルさん','焼きたてパンの においがするね'],['チャコ','マルさんの ごはん だいすき！'],['マルさん','お店の前まで 歩こうか'],['チャコ','ちょっと こわいけど…がんばる'],['マルさん','チャコは お店の看板犬だね'],['チャコ','プルプル…（さむい）']],c:[['マルさん','あとで みんなに パンを配ろう'],['チャコ','みんな いっしょなら こわくない！'],['マルさん','いい おさんぽ日和だ']]}];
 const CL=i=>COL[B.ch[i]];
-let hintsLeft=2;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
+let hintsLeft=2,looking=false,resFn=null;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0,hinted=false;
 const cv=$('bd'),cx=cv.getContext('2d');
 const eq=(a,x,y)=>a[0]===x&&a[1]===y;
@@ -124,7 +124,7 @@ function complete(i){const p=paths[i];if(p.length<2)return false;const a=p[0],b=
 const boneGot=b=>paths[b.c].some(c=>eq(c,b.x,b.y));
 const unlocked=s=>s===1||(stars[s-1]||0)>0||(stars[s]||0)>0;
 function show(id){if(id!=='game')stopParty();['title','sel','game'].forEach(k=>$(k).style.display=k===id?(k==='game'?'flex':''):'none');document.body.classList.toggle('ttl',id==='title');clearInterval(tick);scrollTo(0,0)}
-function load(s,m){stopParty();mode=m||'stage';st=s;hinted=false;hintsLeft=2;
+function load(s,m){stopParty();looking=false;resFn=null;mode=m||'stage';st=s;hinted=false;hintsLeft=2;
  if(mode==='daily'){const d=todayStr(),sd=+d.replace(/-/g,'');B=gen(sd*31+7,{n:7,k:6,pd:2,bn:2});$('lvh').textContent='きょう '+d.slice(5).replace('-','/')}
  else{B=gen(s*7919+13,cfg(s));$('lvh').textContent='ステージ '+s}
  paths=B.pairs.map(()=>[]);cur=-1;done=false;hist=[];anims=[];document.querySelectorAll('.tb').forEach(x=>x.remove());show('game');
@@ -179,7 +179,7 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
  let f=0;paths.forEach(p=>f+=p.length);if(!done&&!cur<0){}
  $('bn').textContent=B.bones.length?B.bones.filter(boneGot).length+'/'+B.bones.length:'-'}
 function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
-cv.addEventListener('pointerdown',e=>{if(done)return;const c=cell(e);if(!c)return;const en0=endAt(...c);if(!en0&&!owner(...c))return;hist.push(JSON.stringify(paths));if(hist.length>60)hist.shift();cv.setPointerCapture(e.pointerId);const en=endAt(...c);
+cv.addEventListener('pointerdown',e=>{if(done){if(looking&&resFn)resFn();return}const c=cell(e);if(!c)return;const en0=endAt(...c);if(!en0&&!owner(...c))return;hist.push(JSON.stringify(paths));if(hist.length>60)hist.shift();cv.setPointerCapture(e.pointerId);const en=endAt(...c);
  if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}startClock();tone(520,.05,'sine',.04);draw()});
 function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,txt]=L[Math.random()*L.length|0],e=B.pairs[i][who===P.dn?0:1];
  if(!multi)document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
@@ -214,13 +214,13 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  else{if((stars[st]||0)<s){stars[st]=s;sv('mcld_stars',stars)}best=times[st];if(!hinted&&(!best||el<best)){nb=!!best;times[st]=+el.toFixed(1);best=times[st];sv('mcld_time',times)}}
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
- party();$('bar').style.display='none';$('nxt').style.display='';
- const res=()=>{stopParty();$('nxt').textContent='けっかを見る ▶';$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
+ party();$('bar').style.display='none';
+ const res=()=>{stopParty();looking=false;$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
   '<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
   (s<3?'<div class="sub" style="font-weight:700">'+(!bok?'ほねを おなじ色のリードで ひろうと ★がふえるよ':!full?'あいているマスを ぜんぶうめると ★3！':'ヒントなしで ★3を ねらおう！')+'</div>':'<div class="sub" style="font-weight:700">パーフェクト！ みんな大よろこび！</div>')+'<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">★3に ちょうせん</button>':'<button class="pill pbtn" id="ag">もういちど</button>')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>'+'<button class="lk2" id="lk">盤面を もういちど見る</button>';
-  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()};$('lk').onclick=()=>{hide();$('m').textContent='盤面を見ているよ。「けっかを見る」で もどれます'}};$('nxt').onclick=res}
+  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()};$('lk').onclick=()=>{hide();looking=true;$('m').textContent='盤面をタップすると けっかに もどるよ'}};resFn=res;ptm.push(setTimeout(res,300+B.pairs.length*320+1700))}
 function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Object.entries(daily.best).sort((a,b)=>a[1]-b[1]).slice(0,10);
  const tot=Object.values(stars).reduce((a,b)=>a+b,0),full=Object.values(stars).filter(v=>v===3).length;
  $('bx').innerHTML='<div class="rb">きろく</div><div style="font-weight:900;font-size:13px;text-align:left;display:flex;align-items:center;gap:4px"><img src="'+N('i_daily')+'" style="width:22px">きょうのおさんぽ ベストタイム</div>'+
@@ -263,7 +263,7 @@ function select(){show('sel');let h='';const tot=Object.values(stars).reduce((a,
  for(let s=1;s<=N_ST;s++){const t=TIERS.find(t=>t.a===s);if(t)h+='<h3><img src="'+N('paw')+'" alt="">'+t.n+'×'+t.n+'<span>'+(t.bn?'ほねあり':'')+(t.pd[1]?'・水たまりあり':'')+'</span></h3>';
   const v=stars[s]||0,u=unlocked(s);h+='<button class="tile'+(u?'':' lk')+'" data-s="'+s+'" style="background-image:url('+N(u?(v?'st_c':'st_n'):'st_l')+')">'+s+(u?'<span class="ss">'+[1,2,3].map(k=>star(k<=v)).join('')+'</span>':'')+'</button>'}
  $('grid').innerHTML=h;$('grid').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(unlocked(s))load(s)})}
-$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;
+$('m').onclick=()=>{if(done&&looking&&resFn)resFn()};$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;
 function ask(t,yes){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:10px 0 6px">'+t+'</div><div class="sub">遊んでいる途中のステージは 保存されません</div><div class="obtn"><button class="pill pbtn" id="no">いいえ</button><button class="pill pbtn" id="yes">はい</button></div>';$('ov').style.display='flex';$('no').onclick=hide;$('yes').onclick=()=>{hide();yes()}}
 $('gHome').onclick=()=>ask('ホームに もどりますか？',()=>{location.href='../../'});$('gTitle').onclick=()=>ask('タイトルに もどりますか？',title);
 $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop());tone(400,.06,'sine',.04);draw()};
