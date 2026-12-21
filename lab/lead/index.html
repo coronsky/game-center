@@ -70,8 +70,12 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .skc{background:rgba(255,255,255,.65);border:2px solid transparent;border-radius:12px;padding:4px;font-size:12px}.skc.use{border-color:#f0a020}
 .skc canvas{width:100%;height:auto;border-radius:8px;display:block}.skc b{display:block;margin:2px 0}
 .skc button{border:0;font:inherit;font-weight:900;font-size:12px;height:30px;width:100%;color:#5a3d22;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}.skc button img{width:16px}
+
+.coinrow{background:#fff6d6;border:2px solid #f0c35a;border-radius:999px;padding:4px 12px;width:fit-content;margin:-4px auto 8px!important}.coinrow b{font-size:20px;color:#b8600c}
+.skc.ng button{opacity:.6}.skc button small{font-size:10px;margin-left:4px;color:#c0392b}
+.cpill{position:absolute;right:12px;top:44px;height:34px;font-size:15px;padding:0 12px;z-index:5}.cpill img{width:22px;height:22px}
 </style></head><body class="ttl"><div class="wrap">
-<div id="title"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
+<div id="title"><div class="pill cpill" id="tCoin"></div><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
  <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp" alt="">なかまノート</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
 <div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
@@ -149,15 +153,15 @@ function drawLead(c,P,C,cs,sk){const D=dense2(P),hw=cs*.12;c.lineCap='round';c.l
  return D}
 const coinsNow=()=>{try{return (JSON.parse(localStorage.getItem('mcgc_p'))||{}).coins||0}catch(e){return 0}};
 function spend(n){try{const P=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((P.coins||0)<n)return false;P.coins-=n;P.spent=(P.spent||0)+n;localStorage.setItem('mcgc_p',JSON.stringify(P));return true}catch(e){return false}}
-function shop(){const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow"><img src="../../img/coin_paw.webp" alt="">'+coinsNow()+' コイン</div><div class="sk">'+
-  SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp" alt="">'+k.pr)+'</button></div>'}).join('')+
+function shop(){const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow">もっているコイン<img src="../../img/coin_paw.webp" alt=""><b>'+coinsNow()+'</b>まい</div><div class="sk">'+
+  SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+(!own&&coinsNow()<k.pr?' ng':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp" alt="">'+k.pr+(coinsNow()<k.pr?'<small>あと'+(k.pr-coinsNow())+'</small>':''))+'</button></div>'}).join('')+
   '</div><div class="sub">コインは ゲームセンターの ゲームを クリアすると たまるよ</div><div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';
   $('bx').querySelectorAll('.skc canvas').forEach(cv2=>{const c=cv2.getContext('2d'),k=cv2.dataset.k;c.fillStyle='#fbf3df';c.fillRect(0,0,200,110);drawLead(c,[[22,30],[100,30],[100,80],[178,80]],'#e8553f',90,k)});
   $('bx').querySelectorAll('.skc button').forEach(b=>b.onclick=()=>{const k=SKINS.find(x=>x.id===b.dataset.k);
    if(skin.own.includes(k.id)){skin.use=k.id;sv('mcld_skin',skin);tone(660,.08);r();return}
    if(coinsNow()<k.pr){b.textContent='コインが たりない';tone(260,.12,'square',.03);setTimeout(r,900);return}
    ask2(k.n+'を '+k.pr+'コインで かいますか？',()=>{if(spend(k.pr)){skin.own.push(k.id);skin.use=k.id;sv('mcld_skin',skin);[784,988,1175].forEach((f,i)=>tone(f,.12,'triangle',.06,i*.06))}shop()},shop)});
-  $('gm').onclick=hide};r();$('ov').style.display='flex'}
+  $('gm').onclick=()=>{hide();if($('title').style.display!=='none')$('tCoin').innerHTML='<img src="../../img/coin_paw.webp" alt="">'+coinsNow()}};r();$('ov').style.display='flex'}
 function ask2(t,yes,no){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:14px 0">'+t+'</div><div class="obtn"><button class="pill pbtn" id="no">やめる</button><button class="pill pbtn" id="yes">かう</button></div>';$('no').onclick=no;$('yes').onclick=yes}
 let hintsLeft=2,looking=false,resFn=null;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0,hinted=false;
@@ -244,14 +248,14 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  if(mode==='daily'){const d=todayStr(),y=todayStr(new Date(Date.now()-864e5));if(daily.last!==d){daily.streak=daily.last===y?daily.streak+1:1;daily.last=d;daily.max=Math.max(daily.max||0,daily.streak)}
   best=daily.best[d];if(!hinted&&(!best||el<best)){nb=!!best;daily.best[d]=+el.toFixed(1);best=daily.best[d]}sv('mcld_daily',daily);extra='<img src="'+N('i_streak')+'" style="width:18px;vertical-align:-4px"> れんぞく '+daily.streak+'日'}
  else{if((stars[st]||0)<s){stars[st]=s;sv('mcld_stars',stars)}best=times[st];if(!hinted&&(!best||el<best)){nb=!!best;times[st]=+el.toFixed(1);best=times[st];sv('mcld_time',times)}}
- try{window.MC&&MC.report('lead','clear',{lv:mode==='daily'?3:Math.min(4,1+Math.floor((st-1)/25)),stars:s})}catch(e){}
+ let got=0;try{if(window.MC){const rr=MC.report('lead','clear',{lv:mode==='daily'?3:Math.min(4,1+Math.floor((st-1)/25)),stars:s});got=rr&&rr.coins||0}}catch(e){}
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
  party();$('bar').style.display='none';
  const res=()=>{stopParty();looking=false;$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
-  '<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
+  (got?'<div class="coinrow" style="font-size:13px;white-space:nowrap"><img src="../../img/coin_paw.webp" alt=""><b style="font-size:16px">+'+got+'</b>コイン　<span style="font-size:11px">もっている '+coinsNow()+'</span></div>':'')+'<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
   (s<3?'<div class="sub" style="font-weight:700">'+(!bok?'ほねを おなじ色のリードで ひろうと ★がふえるよ':!full?'あいているマスを ぜんぶうめると ★3！':'ヒントなしで ★3を ねらおう！')+'</div>':'<div class="sub" style="font-weight:700">パーフェクト！ みんな大よろこび！</div>')+'<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">★3に ちょうせん</button>':'<button class="pill pbtn" id="ag">もういちど</button>')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>'+'<button class="lk2" id="lk">盤面を もういちど見る</button>';
   $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()};$('lk').onclick=()=>{hide();looking=true;$('m').textContent='盤面をタップすると けっかに もどるよ'}};resFn=res;ptm.push(setTimeout(res,300+B.pairs.length*320+1700))}
 function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Object.entries(daily.best).sort((a,b)=>a[1]-b[1]).slice(0,10);
@@ -289,7 +293,7 @@ function settings(){const r=()=>{$('bx').innerHTML='<div class="rb">あそびか
   '<div class="how"><b>あそびかた</b><br>ワンコから、おなじ色の飼い主さんまで 指でなぞって リードをのばそう。リードは交差できないよ。水たまりは通れない。<br>★1 ぜんぶつなぐ／★2 ほねを おなじ色のリードで ひろう／★3 マスを ぜんぶうめる<br>💡ヒントは1ステージ2回まで。使うと★2まで。</div><button class="pill pbtn" id="nbk" style="height:50px;font-size:16px"><img src="'+N('paw')+'" alt="">なかまノートを見る</button>'+
   '<div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';$('nbk').onclick=()=>{hide();noteOpen(0)};$('sd').onclick=()=>{snd=!snd;sv('mcld_snd',{on:snd});tone(660,.08);r()};$('gm').onclick=hide};r();$('ov').style.display='flex'}
 function nextStage(){for(let s=1;s<=N_ST;s++)if(!stars[s])return s;return N_ST}
-function title(){show('title');const d=todayStr(),y=todayStr(new Date(Date.now()-864e5)),dn=daily.last===d,sk=(daily.last===d||daily.last===y)?daily.streak:0;
+function title(){show('title');$('tCoin').innerHTML='<img src="../../img/coin_paw.webp" alt="">'+coinsNow();const d=todayStr(),y=todayStr(new Date(Date.now()-864e5)),dn=daily.last===d,sk=(daily.last===d||daily.last===y)?daily.streak:0;
  const ns=nextStage();$('tStart').innerHTML=(Object.keys(stars).length?'つづきから':'はじめる')+'<small>ステージ '+ns+'</small>';$('tStart').onclick=()=>load(ns);
  $('tDaily').innerHTML='<img src="'+N('i_daily')+'" alt="">'+(dn?'きょう ✓':'きょうのおさんぽ')+''+(dn?'<small>クリア済み</small>':'')+(sk?'<small><img src="'+N('i_streak')+'" style="width:16px;height:16px;vertical-align:-3px">'+sk+'日</small>':'');$('tDaily').onclick=()=>load(0,'daily')}
 function select(){show('sel');let h='';const tot=Object.values(stars).reduce((a,b)=>a+b,0);$('sTot').innerHTML='ステージ <img src="'+N('i_star')+'" alt=""> '+tot+' / '+N_ST*3;
