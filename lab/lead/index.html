@@ -136,12 +136,13 @@ function drawLead(c,P,C,cs,sk){const D=dense2(P),hw=cs*.12;c.lineCap='round';c.l
  else{trace2(c,P);c.strokeStyle=shade(C,.5);c.lineWidth=cs*.29;c.stroke()}
  trace2(c,P);c.strokeStyle=C;c.lineWidth=cs*.24;c.stroke();
  const W='rgba(255,252,240,.9)',dk=shade(C,.62);
- if(sk==='para'||sk==='rainbow'){const lt=shade(C,1.45);walk(D,cs*.0425,(X,Y,tx,ty,n)=>{const nx=-ty,ny=tx,odd=n%2,ax=X+nx*hw*(odd?1:-1),ay=Y+ny*hw*(odd?1:-1),bx=X+tx*cs*.07,by=Y+ty*cs*.07;
-  c.strokeStyle=dk;c.lineWidth=cs*.035;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();c.strokeStyle=(n%6<2)?'#fffaf0':lt;c.globalAlpha=(n%6<2)?.85:.55;c.lineWidth=cs*.018;c.beginPath();c.moveTo(ax+tx*cs*.012,ay+ty*cs*.012);c.lineTo(bx+tx*cs*.012,by+ty*cs*.012);c.stroke();c.globalAlpha=1})}
+ if(sk==='para'||sk==='rainbow'){const lt=shade(C,1.45),A=new Path2D(),B1=new Path2D(),B2=new Path2D(),o=cs*.012;walk(D,cs*.0425,(X,Y,tx,ty,n)=>{const nx=-ty,ny=tx,odd=n%2,ax=X+nx*hw*(odd?1:-1),ay=Y+ny*hw*(odd?1:-1),bx=X+tx*cs*.07,by=Y+ty*cs*.07;
+  A.moveTo(ax,ay);A.lineTo(bx,by);const Q=(n%6<2)?B1:B2;Q.moveTo(ax+tx*o,ay+ty*o);Q.lineTo(bx+tx*o,by+ty*o)});
+  c.strokeStyle=dk;c.lineWidth=cs*.035;c.stroke(A);c.lineWidth=cs*.018;c.globalAlpha=.85;c.strokeStyle='#fffaf0';c.stroke(B1);c.globalAlpha=.55;c.strokeStyle=lt;c.stroke(B2);c.globalAlpha=1}
  else if(sk==='simple'){trace2(c,P);c.strokeStyle=W;c.lineWidth=Math.max(1.5,cs*.035);c.setLineDash([cs*.12,cs*.09]);c.stroke();c.setLineDash([])}
  else if(sk==='stitch'){[1,-1].forEach(sg=>{c.save();const Q=D;c.beginPath();Q.forEach((q,k)=>{const r=Q[Math.min(k+1,Q.length-1)],s0=Q[Math.max(k-1,0)],dx=r[0]-s0[0],dy=r[1]-s0[1],L=Math.hypot(dx,dy)||1,x=q[0]-dy/L*hw*.7*sg,y=q[1]+dx/L*hw*.7*sg;k?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle=W;c.lineWidth=Math.max(1.2,cs*.022);c.setLineDash([cs*.06,cs*.05]);c.stroke();c.restore()});c.setLineDash([])}
- else if(sk==='dot'){c.fillStyle=W;walk(D,cs*.16,(X,Y,tx,ty,n)=>{const o=(n%2?1:-1)*hw*.45;c.beginPath();c.arc(X-ty*o,Y+tx*o,cs*.035,0,7);c.fill()},cs*.06)}
- else if(sk==='stripe'){c.strokeStyle=W;c.lineWidth=cs*.04;c.lineCap='butt';walk(D,cs*.11,(X,Y,tx,ty)=>{c.beginPath();c.moveTo(X-ty*hw+tx*cs*.03,Y+tx*hw+ty*cs*.03);c.lineTo(X+ty*hw-tx*cs*.03,Y-tx*hw-ty*cs*.03);c.stroke()});c.lineCap='round'}
+ else if(sk==='dot'){c.fillStyle=W;const A=new Path2D();walk(D,cs*.16,(X,Y,tx,ty,n)=>{const o=(n%2?1:-1)*hw*.45,x=X-ty*o,y=Y+tx*o;A.moveTo(x+cs*.035,y);A.arc(x,y,cs*.035,0,7)},cs*.06);c.fill(A)}
+ else if(sk==='stripe'){c.strokeStyle=W;c.lineWidth=cs*.04;c.lineCap='butt';const A=new Path2D();walk(D,cs*.11,(X,Y,tx,ty)=>{A.moveTo(X-ty*hw+tx*cs*.03,Y+tx*hw+ty*cs*.03);A.lineTo(X+ty*hw-tx*cs*.03,Y-tx*hw-ty*cs*.03)});c.stroke(A);c.lineCap='round'}
  else if(sk==='check'){c.fillStyle='rgba(255,252,240,.55)';walk(D,cs*.09,(X,Y,tx,ty,n)=>{[-1,1].forEach((sg,k)=>{if((n+k)%2)return;const cx2=X-ty*hw*.5*sg,cy2=Y+tx*hw*.5*sg;c.save();c.translate(cx2,cy2);c.rotate(Math.atan2(ty,tx));c.fillRect(-cs*.045,-cs*.055,cs*.09,cs*.11);c.restore()})})}
  else if(['star','paw','heart'].includes(sk)){c.fillStyle=W;walk(D,cs*.22,(X,Y,tx,ty)=>shape(c,sk,X,Y,cs*.075,sk==='star'?0:Math.atan2(ty,tx)+Math.PI/2),cs*.11)}
  c.save();c.translate(-cs*.025,-cs*.03);trace2(c,P);c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=cs*.05;c.stroke();c.restore();
@@ -204,7 +205,7 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
  if((anims.length||tgt)&&!raf)raf=requestAnimationFrame(()=>{raf=0;draw()});
  let f=0;paths.forEach(p=>f+=p.length);if(!done&&!cur<0){}
  $('bn').textContent=B.bones.length?B.bones.filter(boneGot).length+'/'+B.bones.length:'-'}
-function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
+function cell(e){const r=cv.getBoundingClientRect(),k=r.width/B.n;const x=Math.floor((e.clientX-r.left)/k),y=Math.floor((e.clientY-r.top)/k);return x>=0&&y>=0&&x<B.n&&y<B.n?[x,y]:null}
 cv.addEventListener('pointerdown',e=>{if(done){if(looking&&resFn)resFn();return}const c=cell(e);if(!c)return;const en0=endAt(...c);if(!en0&&!owner(...c))return;hist.push(JSON.stringify(paths));if(hist.length>60)hist.shift();cv.setPointerCapture(e.pointerId);const en=endAt(...c);
  if(en){cur=en[0];paths[cur]=[c]}else{const o=owner(...c);cur=o[0];paths[cur]=paths[cur].slice(0,o[1]+1)}startClock();tone(520,.05,'sine',.04);draw()});
 function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,txt]=L[Math.random()*L.length|0],e=B.pairs[i][who===P.dn?0:1];
@@ -213,6 +214,7 @@ function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,t
 let ptm=[];function party(){stopParty();const n=B.pairs.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);
  ord.forEach((i,k)=>ptm.push(setTimeout(()=>{talk(i,true,true);anims.push({i,t:performance.now()});draw()},300+k*320)))}
 function stopParty(){ptm.forEach(clearTimeout);ptm=[];document.querySelectorAll('.tb').forEach(x=>x.remove())}
+function reqDraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function say(t){const m=$('m');m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')}
 function react(){const left=B.pairs.filter((_,k)=>!complete(k)).length;
  if(!left)return;const W=['すごい！','いいね！','ナイス！','その調子！','じょうず！','やったね！','バッチリ！'];
@@ -229,7 +231,7 @@ cv.addEventListener('pointermove',e=>{if(cur<0||done)return;const c=cell(e);if(!
  for(let g=0;g<20;g++){const p=paths[cur],last=p[p.length-1];if(eq(c,...last))break;const dx=c[0]-last[0],dy=c[1]-last[1];
   const nx=Math.abs(dx)>=Math.abs(dy)?[last[0]+Math.sign(dx),last[1]]:[last[0],last[1]+Math.sign(dy)];
   if(!stepTo(nx)){const alt=Math.abs(dx)>=Math.abs(dy)?(dy?[last[0],last[1]+Math.sign(dy)]:null):(dx?[last[0]+Math.sign(dx),last[1]]:null);if(!alt||!stepTo(alt))break}moved=true}
- if(moved)draw()});
+ if(moved)reqDraw()});
 const up=()=>{if(cur<0)return;cur=-1;draw();check()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function hint(){if(done)return;if(hintsLeft<=0){$('m').textContent='ヒントは 1ステージ2回までだよ';tone(300,.1,'square',.03);return}const i=B.pairs.findIndex((_,k)=>!complete(k));if(i<0)return;hist.push(JSON.stringify(paths));const sol=B.sol[i];
  paths.forEach((p,k)=>{if(k===i)return;const c=p.findIndex(q=>sol.some(s=>eq(s,...q)));if(c>=0)paths[k]=p.slice(0,c)});paths[i]=sol.map(c=>[c[0],c[1]]);
