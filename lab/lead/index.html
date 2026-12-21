@@ -42,7 +42,8 @@ body.ttl{background-image:none;background-color:#cfe6a8}
 .nxt{max-width:300px;margin:12px auto 0;display:block;font-size:20px;animation:pp 1s ease-in-out infinite}
 #bw{position:relative;margin:4.5% auto 0;width:fit-content}
 #bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp) center/100% 100% no-repeat;pointer-events:none}
-#bd{display:block;touch-action:none}
+#bd{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior:none}
 .msg{margin-top:calc(6% + 16px);height:46px;font-size:14px;transition:transform .15s}.msg.pop{animation:mpop .45s ease-out}@keyframes mpop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .bar{display:flex;justify-content:center;gap:10px;margin-top:8px}
 .tb{position:absolute;z-index:3;animation-duration:3.2s!important;transform:translate(-50%,-100%);background:#fffaf0;color:#5a3d22;border:3px solid;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:tb 1.9s ease-out forwards;box-shadow:0 3px 8px rgba(80,50,20,.25)}.tb b{display:block;font-size:10px}
@@ -202,7 +203,11 @@ function load(s,m){stopParty();flash=null;tapBak=null;looking=false;resFn=null;m
  $('m').textContent=B.pud.length?'水たまりはよけてね':B.bones.length?'ほねは おなじ色のリードで ひろおう':'ワンコから 飼い主さんまで リードをのばそう';
  t0=0;el=0;$('tm').textContent='0.0';$('bar').style.display='';$('nxt').style.display='none';$('nxt').textContent='つぎへ ▶';hb();size();draw()}
 function startClock(){if(t0||done)return;t0=performance.now();tick=setInterval(()=>{el=(performance.now()-t0)/1000;$('tm').textContent=el.toFixed(1)},100)}
-function size(){const z=parseFloat(document.body.style.zoom)||1,vw=innerWidth/z,vh=innerHeight/z;$('game').style.minHeight=(vh-68)+'px';const w=Math.min(vw*.84,400,vh-300);cs=Math.floor(w/B.n);const d=devicePixelRatio||1;cv.width=cs*B.n*d;cv.height=cs*B.n*d;cv.style.width=cs*B.n+'px';cv.style.height=cs*B.n+'px';cx.setTransform(d,0,0,d,0,0)}
+let SH=0,SK='';const vkey=()=>{const z=parseFloat(document.body.style.zoom)||1;return (innerWidth/z).toFixed(0)+'|'+z};
+function size(){const z=parseFloat(document.body.style.zoom)||1,vw=innerWidth/z,k=vkey();if(k!==SK||!SH){SK=k;SH=innerHeight/z}const vh=SH;
+ $('game').style.minHeight=(vh-68)+'px';const w=Math.min(vw*.84,400,vh-300),c2=Math.floor(w/B.n),d=devicePixelRatio||1;
+ if(c2===cs&&cv.width===c2*B.n*d)return;cs=c2;cv.width=cs*B.n*d;cv.height=cs*B.n*d;cv.style.width=cs*B.n+'px';cv.style.height=cs*B.n+'px';cx.setTransform(d,0,0,d,0,0)}
+function resized(){if(!B||$('game').style.display==='none')return;if(vkey()===SK)return;size();draw()}
 const ok=im=>im&&im.complete&&im.naturalWidth;
 function pic(n,X,Y,sz){const im=IMG[n];if(!ok(im))return false;const r=im.naturalWidth/im.naturalHeight,w=r>=1?sz:sz*r,h=r>=1?sz/r:sz;cx.drawImage(im,X-w/2,Y-h/2,w,h);return true}
 function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
@@ -301,7 +306,7 @@ function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Objec
 
 const PROF=[
  {br:'ポメラニアン×トイプードルのミックス',dc:'あまえんぼうで、おやつの音に いちばんに 気づく。ムーンとは なかよし。',dl:'おやつ、ママのおひざ',oc:'コロンとムーンの ママ。いつも にこにこで、コロンのブラッシングが にっか。',it:'ほねのおもちゃ',co:'川ぞいの さくら並木'},
- {br:'ビションフリーゼ',dc:'まんまる頭が じまんの、おしゃれさん。コロンとは 大のなかよし。',dl:'パパとのおさんぽ、ほめられること',oc:'コロンとムーンの パパ。メガネに くせ毛で、ムーンには ちょっと甘い。',it:'ムーンの青い首輪',co:'公園の 芝生ひろば'},
+ {br:'ビションフリーゼ',dc:'まんまる頭が じまんの、おしゃれさん。コロンとは 大のなかよし。',dl:'パパとのおさんぽ、ほめられること',oc:'コロンとムーンの パパ。さわやかで 頼れるけど、ムーンには ちょっと甘い。',it:'ムーンの青い首輪',co:'公園の 芝生ひろば'},
  {br:'柴犬',dc:'がんこで マイペース。でも 源さんのことは だれより 信じている。',dl:'いつもの道、ベンチでひと休み',oc:'むかし気質の おじいちゃん。口数は少ないけど 目は やさしい。',it:'手づくりおやつの袋',co:'毎朝 同じ時間・同じ道'},
  {br:'ミニチュアダックスフンド',dc:'足は短いけど 体力は ばつぐん。においチェックが 大好き。',dl:'もう一周、くさのにおい',oc:'元気いっぱいの 小学生。ショコラと フリスビーの練習中。',it:'ピンクのフリスビー',co:'住宅街を ぐるっと 二周'},
  {br:'ポメラニアン',dc:'おしゃべりで 人なつっこい。だれにでも キャンキャンあいさつ。',dl:'手編みのセーター',oc:'編み物が とくいな おばあちゃん。モコの服は ぜんぶ手づくり。',it:'木のブラシ',co:'商店街から 神社まで'},
@@ -339,8 +344,8 @@ function ask(t,yes){$('bx').innerHTML='<div class="rb">かくにん</div><div st
 $('gHome').onclick=()=>ask('ホームに もどりますか？',()=>{location.href='../../'});$('gTitle').onclick=$('bTitle').onclick=()=>ask('タイトルに もどりますか？',title);
 $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop());tone(400,.06,'sine',.04);draw()};
 $('bHint').onclick=hint;$('bReset').onclick=()=>load(st,mode);$('bSet').onclick=settings;
-addEventListener('resize',()=>{if(B&&$('game').style.display!=='none'){size();draw()}});
-new MutationObserver(()=>{if(B&&$('game').style.display!=='none'){size();draw()}}).observe(document.body,{attributes:true,attributeFilter:['style']});
+addEventListener('resize',resized);
+new MutationObserver(resized).observe(document.body,{attributes:true,attributeFilter:['style']});
 
 function scene(){const sc=$('tscene');if(!sc)return;const z=parseFloat(document.body.style.zoom)||1,vw=innerWidth/z,vh=innerHeight/z,k=Math.max(vw/720,vh/1279),w=720*k,h=1279*k;sc.style.width=w+'px';sc.style.height=h+'px';sc.style.left=(vw-w)/2+'px';sc.style.top=(vh-h)/2+'px'}
 addEventListener('resize',scene);new MutationObserver(scene).observe(document.body,{attributes:true,attributeFilter:['style']});
