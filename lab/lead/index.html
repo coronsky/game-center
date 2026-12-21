@@ -24,7 +24,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 #game{flex-direction:column;min-height:calc(100vh - 34px)}#mid{flex:1;display:flex;flex-direction:column;justify-content:center}
 .top{display:flex;align-items:center;gap:4px}.top .pill{flex:1;height:40px;font-size:13px;padding:0 6px;gap:3px}.top .pill img{width:22px;height:22px}.wb.sm{width:42px;height:42px}
 .wb{position:relative}.wb .cnt{position:absolute;right:-2px;top:-2px;min-width:20px;height:20px;border-radius:10px;background:#e8553f;color:#fff;font-size:12px;font-weight:900;line-height:20px;border:2px solid #fff}.wb.off{filter:grayscale(1) opacity(.5)}
-.nxt{max-width:300px;margin:10px auto 0;display:block;font-size:20px;animation:pp 1s ease-in-out infinite}
+.nxt{max-width:300px;margin:12px auto 0;display:block;font-size:20px;animation:pp 1s ease-in-out infinite}
 #bw{position:relative;margin:4.5% auto 0;width:fit-content}
 #bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp) center/100% 100% no-repeat;pointer-events:none}
 #bd{display:block;touch-action:none}
@@ -34,7 +34,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .tb:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
 @keyframes tb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 #ov{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-#ov .bx{width:100%;max-width:330px;text-align:center;padding:17% 10% 9%;background:url(img/n/panel.webp) center/100% 100% no-repeat;position:relative}
+#ov .bx{width:100%;max-width:330px;text-align:center;padding:17% 10% 12%;background:url(img/n/panel.webp) center/100% 100% no-repeat;position:relative}
 .rb{width:112%;margin:-2% -6% 4%;aspect-ratio:2.9;background:url(img/n/ribbon.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:5%;font-weight:900;font-size:17px;color:#4a5a22}
 .bigst{display:flex;justify-content:center;gap:4px;margin:0 0 4px}.bigst img{width:46px;height:46px}
 .aw{display:flex;justify-content:center;gap:8px;min-height:10px}.aw img{width:50px;height:50px;object-fit:contain;animation:pop .5s ease-out}
@@ -62,6 +62,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .pf .q{display:block;background:rgba(255,255,255,.7);border-radius:10px;padding:2px 8px;margin:3px 0}
 .nnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.nnav .pbtn{height:44px;font-size:15px;margin:0;flex:1}
 .cover{text-align:center;padding:14px 0}.cover img.lg{width:100%}.cover .row9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.cover .row9 button{border:0;background:none;padding:0;font:inherit;color:inherit;font-size:11px;font-weight:700}.cover .row9 img{width:56px;height:56px;object-fit:contain}
+.lk2{display:block;margin:6px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#8a5a2a;text-decoration:underline;cursor:pointer}
 </style></head><body class="ttl"><div class="wrap">
 <div id="title"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
  <div class="btns"><button class="pill pbtn" id="tStart"></button><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button>
@@ -71,9 +72,8 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 <div id="game" style="display:none">
  <div class="top"><button class="wb sm" id="gHome" style="background-image:url(img/n/b_home.webp)" aria-label="ホーム"></button><button class="wb sm" id="gTitle" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="lvh"></div><div class="pill"><img src="img/n/i_time.webp" alt=""><span id="tm">0.0</span></div><div class="pill" id="bnp"><img src="img/n/i_bone.webp" alt=""><span id="bn">-</span></div></div>
  <div id="mid"><div id="bw"><canvas id="bd"></canvas></div>
- <div class="pill msg" id="m"></div></div>
+ <div class="pill msg" id="m"></div><button class="pill pbtn nxt" id="nxt" style="display:none">つぎへ ▶</button></div>
  <div class="bar" id="bar"><button class="wb" id="bUndo" style="background-image:url(img/n/b_undo.webp)" aria-label="1手もどす"></button><button class="wb" id="bHint" style="background-image:url(img/n/b_hint.webp)" aria-label="ヒント"><span class="cnt" id="hc">2</span></button><button class="wb" id="bReset" style="background-image:url(img/n/b_reset.webp)" aria-label="やりなおし"></button><button class="wb" id="bSet" style="background-image:url(img/n/b_set.webp)" aria-label="せってい"></button></div>
- <button class="pill pbtn nxt" id="nxt" style="display:none">つぎへ ▶</button>
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 <div id="nb"><div class="note" id="note"></div></div>
@@ -130,7 +130,7 @@ function load(s,m){stopParty();mode=m||'stage';st=s;hinted=false;hintsLeft=2;
  paths=B.pairs.map(()=>[]);cur=-1;done=false;hist=[];anims=[];document.querySelectorAll('.tb').forEach(x=>x.remove());show('game');
  $('bnp').style.opacity=B.bones.length?1:.45;
  $('m').textContent=B.pud.length?'水たまりはよけてね':B.bones.length?'ほねは おなじ色のリードで ひろおう':'ワンコから 飼い主さんまで リードをのばそう';
- t0=0;el=0;$('tm').textContent='0.0';$('bar').style.display='';$('nxt').style.display='none';hb();size();draw()}
+ t0=0;el=0;$('tm').textContent='0.0';$('bar').style.display='';$('nxt').style.display='none';$('nxt').textContent='つぎへ ▶';hb();size();draw()}
 function startClock(){if(t0||done)return;t0=performance.now();tick=setInterval(()=>{el=(performance.now()-t0)/1000;$('tm').textContent=el.toFixed(1)},100)}
 function size(){const w=Math.min(innerWidth*.84,400);cs=Math.floor(w/B.n);const d=devicePixelRatio||1;cv.width=cs*B.n*d;cv.height=cs*B.n*d;cv.style.width=cs*B.n+'px';cv.style.height=cs*B.n+'px';cx.setTransform(d,0,0,d,0,0)}
 const ok=im=>im&&im.complete&&im.naturalWidth;
@@ -215,12 +215,12 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
  party();$('bar').style.display='none';$('nxt').style.display='';
- $('nxt').onclick=()=>{stopParty();$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
+ const res=()=>{stopParty();$('nxt').textContent='けっかを見る ▶';$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
   '<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
-  '<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">もういちど</button>':'')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>';
-  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()}}}
+  (s<3?'<div class="sub" style="font-weight:700">'+(!bok?'ほねを おなじ色のリードで ひろうと ★がふえるよ':!full?'あいているマスを ぜんぶうめると ★3！':'ヒントなしで ★3を ねらおう！')+'</div>':'<div class="sub" style="font-weight:700">パーフェクト！ みんな大よろこび！</div>')+'<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">★3に ちょうせん</button>':'<button class="pill pbtn" id="ag">もういちど</button>')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>'+'<button class="lk2" id="lk">盤面を もういちど見る</button>';
+  $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()};$('lk').onclick=()=>{hide();$('m').textContent='盤面を見ているよ。「けっかを見る」で もどれます'}};$('nxt').onclick=res}
 function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Object.entries(daily.best).sort((a,b)=>a[1]-b[1]).slice(0,10);
  const tot=Object.values(stars).reduce((a,b)=>a+b,0),full=Object.values(stars).filter(v=>v===3).length;
  $('bx').innerHTML='<div class="rb">きろく</div><div style="font-weight:900;font-size:13px;text-align:left;display:flex;align-items:center;gap:4px"><img src="'+N('i_daily')+'" style="width:22px">きょうのおさんぽ ベストタイム</div>'+
