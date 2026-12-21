@@ -64,9 +64,15 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 .nnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.nnav .pbtn{height:44px;font-size:15px;margin:0;flex:1}
 .cover{text-align:center;padding:14px 0}.cover img.lg{width:100%}.cover .row9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.cover .row9 button{border:0;background:none;padding:0;font:inherit;color:inherit;font-size:11px;font-weight:700}.cover .row9 img{width:56px;height:56px;object-fit:contain}
 .lk2{display:block;margin:6px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#8a5a2a;text-decoration:underline;cursor:pointer}
+
+.coinrow{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:15px;margin:-4px 0 6px}.coinrow img{width:22px}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:44vh;overflow:auto;padding:2px}
+.skc{background:rgba(255,255,255,.65);border:2px solid transparent;border-radius:12px;padding:4px;font-size:12px}.skc.use{border-color:#f0a020}
+.skc canvas{width:100%;height:auto;border-radius:8px;display:block}.skc b{display:block;margin:2px 0}
+.skc button{border:0;font:inherit;font-weight:900;font-size:12px;height:30px;width:100%;color:#5a3d22;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}.skc button img{width:16px}
 </style></head><body class="ttl"><div class="wrap">
 <div id="title"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル">
- <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button></div>
+ <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp" alt="">なかまノート</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
 <div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="grid"></div></div>
 <div id="game" style="display:none">
@@ -77,7 +83,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 <div id="nb"><div class="note" id="note"></div></div>
-</div><script>
+</div><script src="../../coins.js"></script><script>
 const $=id=>document.getElementById(id),N_ST=100,vt='natural';
 const COL=['#e8553f','#2f7fd6','#f0b000','#3fae4a','#9b5fd0','#ff8a1f','#10a8a0','#8a5a3a','#e2508f'];
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -113,6 +119,45 @@ const PAIRS=[
  {d:7,o:6,dn:'ジェット',on:'リク',t:[['リク','宿題より おさんぽだ！'],['ジェット','ボール、投げて投げて！'],['リク','ジェットは かしこいなぁ'],['ジェット','ボクが 道案内するね'],['リク','よーし、ダッシュだ！'],['ジェット','右、左、まっすぐ！']],c:[['リク','みんなで 公園いこうぜ！'],['ジェット','列を ととのえて〜！'],['リク','ボール持ってきた！']]},
  {d:8,o:8,dn:'チャコ',on:'マルさん',t:[['マルさん','焼きたてパンの においがするね'],['チャコ','マルさんの ごはん だいすき！'],['マルさん','お店の前まで 歩こうか'],['チャコ','ちょっと こわいけど…がんばる'],['マルさん','チャコは お店の看板犬だね'],['チャコ','プルプル…（さむい）']],c:[['マルさん','あとで みんなに パンを配ろう'],['チャコ','みんな いっしょなら こわくない！'],['マルさん','いい おさんぽ日和だ']]}];
 const CL=i=>COL[B.ch[i]];
+
+// ---- リードの描画（着せかえ対応） ----
+const SKINS=[{id:'para',n:'パラコード',pr:0},{id:'simple',n:'シンプル',pr:0},{id:'stitch',n:'革のステッチ',pr:80},{id:'dot',n:'水玉',pr:100},{id:'stripe',n:'しましま',pr:100},{id:'check',n:'チェック',pr:150},{id:'star',n:'お星さま',pr:150},{id:'paw',n:'肉球',pr:200},{id:'heart',n:'ハート',pr:200},{id:'rainbow',n:'にじいろ',pr:300}];
+let skin=ld('mcld_skin',{own:['para','simple'],use:'para'});
+function trace2(c,P){c.beginPath();c.moveTo(...P[0]);for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];c.quadraticCurveTo(P[k][0],P[k][1],m[0],m[1])}c.lineTo(...P[P.length-1])}
+function dense2(P){const out=[P[0]];let prev=P[0];for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];for(let t=1;t<=8;t++){const u=t/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;out.push([a*prev[0]+b*P[k][0]+c*m[0],a*prev[1]+b*P[k][1]+c*m[1]])}prev=m}out.push(P[P.length-1]);return out}
+function walk(D,step,f,off){let acc=off||0,n=0;for(let k=1;k<D.length;k++){const x0=D[k-1][0],y0=D[k-1][1],dx=D[k][0]-x0,dy=D[k][1]-y0,L=Math.hypot(dx,dy);if(!L)continue;const tx=dx/L,ty=dy/L;while(acc<=L){f(x0+tx*acc,y0+ty*acc,tx,ty,n++);acc+=step}acc-=L}}
+function shape(c,k,X,Y,r,ang){c.save();c.translate(X,Y);c.rotate(ang||0);c.beginPath();
+ if(k==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill()}
+ else if(k==='heart'){c.moveTo(0,r*.8);c.bezierCurveTo(-r*1.3,-r*.1,-r*.6,-r*1.1,0,-r*.35);c.bezierCurveTo(r*.6,-r*1.1,r*1.3,-r*.1,0,r*.8);c.fill()}
+ else if(k==='paw'){c.ellipse(0,r*.25,r*.55,r*.45,0,0,7);c.fill();[[-.55,-.35],[-.2,-.7],[.2,-.7],[.55,-.35]].forEach(([a,b])=>{c.beginPath();c.arc(a*r,b*r,r*.22,0,7);c.fill()})}
+ c.restore()}
+function drawLead(c,P,C,cs,sk){const D=dense2(P),hw=cs*.12;c.lineCap='round';c.lineJoin='round';
+ if(sk==='rainbow'){['#e8553f','#f0a020','#f0d000','#3fae4a','#2f7fd6','#9b5fd0'].forEach((col,k)=>{trace2(c,P);c.strokeStyle=col;c.lineWidth=cs*(.34-k*.016);c.stroke()})}
+ else{trace2(c,P);c.strokeStyle=shade(C,.5);c.lineWidth=cs*.29;c.stroke()}
+ trace2(c,P);c.strokeStyle=C;c.lineWidth=cs*.24;c.stroke();
+ const W='rgba(255,252,240,.9)',dk=shade(C,.62);
+ if(sk==='para'||sk==='rainbow'){const lt=shade(C,1.45);walk(D,cs*.0425,(X,Y,tx,ty,n)=>{const nx=-ty,ny=tx,odd=n%2,ax=X+nx*hw*(odd?1:-1),ay=Y+ny*hw*(odd?1:-1),bx=X+tx*cs*.07,by=Y+ty*cs*.07;
+  c.strokeStyle=dk;c.lineWidth=cs*.035;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();c.strokeStyle=(n%6<2)?'#fffaf0':lt;c.globalAlpha=(n%6<2)?.85:.55;c.lineWidth=cs*.018;c.beginPath();c.moveTo(ax+tx*cs*.012,ay+ty*cs*.012);c.lineTo(bx+tx*cs*.012,by+ty*cs*.012);c.stroke();c.globalAlpha=1})}
+ else if(sk==='simple'){trace2(c,P);c.strokeStyle=W;c.lineWidth=Math.max(1.5,cs*.035);c.setLineDash([cs*.12,cs*.09]);c.stroke();c.setLineDash([])}
+ else if(sk==='stitch'){[1,-1].forEach(sg=>{c.save();const Q=D;c.beginPath();Q.forEach((q,k)=>{const r=Q[Math.min(k+1,Q.length-1)],s0=Q[Math.max(k-1,0)],dx=r[0]-s0[0],dy=r[1]-s0[1],L=Math.hypot(dx,dy)||1,x=q[0]-dy/L*hw*.7*sg,y=q[1]+dx/L*hw*.7*sg;k?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle=W;c.lineWidth=Math.max(1.2,cs*.022);c.setLineDash([cs*.06,cs*.05]);c.stroke();c.restore()});c.setLineDash([])}
+ else if(sk==='dot'){c.fillStyle=W;walk(D,cs*.16,(X,Y,tx,ty,n)=>{const o=(n%2?1:-1)*hw*.45;c.beginPath();c.arc(X-ty*o,Y+tx*o,cs*.035,0,7);c.fill()},cs*.06)}
+ else if(sk==='stripe'){c.strokeStyle=W;c.lineWidth=cs*.04;c.lineCap='butt';walk(D,cs*.11,(X,Y,tx,ty)=>{c.beginPath();c.moveTo(X-ty*hw+tx*cs*.03,Y+tx*hw+ty*cs*.03);c.lineTo(X+ty*hw-tx*cs*.03,Y-tx*hw-ty*cs*.03);c.stroke()});c.lineCap='round'}
+ else if(sk==='check'){c.fillStyle='rgba(255,252,240,.55)';walk(D,cs*.09,(X,Y,tx,ty,n)=>{[-1,1].forEach((sg,k)=>{if((n+k)%2)return;const cx2=X-ty*hw*.5*sg,cy2=Y+tx*hw*.5*sg;c.save();c.translate(cx2,cy2);c.rotate(Math.atan2(ty,tx));c.fillRect(-cs*.045,-cs*.055,cs*.09,cs*.11);c.restore()})})}
+ else if(['star','paw','heart'].includes(sk)){c.fillStyle=W;walk(D,cs*.22,(X,Y,tx,ty)=>shape(c,sk,X,Y,cs*.075,sk==='star'?0:Math.atan2(ty,tx)+Math.PI/2),cs*.11)}
+ c.save();c.translate(-cs*.025,-cs*.03);trace2(c,P);c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=cs*.05;c.stroke();c.restore();
+ return D}
+const coinsNow=()=>{try{return (JSON.parse(localStorage.getItem('mcgc_p'))||{}).coins||0}catch(e){return 0}};
+function spend(n){try{const P=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((P.coins||0)<n)return false;P.coins-=n;P.spent=(P.spent||0)+n;localStorage.setItem('mcgc_p',JSON.stringify(P));return true}catch(e){return false}}
+function shop(){const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow"><img src="../../img/coin_paw.webp" alt="">'+coinsNow()+' コイン</div><div class="sk">'+
+  SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp" alt="">'+k.pr)+'</button></div>'}).join('')+
+  '</div><div class="sub">コインは ゲームセンターの ゲームを クリアすると たまるよ</div><div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';
+  $('bx').querySelectorAll('.skc canvas').forEach(cv2=>{const c=cv2.getContext('2d'),k=cv2.dataset.k;c.fillStyle='#fbf3df';c.fillRect(0,0,200,110);drawLead(c,[[22,30],[100,30],[100,80],[178,80]],'#e8553f',90,k)});
+  $('bx').querySelectorAll('.skc button').forEach(b=>b.onclick=()=>{const k=SKINS.find(x=>x.id===b.dataset.k);
+   if(skin.own.includes(k.id)){skin.use=k.id;sv('mcld_skin',skin);tone(660,.08);r();return}
+   if(coinsNow()<k.pr){b.textContent='コインが たりない';tone(260,.12,'square',.03);setTimeout(r,900);return}
+   ask2(k.n+'を '+k.pr+'コインで かいますか？',()=>{if(spend(k.pr)){skin.own.push(k.id);skin.use=k.id;sv('mcld_skin',skin);[784,988,1175].forEach((f,i)=>tone(f,.12,'triangle',.06,i*.06))}shop()},shop)});
+  $('gm').onclick=hide};r();$('ov').style.display='flex'}
+function ask2(t,yes,no){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:14px 0">'+t+'</div><div class="obtn"><button class="pill pbtn" id="no">やめる</button><button class="pill pbtn" id="yes">かう</button></div>';$('no').onclick=no;$('yes').onclick=yes}
 let hintsLeft=2,looking=false,resFn=null;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0,hinted=false;
 const cv=$('bd'),cx=cv.getContext('2d');
@@ -142,27 +187,8 @@ function draw(){const n=B.n;cx.clearRect(0,0,n*cs,n*cs);
  for(const [x,y] of B.pud)pic('pud',x*cs+cs/2,y*cs+cs/2,cs*.86);
  for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2;cx.strokeStyle=CL(b.c);cx.lineWidth=Math.max(2.5,cs*.06);cx.setLineDash([cs*.08,cs*.06]);cx.beginPath();cx.arc(X,Y,cs*.38,0,7);cx.stroke();cx.setLineDash([])}
  cx.lineCap='round';cx.lineJoin='round';const now=performance.now();
- const trace=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]);cx.beginPath();cx.moveTo(...P[0]);for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];cx.quadraticCurveTo(P[k][0],P[k][1],m[0],m[1])}cx.lineTo(...P[P.length-1])};
- const dense=p=>{const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]),out=[P[0]];let prev=P[0];
-  for(let k=1;k<P.length-1;k++){const m=[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2];
-   for(let t=1;t<=8;t++){const u=t/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;out.push([a*prev[0]+b*P[k][0]+c*m[0],a*prev[1]+b*P[k][1]+c*m[1]])}prev=m}
-  out.push(P[P.length-1]);return out};
- for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const C=CL(i),hw=cs*.12;
-  if(vt==='neon'){cx.shadowColor=C;cx.shadowBlur=12}
-  trace(p);cx.strokeStyle=shade(C,.5);cx.lineWidth=cs*.29;cx.stroke();cx.shadowBlur=0;
-  cx.strokeStyle=C;cx.lineWidth=cs*.24;cx.stroke();
-  // パラコード風の編み目（進む向きに合わせたヘリンボーン）
-  const D=dense(p),step=cs*.085,sk=cs*.07,dk=shade(C,.62),lt=shade(C,1.45),tr=vt==='neon'?'#ffffff':(vt==='retro'?'#fff3d6':'#fffaf0');
-  let acc=0,n=0;cx.lineCap='round';
-  for(let k=1;k<D.length;k++){const x0=D[k-1][0],y0=D[k-1][1],dx=D[k][0]-x0,dy=D[k][1]-y0,L=Math.hypot(dx,dy);if(!L)continue;const tx=dx/L,ty=dy/L,nx=-ty,ny=tx;
-   while(acc<=L){const X=x0+tx*acc,Y=y0+ty*acc,odd=n%2;
-    const ax=X+nx*hw*(odd?1:-1),ay=Y+ny*hw*(odd?1:-1),bx=X+tx*sk,by=Y+ty*sk;
-    cx.strokeStyle=dk;cx.lineWidth=cs*.035;cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(bx,by);cx.stroke();
-    cx.strokeStyle=(n%6<2)?tr:lt;cx.globalAlpha=(n%6<2)?.85:.55;cx.lineWidth=cs*.018;cx.beginPath();cx.moveTo(ax+tx*cs*.012,ay+ty*cs*.012);cx.lineTo(bx+tx*cs*.012,by+ty*cs*.012);cx.stroke();cx.globalAlpha=1;
-    acc+=step/2;n++}
-   acc-=L}
-  cx.save();cx.translate(-cs*.025,-cs*.03);trace(p);cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=cs*.05;cx.stroke();cx.restore();
-   const dEnd=eq(p[0],...B.pairs[i][0])?D[0]:(eq(p[p.length-1],...B.pairs[i][0])?D[D.length-1]:null);
+ for(let i=0;i<paths.length;i++){const p=paths[i];if(p.length<2)continue;const P=p.map(([x,y])=>[x*cs+cs/2,y*cs+cs/2]);const D=drawLead(cx,P,CL(i),cs,skin.use);
+  const dEnd=eq(p[0],...B.pairs[i][0])?D[0]:(eq(p[p.length-1],...B.pairs[i][0])?D[D.length-1]:null);
   if(dEnd&&D.length>2){const q=dEnd===D[0]?D[3]||D[1]:D[D.length-4]||D[D.length-2],ang=Math.atan2(q[1]-dEnd[1],q[0]-dEnd[0]);cx.save();cx.translate(dEnd[0]+Math.cos(ang)*cs*.52,dEnd[1]+Math.sin(ang)*cs*.52);cx.rotate(ang+Math.PI);pic('nas',0,0,cs*.36);cx.restore()}}
  for(const b of B.bones){const X=b.x*cs+cs/2,Y=b.y*cs+cs/2,g=boneGot(b);pic(g?'bone_on':'bone',X,Y,cs*(g?.86:.66))}
  anims=anims.filter(a=>now-a.t<700);
@@ -212,6 +238,7 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  if(mode==='daily'){const d=todayStr(),y=todayStr(new Date(Date.now()-864e5));if(daily.last!==d){daily.streak=daily.last===y?daily.streak+1:1;daily.last=d;daily.max=Math.max(daily.max||0,daily.streak)}
   best=daily.best[d];if(!hinted&&(!best||el<best)){nb=!!best;daily.best[d]=+el.toFixed(1);best=daily.best[d]}sv('mcld_daily',daily);extra='<img src="'+N('i_streak')+'" style="width:18px;vertical-align:-4px"> れんぞく '+daily.streak+'日'}
  else{if((stars[st]||0)<s){stars[st]=s;sv('mcld_stars',stars)}best=times[st];if(!hinted&&(!best||el<best)){nb=!!best;times[st]=+el.toFixed(1);best=times[st];sv('mcld_time',times)}}
+ try{window.MC&&MC.report('lead','clear',{lv:mode==='daily'?3:Math.min(4,1+Math.floor((st-1)/25)),stars:s})}catch(e){}
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
  party();$('bar').style.display='none';
@@ -263,7 +290,7 @@ function select(){show('sel');let h='';const tot=Object.values(stars).reduce((a,
  for(let s=1;s<=N_ST;s++){const t=TIERS.find(t=>t.a===s);if(t)h+='<h3><img src="'+N('paw')+'" alt="">'+t.n+'×'+t.n+'<span>'+(t.bn?'ほねあり':'')+(t.pd[1]?'・水たまりあり':'')+'</span></h3>';
   const v=stars[s]||0,u=unlocked(s);h+='<button class="tile'+(u?'':' lk')+'" data-s="'+s+'" style="background-image:url('+N(u?(v?'st_c':'st_n'):'st_l')+')">'+s+(u?'<span class="ss">'+[1,2,3].map(k=>star(k<=v)).join('')+'</span>':'')+'</button>'}
  $('grid').innerHTML=h;$('grid').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(unlocked(s))load(s)})}
-$('m').onclick=()=>{if(done&&looking&&resFn)resFn()};$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;
+$('m').onclick=()=>{if(done&&looking&&resFn)resFn()};$('tShop').onclick=shop;$('tNote').onclick=()=>noteOpen(0);$('tSel').onclick=select;$('tRank').onclick=ranking;$('tSet').onclick=settings;$('sBack').onclick=title;
 function ask(t,yes){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:10px 0 6px">'+t+'</div><div class="sub">遊んでいる途中のステージは 保存されません</div><div class="obtn"><button class="pill pbtn" id="no">いいえ</button><button class="pill pbtn" id="yes">はい</button></div>';$('ov').style.display='flex';$('no').onclick=hide;$('yes').onclick=()=>{hide();yes()}}
 $('gHome').onclick=()=>ask('ホームに もどりますか？',()=>{location.href='../../'});$('gTitle').onclick=$('bTitle').onclick=()=>ask('タイトルに もどりますか？',title);
 $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop());tone(400,.06,'sine',.04);draw()};
