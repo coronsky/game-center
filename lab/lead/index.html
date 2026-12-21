@@ -99,7 +99,7 @@ body.ttl{background-image:url(img/n/title_bg.webp)}
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 <div id="nb"><div class="note" id="note"></div></div>
-</div><script src="../../coins.js"></script><script>
+</div><script src="../../coins.js"></script><script src="../../pill.js"></script><script>
 const $=id=>document.getElementById(id),N_ST=100,vt='natural';
 const COL=['#e8553f','#2f7fd6','#f0b000','#3fae4a','#9b5fd0','#ff8a1f','#10a8a0','#8a5a3a','#e2508f'];
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -333,6 +333,6 @@ $('bUndo').onclick=()=>{if(done||!hist.length)return;paths=JSON.parse(hist.pop()
 $('bHint').onclick=hint;$('bReset').onclick=()=>load(st,mode);$('bSet').onclick=settings;
 addEventListener('resize',()=>{if(B&&$('game').style.display!=='none'){size();draw()}});
 new MutationObserver(()=>{if(B&&$('game').style.display!=='none'){size();draw()}}).observe(document.body,{attributes:true,attributeFilter:['style']});
-title();
+title();MCPill('.pill');
 </script><script src="../../fit.js" defer></script><script src="../../bgm.js" data-mount=".wrap" defer></script>
 </body></html>
