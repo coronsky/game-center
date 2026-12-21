@@ -101,6 +101,12 @@ html,body{overscroll-behavior:none;overflow-x:hidden}
 @keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}45%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r)*.5))}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--fy)) rotate(var(--r))}}
 #bw.glow:before{content:"";position:absolute;inset:-7%;border-radius:18px;box-shadow:0 0 0 5px rgba(255,214,90,.95),0 0 34px 14px rgba(255,210,70,.9);animation:glw 1s ease-in-out infinite;pointer-events:none;z-index:3}
 @keyframes glw{50%{box-shadow:0 0 0 8px rgba(255,236,150,1),0 0 56px 24px rgba(255,220,100,.95)}}
+
+.pen{font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Arial Rounded MT Bold",sans-serif;font-weight:900;font-size:21px;letter-spacing:.04em;white-space:nowrap;
+ color:transparent;background:repeating-linear-gradient(115deg,#6b4423 0 1.2px,#8a5a2e 1.2px 2.4px,#5a3a1c 2.4px 3.2px,#7c4f28 3.2px 4.4px);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-stroke:.6px #4a2e14;filter:drop-shadow(0 0 0 #fffaf0) drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(0 1.5px 0 #fffaf0) drop-shadow(0 -1.5px 0 #fffaf0);display:inline-block;transform:rotate(-2deg);animation:penin .5s ease-out}
+@keyframes penin{0%{transform:rotate(-2deg) scale(.6);opacity:0}70%{transform:rotate(-2deg) scale(1.08)}100%{transform:rotate(-2deg) scale(1);opacity:1}}
+.flv{font-size:12.5px;font-weight:700;margin:-2px 0 4px;color:#7a5230}
 </style></head><body class="ttl"><div class="wrap">
 <div id="title"><div id="tscene"><img class="tbg" src="img/n/title_bg.webp" alt=""><img class="tsw" src="img/n/tree_l.webp" style="left:0.000%;top:0.000%;width:34.722%;height:13.683%;transform-origin:0% 70%" alt=""><img class="tsw" src="img/n/tree_r.webp" style="left:66.667%;top:0.000%;width:33.333%;height:13.683%;transform-origin:100% 70%;animation-delay:-1.3s" alt=""><img class="tsw2" src="img/n/tree_l2.webp" style="left:0.000%;top:22.283%;width:23.611%;height:12.901%;transform-origin:40% 100%" alt=""><img class="tsw2" src="img/n/tree_r2.webp" style="left:80.556%;top:20.328%;width:19.444%;height:13.292%;transform-origin:60% 100%;animation-delay:-1.3s" alt=""><img class="bl bc" src="img/n/blink_c1.webp" style="left:19.861%;top:42.846%;width:7.778%;height:3.597%" alt=""><img class="bl bc" src="img/n/blink_c2.webp" style="left:32.639%;top:42.064%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m1.webp" style="left:60.556%;top:41.986%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m2.webp" style="left:72.361%;top:42.611%;width:7.778%;height:3.597%" alt=""></div><div class="pill cpill" id="tCoin"></div><div class="logoW"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル"><img class="logoL" src="img/n/logo_lead.webp" alt=""><i class="shine"></i></div>
  <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp" alt="">なかまノート</button></div>
@@ -296,6 +302,15 @@ function hint(){if(done)return;if(hintsLeft<=0){$('m').textContent='ヒントは
  hinted=true;hintsLeft--;hb();startClock();anims.push({i,t:performance.now()});talk(i);tone(700,.15,'triangle',.06);draw();$('m').textContent='ヒントを使ったよ（このステージは★2まで）';check()}
 const fmt=s=>s<60?s.toFixed(1)+'びょう':Math.floor(s/60)+'ふん'+(s%60).toFixed(1)+'びょう';
 const hide=()=>{$('ov').style.display='none';$('bx').classList.remove('wide')};
+
+function goalTitle(s){const T={1:['なんとか しゅっぱつ！','まずは 出発だワン！','おさんぽ しゅっぱつ！'],2:['いい おさんぽ日和！','みんな ごきげん♪','おさんぽ しゅっぱつ！'],3:['パーフェクト おさんぽ！','さいこうの おさんぽ！','みんな 大よろこび！']};
+ if(mode==='daily'&&s>=2&&Math.random()<.5)return'きょうも いってきます！';const L=T[s]||T[1];return L[Math.random()*L.length|0]}
+function goalSub(s){const n=B.n,fast=el>0&&el<n*n*.55,slow=el>n*n*2.2;const opts=[];
+ if(fast)opts.push('はやっ！ ダッシュで しゅっぱつ！');if(slow)opts.push('のんびり おさんぽ スタート');
+ if(mode==='daily'&&daily.streak>1)opts.push(daily.streak+'日れんぞく おさんぽ！');
+ const P=PAIRS[B.ch[Math.random()*B.ch.length|0]];opts.push([P.on+'も にっこり！',P.dn+'も しっぽ ふりふり！',P.dn+'と '+P.on+'も ごきげん！'][Math.random()*3|0]);
+ if(s===3)opts.push('リードも ばっちり きれいに つながったね');
+ return opts[Math.random()*opts.length|0]}
 function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInterval(tick);el=t0?(performance.now()-t0)/1000:0;$('tm').textContent=el.toFixed(1);
  const f=paths.reduce((a,p)=>a+p.length,0),full=f===B.n*B.n-B.pud.length,bok=B.bones.every(boneGot);let s=1+(bok?1:0)+(full?1:0);if(hinted)s=Math.min(s,2);
  let nb=false,best,extra='';
@@ -306,7 +321,7 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'triangle',.07,k*.08));$('m').textContent=s===3?'みんなで おさんぽに しゅっぱーつ！':'しゅっぱつ！ ★3も ねらってみよう';
  const ck=(o,t)=>(o?'✅ ':'⬜ ')+t;
  party();sparkle();$('bar').style.visibility='hidden';
- const res=()=>{stopParty();looking=false;$('bx').innerHTML='<div class="rb">おさんぽ しゅっぱつ！</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
+ const res=()=>{stopParty();looking=false;$('bx').innerHTML='<div class="rb"><span class="pen">'+goalTitle(s)+'</span></div><div class="flv">'+goalSub(s)+'</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
   (got?'<div class="coinrow" style="font-size:13px;white-space:nowrap"><img src="../../img/coin_paw.webp" alt=""><b style="font-size:16px">+'+got+'</b>コイン　<span style="font-size:11px">もっている '+coinsNow()+'</span></div>':'')+'<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
