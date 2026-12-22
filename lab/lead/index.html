@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>【叩き台】コロン＆ムーンのお散歩リードパズル</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Rounded Mplus 1c",sans-serif;color:#5a3d22;background:#cfe6a8 url(img/n/bg.webp) center/cover fixed no-repeat;min-height:100vh;user-select:none;-webkit-user-select:none}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Rounded Mplus 1c",sans-serif;color:#5a3d22;background:#cfe6a8 url(img/n/bg.webp?v=28) center/cover fixed no-repeat;min-height:100vh;user-select:none;-webkit-user-select:none}
 body.ttl{background-image:none;background-color:#cfe6a8;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none}
 #tscene{position:fixed;z-index:0;pointer-events:none;overflow:hidden}#tscene img{position:absolute;display:block}
 #tscene .tbg{left:0;top:0;width:100%;height:100%}
@@ -12,7 +12,7 @@ body.ttl{background-image:none;background-color:#cfe6a8;position:fixed;inset:0;w
 @media (prefers-reduced-motion:reduce){#tscene .tsw,#tscene .tsw2{animation:none}}
 .wrap{position:relative;max-width:460px;margin:0 auto;padding:44px 12px 24px;min-height:100vh}
 #mcBgm{left:10px!important;top:8px!important}#mcSizeBtn{right:10px!important;top:6px!important}
-.pill{background:url(img/n/pill.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
+.pill{background:url(img/n/pill.webp?v=28) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
 .pill img{width:28px;height:28px;object-fit:contain}
 .pbtn{border:0;font:inherit;color:inherit;cursor:pointer;width:100%;height:60px;font-size:18px;margin:8px 0}
 .pbtn small{font-size:11px;font-weight:700;opacity:.8;margin-left:4px}
@@ -22,7 +22,7 @@ body.ttl{background-image:none;background-color:#cfe6a8;position:fixed;inset:0;w
 #title .logoW{position:relative;margin:2vh auto 0;animation:fuwa 3.6s ease-in-out infinite;transform-origin:50% 60%}
 #title .logo{display:block;width:100%;filter:drop-shadow(0 4px 4px rgba(80,50,20,.28))}
 #title .logoL{position:absolute;inset:0;width:100%;pointer-events:none;animation:lglow 1.8s ease-in-out infinite}
-#title .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/n/logo.webp) center/100% 100% no-repeat;mask:url(img/n/logo.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:shine 4.5s ease-in-out infinite}
+#title .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/n/logo.webp?v=28) center/100% 100% no-repeat;mask:url(img/n/logo.webp?v=28) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:shine 4.5s ease-in-out infinite}
 @keyframes fuwa{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
 @keyframes lglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,0)) brightness(1)}50%{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,240,200,.9)) brightness(1.18)}}
 @keyframes shine{0%,55%{background-position:150% 0}85%,100%{background-position:-50% 0}}
@@ -41,7 +41,7 @@ body.ttl{background-image:none;background-color:#cfe6a8;position:fixed;inset:0;w
 .wb{position:relative}.wb .cnt{position:absolute;right:-2px;top:-2px;min-width:20px;height:20px;border-radius:10px;background:#e8553f;color:#fff;font-size:12px;font-weight:900;line-height:20px;border:2px solid #fff}.wb.off{filter:grayscale(1) opacity(.5)}
 .nxt{max-width:300px;margin:12px auto 0;display:block;font-size:20px;animation:pp 1s ease-in-out infinite}
 #bw{position:relative;margin:4.5% auto 0;width:fit-content}
-#bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp) center/100% 100% no-repeat;pointer-events:none}
+#bw:after{content:"";position:absolute;inset:-6.1% -5.7% -5.9% -5.7%;background:url(img/n/frame.webp?v=28) center/100% 100% no-repeat;pointer-events:none}
 #bd{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 html,body{overscroll-behavior:none;overflow-x:hidden}
 #game{overflow-x:clip}#mid{overflow:visible}
@@ -51,9 +51,9 @@ html,body{overscroll-behavior:none;overflow-x:hidden}
 .tb:after{content:"";position:absolute;left:var(--tx,50%);bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
 @keyframes tb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 #ov{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-#ov .bx{width:100%;max-width:340px;text-align:center;padding:56px 30px 30px;border:0 solid transparent;border-image:url(img/n/panel.webp) 64 44 44 44 fill / 46px 31px 31px 31px stretch;position:relative}
+#ov .bx{width:100%;max-width:340px;text-align:center;padding:56px 30px 30px;border:0 solid transparent;border-image:url(img/n/panel.webp?v=28) 64 44 44 44 fill / 46px 31px 31px 31px stretch;position:relative}
 #ov .bx.wide{max-width:min(460px,98vw);padding:56px 22px 26px}#ov .bx.wide .rb{width:78%;margin:-2% auto 4%;font-size:18px}
-.rb{width:112%;margin:-2% -6% 4%;aspect-ratio:2.9;background:url(img/n/ribbon.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:5%;font-weight:900;font-size:17px;color:#4a5a22}
+.rb{width:112%;margin:-2% -6% 4%;aspect-ratio:2.9;background:url(img/n/ribbon.webp?v=28) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:5%;font-weight:900;font-size:17px;color:#4a5a22}
 .bigst{display:flex;justify-content:center;gap:4px;margin:0 0 4px}.bigst img{width:46px;height:46px}
 .aw{display:flex;justify-content:center;gap:8px;min-height:10px}.aw img{width:50px;height:50px;object-fit:contain;animation:pop .5s ease-out}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
@@ -111,16 +111,22 @@ html,body{overscroll-behavior:none;overflow-x:hidden}
 .rb{position:relative}.rb .arc{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;animation:penin2 .5s ease-out}
 .rb .atx{font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Arial Rounded MT Bold",sans-serif;font-weight:900;letter-spacing:1px}
 @keyframes penin2{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-</style></head><body class="ttl"><div class="wrap">
-<div id="title"><div id="tscene"><img class="tbg" src="img/n/title_bg.webp" alt=""><img class="tsw" src="img/n/tree_l.webp" style="left:0.000%;top:0.000%;width:34.722%;height:13.683%;transform-origin:0% 70%" alt=""><img class="tsw" src="img/n/tree_r.webp" style="left:66.667%;top:0.000%;width:33.333%;height:13.683%;transform-origin:100% 70%;animation-delay:-1.3s" alt=""><img class="tsw2" src="img/n/tree_l2.webp" style="left:0.000%;top:22.283%;width:23.611%;height:12.901%;transform-origin:40% 100%" alt=""><img class="tsw2" src="img/n/tree_r2.webp" style="left:80.556%;top:20.328%;width:19.444%;height:13.292%;transform-origin:60% 100%;animation-delay:-1.3s" alt=""><img class="bl bc" src="img/n/blink_c1.webp" style="left:19.861%;top:42.846%;width:7.778%;height:3.597%" alt=""><img class="bl bc" src="img/n/blink_c2.webp" style="left:32.639%;top:42.064%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m1.webp" style="left:60.556%;top:41.986%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m2.webp" style="left:72.361%;top:42.611%;width:7.778%;height:3.597%" alt=""></div><div class="pill cpill" id="tCoin"></div><div class="logoW"><img class="logo" src="img/n/logo.webp" alt="コロン＆ムーンのお散歩リードパズル"><img class="logoL" src="img/n/logo_lead.webp" alt=""><i class="shine"></i></div>
- <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp" alt="">なかまノート</button></div>
+
+#load{position:fixed;inset:0;z-index:50;background:#fbf3df;display:flex;align-items:center;justify-content:center;transition:opacity .4s;font-weight:900;color:#7a5230}
+#load.out{opacity:0;pointer-events:none}.ld{text-align:center}.pw{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.pw i{width:16px;height:16px;border-radius:50%;background:#c99a5e;animation:lb .9s ease-in-out infinite}.pw i:nth-child(2){animation-delay:.15s}.pw i:nth-child(3){animation-delay:.3s}
+@keyframes lb{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-10px);opacity:1}}
+.lbar{width:180px;height:8px;border-radius:4px;background:#efe2c6;margin:10px auto 0;overflow:hidden}.lbar b{display:block;height:100%;width:0;background:#e2a64a;transition:width .2s}
+</style></head><body class="ttl"><div id="load"><div class="ld"><div class="pw"><i></i><i></i><i></i></div><div>よみこみちゅう…</div><div class="lbar"><b id="lpr"></b></div></div></div><div class="wrap">
+<div id="title"><div id="tscene"><img class="tbg" src="img/n/title_bg.webp?v=28" alt=""><img class="tsw" src="img/n/tree_l.webp?v=28" style="left:0.000%;top:0.000%;width:34.722%;height:13.683%;transform-origin:0% 70%" alt=""><img class="tsw" src="img/n/tree_r.webp?v=28" style="left:66.667%;top:0.000%;width:33.333%;height:13.683%;transform-origin:100% 70%;animation-delay:-1.3s" alt=""><img class="tsw2" src="img/n/tree_l2.webp?v=28" style="left:0.000%;top:22.283%;width:23.611%;height:12.901%;transform-origin:40% 100%" alt=""><img class="tsw2" src="img/n/tree_r2.webp?v=28" style="left:80.556%;top:20.328%;width:19.444%;height:13.292%;transform-origin:60% 100%;animation-delay:-1.3s" alt=""><img class="bl bc" src="img/n/blink_c1.webp?v=28" style="left:19.861%;top:42.846%;width:7.778%;height:3.597%" alt=""><img class="bl bc" src="img/n/blink_c2.webp?v=28" style="left:32.639%;top:42.064%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m1.webp?v=28" style="left:60.556%;top:41.986%;width:7.778%;height:3.597%" alt=""><img class="bl bm" src="img/n/blink_m2.webp?v=28" style="left:72.361%;top:42.611%;width:7.778%;height:3.597%" alt=""></div><div class="pill cpill" id="tCoin"></div><div class="logoW"><img class="logo" src="img/n/logo.webp?v=28" alt="コロン＆ムーンのお散歩リードパズル"><img class="logoL" src="img/n/logo_lead.webp?v=28" alt=""><i class="shine"></i></div>
+ <div class="btns"><button class="pill pbtn" id="tStart"></button><div class="g2"><button class="pill pbtn" id="tSel">ステージえらび</button><button class="pill pbtn" id="tDaily"></button><button class="pill pbtn" id="tRank"><img src="img/n/md_gold.webp?v=28" alt="">きろく</button><button class="pill pbtn" id="tSet"><img src="img/n/paw.webp?v=28" alt="">あそびかた</button><button class="pill pbtn" id="tShop"><img src="img/n/nas.webp?v=28" alt="">リードやさん</button><button class="pill pbtn" id="tNote"><img src="img/chara/d0.webp?v=28" alt="">なかまノート</button></div>
  <a class="lablink" href="../">← ラボにもどる</a></div></div>
-<div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="sgrid"></div></div>
+<div id="sel" style="display:none"><div class="hdr"><button class="wb" id="sBack" style="background-image:url(img/n/b_menu.webp?v=28)" aria-label="タイトル"></button><div class="pill" id="sTot"></div></div><div id="sgrid"></div></div>
 <div id="game" style="display:none">
- <div class="top"><button class="wb sm" id="gHome" style="background-image:url(img/n/b_home.webp)" aria-label="ホーム"></button><button class="wb sm" id="gTitle" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button><div class="pill" id="lvh"></div><div class="pill"><img src="img/n/i_time.webp" alt=""><span id="tm">0.0</span></div><div class="pill" id="bnp"><img src="img/n/i_bone.webp" alt=""><span id="bn">-</span></div></div>
+ <div class="top"><button class="wb sm" id="gHome" style="background-image:url(img/n/b_home.webp?v=28)" aria-label="ホーム"></button><button class="wb sm" id="gTitle" style="background-image:url(img/n/b_menu.webp?v=28)" aria-label="タイトル"></button><div class="pill" id="lvh"></div><div class="pill"><img src="img/n/i_time.webp?v=28" alt=""><span id="tm">0.0</span></div><div class="pill" id="bnp"><img src="img/n/i_bone.webp?v=28" alt=""><span id="bn">-</span></div></div>
  <div id="mid"><div id="bw"><canvas id="bd"></canvas></div>
  <div class="pill msg" id="m"></div><button class="pill pbtn nxt" id="nxt" style="display:none">つぎへ ▶</button></div>
- <div class="bar" id="bar"><button class="wb" id="bUndo" style="background-image:url(img/n/b_undo.webp)" aria-label="1手もどす"></button><button class="wb" id="bHint" style="background-image:url(img/n/b_hint.webp)" aria-label="ヒント"><span class="cnt" id="hc">2</span></button><button class="wb" id="bReset" style="background-image:url(img/n/b_reset.webp)" aria-label="やりなおし"></button><button class="wb" id="bSet" style="background-image:url(img/n/b_set.webp)" aria-label="せってい"></button><button class="wb" id="bTitle" style="background-image:url(img/n/b_menu.webp)" aria-label="タイトル"></button></div>
+ <div class="bar" id="bar"><button class="wb" id="bUndo" style="background-image:url(img/n/b_undo.webp?v=28)" aria-label="1手もどす"></button><button class="wb" id="bHint" style="background-image:url(img/n/b_hint.webp?v=28)" aria-label="ヒント"><span class="cnt" id="hc">2</span></button><button class="wb" id="bReset" style="background-image:url(img/n/b_reset.webp?v=28)" aria-label="やりなおし"></button><button class="wb" id="bSet" style="background-image:url(img/n/b_set.webp?v=28)" aria-label="せってい"></button><button class="wb" id="bTitle" style="background-image:url(img/n/b_menu.webp?v=28)" aria-label="タイトル"></button></div>
 </div>
 <div id="ov"><div class="bx" id="bx"></div></div>
 <div id="nb"><div class="note" id="note"></div></div>
@@ -129,8 +135,8 @@ const $=id=>document.getElementById(id),N_ST=100,vt='natural';
 const COL=['#e8553f','#2f7fd6','#f0b000','#3fae4a','#9b5fd0','#ff8a1f','#10a8a0','#8a5a3a','#e2508f'];
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let stars=ld('mcld_stars',{}),times=ld('mcld_time',{}),daily=ld('mcld_daily',{last:'',streak:0,best:{}}),snd=ld('mcld_snd',{on:true}).on!==false;
-const IMG={},N=n=>'img/n/'+n+'.webp';['pud','bone','bone_on','nas'].forEach(n=>{const im=new Image();im.onload=()=>{if(B&&$('game').style.display!=='none')draw()};im.src=N(n);IMG[n]=im});
-const CH={};for(let i=0;i<9;i++)['d','o'].forEach(p=>{const im=new Image();im.onload=()=>{if(B&&$('game').style.display!=='none')draw()};im.src='img/chara/'+p+i+'.webp';CH[p+i]=im});
+const IMG={},N=n=>'img/n/'+n+'.webp?v=28';['pud','bone','bone_on','nas'].forEach(n=>{const im=new Image();im.onload=()=>{if(B&&$('game').style.display!=='none')draw()};im.src=N(n);IMG[n]=im});
+const CH={};for(let i=0;i<9;i++)['d','o'].forEach(p=>{const im=new Image();im.onload=()=>{if(B&&$('game').style.display!=='none')draw()};im.src='img/chara/'+p+i+'.webp?v=28';CH[p+i]=im});
 const star=on=>'<img src="'+N(on?'i_star':'i_star0')+'" alt="">';
 function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;return'rgb('+Math.min(255,Math.round(r*f))+','+Math.min(255,Math.round(g*f))+','+Math.min(255,Math.round(b*f))+')'}
 let ac;function tone(f,d,t,v,w){if(!snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+(w||0);g.gain.setValueAtTime(v||.06,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
@@ -194,15 +200,15 @@ function drawLead(c,P,C,cs,sk){const D=dense2(P),hw=cs*.12;c.lineCap='round';c.l
  return D}
 const coinsNow=()=>{try{return (JSON.parse(localStorage.getItem('mcgc_p'))||{}).coins||0}catch(e){return 0}};
 function spend(n){try{const P=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((P.coins||0)<n)return false;P.coins-=n;P.spent=(P.spent||0)+n;localStorage.setItem('mcgc_p',JSON.stringify(P));return true}catch(e){return false}}
-function shop(){$('bx').classList.add('wide');const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow">もっているコイン<img src="../../img/coin_paw.webp" alt=""><b>'+coinsNow()+'</b>まい</div><div class="sk">'+
-  SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+(!own&&coinsNow()<k.pr?' ng':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp" alt="">'+k.pr+(coinsNow()<k.pr?'<small>あと'+(k.pr-coinsNow())+'</small>':''))+'</button></div>'}).join('')+
+function shop(){$('bx').classList.add('wide');const r=()=>{$('bx').innerHTML='<div class="rb">リードやさん</div><div class="coinrow">もっているコイン<img src="../../img/coin_paw.webp?v=28" alt=""><b>'+coinsNow()+'</b>まい</div><div class="sk">'+
+  SKINS.map(k=>{const own=skin.own.includes(k.id),use=skin.use===k.id;return '<div class="skc'+(use?' use':'')+(!own&&coinsNow()<k.pr?' ng':'')+'"><canvas data-k="'+k.id+'" width="200" height="110"></canvas><b>'+k.n+'</b><button data-k="'+k.id+'" class="pill">'+(use?'つかってる':own?'つかう':'<img src="../../img/coin_paw.webp?v=28" alt="">'+k.pr+(coinsNow()<k.pr?'<small>あと'+(k.pr-coinsNow())+'</small>':''))+'</button></div>'}).join('')+
   '</div><div class="sub">コインは ゲームセンターの ゲームを クリアすると たまるよ</div><div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';
   $('bx').querySelectorAll('.skc canvas').forEach(cv2=>{const c=cv2.getContext('2d'),k=cv2.dataset.k;c.fillStyle='#fbf3df';c.fillRect(0,0,200,110);drawLead(c,[[22,30],[100,30],[100,80],[178,80]],'#e8553f',90,k)});
   $('bx').querySelectorAll('.skc button').forEach(b=>b.onclick=()=>{const k=SKINS.find(x=>x.id===b.dataset.k);
    if(skin.own.includes(k.id)){skin.use=k.id;sv('mcld_skin',skin);tone(660,.08);r();return}
    if(coinsNow()<k.pr){b.textContent='コインが たりない';tone(260,.12,'square',.03);setTimeout(r,900);return}
    ask2(k.n+'を '+k.pr+'コインで かいますか？',()=>{if(spend(k.pr)){skin.own.push(k.id);skin.use=k.id;sv('mcld_skin',skin);[784,988,1175].forEach((f,i)=>tone(f,.12,'triangle',.06,i*.06))}shop()},shop)});
-  $('gm').onclick=()=>{hide();if($('title').style.display!=='none')$('tCoin').innerHTML='<img src="../../img/coin_paw.webp" alt="">'+coinsNow()}};r();$('ov').style.display='flex'}
+  $('gm').onclick=()=>{hide();if($('title').style.display!=='none')$('tCoin').innerHTML='<img src="../../img/coin_paw.webp?v=28" alt="">'+coinsNow()}};r();$('ov').style.display='flex'}
 function ask2(t,yes,no){$('bx').innerHTML='<div class="rb">かくにん</div><div style="font-weight:900;font-size:16px;margin:14px 0">'+t+'</div><div class="obtn"><button class="pill pbtn" id="no">やめる</button><button class="pill pbtn" id="yes">かう</button></div>';$('no').onclick=no;$('yes').onclick=yes}
 let flash=null,tapBak=null;let hintsLeft=2,looking=false,resFn=null;function hb(){$('hc').textContent=hintsLeft;$('bHint').classList.toggle('off',hintsLeft<=0)}
 let st=1,mode='stage',B,paths,cur=-1,cs,done=false,t0=0,el=0,tick=0,hist=[],anims=[],raf=0,hinted=false;
@@ -341,7 +347,7 @@ function check(){if(!paths.every((p,i)=>complete(i)))return;done=true;clearInter
  const res=()=>{stopParty();looking=false;$('bx').innerHTML='<div class="rb">'+arcText(goalTitle(s))+'</div><div class="flv">'+goalSub(s)+'</div><div class="bigst">'+[1,2,3].map(k=>star(k<=s)).join('')+'</div>'+
   '<div class="aw"><img src="'+N('party')+'" alt="">'+(s===3?'<img src="'+N('trophy')+'" alt="">':'')+(nb?'<img src="'+N('crown')+'" alt="">':'')+'</div>'+
   '<div class="cl">'+ck(true,'ぜんぶつないだ')+'<br>'+ck(bok,B.bones.length?'ほねを おなじ色で ひろった':'ほねなし（クリア）')+'<br>'+ck(full,'マスを ぜんぶうめた')+(hinted?'<br>💡 ヒントを使った（★2まで）':'')+'</div>'+
-  (got?'<div class="coinrow" style="font-size:13px;white-space:nowrap"><img src="../../img/coin_paw.webp" alt=""><b style="font-size:16px">+'+got+'</b>コイン　<span style="font-size:11px">もっている '+coinsNow()+'</span></div>':'')+'<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
+  (got?'<div class="coinrow" style="font-size:13px;white-space:nowrap"><img src="../../img/coin_paw.webp?v=28" alt=""><b style="font-size:16px">+'+got+'</b>コイン　<span style="font-size:11px">もっている '+coinsNow()+'</span></div>':'')+'<div class="tm"><img src="'+N('i_time')+'" alt="">'+fmt(el)+(nb?' ベスト更新！':'')+'</div><div class="sub">'+(best?'ベスト '+fmt(best):'')+(extra?'　'+extra:'')+'</div>'+
   (s<3?'<div class="sub" style="font-weight:700">'+(!bok?'ほねを おなじ色のリードで ひろうと ★がふえるよ':!full?'あいているマスを ぜんぶうめると ★3！':'ヒントなしで ★3を ねらおう！')+'</div>':'<div class="sub" style="font-weight:700">パーフェクト！ みんな大よろこび！</div>')+'<div class="obtn">'+(s<3?'<button class="pill pbtn" id="ag">★3に ちょうせん</button>':'<button class="pill pbtn" id="ag">もういちど</button>')+(mode==='stage'&&st<N_ST?'<button class="pill pbtn" id="gn">つぎへ</button>':'<button class="pill pbtn" id="gm">もどる</button>')+'</div>'+'<button class="lk2" id="lk">盤面を もういちど見る</button>';
   $('ov').style.display='flex';const a=$('ag'),g=$('gn'),m=$('gm');if(a)a.onclick=()=>{hide();load(st,mode)};if(g)g.onclick=()=>{hide();load(st+1)};if(m)m.onclick=()=>{hide();mode==='daily'?title():select()};$('lk').onclick=()=>{hide();looking=true;$('m').textContent='盤面をタップすると けっかに もどるよ'}};resFn=res;ptm.push(setTimeout(res,300+B.pairs.length*320+1700))}
 function ranking(){const md=['md_gold','md_silver','md_bronze'];const list=Object.entries(daily.best).sort((a,b)=>a[1]-b[1]).slice(0,10);
@@ -364,10 +370,10 @@ const PROF=[
 let nbi=0;
 function noteOpen(i){nbi=i||0;noteR();$('nb').style.display='flex'}
 function noteR(){const n=PAIRS.length;let h='';
- if(nbi===0){h='<div class="cover"><img class="lg" src="'+N('logo')+'" alt=""><h2>おさんぽ なかまノート</h2><div class="sub">いっしょに おさんぽする 9組の なかまたち</div><div class="row9">'+PAIRS.map((P,i)=>'<button data-i="'+(i+1)+'"><img src="img/chara/d'+P.d+'.webp" alt=""><br>'+P.dn+'</button>').join('')+'</div></div>'}
+ if(nbi===0){h='<div class="cover"><img class="lg" src="'+N('logo')+'" alt=""><h2>おさんぽ なかまノート</h2><div class="sub">いっしょに おさんぽする 9組の なかまたち</div><div class="row9">'+PAIRS.map((P,i)=>'<button data-i="'+(i+1)+'"><img src="img/chara/d'+P.d+'.webp?v=28" alt=""><br>'+P.dn+'</button>').join('')+'</div></div>'}
  else{const i=nbi-1,P=PAIRS[i],F=PROF[i],C=COL[i];
   h='<div class="pg">'+nbi+' / '+n+'</div><div class="tag" style="background:'+C+'"></div>'+
-  '<div class="duo"><div class="ch"><img src="img/chara/d'+P.d+'.webp" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.dn+'</div><div class="sb">'+F.br+'</div></div><img class="hp" src="'+N('paw')+'" alt=""><div class="ch"><img src="img/chara/o'+P.o+'.webp" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.on+'</div><div class="sb">飼い主さん</div></div></div>'+
+  '<div class="duo"><div class="ch"><img src="img/chara/d'+P.d+'.webp?v=28" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.dn+'</div><div class="sb">'+F.br+'</div></div><img class="hp" src="'+N('paw')+'" alt=""><div class="ch"><img src="img/chara/o'+P.o+'.webp?v=28" style="border-color:'+C+';background:'+C+'22" alt=""><div class="nm">'+P.on+'</div><div class="sb">飼い主さん</div></div></div>'+
   '<div class="pf"><b>'+P.dn+'は…</b>'+F.dc+'<br><b>すきなもの</b>'+F.dl+'<br><b>'+P.on+'は…</b>'+F.oc+'<br><b>もちもの</b>'+F.it+'<br><b>おさんぽ</b>'+F.co+
   '<span class="q">「'+P.t[0][1]+'」<small>— '+P.t[0][0]+'</small></span></div>'}
  h+='<div class="nnav"><button class="pill pbtn" id="np">◀</button><button class="pill pbtn" id="nc">とじる</button><button class="pill pbtn" id="nn">▶</button></div>';
@@ -379,7 +385,7 @@ function settings(){const r=()=>{$('bx').innerHTML='<div class="rb">あそびか
   '<div class="how"><b>あそびかた</b><br>ワンコから、おなじ色の飼い主さんまで 指でなぞって リードをのばそう。リードは交差できないよ。水たまりは通れない。<br>★1 ぜんぶつなぐ／★2 ほねを おなじ色のリードで ひろう／★3 マスを ぜんぶうめる<br>💡ヒントは1ステージ2回まで。使うと★2まで。</div><button class="pill pbtn" id="nbk" style="height:50px;font-size:16px"><img src="'+N('paw')+'" alt="">なかまノートを見る</button>'+
   '<div class="obtn"><button class="pill pbtn" id="gm">とじる</button></div>';$('nbk').onclick=()=>{hide();noteOpen(0)};$('sd').onclick=()=>{snd=!snd;sv('mcld_snd',{on:snd});tone(660,.08);r()};$('gm').onclick=hide};r();$('ov').style.display='flex'}
 function nextStage(){for(let s=1;s<=N_ST;s++)if(!stars[s])return s;return N_ST}
-function title(){show('title');$('tCoin').innerHTML='<img src="../../img/coin_paw.webp" alt="">'+coinsNow();const d=todayStr(),y=todayStr(new Date(Date.now()-864e5)),dn=daily.last===d,sk=(daily.last===d||daily.last===y)?daily.streak:0;
+function title(){show('title');$('tCoin').innerHTML='<img src="../../img/coin_paw.webp?v=28" alt="">'+coinsNow();const d=todayStr(),y=todayStr(new Date(Date.now()-864e5)),dn=daily.last===d,sk=(daily.last===d||daily.last===y)?daily.streak:0;
  const ns=nextStage();$('tStart').innerHTML=(Object.keys(stars).length?'つづきから':'はじめる')+'<small>ステージ '+ns+'</small>';$('tStart').onclick=()=>load(ns);
  $('tDaily').innerHTML='<img src="'+N('i_daily')+'" alt="">'+(dn?'きょう ✓':'きょうのおさんぽ')+''+(dn?'<small>クリア済み</small>':'')+(sk?'<small><img src="'+N('i_streak')+'" style="width:16px;height:16px;vertical-align:-3px">'+sk+'日</small>':'');$('tDaily').onclick=()=>load(0,'daily')}
 function select(){show('sel');let h='';const tot=Object.values(stars).reduce((a,b)=>a+b,0);$('sTot').innerHTML='ステージ <img src="'+N('i_star')+'" alt=""> '+tot+' / '+N_ST*3;
@@ -398,6 +404,11 @@ function scene(){const sc=$('tscene');if(!sc)return;const z=parseFloat(document.
 addEventListener('resize',scene);new MutationObserver(scene).observe(document.body,{attributes:true,attributeFilter:['style']});
 (function blink(){const go=k=>{document.querySelectorAll('#tscene .b'+k).forEach(e=>e.classList.add('on'));setTimeout(()=>document.querySelectorAll('#tscene .b'+k).forEach(e=>e.classList.remove('on')),140)};
  setTimeout(()=>{if($('title').style.display!=='none'){const k=Math.random()<.5?'c':'m';go(k);if(Math.random()<.3)setTimeout(()=>go(k),260);if(Math.random()<.35)setTimeout(()=>go(k==='c'?'m':'c'),500)}blink()},2200+Math.random()*3200)})();
+
+(function preload(){const A='28',L=['title_bg','logo','logo_lead','tree_l','tree_r','tree_l2','tree_r2','blink_c1','blink_c2','blink_m1','blink_m2','pill','panel','ribbon','frame','bg','b_home','b_menu','b_undo','b_hint','b_reset','b_set','i_time','i_bone','i_star','i_star0','i_daily','i_streak','paw','nas','pud','bone','bone_on','party','trophy','crown','md_gold','md_silver','md_bronze','st_n','st_c','st_l'].map(n=>'img/n/'+n+'.webp?v='+A);
+ for(let i=0;i<9;i++)L.push('img/chara/d'+i+'.webp?v='+A,'img/chara/o'+i+'.webp?v='+A);
+ let n=0;const fin=()=>{$('load').classList.add('out');setTimeout(()=>$('load').style.display='none',450)},one=()=>{n++;$('lpr').style.width=(n/L.length*100)+'%';if(n===L.length)fin()};
+ L.forEach(u=>{const im=new Image();im.onload=im.onerror=one;im.src=u});setTimeout(fin,9000)})();
 scene();title();MCPill('.pill');
 </script><script src="../../fit.js" defer></script><script src="../../bgm.js" data-mount=".wrap" defer></script>
 </body></html>
