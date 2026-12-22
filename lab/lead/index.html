@@ -108,7 +108,7 @@ html,body{overscroll-behavior:none;overflow-x:hidden}
 @keyframes penin{0%{transform:rotate(-2deg) scale(.6);opacity:0}70%{transform:rotate(-2deg) scale(1.08)}100%{transform:rotate(-2deg) scale(1);opacity:1}}
 .flv{font-size:12.5px;font-weight:700;margin:-2px 0 4px;color:#7a5230}
 
-.rb .arc{width:92%;height:auto;margin-top:-3%;overflow:visible;animation:penin2 .5s ease-out}
+.rb{position:relative}.rb .arc{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;animation:penin2 .5s ease-out}
 .rb .atx{font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c","Arial Rounded MT Bold",sans-serif;font-weight:900;letter-spacing:1px}
 @keyframes penin2{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 </style></head><body class="ttl"><div class="wrap">
@@ -142,9 +142,13 @@ const todayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padSta
 function gen(seed,c){const {n,k,pd,bn}=c,R=rng(seed);let p=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)p.push(y%2?[n-1-x,y]:[x,y]);
  const nb=([x,y])=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n);
  for(let it=0;it<n*n*60;it++){if(R()<.5)p.reverse();const e=p[0],ns=nb(e),q=ns[R()*ns.length|0],i=p.findIndex(v=>v[0]===q[0]&&v[1]===q[1]);if(i<=1)continue;p=p.slice(0,i).reverse().concat(p.slice(i))}
- const L=n*n;let a;for(let t=0;t<800;t++){const cs=new Set();while(cs.size<k-1)cs.add(3+(R()*(L-5)|0));a=[0,...[...cs].sort((x,y)=>x-y),L];if(a.every((v,i)=>!i||v-a[i-1]>=3))break}
- const sol=[];for(let i=0;i<k;i++)sol.push(p.slice(a[i],a[i+1]));
- const pud=[];for(let t=0;t<200&&pud.length<pd;t++){const i=R()*k|0,s=sol[i];if(s.length<5)continue;pud.push(R()<.5?s.shift():s.pop())}
+ const L=n*n,dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),okSeg=g=>g.length>=4&&dist(g[0],g[g.length-1])>=3;let sol=null;
+ for(let tr=0;tr<80&&!sol;tr++){
+  if(tr)for(let it=0;it<n*n*8;it++){if(R()<.5)p.reverse();const e=p[0],ns=nb(e),q=ns[R()*ns.length|0],i=p.findIndex(v=>v[0]===q[0]&&v[1]===q[1]);if(i<=1)continue;p=p.slice(0,i).reverse().concat(p.slice(i))}
+  for(let t=0;t<400;t++){const cs=new Set();while(cs.size<k-1)cs.add(4+(R()*(L-7)|0));const a=[0,...[...cs].sort((x,y)=>x-y),L];if(!a.every((v,i)=>!i||v-a[i-1]>=4))continue;
+   const g=[];for(let i=0;i<k;i++)g.push(p.slice(a[i],a[i+1]));if(g.every(okSeg)){sol=g;break}}}
+ if(!sol){sol=[];const a=[0];for(let i=1;i<k;i++)a.push(Math.round(L*i/k));a.push(L);for(let i=0;i<k;i++)sol.push(p.slice(a[i],a[i+1]))}
+ const pud=[];for(let t=0;t<300&&pud.length<pd;t++){const i=R()*k|0,s=sol[i];if(s.length<6)continue;const f=R()<.5,s2=f?s.slice(1):s.slice(0,-1);if(!okSeg(s2))continue;pud.push(f?s.shift():s.pop())}
  const bones=[];for(let t=0;t<200&&bones.length<bn;t++){const i=R()*k|0,s=sol[i];if(s.length<5)continue;const c=s[1+(R()*(s.length-2)|0)];if(bones.some(b=>b.x===c[0]&&b.y===c[1]))continue;bones.push({x:c[0],y:c[1],c:i})}
  const sh=()=>{const a=[0,1,2,3,4,5,6,7,8];for(let i=8;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const rest=sh().filter(v=>v>1),ch=[0,1,...rest].slice(0,k);for(let i=k-1;i>0;i--){const j=R()*(i+1)|0;[ch[i],ch[j]]=[ch[j],ch[i]]}
@@ -264,7 +268,8 @@ cv.addEventListener('pointerdown',e=>{if(done){if(looking&&resFn)resFn();return}
 function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,txt]=L[Math.random()*L.length|0],e=B.pairs[i][who===P.dn?0:1];
  if(!multi)document.querySelectorAll('.tb').forEach(x=>x.remove());const d=document.createElement('div');d.className='tb';d.style.borderColor=CL(i);d.innerHTML='<b style="color:'+CL(i)+'">'+who+'</b>'+txt;
  const bw=$('bw'),x=e[0]*cs+cs/2;d.style.left=x+'px';d.style.top=(e[1]*cs-4)+'px';bw.appendChild(d);
- {const R=bw.getBoundingClientRect(),k=R.width/bw.offsetWidth||1,D=d.getBoundingClientRect(),vw=document.documentElement.clientWidth;let sh=0;if(D.left<6)sh=6-D.left;else if(D.right>vw-6)sh=vw-6-D.right;const sc=sh/k,w=d.offsetWidth;d.style.left=(x+sc)+'px';d.style.setProperty('--tx',Math.max(14,Math.min(w-14,w/2-sc))+'px')}setTimeout(()=>d.remove(),multi?3300:2000)}
+ {const z=parseFloat(document.body.style.zoom)||1,vw=document.documentElement.clientWidth/z,bwW=bw.offsetWidth,lo=-(vw-bwW)/2+8,hi=bwW+(vw-bwW)/2-8;
+  d.style.maxWidth=(vw-16)+'px';if(d.offsetWidth>vw-16)d.style.whiteSpace='normal';const w=d.offsetWidth;let L=x-w/2;if(L<lo)L=lo;if(L+w>hi)L=hi-w;const sc=L+w/2-x;d.style.left=(x+sc)+'px';d.style.setProperty('--tx',Math.max(14,Math.min(w-14,w/2-sc))+'px')}setTimeout(()=>d.remove(),multi?3300:2000)}
 let ptm=[];function party(){stopParty();const n=B.pairs.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);
  ord.forEach((i,k)=>ptm.push(setTimeout(()=>{talk(i,true,true);anims.push({i,t:performance.now()});draw()},300+k*320)))}
 function sparkle(){const bw=$('bw');bw.classList.add('glow');const W=bw.offsetWidth,H=bw.offsetHeight,pad=W*.075,CC=['#fff','#ffe27a','#ffd0e6','#cfeaff','#fff6c8'];
@@ -309,13 +314,14 @@ const fmt=s=>s<60?s.toFixed(1)+'びょう':Math.floor(s/60)+'ふん'+(s%60).toFi
 const hide=()=>{$('ov').style.display='none';$('bx').classList.remove('wide')};
 
 
-function arcText(t){const fs=t.length>10?23:26;
- return '<svg class="arc" viewBox="0 0 300 100" aria-label="'+t+'"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="6" height="6" fill="#6e4625"/><rect width="2.2" height="6" fill="#8d5c30"/><rect x="3.6" width="1" height="6" fill="#55361a"/></pattern>'+
- '<path id="arcp" d="M18,86 Q150,8 282,86"/></defs>'+
- '<text font-size="'+fs+'" text-anchor="middle" class="atx" stroke="#fffaf0" stroke-width="7" stroke-linejoin="round" fill="#fffaf0"><textPath href="#arcp" startOffset="50%">'+t+'</textPath></text>'+
- '<text font-size="'+fs+'" text-anchor="middle" class="atx" fill="url(#hatch)" stroke="#4a2e14" stroke-width=".8"><textPath href="#arcp" startOffset="50%">'+t+'</textPath></text></svg>'}
-function goalTitle(s){const T={1:['なんとか しゅっぱつ！','まずは 出発だワン！','おさんぽ しゅっぱつ！'],2:['いい おさんぽ日和！','みんな ごきげん♪','おさんぽ しゅっぱつ！'],3:['パーフェクト おさんぽ！','さいこうの おさんぽ！','みんな 大よろこび！']};
- if(mode==='daily'&&s>=2&&Math.random()<.5)return'きょうも いってきます！';const L=T[s]||T[1];return L[Math.random()*L.length|0]}
+function arcText(t){const n=[...t].reduce((a,c)=>a+(c===' '?.45:c==='！'||c==='っ'?.8:1),0),fs=Math.min(50,330/n),b=fs*.36;
+ const d='M135,'+(88+b)+' Q300,'+(50+b)+' 465,'+(88+b);
+ return '<svg class="arc" viewBox="0 0 600 207" aria-label="'+t+'"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="9" height="9" fill="#6e4625"/><rect width="3.3" height="9" fill="#8d5c30"/><rect x="5.4" width="1.5" height="9" fill="#55361a"/></pattern>'+
+ '<path id="arcp" d="'+d+'"/></defs>'+
+ '<text font-size="'+fs+'" text-anchor="middle" class="atx" stroke="#fffaf0" stroke-width="11" stroke-linejoin="round" fill="#fffaf0"><textPath href="#arcp" startOffset="50%">'+t+'</textPath></text>'+
+ '<text font-size="'+fs+'" text-anchor="middle" class="atx" fill="url(#hatch)" stroke="#4a2e14" stroke-width="1.3"><textPath href="#arcp" startOffset="50%">'+t+'</textPath></text></svg>'}
+function goalTitle(s){const T={1:['おさんぽ 行こう！','さあ 出発しよう！','リード つながった！'],2:['さあ 出発だ！','じゅんび かんりょう！','おさんぽ 行こっ！'],3:['じゅんび ばっちり！','みんなで 出発だ！','さあ おさんぽへ！']};
+ if(mode==='daily'&&Math.random()<.4)return'きょうも 行ってきます！';const L=T[s]||T[1];return L[Math.random()*L.length|0]}
 function goalSub(s){const n=B.n,fast=el>0&&el<n*n*.55,slow=el>n*n*2.2;const opts=[];
  if(fast)opts.push('はやっ！ ダッシュで しゅっぱつ！');if(slow)opts.push('のんびり おさんぽ スタート');
  if(mode==='daily'&&daily.streak>1)opts.push(daily.streak+'日れんぞく おさんぽ！');
