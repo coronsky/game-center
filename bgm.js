@@ -5,7 +5,10 @@
   const K='mc_bgm', ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
   const S=Object.assign({on:true,mute:false,shuffle:true,i:Math.floor(Math.random()*N),t:0},ld());
   const LS=[];
-  const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+  // BGMオフのときは「ほかのアプリの音楽と一緒に鳴らす」（iPhone Safari：Spotify等を止めない）。BGMオンのときは通常どおり
+  const sess=()=>{ try{ const a=navigator.audioSession; if(a){ const t=S.on?'auto':'ambient'; if(a.type!==t) a.type=t; } }catch(e){} };
+  const save=()=>{sess();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+  sess();
   const au=new Audio(); au.preload='none'; au.volume=1; const VOL=0.06; let AC=null;
   function graph(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C){ au.volume=VOL; return; } AC=new C(); const g=AC.createGain(); g.gain.value=VOL; AC.createMediaElementSource(au).connect(g); g.connect(AC.destination); } if(AC.state!=='running') AC.resume(); }catch(e){ au.volume=VOL; } } au.muted=false; S.mute=false;
   let started=false;
