@@ -326,7 +326,7 @@ const $=id=>document.getElementById(id);
 const GAMES=[
  {id:'osanpo',name:'お散歩ラン',desc:'とんで おやつを 集めよう',cat:'action',badge:'pop',who:'ひとり',emo:'🏃',col:['#5fa8d3','#3f7aa8'],dog:'colon',url:'./osanpo/'},
  {id:'run3d',name:'お散歩ダッシュ',desc:'3レーンを 走って コインを あつめよう',cat:'action',badge:'new',who:'ひとり',emo:'🐕',col:['#5fa8d3','#3f7aa8'],dog:'colon',url:'./osanpo-dash/'},
- {id:'lead',name:'お散歩リードパズル',desc:'ワンコと飼い主さんを リードでつなごう',cat:'puzzle',badge:'new',who:'ひとり',emo:'🦮',col:['#e8a24a','#b8742a'],dog:'moon',url:'./lead-puzzle/'},
+ {id:'lead',tv:2,name:'お散歩リードパズル',desc:'ワンコと飼い主さんを リードでつなごう',cat:'puzzle',badge:'new',who:'ひとり',emo:'🦮',col:['#e8a24a','#b8742a'],dog:'moon',url:'./lead-puzzle/'},
  {id:'ponpon',name:'ポンポンパズル',desc:'玉を飛ばして 絵をそろえよう',cat:'puzzle',badge:'pop',who:'ひとり',emo:'🔮',col:['#f28bb3','#c0587e'],dog:'moon',url:'./ponpon/'},
  {id:'mastermind',name:'ワンコ探偵団',desc:'すいりして かくれた ならびを あてよう',cat:'puzzle',badge:'new',who:'ひとり',emo:'🔍',col:['#8a6a4a','#5f4630'],dog:'moon',url:'./mastermind/'},
  {id:'radar',name:'レーダー海戦',desc:'ワンコの船で 海賊船を 撃沈しよう',cat:'battle',badge:'new',who:'CPU',emo:'⚓',col:['#2f6f95','#1d4766'],dog:'colon',url:'./radar/'},
@@ -401,7 +401,7 @@ function drawTabs(){
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{actx();SFX.tap();P.tab=b.dataset.k;save();drawTabs();drawList()});
 }
 function thumbHTML(g){
-  return `<div class="thumb"><img class="ti" src="img/thumb/${g.id}.webp" alt="${g.name}" loading="lazy"></div>`;
+  return `<div class="thumb"><img class="ti" src="img/thumb/${g.id}.webp${g.tv?'?v='+g.tv:''}" alt="${g.name}" loading="lazy"></div>`;
 }
 function filtered(){
   const q=$('q').value.trim(); let l=GAMES;
@@ -419,7 +419,7 @@ function drawList(){
     const fav=`<button class="fav ${P.favs.includes(g.id)?'on':''}" data-fav="${g.id}" aria-label="お気に入り">❤️</button>`;
     const badge=g.badge?`<span class="badge ${g.badge}">${BADGE[g.badge]}</span>`:'';
     if(T()==='natural') return `<a class="gc" href="${g.url}#${T()}" data-id="${g.id}">
-      <div class="thumb"><div class="bg"><img class="ti" src="img/thumb/${g.id}.webp" alt="${g.name}" loading="lazy"></div><img class="sq" src="img/natural/tframe.webp?v=1" alt="">${fav}</div>
+      <div class="thumb"><div class="bg"><img class="ti" src="img/thumb/${g.id}.webp${g.tv?'?v='+g.tv:''}" alt="${g.name}" loading="lazy"></div><img class="sq" src="img/natural/tframe.webp?v=1" alt="">${fav}</div>
       <div class="gtx"><small>コロン＆ムーンの</small><b>${g.name}</b><p>${g.desc}</p><span class="who">${g.who}</span></div>${badge}<span class="play"><img src="img/natural/bt_play.webp" alt="あそぶ"></span></a>`;
     const gi=GAMES.indexOf(g), cf=`img/${T()}/tcard.webp?v=1`;
     const sq=`<img class="sq" src="img/${T()}/tframe.webp?v=1" alt="">`;
