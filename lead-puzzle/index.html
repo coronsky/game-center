@@ -277,8 +277,9 @@ function talk(i,multi,cl){const P=PAIRS[B.ch[i]],L=cl?P.c.concat(P.t):P.t,[who,t
  {const z=parseFloat(document.body.style.zoom)||1,vw=document.documentElement.clientWidth/z,bwW=bw.offsetWidth,lo=-(vw-bwW)/2+8,hi=bwW+(vw-bwW)/2-8;
   d.style.maxWidth=(vw-16)+'px';if(d.offsetWidth>vw-16)d.style.whiteSpace='normal';const w=d.offsetWidth;let L=x-w/2;if(L<lo)L=lo;if(L+w>hi)L=hi-w;const sc=L+w/2-x;d.style.left=(x+sc)+'px';d.style.setProperty('--tx',Math.max(14,Math.min(w-14,w/2-sc))+'px');
   // 実際の画面上の位置で再チェック（Safariの文字拡大でもはみ出さない／ほかの吹き出しと重ならない）
-  let sc2=sc,ty=0;const fx=()=>{const r=d.getBoundingClientRect(),k=r.width/(d.offsetWidth||1)||1,cw=document.documentElement.clientWidth,M=6;let dx=0;
-   if(r.left<M)dx=M-r.left;else if(r.right>cw-M)dx=cw-M-r.right;if(dx){sc2+=dx/k;d.style.left=(x+sc2)+'px';d.style.setProperty('--tx',Math.max(14,Math.min(w-14,w/2-sc2))+'px')}return k};
+  let sc2=sc,ty=0;const fx=()=>{const r=d.getBoundingClientRect(),k=r.width/(d.offsetWidth||1)||1,g=$('game').getBoundingClientRect(),cw=document.documentElement.clientWidth,lo=Math.max(g.left,0)+3,hi=Math.min(g.right,cw)-3;let dx=0;
+   if(r.right-r.left>hi-lo&&d.style.whiteSpace!=='normal'){d.style.whiteSpace='normal';d.style.width=((hi-lo)/k)+'px';return fx()}
+   if(r.left<lo)dx=lo-r.left;else if(r.right>hi)dx=hi-r.right;if(dx){sc2+=dx/k;d.style.left=(x+sc2)+'px';d.style.setProperty('--tx',Math.max(14,Math.min(w-14,w/2-sc2))+'px')}return k};
   const k=fx();if(multi){for(let n=0;n<4;n++){const r=d.getBoundingClientRect();let hit=null;document.querySelectorAll('.tb').forEach(o=>{if(o===d||hit)return;const q=o.getBoundingClientRect();if(r.left<q.right-2&&r.right>q.left+2&&r.top<q.bottom-2&&r.bottom>q.top+2)hit=q});
    if(!hit)break;ty-=(r.bottom-hit.top+4)/k;if(r.top-(r.bottom-hit.top+4)<4){ty+=(r.bottom-hit.top+4)/k;break}d.style.top=(e[1]*cs-4+ty)+'px'}
    if(ty)d.classList.add('nt')}}
