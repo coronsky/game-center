@@ -24,9 +24,9 @@
 <script>
 const KEY='mcdr_s',S=ld(KEY,{drv:'colon',best:{},st:{}});
 const STG=[
- {n:'まちの みち',e:'🏘️',len:22000,bg:'#86c062',deco:['🏠','🏡','🌳','🏪','🌳'],dens:1,wv:.15,wid:[105,80]},
- {n:'うみぞいの みち',e:'🌊',len:26000,bg:'#f2dca4',sea:1,deco:['🌴','⛱️','🐚','🌴'],dens:1.25,wv:.3,wid:[95,70]},
- {n:'よるの やまみち',e:'🌙',len:30000,bg:'#2f4a3a',night:1,deco:['🌲','🌲','🏔️','🦉'],dens:1.5,wv:.45,wid:[90,62]}
+ {n:'まちの みち',e:'🏘️',len:22000,bg:'#86c062',deco:['🏠','🏡','🌳','🏪','🌳'],dens:.75,wv:.15,wid:[105,80]},
+ {n:'うみぞいの みち',e:'🌊',len:26000,bg:'#f2dca4',sea:1,deco:['🌴','⛱️','🐚','🌴'],dens:.85,wv:.3,wid:[95,70]},
+ {n:'よるの やまみち',e:'🌙',len:30000,bg:'#2f4a3a',night:1,deco:['🌲','🌲','🏔️','🦉'],dens:.95,wv:.45,wid:[90,62]}
 ];
 const VMAX=820;
 let cv=$('cv'),ctx=cv.getContext('2d'),W,H,DPR,G=null,raf=0,last=0;
@@ -65,12 +65,20 @@ function step(dt){const me=G.me,c=G.c;
  // ガソリン
  if(run){G.fuel-=dt*(2.8+G.si*.5);G.score+=me.v*dt/10}
  // 車を出す
- while(G.next<me.s+1400){const s=G.next,w2=rw(s),lane=(Math.random()*2-1)*(w2-34);const ty=Math.random();
-  G.tr.push({s,x:rc(s)+lane,lane,v:VMAX*(.35+Math.random()*.25),col:CC[Math.random()*CC.length|0],wv:ty<c.wv?1:0,bl:0,mv:0,tg:lane,wt:1+Math.random()*2,big:ty>.88,e:['🐶','🐕','🐩','🐱','🐰'][Math.random()*5|0]});G.next+=(260+Math.random()*260)/c.dens}
+ while(G.next<me.s+1400){const s=G.next,w2=rw(s)-34;const ty=Math.random();
+  // 近くの車と かさならない・必ず すきまが のこる 車線をえらぶ
+  const nb=G.tr.filter(o=>Math.abs(o.s-s)<260);let lane=null;
+  if(nb.length<2){for(let k=0;k<10;k++){const L=(Math.random()*2-1)*w2;if(nb.every(o=>Math.abs(o.lane-L)>=80)){lane=L;break}}}
+  if(lane===null){G.next+=180;continue}
+  G.tr.push({s,x:rc(s)+lane,lane,v:VMAX*(.35+Math.random()*.25),col:CC[Math.random()*CC.length|0],wv:ty<c.wv?1:0,bl:0,mv:0,tg:lane,wt:1+Math.random()*2,big:ty>.88,e:['🐶','🐕','🐩','🐱','🐰'][Math.random()*5|0]});G.next+=(480+Math.random()*420)/c.dens}
  while(G.bnext<me.s+1400){const s=G.bnext;G.bn.push({s,x:rc(s)+(Math.random()*2-1)*(rw(s)-30)});G.bnext+=2200+Math.random()*1000}
  G.tr.forEach(t=>{t.s+=t.v*dt;const w2=rw(t.s)-34;if(t.wv){if(t.bl>0){t.bl-=dt;if(t.bl<=0)t.mv=1}else if(t.mv){const d=t.tg-t.lane;t.lane+=Math.sign(d)*Math.min(Math.abs(d),70*dt);if(Math.abs(d)<1){t.mv=0;t.wt=1.5+Math.random()*2.5}}else{t.wt-=dt;if(t.wt<=0&&Math.abs(t.s-me.s)<900){t.tg=Math.max(-w2,Math.min(w2,t.lane+(Math.random()<.5?-1:1)*(50+Math.random()*40)));if(Math.abs(t.tg-t.lane)<20)t.tg=-t.lane;t.dir=Math.sign(t.tg-t.lane);t.bl=.9}}}t.lane=Math.max(-w2,Math.min(w2,t.lane));t.x=rc(t.s)+t.lane;
-  const hw=t.big?24:18,hl=t.big?40:26;if(run&&Math.abs(t.s-me.s)<hl+20&&Math.abs(t.x-me.x)<hw+12){if(me.inv<=0&&!me.sl){crash('ごっつん！',Math.sign(me.x-t.x)||1);t.s=Math.max(t.s,me.s+hl+30);t.hit=1}}
+  const hw=t.big?15:12,hl=t.big?32:23;if(run&&!t.hit&&me.inv<=0&&!me.sl&&Math.abs(t.s-me.s)<hl+24&&Math.abs(t.x-me.x)<hw+12){const d=Math.sign(me.x-t.x)||1;t.hit=1;crash('ごっつん！',d);
+   t.kb=-d*170;t.spin=.7;t.v=Math.max(t.v,me.v*.9+60);G.boom={x:(t.x+me.x)/2,s:(t.s+me.s)/2,t:.5};G.shake=.3}
+  if(t.kb){t.lane+=t.kb*dt;t.kb*=Math.pow(.02,dt);if(Math.abs(t.kb)<5)t.kb=0}if(t.spin>0)t.spin-=dt;
   if(run&&!t.pass&&t.s<me.s-hl){t.pass=1;if(!t.hit&&Math.abs(t.x-me.x)<hw+34&&me.inv<=0){G.nm++;G.score+=30;tip('すれすれ！ +30');tone(1500,.06,'triangle',.05)}}});
+ G.tr.forEach(a=>G.tr.forEach(b=>{if(a!==b&&b.s>a.s&&b.s-a.s<80&&Math.abs(b.lane-a.lane)<40&&a.v>b.v)a.v=b.v}));
+ if(G.boom){G.boom.t-=dt;if(G.boom.t<=0)G.boom=null}if(G.shake)G.shake=Math.max(0,G.shake-dt);
  G.tr=G.tr.filter(t=>t.s>me.s-400);
  G.bn=G.bn.filter(b=>{if(Math.abs(b.s-me.s)<30&&Math.abs(b.x-me.x)<30){G.fuel=Math.min(100,G.fuel+22);G.score+=100;SE.get();tip('ガソリン まんたん！');return false}return b.s>me.s-300});
  if(run&&G.cp.length&&me.s>=G.cp[0]){G.cp.shift();G.fuel=Math.min(100,G.fuel+15);G.score+=200;SE.win();tip('チェックポイント！ ガソリン+15')}
@@ -84,7 +92,7 @@ function end(ok){G.state='end';engine(false);const si=G.si,sc=Math.round(G.score
  setTimeout(()=>{showRes('<h2>'+(ok?'🐾 ドッグランに 到着！':'⛽ ガソリンぎれ…')+'</h2>'+(ok?'<div class="st">'+stars(st)+'</div>':'<p>もう少しで ゴールだったね！</p>')+'<p>スコア '+sc+(ok?'（のこりガソリン ボーナスこみ）':'')+'</p>'+'<p style="font-size:12px">リカバリー成功 '+G.rec+'回 ／ すれすれ '+G.nm+'回 ／ ぶつかった '+G.miss+'回</p>'+(rep&&rep.coins?'<p>🪙 +'+rep.coins+' コイン</p>':'')+'<div class="row"><button class="btn sub" id="rA">もういちど</button><button class="btn" id="rM">ステージをえらぶ</button></div>');$('rA').onclick=()=>start(si);$('rM').onclick=menu},900)}
 function draw(){if(!G)return;const c=ctx,me=G.me,u=W/360,st=G.c;c.setTransform(DPR,0,0,DPR,0,0);
  const PY=H*.76,camX=me.x*.5+rc(me.s)*.5,toY=s=>PY-(s-me.s)*u,toX=x=>W/2+(x-camX)*u;
- c.fillStyle=st.bg;c.fillRect(0,0,W,H);
+ c.fillStyle=st.bg;c.fillRect(0,0,W,H);if(G.shake){c.translate((Math.random()-.5)*14*G.shake/.3,(Math.random()-.5)*10*G.shake/.3)}
  for(let y=H;y>-6;y-=4){const s=me.s+(PY-y)/u,cx=toX(rc(s)),w=rw(s)*u;
   if(st.sea){c.fillStyle=Math.floor(s/50+Math.sin(s*.01))%2?'#7cc6e8':'#6dbbe0';c.fillRect(cx+w+30*u,y-4,W,4)}
   c.fillStyle=Math.floor(s/36)%2?'#fff':'#c9c9c9';c.fillRect(cx-w-7*u,y-4,w*2+14*u,4);
@@ -96,8 +104,9 @@ function draw(){if(!G)return;const c=ctx,me=G.me,u=W/360,st=G.c;c.setTransform(D
  // ゴール
  {const y=toY(st.len);if(y>-30&&y<H+30){const cx=toX(rc(st.len)),w=rw(st.len)*u;for(let i=0;i<12;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#222':'#fff';c.fillRect(cx-w+i*w/6,y+j*8*u-8*u,w/6,8*u)}c.font=(22*u)+'px sans-serif';c.fillText('🐾 ドッグラン',cx,y-20*u)}}
  G.cp.forEach(s=>{const y=toY(s);if(y>-30&&y<H+30){const cx=toX(rc(s)),w=rw(s)*u;c.fillStyle='rgba(255,226,122,.9)';c.fillRect(cx-w,y-5*u,w*2,10*u);c.fillStyle='#5a3d2b';c.font='bold '+(12*u)+'px sans-serif';c.fillText('CHECK POINT',cx,y)}});
+ if(G.boom){const y=toY(G.boom.s),k=1+(.5-G.boom.t)*2;c.globalAlpha=Math.min(1,G.boom.t*3);c.font=(40*u*k)+'px sans-serif';c.fillText('💥',toX(G.boom.x),y);c.globalAlpha=1}
  c.font=(24*u)+'px sans-serif';G.bn.forEach(b=>{const y=toY(b.s);if(y>-20&&y<H+20)c.fillText('🦴',toX(b.x),y)});
- G.tr.forEach(t=>{const y=toY(t.s);if(y<-60||y>H+60)return;if(t.big){c.save();c.translate(toX(t.x),y);c.fillStyle='rgba(0,0,0,.25)';rr(c,-15*u+2,-32*u+3,30*u,64*u,6*u);c.fill();c.fillStyle=t.col;rr(c,-15*u,-32*u,30*u,64*u,6*u);c.fill();c.fillStyle='#fff';rr(c,-12*u,-28*u,24*u,14*u,4*u);c.fill();c.restore()}else drawCar(c,toX(t.x),y,t.mv?t.dir*.18:0,t.col,1.2*u,null,t.e);
+ G.tr.forEach(t=>{const y=toY(t.s);if(y<-60||y>H+60)return;if(t.big){c.save();c.translate(toX(t.x),y);c.fillStyle='rgba(0,0,0,.25)';rr(c,-15*u+2,-32*u+3,30*u,64*u,6*u);c.fill();c.fillStyle=t.col;rr(c,-15*u,-32*u,30*u,64*u,6*u);c.fill();c.fillStyle='#fff';rr(c,-12*u,-28*u,24*u,14*u,4*u);c.fill();c.restore()}else drawCar(c,toX(t.x),y,t.spin>0?t.spin*12:(t.mv?t.dir*.18:0),t.col,1.2*u,null,t.e);
   if(t.bl>0&&Math.floor(t.bl*8)%2){c.fillStyle='#ff9a1f';const bx=toX(t.x)+t.dir*13*u;c.beginPath();c.arc(bx,y-20*u,4*u,0,7);c.arc(bx,y+20*u,4*u,0,7);c.fill()}});
  if(!(me.inv>0&&Math.floor(me.inv*10)%2))drawCar(c,toX(me.x),PY,me.spin>0?me.spin*16:(me.sl?me.sl.d*(.5+Math.sin(G.t*40)*.15):0),DRV[S.drv].c,1.35*u,DRV[S.drv].img);
  if(st.night){const g=c.createRadialGradient(toX(me.x),PY-120*u,40*u,toX(me.x),PY-80*u,H*.75);g.addColorStop(0,'rgba(0,0,20,0)');g.addColorStop(1,'rgba(0,0,20,.55)');c.fillStyle=g;c.fillRect(0,0,W,H)}
