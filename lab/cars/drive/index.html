@@ -54,6 +54,15 @@
 .tg.g:before{background:#2f8a4a;border-radius:10px}.tg.i:before{background:#2c6fbf;border-radius:50%}
 .tg em{position:relative;font-style:normal;font-size:22px;line-height:1}
 @keyframes tsg{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+#mini .mt{background:none!important;box-shadow:none!important;left:7px!important;width:16px!important;border-style:solid!important;border-width:8px 0!important;border-radius:0!important;border-image:url(img/mi/c_road.webp?v=4) 24 0 24 0 fill stretch round!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#mini .mt:after{display:none}
+#mini img.mf{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#mini .mg{width:34px;left:-2px;top:-14px;font-size:0}#mini .mgf{width:20px;left:16px;top:-30px}
+#mini .ms{width:18px;left:5px;bottom:-26px}
+#mcar .mc{position:relative;display:block;width:30px;height:30px;font-style:normal}
+#mcar .mc img.mcc{width:30px;height:30px;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#mcar .mc img.mcf{position:absolute;right:-7px;top:-6px;width:17px;height:17px;border:1.5px solid #fff;border-radius:50%}
+#mcar span{background:url(img/mi/c_bub.webp?v=4) center/100% 100% no-repeat!important;border-radius:0!important;padding:3px 8px 3px 11px!important;color:#fff}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -66,7 +75,7 @@
 <div id="play"><canvas id="cv"></canvas>
  <div class="hud hud2"><div class="hm"><span id="hSpd">0</span><small>km/h</small></div><div class="hp hd"><small id="hRemL">のこり</small><span id="hRem">-</span></div><div class="hp ht"><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel" class="f2"><div class="fi"><b id="fb"></b></div></div>
- <div id="warn"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="mini"><div class="mt"></div><div class="mf mg">🏁</div><div class="mf ms">🚩</div><div id="mm"></div><div id="mcar"><img src="img/face/coron_c.webp?v=4" alt=""><span id="mdist">0m</span></div></div><div id="rec"></div><div id="cd"></div><div id="tip"></div>
+ <div id="warn"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><div id="cd"></div><div id="tip"></div>
  <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/ui/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bQ" class="ib sm" style="background-image:url(img/ui/pause.webp?v=4)"></button></div><button id="bR" class="ib" style="background-image:url(img/ui/right.webp?v=4)"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
@@ -203,7 +212,7 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
  if(!S.tut){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
-function buildMini(){const mi=$('mini');const mc=$('mcar');mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
+function buildMini(){const mi=$('mini');const mc=$('mcar');const mf=mc.querySelector('.mcf');if(mf)mf.src='img/face/'+(S.drv==='moon'?'moon':'coron')+'_c.webp?v=4';mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
  G.cp.forEach(s=>h+='<u style="bottom:'+(s/L*100)+'%"></u>');G.O.forEach(o=>{if(ic[o.t]&&!(o.t==='zone'&&!o.hard&&0))h+='<i style="bottom:'+(o.s/L*100)+'%">'+ic[o.t]+'</i>'});(G.cv||[]).forEach(q=>h+='<i style="bottom:'+(q[0]/L*100)+'%">'+(q[3]>0?'↗':'↖')+'</i>');$('mm').innerHTML=h}
 function howTo(cb){showRes('<h2>🚗 あそびかた</h2><div class="tut">① 指で 左右に スライド（◀ ▶でもOK）<br>② ぶつかって すべったら <b>反対の ボタン</b>を すぐ押して リカバリー！ 例：右へ すべる → ◀<br>③ 🦴・チェックポイントで ガソリン回復<br>④ 車の すれすれを ぬけると ボーナス<br>⚙️ ギアボタンで HIGH（はやい）／LOW（ゆっくり）を 切りかえ<br>🐶 <b>コロン＝あんてい運転</b>：ハンドルが よく きく・水たまりで すべりにくい・リカバリーの ゆうよが 長い・ぶつかっても ガソリンが へりにくい<br>🐶 <b>ムーン＝スピード自慢</b>：さいこう速度が 高い・ダッシュが 長い・コインを 吸いよせる（そのかわり すべりやすく リカバリーは シビア）。えらんだ子が 運転席に すわるよ<br>⑤ ★1 ゴール ／ ★2 ガソリン半分以上 ／ ★3 スピン・落下 3回いない（リカバリー成功は かぞえない）<br>⚠ 黄色い 警告が 出たら この先に 工事・行き止まり・川などが あるよ<br>⑥ ステージごとの ミッションで コインが もらえるよ</div><div class="row"><button class="btn" id="tOk">OK！</button></div>');$('tOk').onclick=cb}
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
