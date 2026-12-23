@@ -256,7 +256,7 @@ function skid(d){try{if(typeof AC==='undefined'||!AC||(window.MCS&&MCS.off&&MCS.
  const o=AC.createOscillator(),og=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(900,n);o.frequency.linearRampToValueAtTime(620,n+d);og.gain.setValueAtTime(.018,n);og.gain.linearRampToValueAtTime(0,n+d);o.connect(og);og.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
 // メッセージは 標識の かたちで 出す（画像が とどいたら TIPIMG に キーを 足す）
 const TIPK=[['slip',/すべる|スピン/,'w','🌀'],['hole',/穴/,'w','🕳️'],['fall',/おち/,'w','🌊'],['police',/パトカー|つかま/,'w','🚨'],['cargo',/荷物/,'w','📦'],['glare',/まぶしい/,'w','☀️'],['crash',/ぶつか|ごっつん|さく/,'w','💥'],['dog',/ワン|プップー|とおせんぼ/,'i','🐕'],['tunnel',/トンネル/,'i','🚇'],['jump',/ジャンプ/,'g','🛫'],['dash',/ダッシュ/,'g','⚡'],['fuel',/ガソリン|休憩/,'g','⛽'],['coin',/コイン/,'g','🪙'],['good',/./,'g','⭐']];
-const TIPIMG={};
+const TIPIMG={};TIPK.forEach(k=>{TIPIMG[k[0]]=1;const i=new Image();i.src='img/tip/'+k[0]+'.webp?v=4'});
 function tip(t,ms){const k=TIPK.find(x=>x[1].test(t))||TIPK[TIPK.length-1],txt=t.replace(/^[^\wぁ-んァ-ヶ一-龠！+〜…]+\s*/u,'');
  const ic=TIPIMG[k[0]]?'<img src="img/tip/'+k[0]+'.webp?v=4" alt="">':'<i class="tg '+k[2]+'"><em>'+k[3]+'</em></i>';
  $('tip').innerHTML='<div class="tsg '+k[2]+'">'+ic+'<b>'+txt+'</b></div>';clearTimeout(tip.t);tip.t=setTimeout(()=>$('tip').innerHTML='',ms||1300)}
@@ -436,7 +436,7 @@ function draw(){if(!G)return;const c=ctx,me=G.me,u=W/430,st=G.c;c.setTransform(D
   if(o.t==='chev'){dImg(c,'sg/chev_'+(o.d>0?'r':'l'),toX((o.d>0?1:-1)*(rw(o.s)+30)),y,46*u);return}
   if(o.t==='fsign'){c.font=(24*u)+'px sans-serif';c.fillText('❓',toX(o.side*(rw(o.s)+28)),y);return}
   if(o.done&&!o.fly)return;
-  if(o.t==='bone'&&dImg(c,'it/gas',x,y,30*u));else if(o.t==='meat'&&dImg(c,'it/gasbig',x,y,40*u));else if(o.t==='gold'&&(c.fillStyle='rgba(255,215,60,.45)',c.beginPath(),c.arc(x,y,20*u+Math.sin(G.t*8)*2,0,7),c.fill(),dImg(c,'it/gold',x,y,38*u)));else if(o.t==='coin'&&dImg(c,'it/coin',x,y,(o.row?22:28)*u));else if(o.t==='dash'&&dImg(c,'it/panel',x,y,42*u));else if(o.t==='pud'&&dImg(c,'it/pud',x,y,58*u));else if(o.t==='ramp'&&dImg(c,'obj/ramp',x,y,44*u));else if(o.t==='bigramp'&&dImg(c,'obj/bigramp',cx,y,rw(o.s)*2*u,60*u));
+  if(o.t==='bone'&&dImg(c,'it/gas',x,y,30*u));else if(o.t==='meat'&&dImg(c,'it/gasbig',x,y,50*u));else if(o.t==='gold'&&(c.fillStyle='rgba(255,215,60,.45)',c.beginPath(),c.arc(x,y,20*u+Math.sin(G.t*8)*2,0,7),c.fill(),dImg(c,'it/gold',x,y,38*u)));else if(o.t==='coin'&&dImg(c,'it/coin',x,y,(o.row?22:28)*u));else if(o.t==='dash'&&dImg(c,'it/panel',x,y,36*u));else if(o.t==='pud'&&dImg(c,'it/pud',x,y,58*u));else if(o.t==='ramp'&&dImg(c,'obj/ramp',x,y,44*u));else if(o.t==='bigramp'&&dImg(c,'obj/bigramp',cx,y,rw(o.s)*2*u,60*u));
   else if(o.t==='bone')drawCan(c,x,y,u,0);
   else if(o.t==='meat')drawCan(c,x,y,u,1);
   else if(o.t==='gold'){c.fillStyle='rgba(255,215,60,.55)';c.beginPath();c.arc(x,y,16*u+Math.sin(G.t*8)*2,0,7);c.fill();c.font=(22*u)+'px sans-serif';c.fillText('🦴',x,y)}
