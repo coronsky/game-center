@@ -12,6 +12,7 @@
 .dex{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.dex div{border:2px solid #e2cfb2;border-radius:12px;background:#fff;padding:6px 2px;font-size:10px;font-weight:900}.dex i{font-style:normal;font-size:26px;display:block}.dex div.no{opacity:.45}
 .rk{text-align:left;font-size:13px;font-weight:700}.rk div{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:1px dashed #e2cfb2}
 #cvp{display:block;margin:4px auto;border-radius:14px;background:#8d8f94}
+.ctl button.gear{width:70px;height:40px;border-radius:20px;font-size:14px;letter-spacing:1px;background:rgba(232,85,63,.85)}.ctl button.gear.lo{background:rgba(63,150,90,.85)}.ctl button.gear small{display:block;font-size:9px;letter-spacing:0;margin-top:-2px}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>おさんぽドライブ <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="menu">
@@ -23,7 +24,7 @@
  <div class="hud"><div><small>スピード</small><span id="hSpd">0</span></div><div><small id="hRemL">のこり</small><span id="hRem">-</span></div><div><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel"><b id="fb"></b><span>⛽</span></div>
  <div id="rec"></div><div id="cd"></div><div id="tip"></div>
- <div class="ctl"><button id="bL">◀</button><button id="bQ" style="width:52px;height:34px;font-size:15px;border-radius:14px;align-self:flex-end;font-weight:900">Ⅱ</button><button id="bR">▶</button></div>
+ <div class="ctl"><button id="bL">◀</button><div style="display:flex;flex-direction:column;gap:6px;align-items:center;align-self:flex-end"><button id="bG" class="gear">HIGH</button><button id="bQ" style="width:52px;height:34px;font-size:15px;border-radius:14px;font-weight:900">Ⅱ</button></div><button id="bR">▶</button></div>
 </div>
 </div><div class="ov" id="res"></div>
 <script src="../../../coins.js"></script><script src="../common.js"></script><script src="../../../fit.js" defer></script>
@@ -31,7 +32,7 @@
 const KEY='mcdr_s2';
 const S=Object.assign({drv:'colon',tut:0,st:{},best:{},ms:{},car:{col:'',shape:'std',acc:''},own:['std',''],dex:{},end:[],daily:{},tot:{dist:0,rec:0,nm:0},c10:0},ld(KEY,{}));
 const save=()=>sv(KEY,S);
-const VMAX=820;
+const VMAX=700,LOW=.6;
 // ===== ステージ =====
 const STG=[
  {n:'まちの みち',e:'🏘️',len:16000,bg:'#86c062',deco:['🏠','🏡','🌳','🏪','🌳'],wid:[105,88],dens:.65,g:[],nw:'🦴 ほねで ガソリン回復！ まずは 運転に なれよう'},
@@ -102,13 +103,18 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;
  hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);
  const intro=()=>{if(!end&&!daily&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2>'+c.e+' ステージ'+(si+1)+'</h2><p style="font-size:18px">'+c.n+'</p><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
  if(!S.tut){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
-function howTo(cb){showRes('<h2>🚗 あそびかた</h2><div class="tut">① 指で 左右に スライド（◀ ▶でもOK）<br>② ぶつかって すべったら <b>反対の ボタン</b>を すぐ押して リカバリー！ 例：右へ すべる → ◀<br>③ 🦴・チェックポイントで ガソリン回復<br>④ 車の すれすれを ぬけると ボーナス<br>⑤ ★1 ゴール ／ ★2 ガソリン半分以上 ／ ★3 ぶつからずに ゴール<br>⑥ ステージごとの ミッションで コインが もらえるよ</div><div class="row"><button class="btn" id="tOk">OK！</button></div>');$('tOk').onclick=cb}
+function howTo(cb){showRes('<h2>🚗 あそびかた</h2><div class="tut">① 指で 左右に スライド（◀ ▶でもOK）<br>② ぶつかって すべったら <b>反対の ボタン</b>を すぐ押して リカバリー！ 例：右へ すべる → ◀<br>③ 🦴・チェックポイントで ガソリン回復<br>④ 車の すれすれを ぬけると ボーナス<br>⚙️ ギアボタンで HIGH（はやい）／LOW（ゆっくり）を 切りかえ<br>⑤ ★1 ゴール ／ ★2 ガソリン半分以上 ／ ★3 ぶつからずに ゴール<br>⑥ ステージごとの ミッションで コインが もらえるよ</div><div class="row"><button class="btn" id="tOk">OK！</button></div>');$('tOk').onclick=cb}
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function hash(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
 function clearedCount(){let n=0;for(let i=0;i<10;i++)if(S.st[i])n++;return n}
 function size(){const ZM=parseFloat(document.body.style.zoom)||1;DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=Math.min(Math.round(W*1.5),Math.round((innerHeight/ZM)-110));cv.style.height=H+'px';cv.width=W*DPR;cv.height=H*DPR}
 addEventListener('resize',()=>{if(G)size()});
 bindHold($('bL'),'l');bindHold($('bR'),'r');
+function gearUI(){const b=$('bG');b.classList.toggle('lo',S.gear==='lo');b.innerHTML=(S.gear==='lo'?'LOW':'HIGH')+'<small>ギア</small>'}
+function gearSw(){S.gear=S.gear==='lo'?'hi':'lo';save();gearUI();tone(S.gear==='lo'?440:880,.1,'square',.04);if(G&&G.state==='run')tip(S.gear==='lo'?'ギア LOW：ゆっくり 安全運転':'ギア HIGH：スピード アップ！')}
+$('bG').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gearSw()});
+addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='g')gearSw()});
+gearUI();
 $('bQ').onclick=()=>{if(!G||G.state!=='run'||G.pause)return;G.pause=1;engine(false);showRes('<h2>Ⅱ 一時停止</h2><div class="row"><button class="btn sub" id="pQ">やめる</button><button class="btn" id="pC">つづける</button></div>');$('pQ').onclick=menu;$('pC').onclick=()=>{hideRes();G.pause=0;last=performance.now()}};
 let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,mx:G?G.me.x:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBoundingClientRect(),u=r.width/360;IN.tx=drag.mx+(e.clientX-drag.x)/u*1.3});
@@ -134,8 +140,8 @@ function zoneAt(s){return G.O.find(o=>o.t==='zone'&&s>o.s-120&&s<o.e+60)}
 function step(dt){const me=G.me,c=G.c,r=G.r;
  if(G.state==='cd'){const p=Math.ceil(G.cd);G.cd-=dt;const q=Math.ceil(G.cd);$('cd').textContent=G.cd>0?(q<=3?q:''):'GO!';if(q!==p&&q>0&&q<=3)SE.cd();if(G.cd<=0){G.state='run';SE.go();engine(true,0);setTimeout(()=>$('cd').textContent='',600)}return}
  const run=G.state==='run';if(run){G.t+=dt;r.t=G.t}
- const top=VMAX*(me.boost>0?1.35:1)*(G.mode==='end'?Math.min(1.25,1+me.s/200000):1);
- if(me.spin>0)me.spin-=dt;else if(run)me.v+=(top-me.v)*dt*(me.boost>0?1.2:.35);
+ const top=VMAX*(S.gear==='lo'?LOW:1)*(me.boost>0?1.35:1)*(G.mode==='end'?Math.min(1.25,1+me.s/200000):1);
+ if(me.spin>0)me.spin-=dt;else if(run)me.v+=(top-me.v)*dt*(me.boost>0?1.2:me.v>top?1.4:.35);
  if(!run)me.v=Math.max(0,me.v-400*dt);
  ['inv','boost','wet','jump'].forEach(k=>{if(me[k]>0)me[k]=Math.max(0,me[k]-dt)});
  // ハンドル（雨・水たまりで 反応が おそくなる）
@@ -146,7 +152,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  // かべ
  const lg=legal(me.s,me.x);if(run&&!lg.ok){const nx=me.x<lg.lo?lg.lo+2:lg.hi-2,sd=me.x<lg.lo?-1:1;me.x=nx;me.vx=0;if(!me.sl&&me.inv<=0&&me.jump<=0)crash('ガードレールに ぶつかった！',-sd);else if(me.sl)me.sl.d=-sd}
  if(G.fork&&run&&me.s>G.fork.s+200&&me.s<G.fork.e-200&&Math.abs(me.x-rc(me.s))>rw(me.s)&&!G.inFork){G.inFork=1;r.fork=1;dex('fork');tip('かくれ道 はっけん！');SE.win()}
- if(run){G.fuel-=dt*(3+(G.mode==='end'?.5+me.s/60000:G.si*.15));G.score+=me.v*dt/10}
+ if(run){G.fuel-=me.v*dt/VMAX*(3+(G.mode==='end'?.5+me.s/60000:G.si*.15));G.score+=me.v*dt/10}
  // 車を出す
  const trs=['car','car','car','truck'].concat(c.tr||[]);
  while(G.next<me.s+1400){const s=G.next,w2=rw(s)-34,R=G.R;const ty=trs[R()*trs.length|0],T=TT[ty];
