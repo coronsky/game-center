@@ -178,12 +178,13 @@ const SETS=[
 内容：海ぞいの まっすぐな 道路を、赤い オープンスポーツカーが 走っている。運転席に サングラスの アプリコット色の ふわふわの小型犬（ポメプー）、助手席に 白い ビションフリーゼ（サングラス）。耳が 風で なびく。少し ななめ上から見た ダイナミックな 構図、スピード線。
 文字は 下の方に 小さく「${TITLE}」（太い 丸ゴシック、白ふち）。`)}
 ];
+const GOT=["じぶんの車 その1（1〜6）", "じぶんの車 その2（7〜12）", "ほかの車 1：", "ほかの車 2：", "ほかの車 3：", "ほかの車 4：", "ほかの車 5：", "道路：アスファルト（ふつう）", "道路：雨・雪・夜", "景色：まち", "景色：しょうてんがい", "景色：うみぞい", "景色：こうじちゅう", "景色：ねこのまち", "景色：さくらなみき", "景色：ゆうやけハイウェイ", "景色：あめのみち", "景色：よるのやまみち", "景色：にげろ！パトカー（まちはずれ）", "景色：ゆきやま"];const got=t=>GOT.some(g=>t.startsWith(g));
 const KEY='mcdrp_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const root=document.getElementById('sheets');
-function prog(){const all=SETS.filter(s=>!s.h);const n=all.filter(s=>done[s.t]).length;document.getElementById('prog').textContent='できた：'+n+' / '+all.length+' 枚'}
+function prog(){const all=SETS.filter(s=>!s.h);const n=all.filter(s=>done[s.t]||got(s.t)).length;document.getElementById('prog').textContent='できた：'+n+' / '+all.length+' 枚'}
 SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
- const c=document.createElement('div');const d=done[s.t];c.className='card'+(d?' done':'');
- c.innerHTML='<h2>'+s.t+' <small>'+s.f+'</small></h2><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const c=document.createElement('div');const d=done[s.t]||got(s.t);c.className='card'+(d?' done':'');
+ c.innerHTML='<h2>'+s.t+' <small>'+s.f+'</small>'+(got(s.t)?' <span style="font-size:11px;background:#2f7fd6;color:#fff;border-radius:8px;padding:1px 7px">とどいた</span>':'')+'</h2><textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
  const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
  b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
  const ck=c.querySelector('input');ck.checked=!!d;ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
