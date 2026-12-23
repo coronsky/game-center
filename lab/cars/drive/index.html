@@ -96,6 +96,8 @@ const ASP={"my01": 0.546, "my02": 0.503, "my03": 0.514, "my04": 0.508, "my05": 0
 // じぶんの車（seat:座席の たての位置）
 const MODELS=[['my01','スタンダード ロードスター',0,.6],['my02','ブリティッシュ ロードスター',80,.6],['my03','イタリアン スパイダー',120,.61],['my04','アメリカン マッスル',150,.58],['my05','まる目 カブリオレ',150,.57],['my06','V12 スパイダー',250,.57],['my07','ウェッジ スーパーカー',300,.5],['my08','ちびっこ オープン',60,.46],['my09','ミッドシップ スポーツ',200,.51],['my10','クラシック ロードスター',350,.55],['my11','レーシング スピードスター',400,.48],['my12','フューチャー EV',500,.49]];
 const ACC=[['','なし',0],['🎀','リボン',30],['🚩','はた',30],['🎩','ぼうし',50],['👑','おうかん',80],['🌸','おはな',30]];
+// 座席の位置（たて位置・左右のずれ・座席の幅。車の画像に 合わせて 1台ずつ）
+const SEAT={my01:[.58,.17,.3],my02:[.59,.18,.31],my03:[.61,.17,.3],my04:[.57,.17,.3],my05:[.56,.17,.3],my06:[.58,.18,.3],my07:[.48,.17,.27],my08:[.49,.18,.3],my09:[.47,.16,.28],my10:[.54,.15,.25],my11:[.47,.17,.27],my12:[.48,.18,.3]};
 function myModel(){const m=MODELS.find(x=>x[0]===S.car.model);return m||MODELS[0]}
 function drawMy(c,x,y,a,s,jump){const m=myModel(),k=s*(jump?1.18:1),L=32*k,Wd=L*ASP[m[0]],img=im('car/'+m[0]);
  c.save();c.translate(x,y);c.rotate(a);
@@ -103,8 +105,8 @@ function drawMy(c,x,y,a,s,jump){const m=myModel(),k=s*(jump?1.18:1),L=32*k,Wd=L*
  if(ok(img))c.drawImage(img,-Wd/2,-L/2,Wd,L);else{c.fillStyle=DRV[S.drv].c;rr(c,-Wd/2,-L/2,Wd,L,Wd*.3);c.fill()}
  // ドライバー（うしろ姿の画像：コロン＝運転席・右、ムーン＝助手席・左）
  const sy=(m[3]-.5)*L,r=Wd*.15,tm=performance.now()/1000,me_=G&&G.me,mode=me_&&(me_.sl||me_.spin>0)?'s':me_&&(me_.v>VMAX*.85||me_.boost>0)?'w':'n';
- [[Wd*.21,'coron',0],[-Wd*.21,'moon',1]].forEach(([dx,nm,mo])=>{const di=im('drv/'+nm+'_'+mode);const dw=Wd*.4,dh=dw*1.05,wob=1+Math.sin(tm*(mode==='w'?18:9)+mo*2)*(mode==='w'?.035:.015);
-  c.save();c.translate(dx,sy+dh*.08);c.rotate(-a*0);c.scale(1/wob,wob);if(ok(di))c.drawImage(di,-dw/2,-dh*.5,dw,dh);else{c.fillStyle=mo?'#fbf8f2':'#e8a96a';c.beginPath();c.arc(0,0,dw*.4,0,7);c.fill()}c.restore()});
+ const SE_=SEAT[m[0]]||[.55,.17,.3],sy2=(SE_[0]-.5)*L;[[Wd*SE_[1],'coron',0],[-Wd*SE_[1],'moon',1]].forEach(([dx,nm,mo])=>{const di=im('drv/'+nm+'_'+mode);const dw=Wd*SE_[2]*1.25,dh=dw*1.05,wob=1+Math.sin(tm*(mode==='w'?18:9)+mo*2)*(mode==='w'?.035:.015);
+  c.save();c.translate(dx,sy2+dh*.04);c.scale(1/wob,wob);if(ok(di))c.drawImage(di,-dw/2,-dh*.5,dw,dh);else{c.fillStyle=mo?'#fbf8f2':'#e8a96a';c.beginPath();c.arc(0,0,dw*.4,0,7);c.fill()}c.restore()});
  if(0&&S.car.acc){c.save();c.translate(Wd*.2,sy-r*.9);c.rotate(-a);c.font=(r*1.2)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(S.car.acc,0,0);c.restore()}
  c.restore()}
 // ほかの車の 画像（長さ L は 道の単位）
