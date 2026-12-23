@@ -80,6 +80,18 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 #lp .exs{display:flex;gap:8px;justify-content:center;margin:2px 0 4px}#lp .exs button{flex:1;max-width:160px;padding:8px 6px;border-radius:14px;border:3px solid #fff;background:#d8c8ad;color:#5a3d2b;font-family:'MochiyPop',system-ui,sans-serif;font-size:14px;box-shadow:0 3px 6px rgba(0,0,0,.2);line-height:1.2}
 #lp .exs button small{display:block;font-family:system-ui,sans-serif;font-size:10px;font-weight:700}
 #lp .exs button.on{background:#3f9a5a;color:#fff}#lp .exs button.x.on{background:linear-gradient(#e8553f,#b8321f);color:#fff}
+#res .box{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:30px 22px 26px!important;border-image:url(img/win/frame_v.webp?v=4) 72 52 58 52 fill stretch!important;border-radius:0!important;padding:6px 6px 4px!important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+#res .box>h2:first-child{margin-top:0}
+#res h2.rib{position:relative;height:0;padding-bottom:30%;margin:-6px 0 0!important;background:url(img/win/rib_goal.webp?v=4) center top/100% auto no-repeat}
+#res h2.rib.m{padding-bottom:25%;background-image:url(img/win/rib_miss.webp?v=4)}
+#res h2.rib span{position:absolute;left:14%;right:14%;top:46%;transform:translateY(-50%);color:#fff;font-size:21px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 6px rgba(0,0,0,.25);white-space:nowrap}
+#res h2.rib.m span{top:58%;font-size:19px}
+#res .ml div{background:url(img/win/row_ng.webp?v=4) center/100% 100% no-repeat!important;border:0!important;min-height:30px;padding:4px 10px 4px 42px!important;border-radius:0!important}
+#res .ml div.ok{background-image:url(img/win/row_ok.webp?v=4)!important}
+#res .ml div.ta{background:#fff!important;border:2px solid #efe2c6!important;border-radius:10px!important;padding:4px 10px!important}
+#res p.tm{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}#res p.tm img{width:26px;height:26px}
+#res .ics{display:flex;justify-content:center;gap:6px;margin:6px 0}#res .ics div{display:flex;flex-direction:column;align-items:center;width:62px;font-size:10px;line-height:1.15}
+#res .ics img{width:34px;height:34px}#res .ics b{font-size:15px}#res .ics small{font-weight:700;color:#7a5a40}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -409,15 +421,15 @@ function end(ok){G.state='end';engine(false);$('zl').classList.remove('on');$('z
  if(ok){stars3=[1,G.fuel>=50?1:0,miss<=MISSMAX?1:0];st=stars3.reduce((a,b)=>a+b,0)}
  if(mode==='daily'){const D=S.daily;let first=false;if(ok&&D.done!==today()){first=true;const y=new Date(Date.now()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();D.streak=D.done===yd?(D.streak||0)+1:1;D.done=today();coin+=30}
   const rep=MC.report('drive',ok?'clear':'play',{lv:11,stars:st});if(coin)MC.addCoins(coin);save();ok?SE.win():SE.lose();
-  return setTimeout(()=>{showRes('<h2>'+(ok?'📅 きょうのドライブ クリア！':'⛽ ガソリンぎれ…')+'</h2>'+(ok?'<div class="st">'+stars(st)+'</div>':'')+(first?'<p>🎁 きょうのボーナス +30コイン<br>れんぞく '+S.daily.streak+'日目！</p>':ok?'<p>きょうの ボーナスは もらったよ</p>':'')+'<p>タイム '+fmt(r.t)+'</p>'+((rep&&rep.coins||0)+coin?'<p>🪙 +'+((rep&&rep.coins||0)+coin)+'</p>':'')+'<div class="row"><button class="btn sub" id="rA">もういちど</button><button class="btn" id="rM">メニュー</button></div>');$('rA').onclick=()=>start(0,'daily');$('rM').onclick=menu},900)}
+  return setTimeout(()=>{showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?'きょうのドライブ クリア！':'ガソリンぎれ…')+'</span></h2>'+(ok?'<div class="st">'+stars(st)+'</div>':'')+(first?'<p>🎁 きょうのボーナス +30コイン<br>れんぞく '+S.daily.streak+'日目！</p>':ok?'<p>きょうの ボーナスは もらったよ</p>':'')+'<p>タイム '+fmt(r.t)+'</p>'+((rep&&rep.coins||0)+coin?'<p>🪙 +'+((rep&&rep.coins||0)+coin)+'</p>':'')+'<div class="row"><button class="btn sub" id="rA">もういちど</button><button class="btn" id="rM">メニュー</button></div>');$('rA').onclick=()=>start(0,'daily');$('rM').onclick=menu},900)}
  let nb=false;if(ok){const m=S.st[si]||0;S.st[si]=m|(stars3[0]?1:0)|(stars3[1]?2:0)|(stars3[2]?4:0);if(!S.best[si]||r.t<S.best[si]){S.best[si]=r.t;nb=true}
   MSN[si].forEach((m,k)=>{if(!((S.ms[si]||0)&(1<<k))&&msOk(m,r)){S.ms[si]=(S.ms[si]||0)|(1<<k);newMs.push(msText(m,si));coin+=20}});
   if(si===STG.length-1){if(!S.c10){S.c10=1;extra='ending'}if(G.loop){S.loop=(S.loop||1)+1;S.maxLoop=Math.max(S.maxLoop||0,S.loop)}}}
  const tot=[1,2,4].filter(b=>(S.st[si]||0)&b).length;
  const rep=MC.report('drive',ok?'clear':'play',{lv:si+1,stars:tot});if(coin)MC.addCoins(coin);save();ok?SE.win():SE.lose();
  const md=ok?medal(si,r.t):'';
- setTimeout(()=>{showRes(faces(ok?'h':'n')+'<h2>'+(ok?'🐾 ゴール！':'⛽ ガソリンぎれ…')+'</h2>'+(ok?'<div class="st">'+stars(st)+'</div><div class="ml">'+['ゴール','ガソリン 半分以上','スピン・落下 '+MISSMAX+'回いない（いま '+miss+'回）'].map((t,k)=>'<div class="'+(stars3[k]?'ok':'')+'">'+(stars3[k]?'★':'☆')+'<span>'+t+'</span></div>').join('')+'</div><p>タイム '+fmt(r.t)+' '+md+(nb?' <b style="color:#e2553f">ベスト！</b>':'')+'</p>':'<p>もう少し！ ガソリン缶と ⛽休憩スポットで ガソリンを たもとう</p>')+
-  (newMs.length?'<p>🎯 ミッション たっせい！<br>'+newMs.join('<br>')+'</p>':'')+'<p style="font-size:12px">リカバリー '+r.rec+' ／ すれすれ '+r.nm+' ／ スピン '+r.spin+' ／ 落下 '+r.fall+'</p>'+((rep&&rep.coins||0)+coin?'<p>🪙 +'+((rep&&rep.coins||0)+coin)+' コイン</p>':'')+
+ setTimeout(()=>{showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?'ゴール！':'ガソリンぎれ…')+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><div class="ml">'+['ゴール','ガソリン 半分以上','スピン・落下 '+MISSMAX+'回いない（いま '+miss+'回）'].map((t,k)=>'<div class="'+(stars3[k]?'ok':'')+'"><span>'+t+'</span></div>').join('')+'</div><p class="tm"><img src="img/win/ic_time.webp?v=4" alt="">タイム '+fmt(r.t)+' '+md+(nb?' <b style="color:#e2553f">ベスト！</b>':'')+'</p>':'<p>もう少し！ ガソリン缶と ⛽休憩スポットで ガソリンを たもとう</p>')+
+  (newMs.length?'<p>🎯 ミッション たっせい！<br>'+newMs.join('<br>')+'</p>':'')+'<div class="ics">'+[['rec','リカバリー',r.rec],['nm','すれすれ',r.nm],['spin','スピン',r.spin],['fall','落下',r.fall]].map(q=>'<div><img src="img/win/ic_'+q[0]+'.webp?v=4" alt=""><b>'+q[2]+'</b><small>'+q[1]+'</small></div>').join('')+'</div>'+((rep&&rep.coins||0)+coin?'<p class="tm"><img src="img/win/ic_coin.webp?v=4" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>':'')+
   (ok&&si===STG.length-1?(G.loop?'<p>🔥 エクストラ オールクリア！ つぎは 車が もっと ふえるよ</p>':'<p>🎉 オールクリア！ メニューで <b>エクストラモード</b>（本気スピード）が えらべるように なったよ</p>'):'')+
   '<div class="row"><button class="btn sub" id="rA">もういちど</button>'+(ok?'<button class="btn" id="rN">つぎへ</button>':'')+'<button class="btn" id="rM">メニュー</button></div>');
   $('rA').onclick=()=>start(si);if($('rN'))$('rN').onclick=()=>stageInfo(si<STG.length-1?si+1:0);$('rM').onclick=menu;if(extra==='ending')setTimeout(ending,300)},900)}
@@ -520,8 +532,8 @@ function menu(){hideRes();engine(false);G=null;cancelAnimationFrame(raf);$('play
  $('sg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.lock){SE.lose();return}tone(880,.08);stageInfo(+b.dataset.i)});
  setTimeout(()=>{const b=$('sg').querySelector('button[data-i="'+curI+'"]');if(b&&$('menu').style.display!=='none'){const r=b.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*.55),behavior:'smooth'})}},60)}
 function stageInfo(i){const c=STG[i],md=S.ms[i]||0,T=idealT(i);
- showRes('<h2 class="sn">'+c.n+'</h2><div class="st">'+stars(starsOf(i))+'</div><div class="ml"><b>🎯 ミッション（各 +20コイン）</b>'+MSN[i].map((m,k)=>'<div class="'+(md&(1<<k)?'ok':'')+'">'+(md&(1<<k)?'✅':'⬜')+'<span>'+msText(m,i)+'</span></div>').join('')+
- '<b>⏱ タイムアタック</b><div><span>'+MDI('gold')+' '+fmt(T*1.02).replace(/\.\d+$/,'')+'　'+MDI('silver')+' '+fmt(T*1.1).replace(/\.\d+$/,'')+'　'+MDI('bronze')+' '+fmt(T*1.22).replace(/\.\d+$/,'')+'</span></div>'+(S.best[i]?'<div><span>ベスト '+fmt(S.best[i])+' '+medal(i,S.best[i])+'</span></div>':'')+'</div><div class="row"><button class="btn sub" id="sB">もどる</button><button class="btn" id="sGo">スタート！</button></div>');
+ showRes('<h2 class="sn">'+c.n+'</h2><div class="st">'+stars(starsOf(i))+'</div><div class="ml"><b>🎯 ミッション（各 +20コイン）</b>'+MSN[i].map((m,k)=>'<div class="'+(md&(1<<k)?'ok':'')+'"><span>'+msText(m,i)+'</span></div>').join('')+
+ '<b>⏱ タイムアタック</b><div class="ta"><span>'+MDI('gold')+' '+fmt(T*1.02).replace(/\.\d+$/,'')+'　'+MDI('silver')+' '+fmt(T*1.1).replace(/\.\d+$/,'')+'　'+MDI('bronze')+' '+fmt(T*1.22).replace(/\.\d+$/,'')+'</span></div>'+(S.best[i]?'<div class="ta"><span>ベスト '+fmt(S.best[i])+' '+medal(i,S.best[i])+'</span></div>':'')+'</div><div class="row"><button class="btn sub" id="sB">もどる</button><button class="btn" id="sGo">スタート！</button></div>');
  $('sB').onclick=hideRes;$('sGo').onclick=()=>start(i)}
 $('drv').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.drv=b.dataset.k;save();menu()};
 $('mHow').onclick=()=>howTo(hideRes);
