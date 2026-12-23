@@ -71,9 +71,21 @@ function drawMy(c,x,y,a,s,jump){const m=myModel(),k=s*(jump?1.18:1),L=52*k,Wd=L*
  c.save();c.translate(x,y);c.rotate(a);
  c.fillStyle='rgba(0,0,0,'+(jump?.18:.28)+')';rr(c,-Wd/2+(jump?8*s:2*s),-L/2+(jump?10*s:3*s),Wd,L,Wd*.25);c.fill();
  if(ok(img))c.drawImage(img,-Wd/2,-L/2,Wd,L);else{c.fillStyle=DRV[S.drv].c;rr(c,-Wd/2,-L/2,Wd,L,Wd*.3);c.fill()}
- // ドライバー（コロン＝運転席・右、ムーン＝助手席・左）
- const sy=(m[3]-.5)*L,r=Wd*.17;[['colon_h',Wd*.2],['moon_h',-Wd*.2]].forEach(([f,dx])=>{const fi=IMG[f];c.save();c.translate(dx,sy);c.rotate(-a);c.fillStyle='#fffaf0';c.beginPath();c.arc(0,0,r,0,7);c.fill();if(fi&&fi.complete){c.save();c.beginPath();c.arc(0,0,r*.94,0,7);c.clip();c.drawImage(fi,-r*1.15,-r*1.15,r*2.3,r*2.3);c.restore()}c.fillStyle='rgba(20,20,20,.85)';rr(c,-r*.75,-r*.32,r*.68,r*.36,r*.15);c.fill();rr(c,r*.07,-r*.32,r*.68,r*.36,r*.15);c.fill();c.restore()});
- if(S.car.acc){c.save();c.translate(Wd*.2,sy-r*1.1);c.rotate(-a);c.font=(r*1.2)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(S.car.acc,0,0);c.restore()}
+ // ドライバー（うしろ姿：コロン＝運転席・右、ムーン＝助手席・左。毛が 風で 後ろへ なびく）
+ const sy=(m[3]-.5)*L,r=Wd*.15,tm=performance.now()/1000,spd=G&&G.me?Math.min(1.4,G.me.v/VMAX+(G.me.boost>0?.4:0)):.5;
+ [[Wd*.2,'#e8a96a','#c9824a',0],[-Wd*.2,'#fbf8f2','#e2dccf',1]].forEach(([dx,col,dk,mo])=>{c.save();c.translate(dx,sy);
+  c.fillStyle=dk;c.beginPath();c.ellipse(0,r*.95,r*1.35,r*.8,0,0,7);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(0,r*.85,r*1.25,r*.72,0,0,7);c.fill();
+  // なびく毛
+  c.strokeStyle=col;c.lineCap='round';c.lineWidth=r*.42;for(let i=-2;i<=2;i++){const w=Math.sin(tm*14+i*1.7+mo)*r*.25*spd;c.beginPath();c.moveTo(i*r*.35,r*.1);c.quadraticCurveTo(i*r*.45+w,r*(.7+.4*spd),i*r*.5-w,r*(1.1+.6*spd));c.stroke()}
+  // 耳（うしろへ なびく）
+  [-1,1].forEach(sd=>{const w=Math.sin(tm*12+sd+mo*2)*r*.18*spd;c.fillStyle=mo?'#f3eee4':'#d9905a';c.beginPath();c.ellipse(sd*r*.78+w,r*(.25+.25*spd),r*.36,r*(.55+.25*spd),sd*.35,0,7);c.fill()});
+  // 頭（ふわふわ）
+  c.fillStyle=col;for(let q=0;q<10;q++){const an=q/10*Math.PI*2;c.beginPath();c.arc(Math.cos(an)*r*.62,Math.sin(an)*r*.62-r*.05,r*.45,0,7);c.fill()}
+  c.beginPath();c.arc(0,-r*.05,r*.75,0,7);c.fill();
+  // サングラスの つる
+  c.strokeStyle='rgba(25,25,25,.9)';c.lineWidth=r*.13;[-1,1].forEach(sd=>{c.beginPath();c.moveTo(sd*r*.72,-r*.45);c.lineTo(sd*r*.6,r*.05);c.stroke()});
+  c.restore()});
+ if(S.car.acc){c.save();c.translate(Wd*.2,sy-r*.9);c.rotate(-a);c.font=(r*1.2)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(S.car.acc,0,0);c.restore()}
  c.restore()}
 // ほかの車の 画像（長さ L は 道の単位）
 const TRI={car:[[1,65],[2,68],[3,65],[4,57],[5,57],[6,65],[7,70],[8,65],[9,65],[10,70],[11,55],[12,68],[29,60],[21,78]],truck:[[16,120],[17,125],[22,91],[23,83],[24,83],[30,81]],bus:[[13,146],[14,146],[15,166],[19,130],[20,130]],bike:[[26,42],[27,39]],catcar:[[28,60]]};
