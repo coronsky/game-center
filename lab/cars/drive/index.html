@@ -63,6 +63,12 @@
 #mcar .mc img.mcc{width:30px;height:30px;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 #mcar .mc img.mcf{position:absolute;right:-7px;top:-6px;width:17px;height:17px;border:1.5px solid #fff;border-radius:50%}
 #mcar span{background:url(img/mi/c_bub.webp?v=4) center/100% 100% no-repeat!important;border-radius:0!important;padding:3px 8px 3px 11px!important;color:#fff}
+body.full{overflow:hidden;overscroll-behavior:none}
+body.full #play{position:fixed;inset:0;z-index:40;background:#000}
+body.full #cv{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important;border:0!important}
+body.full .hud{top:calc(env(safe-area-inset-top,0px) + 6px)!important}
+body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -235,8 +241,10 @@ function howTo(cb){showRes('<h2>🚗 あそびかた</h2><div class="tut">① �
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function hash(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
 function clearedCount(){let n=0;for(let i=0;i<STG.length;i++)if(S.st[i])n++;return n}
-function size(){const ZM=parseFloat(document.body.style.zoom)||1;DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=Math.min(Math.round(W*1.5),Math.round((innerHeight/ZM)-110));cv.style.height=H+'px';cv.width=W*DPR;cv.height=H*DPR}
+function size(){const ZM=parseFloat(document.body.style.zoom)||1;DPR=Math.min(2,devicePixelRatio||1);const FS=document.body.classList.contains('full');if(FS){cv.style.height='';W=cv.clientWidth;H=cv.clientHeight}else{W=cv.clientWidth;H=Math.min(Math.round(W*1.5),Math.round((innerHeight/ZM)-110));cv.style.height=H+'px'}cv.width=W*DPR;cv.height=H*DPR}
 addEventListener('resize',()=>{if(G)size()});
+// 走っている あいだは 本番と おなじ 全画面
+new MutationObserver(()=>{const on=$('play').classList.contains('on');if(document.body.classList.contains('full')!==on){document.body.classList.toggle('full',on);if(G)size()}}).observe($('play'),{attributes:true,attributeFilter:['class']});
 bindHold($('bL'),'l');bindHold($('bR'),'r');
 function horn(){if(!G||G.state!=='run'||G.pause)return;if(G.hornT>0)return;G.hornT=.6;tone(440,.18,'square',.05);tone(440,.25,'square',.05,.22);const me=G.me;let ok=0;
  G.O.forEach(o=>{if(o.t==='jam'&&!o.open&&o.s-me.s<750&&o.s-me.s>-20){o.open=1;o.k=o.k||0;o.wait=0;ok=1;G.r.jamok++;G.score+=150}});tip(ok?'ワンワン！ 道を あけてくれた！ +150':'プップー！')}
