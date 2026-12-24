@@ -132,9 +132,9 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .drv.dc2{gap:12px;justify-content:center;margin:0}
 .drv.dc2 button{flex:0 0 44%!important;max-width:170px;aspect-ratio:299/420;position:relative;border:0!important;border-radius:0!important;padding:0!important;background:url(img/sel2/card.webp?v=4) center/100% 100% no-repeat!important;box-shadow:none!important;transition:transform .15s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));display:block!important}
 .drv.dc2 button.on{background-image:url(img/sel2/card_on.webp?v=4)!important;transform:scale(1.05) translateY(-3px)!important;filter:drop-shadow(0 0 10px rgba(255,170,40,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.drv.dc2 .win{position:absolute;left:19%;width:62%;top:9.3%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
-.drv.dc2 button.on .win{left:18.5%;width:63%;top:9.8%}
-.drv.dc2 .win img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.drv.dc2 .win{position:absolute;left:19%;width:62%;top:10.4%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
+.drv.dc2 button.on .win{left:19%;width:61%;top:18%}
+.drv.dc2 .win img{width:100%!important;height:100%!important;object-fit:cover;display:block;transform:scale(1.1)}
 .drv.dc2 button:not(.on) .win img{filter:saturate(.55) brightness(.8)}
 .drv.dc2 .nm{position:absolute;left:50%;top:50%;transform:translateX(-50%);background:rgba(10,14,24,.85);color:#fff;border:2px solid #c9ced6;border-radius:999px;padding:2px 12px;font-family:'MochiyPop',system-ui,sans-serif;font-weight:400;font-size:14px;white-space:nowrap}
 .drv.dc2 button.on .nm{border-color:#ffb020;color:#ffd23f}
@@ -479,6 +479,7 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;
  else c=STG[si];
  const loop=(!end&&!daily&&mode!=='chase'&&S.ex&&S.c10)?Math.max(1,S.loop||1):0;
  const R=rng(end?Date.now():daily?hash(today()):mode==='chase'?si*104729+77:si*7919+13+loop*31),GN=gen(c,R,mode,loop);
+ S.gear='lo';if(typeof gearUI==='function'&&$('bG'))gearUI();
  G={si,mode,c,R,loop,t:0,state:'cd',cd:3.5,me:{s:0,x:0,vx:0,v:0,spin:0,inv:0,sl:null,boost:0,wet:0,jump:0,jT:1},fuel:100,score:0,
   O:GN.O,cv:GN.cv,fork:GN.fork,ws:GN.ws,TR:GN.TR,ti:0,spd:1+.04*Math.min(loop,4),ez:end?.82:mode==='chase'?(S.ex&&S.c10?1:.8):loop?1:.72,cp:end?[]:[c.len/3,c.len*2/3],tr:[],
   r:{si,t:0,nm:0,bAll:GN.bAll,bGot:0,dash:0,fork:0,pud:0,rec:0,cone:0,cat:0,meat:0,jump:0,gold:0,caught:0,hit:0,coin:0,spin:0,fall:0,rest:0,hole:0,gapok:0,rock:0,snow:0,jamok:0},
