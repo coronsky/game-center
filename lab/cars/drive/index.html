@@ -293,6 +293,11 @@ body.chase .ctl button.tbo{display:block!important;width:auto!important;height:3
 #mth{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;margin-bottom:-8px;border-radius:50%;background:#8a2be2;border:2px solid #fff;box-shadow:0 0 6px rgba(160,60,255,.9);z-index:3;display:none}
 body.chase #mth{display:block}
 .chl{max-height:52vh;overflow-y:auto}
+body.chase .ctl button.tbo{width:58px!important;height:58px!important;padding:0!important;border-radius:50%!important;background:url(img/btn/turbo.webp?v=4) center/contain no-repeat!important;box-shadow:none!important;border:0!important;position:relative;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=4)!important}
+.tbo b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:999px;background:#e8302a;border:2px solid #fff;color:#fff;font:900 12px/16px system-ui,sans-serif;text-align:center;padding:0 3px}
+#lives i{background-image:url(img/ch/life.webp?v=4)!important;filter:none!important;opacity:1!important;width:20px!important;height:20px!important}#lives i.x{background-image:url(img/ch/life_x.webp?v=4)!important}
+#mth{background:url(img/ch/thief_mark.webp?v=4) center/contain no-repeat!important;border:0!important;width:20px!important;height:20px!important;margin-left:-10px!important;margin-bottom:-10px!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -309,7 +314,7 @@ body.chase #mth{display:block}
  <div class="hud hud2"><div class="hm"><i class="ndl" id="ndl"></i><span id="hSpd">0</span><small>km/h</small></div><div class="hp hd"><small id="hRemL">のこり</small><span id="hRem">-</span></div><div class="hp ht"><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel" class="f2"><div class="fi"><b id="fb"></b></div></div>
  <div id="warn"></div><div id="radio"></div><div id="lives"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mth"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb img" style="background-image:url(img/btn/pause.webp?v=4)" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
- <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/btn/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo">TURBO ×3</button></div><button id="bR" class="ib" style="background-image:url(img/btn/right.webp?v=4)"></button></div>
+ <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/btn/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo" aria-label="ターボ"><b>3</b></button></div><button id="bR" class="ib" style="background-image:url(img/btn/right.webp?v=4)"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
 <script src="../../../coins.js"></script><script src="../common.js"></script><script src="../../../fit.js" defer></script>
@@ -478,7 +483,7 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;
   O:GN.O,cv:GN.cv,fork:GN.fork,ws:GN.ws,TR:GN.TR,ti:0,spd:1+.04*Math.min(loop,4),ez:end?.82:mode==='chase'?(S.ex&&S.c10?1:.8):loop?1:.72,cp:end?[]:[c.len/3,c.len*2/3],tr:[],
   r:{si,t:0,nm:0,bAll:GN.bAll,bGot:0,dash:0,fork:0,pud:0,rec:0,cone:0,cat:0,meat:0,jump:0,gold:0,caught:0,hit:0,coin:0,spin:0,fall:0,rest:0,hole:0,gapok:0,rock:0,snow:0,jamok:0},
   pol:c.g.includes('police')?{on:0,d:700}:null,pause:0,ch:mode==='chase'?{lv:si,L:CHL[si],ph:1,s:CHL[si].d,x:0,v:0,hp:CHL[si].hp+(S.ex&&S.c10?1:0),mx:CHL[si].hp+(S.ex&&S.c10?1:0),tg:0,wt:1,hitT:0,esc:0,turbo:3,booms:0,said:{}}:null,side:c.side!==undefined?c.side:SIDE[STG.indexOf(c)]};
- document.body.classList.toggle('chase',mode==='chase');if(mode==='chase'){$('bT').textContent='TURBO ×3';livesUI(0);setTimeout(()=>radio('ほねどろぼうが にげた！ おいかけよう！',2600),3600)}
+ document.body.classList.toggle('chase',mode==='chase');if(mode==='chase'){tboUI(3);livesUI(0);setTimeout(()=>radio('ほねどろぼうが にげた！ おいかけよう！',2600),3600)}
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&mode!=='chase'&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
  if(!S.tut){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
@@ -512,7 +517,7 @@ function pauseWin(){showRes('<h2>Ⅱ 一時停止</h2><div class="pzm"><button c
  $('pC').onclick=()=>{hideRes();G.pause=0;last=performance.now()};$('pM').onclick=()=>askBack('メニュー',()=>menu());$('pT').onclick=()=>askBack('タイトル',goTitle)}
 function askBack(w,go,back){showRes('<h2>ほんとうに もどる？</h2><p>'+w+'に もどると、いまの ドライブは<br>きろく されないよ。</p><div class="row"><button class="btn sub" id="aN">いいえ</button><button class="btn" id="aY">はい、もどる</button></div>');$('aY').onclick=go;$('aN').onclick=back||pauseWin}
 function goTitle(){menu('home');$('title').style.display=''}
-$('bT').onclick=e=>{e.stopPropagation();const ch=G&&G.ch;if(!ch||G.state!=='run'||ch.turbo<=0){SE.lose&&SE.lose();return}ch.turbo--;G.me.boost=Math.max(G.me.boost,2.4);SE.go();tip('⚡ ターボ！',800);$('bT').textContent='TURBO ×'+ch.turbo};
+$('bT').onclick=e=>{e.stopPropagation();const ch=G&&G.ch;if(!ch||G.state!=='run'||ch.turbo<=0){SE.lose&&SE.lose();return}ch.turbo--;G.me.boost=Math.max(G.me.boost,2.4);SE.go();tip('⚡ ターボ！',800);tboUI(ch.turbo)};
 $('bQ').onclick=()=>{if(!G||G.state!=='run'||G.pause)return;G.pause=1;engine(false);pauseWin()};
 let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,mx:G?G.me.x:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBoundingClientRect(),u=r.width/360;IN.tx=drag.mx+(e.clientX-drag.x)/u*1.3});
@@ -629,7 +634,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
   else if(o.t==='bone'&&ds<30&&dx<28){o.done=1;r.bGot++;G.fuel=Math.min(100,G.fuel+22);G.score+=100;SE.get();tip('ガソリン +22');dex('bone')}
   else if(o.t==='meat'&&ds<30&&dx<28){o.done=1;r.meat++;G.fuel=100;G.score+=300;SE.win();tip('⛽ ガソリン まんたん！');dex('meat')}
   else if(o.t==='gold'&&ds<30&&dx<28){o.done=1;r.gold++;G.score+=500;r.coin+=10;SE.win();tip('✨ 金のほね！ +10コイン');dex('gold')}
-  else if(o.t==='tbo'&&ds<30&&dx<28){o.done=1;if(G.ch){G.ch.turbo=Math.min(5,G.ch.turbo+1);$('bT').textContent='TURBO ×'+G.ch.turbo}SE.get();tip('⚡ ターボ +1',900)}
+  else if(o.t==='tbo'&&ds<30&&dx<28){o.done=1;if(G.ch){G.ch.turbo=Math.min(5,G.ch.turbo+1);tboUI(G.ch.turbo)}SE.get();tip('⚡ ターボ +1',900)}
    else if(o.t==='coin'&&ds<26*(DT().mag>1?1.3:1)&&dx<24*DT().mag){o.done=1;const v=o.row?1:3;r.coin+=v;r.coins=(r.coins||0)+1;G.score+=o.row?30:150;coinSE();if(!o.row)tip('+3コイン');dex('coin')}
   else if(air)return;
   else if(o.t==='dash'&&ds<26&&dx<26){o.done=1;r.dash++;me.boost=DT().boost;SE.go();tip('ダッシュ！');dex('dash')}
@@ -688,6 +693,7 @@ function ox_(o){if(o.t==='box')return o.x0;if(o.fork)return G.fork.side*(rw(o.s)
 const MISSMAX=3;
 // ===== わんわんチェイス（ほねどろぼうを おいかけて つかまえる） =====
 const CHL=[['まちの ほねどろぼう',0,1800,.80,5],['マルシェの おやつどろぼう',1,1900,.80,5],['うみぞいの おいかけっこ',2,2000,.81,6],['こうじげんばを ぬけて',3,2100,.81,6],['レンガの まちの カーチェイス',4,2200,.82,7],['さくら なみきの 追跡',5,2300,.82,7],['ゆうやけ カーチェイス',6,2400,.83,8],['あめの なかの 追跡',7,2500,.83,8],['つきよの 追跡',8,2600,.84,9],['ワンダフル 大捕物',11,2800,.84,10]].map(([n,st,d,v,hp])=>({n,st,d,v,hp,len:Math.round(560*(d/(560*(1-v))+hp*(2.2+420/(560*(1-v))))*2.0/100)*100}));
+function tboUI(n){const b=$('bT');if(!b)return;b.innerHTML='<b>'+n+'</b>';b.classList.toggle('off',n<=0)}
 function livesUI(n){const el=$('lives');if(!el)return;el.innerHTML='<small>のこり</small>'+[0,1,2].map(k=>'<i class="'+(k<3-n?'':'x')+'"></i>').join('');el.classList.add('on')}
 function radio(t,ms){const el=$('radio');if(!el)return;const pas=S.drv==='moon'?'coron':'moon';el.innerHTML='<img src="img/face/'+pas+'_n.webp?v=4" alt=""><span>'+t+'</span>';el.classList.add('on');clearTimeout(radio.t);radio.t=setTimeout(()=>el.classList.remove('on'),ms||2400)}
 function chaseMenu(){S.ch=S.ch||{};showRes('<h2>🚓 わんわんチェイス</h2><p style="font-size:12px">おやつを もって にげた「ほねどろぼう」を おいかけろ！<br>ぶつけると にげるので、また 追いついて ぶつけよう！<br>⚡ ターボで 一気に 追いつけ ／ 🏁 ゴールまでに つかまえないと にげられる ／ 💥 ばくはつ 3回で おしまい</p><div class="chl">'+CHL.map((L,i)=>{const lk=i>0&&!S.ch[i-1],st=S.ch[i]||0;return '<button data-c="'+i+'"'+(lk?' class="lk"':'')+'><b>'+(lk?'🔒 ':'')+'LEVEL '+(i+1)+'　'+L.n+'</b><small>'+stars(st)+'</small></button>'}).join('')+'</div><div class="row"><button class="btn" id="cl">もどる</button></div>');
