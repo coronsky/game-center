@@ -135,7 +135,7 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .drv.dc2 .win{position:absolute;left:19%;width:61%;top:10%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
 .drv.dc2 button.on .win{left:20%;width:59%;top:17.6%;height:39%;aspect-ratio:auto}
 .drv.dc2 .win img{width:100%!important;height:100%!important;object-fit:contain;display:block;transform:translateY(-9%) scale(.84);background:none!important;border-radius:0!important}
-.drv.dc2 .win img.bd{position:absolute;left:11%;width:78%!important;height:auto!important;top:auto;bottom:-8%;transform:none}.drv.dc2 .win img.fc{position:absolute;left:14%;width:72%!important;height:auto!important;top:-1%;transform:none;z-index:1}
+.drv.dc2 .win img.bd{position:absolute;left:15%;width:70%!important;height:auto!important;top:auto;bottom:-5%;transform:none}.drv.dc2 .win img.fc{position:absolute;left:13%;width:74%!important;height:auto!important;top:-3%;transform:none;z-index:1}
 .drv.dc2 button:not(.on) .win img{filter:saturate(.55) brightness(.8)}
 .drv.dc2 .nm{position:absolute;left:50%;top:50%;transform:translateX(-50%);background:rgba(10,14,24,.85);color:#fff;border:2px solid #c9ced6;border-radius:999px;padding:2px 12px;font-family:'MochiyPop',system-ui,sans-serif;font-weight:400;font-size:14px;white-space:nowrap}
 .drv.dc2 button.on .nm{border-color:#ffb020;color:#ffd23f}
@@ -900,7 +900,7 @@ function garage(){const own=S.own,mine=k=>own.includes(k),sc0=($('res').querySel
  const bx=$('res').querySelector('.box');if(bx)bx.scrollTop=sc0;
  const stI=im('ui2/garage_stand'),cv0=$('cvp'),pc=cv0.getContext('2d');let lt=performance.now();
  // ターンテーブルが まわる（車を かえても 角度は そのまま つづく）
- const dr=now=>{if(!document.body.contains(cv0))return;const d=Math.min(.05,((now||performance.now())-lt)/1000);lt=now||performance.now();GARA+=d*.9;pc.setTransform(2,0,0,2,0,0);pc.clearRect(0,0,140,170);if(ok(stI)){pc.save();pc.translate(70,85);pc.rotate(GARA);pc.drawImage(stI,-70,-70,140,140);pc.restore()}drawMy(pc,70,85,GARA,3.2,false);garRaf=requestAnimationFrame(dr)};cancelAnimationFrame(garRaf);dr();
+ const dr=now=>{if(!document.body.contains(cv0))return;const d=Math.min(.05,((now||performance.now())-lt)/1000);lt=now||performance.now();GARA+=d*.35;pc.setTransform(2,0,0,2,0,0);pc.clearRect(0,0,140,170);if(ok(stI)){pc.save();pc.translate(70,85);pc.rotate(GARA);pc.drawImage(stI,-70,-70,140,140);pc.restore()}drawMy(pc,70,85,GARA,3.2,false);garRaf=requestAnimationFrame(dr)};cancelAnimationFrame(garRaf);dr();
  $('cl').onclick=()=>{hideRes();menu()};
  $('box').querySelectorAll('.gar div').forEach(el=>el.onclick=()=>{const g=el.dataset.g,k=el.dataset.k,p=+el.dataset.p,id=(g==='model'?'m':'a')+k;if(el.dataset.lock){SE.lose();tip0('ぜんぶの ステージを クリアすると 買えるよ');return}
   if(p&&!own.includes(id)){try{const C=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((C.coins||0)<p){SE.lose();tip0('コインが たりないよ');return}C.coins-=p;C.spent=(C.spent||0)+p;localStorage.setItem('mcgc_p',JSON.stringify(C))}catch(e){return}own.push(id);SE.win()}else tone(880,.08);
