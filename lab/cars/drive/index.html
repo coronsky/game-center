@@ -461,7 +461,7 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
   for(let i=O.length-1;i>=0;i--){const h=O[i];if(!MOVT.includes(h.t)||!bad(h,h.s,h.lane||0))continue;let ok2=false;
    for(const ds of [0,260,-260,520,-520])for(const ln of [.65,-.65,.4,-.4,0]){if(!ok2&&!bad(h,h.s+ds,ln)){h.s+=ds;h.lane=ln;ok2=true}}
    if(!ok2)O.splice(i,1)}}
- if(mode==='chase'){for(let s3=2600;s3<len-1500;s3+=2100*(.85+R()*.3)){let q=s3;while(inR(no,q)&&q<len-1500)q+=150;O.push({t:'tbo',s:q,lane:(R()*2-1)*.65})}}
+ if(mode==='chase'){for(let s3=2600;s3<len-1500;s3+=3600*(.85+R()*.3)){let q=s3;while(inR(no,q)&&q<len-1500)q+=150;O.push({t:'tbo',s:q,lane:(R()*2-1)*.65})}}
  O.sort((a,b)=>a.s-b.s);
  // ほかの車も 先に きめておく（毎回 おなじ）
  const TR=[],trs=['car','car','car','truck'].concat(c.tr||[]),lp=Math.min(loop||0,4),dens=c.dens*(mode!=='end'&&!loop?.7:1+.12*lp);
@@ -664,7 +664,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  $('hTime').textContent=fmt(G.t).replace(/\.\d+$/,'');
  if(G.ch){const P=Math.max(0,Math.min(1,G.ch.s/c.len)),mh=G.miniH||$('mini').clientHeight;$('mth').style.bottom=Math.round(10+P*(mh-20))+'px'}
  if(G.mode!=='end'){const p=Math.max(0,Math.min(1,me.s/c.len));if(!G.miniH||(G._mhT=(G._mhT||0)+1)>120){G.miniH=$('mini').clientHeight;G._mhT=0}const mb=Math.round(10+p*(G.miniH-20)),md=Math.round(me.s/10);if(mb!==G._mb){G._mb=mb;$('mcar').style.bottom=mb+'px'}if(md!==G._md){G._md=md;$('mdist').textContent=md+'m'}}
- if(G.ch&&(run||G.state==='caught')){const ch=G.ch,L=ch.L,topP=VMAX*(G.ez||1)*DT().top,gap=ch.s-me.s,w2=rw(ch.s)-30;
+ if(G.ch&&(run||G.state==='caught')){const ch=G.ch,L=ch.L,topP=VMAX*(G.ez||1)*DT().top*(S.gear==='lo'?LOW:1),gap=ch.s-me.s,w2=rw(ch.s)-30;
   if(G.state==='caught')ch.v=Math.max(0,ch.v-500*dt);
   else if(ch.esc>0){ch.esc-=dt;ch.v=Math.max(ch.v,me.v*1.05,topP*1.15)}   // ぶつけられたら 少し にげる
   else{// 前のほうで ウロウロ：ふつうに 走るだけでは 追いつけない きょりを たもつ（ターボ・ダッシュで 追いつける）
@@ -699,7 +699,7 @@ function ox_(o){if(o.t==='box')return o.x0;if(o.fork)return G.fork.side*(rw(o.s)
 // ===== おわり =====
 const MISSMAX=3;
 // ===== わんわんチェイス（ほねどろぼうを おいかけて つかまえる） =====
-const CHL=[['まちの ほねどろぼう',0,1800,.80,5],['マルシェの おやつどろぼう',1,1900,.80,5],['うみぞいの おいかけっこ',2,2000,.81,6],['こうじげんばを ぬけて',3,2100,.81,6],['レンガの まちの カーチェイス',4,2200,.82,7],['さくら なみきの 追跡',5,2300,.82,7],['ゆうやけ カーチェイス',6,2400,.83,8],['あめの なかの 追跡',7,2500,.83,8],['つきよの 追跡',8,2600,.84,9],['ワンダフル 大捕物',11,2800,.84,10]].map(([n,st,d,v,hp])=>({n,st,d,v,hp,len:Math.round((STG[st].len/2+3000)/100)*100,lv:0})).map((L,i)=>(L.lv=i,L));
+const CHL=[['まちの ほねどろぼう',0,1800,.80,5],['マルシェの おやつどろぼう',1,1900,.80,5],['うみぞいの おいかけっこ',2,2000,.81,6],['こうじげんばを ぬけて',3,2100,.81,6],['レンガの まちの カーチェイス',4,2200,.82,7],['さくら なみきの 追跡',5,2300,.82,7],['ゆうやけ カーチェイス',6,2400,.83,8],['あめの なかの 追跡',7,2500,.83,8],['つきよの 追跡',8,2600,.84,9],['ワンダフル 大捕物',11,2800,.84,10]].map(([n,st,d,v,hp])=>({n,st,d,v,hp,len:Math.round(560*(d/(560*(1-v))+hp*(2.2+420/(560*(1-v))))*2.0/100)*100,lv:0})).map((L,i)=>(L.lv=i,L));
 function tboUI(n){const b=$('bT');if(!b)return;b.innerHTML='<b>'+n+'</b>';b.classList.toggle('off',n<=0)}
 function livesUI(n){const el=$('lives');if(!el)return;el.innerHTML='<small>のこり</small>'+[0,1,2].map(k=>'<i class="'+(k<3-n?'':'x')+'"></i>').join('');el.classList.add('on')}
 function radio(t,ms,fe){const el=$('radio');if(!el)return;const pas=S.drv==='moon'?'coron':'moon';el.innerHTML='<img src="img/face/'+pas+'_'+(fe||'e1')+'.webp?v=4" alt=""><span>'+t+'</span>';el.classList.add('on');clearTimeout(radio.t);radio.t=setTimeout(()=>el.classList.remove('on'),ms||2400)}
