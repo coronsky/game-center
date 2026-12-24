@@ -268,6 +268,11 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 #lp .exs button small{color:#fff!important;opacity:.9}
 .vstage{padding-bottom:12px}
 .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.top h1 .tag{white-space:nowrap}
+#lp .exs{gap:6px!important;width:100%;box-sizing:border-box}
+#lp .exs button{flex:1 1 0!important;max-width:calc(50% - 3px)!important;min-width:0;overflow:hidden;border:0!important;border-radius:0!important;background:url(img/home/mode_n.webp?v=4) center/100% 100% no-repeat!important;box-shadow:none!important;opacity:1!important;aspect-ratio:2.8;padding:0 4px 0 16.5%!important;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;white-space:nowrap;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)) brightness(.85)}
+#lp .exs button.on{background:url(img/home/mode_n_on.webp?v=4) center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+#lp .exs button.x{background:url(img/home/mode_x.webp?v=4) center/100% 100% no-repeat!important}#lp .exs button.x.on{background:url(img/home/mode_x_on.webp?v=4) center/100% 100% no-repeat!important}
+#lp .exs button{font-size:13px!important;line-height:1.15!important;color:#fff!important;text-shadow:0 2px 2px rgba(0,0,0,.5)}#lp .exs button small{font-size:8.5px!important;white-space:nowrap}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -371,6 +376,8 @@ const TRI={car:[[1,44,20],[2,46,20],[3,44,20],[4,38,20],[5,38,18],[6,44,21],[7,4
 function trPick(ty,sd){const L=TRI[ty]||TRI.car,q=L[sd%L.length],id='tr'+String(q[0]).padStart(2,'0');return {id,L:q[1],Wd:q[2]}}
 function drawTr(c,id,x,y,a,L,Wd,u){const img=im('tr/'+id);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';rr(c,-Wd*u/2+2*u,-L*u/2+3*u,Wd*u,L*u,Wd*u*.22);c.fill();if(ok(img))c.drawImage(img,-Wd*u/2,-L*u/2,Wd*u,L*u);else{c.fillStyle='#999';rr(c,-Wd*u/2,-L*u/2,Wd*u,L*u,6);c.fill()}c.restore()}
 // 道路と 景色
+// 区画ごとに まぜる 景色（ワンコの国は 3しゅるい、まちは ときどき 「まちのワンコ」）
+const SIDEV={side_wanko:['side_wanko','side_wanko2','side_wanko3'],side_town:['side_town','side_town','side_wanko4'],side_shop:['side_shop','side_shop','side_wanko4'],side_cat:['side_cat','side_cat','side_wanko4']};
 const SIDE=['side_town','side_shop','side_sea','side_work','side_cat','side_sakura','side_hwy','side_rain','side_night','side_out','side_snow','side_wanko'];
 // ===== 乱数・道 =====
 function rng(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -656,8 +663,11 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
  c.fillStyle=st.bg;c.fillRect(0,0,W,H);if(G.shake)c.translate((Math.random()-.5)*14*G.shake/.3,(Math.random()-.5)*10*G.shake/.3);
  const f=G.fork,cx=toX(0),water=(sea)=>sea?'#5fb0dd':'#6ec0e8';
  const side=G.side?im('bg/'+G.side):null,rd=im('bg/'+(st.rain?'road_wet':st.snow?'road_snow':st.night?'road_night':'road_dry'));
- const TW=240,sideOk=ok(side),TH=sideOk?TW*side.naturalHeight/side.naturalWidth:1,w0=st.w;let sideF=null;if(sideOk){sideF=G._sf&&G._sf.src===side.src?G._sf.c:null;if(!sideF){sideF=document.createElement('canvas');sideF.width=side.naturalWidth;sideF.height=side.naturalHeight;const q=sideF.getContext('2d');q.translate(sideF.width,0);q.scale(-1,1);q.drawImage(side,0,0);G._sf={src:side.src,c:sideF}}}
- const sideRow=(y,s)=>{if(!sideOk)return;const fr=((s%TH)+TH)%TH,nh=side.naturalHeight,sh=Math.max(1,4/u/TH*nh),sy=Math.max(0,Math.min(nh-sh,(1-fr/TH)*nh-sh));c.drawImage(side,0,sy,side.naturalWidth,sh,toX(w0),y-4,TW*u,4.6);c.drawImage(sideF,0,sy,side.naturalWidth,sh,toX(-w0)-TW*u,y-4,TW*u,4.6)};
+ const TW=240,sideOk=ok(side),TH=sideOk?TW*side.naturalHeight/side.naturalWidth:1,w0=st.w;G._sfc=G._sfc||{};const flipOf=img=>{let f=G._sfc[img.src];if(!f){f=document.createElement('canvas');f.width=img.naturalWidth;f.height=img.naturalHeight;const q=f.getContext('2d');q.translate(f.width,0);q.scale(-1,1);q.drawImage(img,0,0);G._sfc[img.src]=f}return f};
+ const sideAt=(s,lr)=>{const L=SIDEV[G.side];if(!L)return side;const k=Math.floor(s/TH),h=((k*2654435761+(lr?97:13))>>>0)%L.length,img=im('bg/'+L[h]);return ok(img)?img:side};
+ const sideRow=(y,s)=>{if(!sideOk)return;const fr=((s%TH)+TH)%TH;
+  [0,1].forEach(lr=>{const img=sideAt(s,lr),nh=img.naturalHeight,sh=Math.max(1,4/u/TH*nh),sy=Math.max(0,Math.min(nh-sh,(1-fr/TH)*nh-sh));
+   if(lr)c.drawImage(flipOf(img),0,sy,img.naturalWidth,sh,toX(-w0)-TW*u,y-4,TW*u,4.6);else c.drawImage(img,0,sy,img.naturalWidth,sh,toX(w0),y-4,TW*u,4.6)})};
  const rdOk=ok(rd),RTH=200*rd.naturalHeight/(rd.naturalWidth||1),wt=im('bg/water_'+(st.sea?'sea':'river')),wtOk=ok(wt),WTH=300,wrow=(y,s,sea)=>{const t2=sea?im('bg/water_sea'):wt;if(ok(t2)){const fr=(((s+G.t*(sea?20:60))%WTH)+WTH)%WTH,sy=(1-fr/WTH)*t2.naturalHeight,sh=Math.max(1,4/u/WTH*t2.naturalHeight);c.drawImage(t2,0,Math.max(0,Math.min(t2.naturalHeight-sh,sy-sh)),t2.naturalWidth,sh,-20,y-4,W+40,4.6);return true}return false};
  for(let y=H+4;y>-6;y-=4){const s=me.s+(PY-y)/u,w=rw(s)*u;_s=s;const cx=toX(0);sideRow(y,s);
   const tn=onIn('tunnel',s);if(tn){const k=s-tn.s<40||tn.e-s<40;c.fillStyle=k?'#8b7b68':'#2e2f36';c.fillRect(-20,y-4,W+40,4);c.fillStyle='#45464d';c.fillRect(cx-w-16*u,y-4,16*u,4);c.fillRect(cx+w,y-4,16*u,4);c.fillStyle='#5a5c63';c.fillRect(cx-w,y-4,w*2,4);if(Math.floor(s/60)%2){c.fillStyle='#e8d070';c.fillRect(cx-2*u,y-4,4*u,4)}continue}
@@ -754,7 +764,7 @@ function menu(v){if(typeof v==='string')VIEW=v;$('menu').className='v-'+VIEW;scr
   $('hub').innerHTML='<div class="hc" id="hD"><img src="img/mi/daily.webp?v=4" alt=""><div><b>きょうのドライブ</b><small>'+(dd?'✅ クリアずみ・れんぞく '+(D.streak||0)+'日':'🎁 まだ！ クリアで +30コイン')+'</small></div></div>'
    +'<div class="hc" id="hE"><img src="img/mi/endless.webp?v=4" alt=""><div><b>エンドレス ランキング</b><small>'+(!S.c10?'🔒 12ステージ クリアで あそべる':e1?S.end.slice(0,3).map((e,i)=>['🥇','🥈','🥉'][i]+' '+e.d+'m').join('　'):'まだ きろくなし')+'</small></div></div>';
   $('hD').onclick=()=>$('mDaily').click();$('hE').onclick=()=>S.c10?$('mEnd').click():$('mRec').click()}
- $('lp').innerHTML=S.c10?'<div class="exs"><button data-x="0" class="'+(S.ex?'':'on')+'">🌱 ノーマル<small>ゆっくり・やさしい</small></button><button data-x="1" class="x '+(S.ex?'on':'')+'">🔥 エクストラ<small>本気スピード・車が 多い</small></button></div>':'🌱 ノーマルモード（ゆっくり・やさしい）<br>12ステージ ぜんぶ クリアで 🔥エクストラモード';$('lp').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.x;save();menu()});
+ $('lp').innerHTML=S.c10?'<div class="exs"><button data-x="0" class="'+(S.ex?'':'on')+'">ノーマル<small>ゆっくり・やさしい</small></button><button data-x="1" class="x '+(S.ex?'on':'')+'">エクストラ<small>本気スピード・車が 多い</small></button></div>':'🌱 ノーマルモード（ゆっくり・やさしい）<br>12ステージ ぜんぶ クリアで 🔥エクストラモード';$('lp').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.x;save();menu()});
  const PINS=[[35.43, 93.85], [54.82, 82.83], [40.78, 73.32], [56.96, 64.92], [40.9, 56.63], [56.84, 49.09], [40.43, 41.87], [56.84, 33.96], [37.46, 26.58], [56.48, 20.21], [50.06, 11.28], [50.06, 6.4]];let curI=0;STG.forEach((c,i)=>{if(i===0||S.st[i-1])curI=i});
  $('sg').className='';$('sg').innerHTML='<div class="rib"><span>ステージを えらぶ</span></div><div class="smap" style="background-image:url(img/sel/map.webp?v=4)">'+STG.map((c,i)=>{const lock=i>0&&!S.st[i-1]&&!(S.ex&&S.c10),st=starsOf(i),P=PINS[i],pin=lock?'pin_lock':S.st[i]?'pin_ok':'pin';
   return '<button data-i="'+i+'"'+(lock?' data-lock="1"':'')+' class="'+(i===curI&&!S.st[i]?'cur':'')+'" style="left:'+P[0]+'%;top:'+P[1]+'%;background-image:url(img/sel/'+pin+'.webp?v=4)">'+'</button><div class="lb '+(lock?'lk':i===curI&&!S.st[i]?'cu':S.st[i]?'ok':'')+'" data-l="'+i+'" style="left:'+P[0]+'%;top:'+P[1]+'%"><span class="sn">'+(lock?'🔒 ':'')+c.n+'</span><span class="ss">'+[0,1,2].map(k=>'<i class="'+(k<st?'on':'')+'">★</i>').join('')+'</span>'+(S.best[i]?'<span class="bm">'+medal(i,S.best[i])+'</span>':'')+'</div>'}).join('')+'</div><div class="sgbar" id="sgBar"></div>';
@@ -800,7 +810,7 @@ function garage(){const own=S.own,mine=k=>own.includes(k);
 function tip0(t){const b=$('box').querySelector('h2');if(b){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1200)}}
 $('mGar').onclick=garage;
 (()=>{const L=[];const n2=(p,a,b)=>{for(let i=a;i<=b;i++)L.push(p+String(i).padStart(2,'0'))};n2('car/my',1,12);n2('tr/tr',1,30);n2('st/st',1,12);
- ['title','logo','bg/road_dry','bg/road_wet','bg/road_snow','bg/road_night','bg/water_river','bg/water_sea'].concat(SIDE.map(x=>'bg/'+x),['coron','moon'].flatMap(d=>['n','w','s'].map(k=>'drv/'+d+'_'+k)),['coron','moon'].flatMap(d=>['n','c','h'].map(k=>'face/'+d+'_'+k)),
+ ['title','logo','bg/road_dry','bg/road_wet','bg/road_snow','bg/road_night','bg/water_river','bg/water_sea'].concat(SIDE.map(x=>'bg/'+x),['side_wanko2','side_wanko3','side_wanko4'].map(x=>'bg/'+x),['coron','moon'].flatMap(d=>['n','w','s'].map(k=>'drv/'+d+'_'+k)),['coron','moon'].flatMap(d=>['n','c','h'].map(k=>'face/'+d+'_'+k)),
  ['tunnel','rail','shop','gas','bigramp','ramp','cone','bar','rock','snowman','box','hole'].map(x=>'obj/'+x),['bone','meat','gold','coin','dash','pud'].map(x=>'it/'+x),['warn','work','noentry','rock','wind','rest'].map(x=>'sg/'+x),['cat1','cat2','shiba','poodle','dachs','golden'].map(x=>'an/'+x),
  ['left','right','horn','high','low','pause'].map(x=>'ui/'+x),['meter','dist','time','fuel','fill','warn'].map(x=>'hud/'+x),['pin','pin_lock','pin_ok','star','star_off','ribbon','map'].map(x=>'sel/'+x),['curve_r','curve_l','chev_r','chev_l','paint_r','paint_l'].map(x=>'sg/'+x),['dry','wet','snow','night'].map(x=>'bg/diag_'+x),['daily','endless','garage','dex','rec','how'].map(x=>'mi/'+x),['gold','silver','bronze','wakaba','license','legend'].map(x=>'md/'+x),['start','cont','retry','next','menu','garage'].map(x=>'btn/'+x)).forEach(x=>L.push(x));
  let d=0;const fin=()=>{const e=$('load');if(e&&e.style.display!=='none'){e.style.display='none'}};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
