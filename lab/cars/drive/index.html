@@ -182,6 +182,28 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .vhome .modes button{aspect-ratio:1;border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;color:#fff!important;font-size:11px!important;font-weight:900;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 15%!important;text-shadow:0 1px 2px rgba(0,0,0,.8);filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
 .vhome .modes button i{display:none!important}
 #mGar{background-image:url(img/home/t_garage.webp?v=4)!important}#mDex{background-image:url(img/home/t_dex.webp?v=4)!important}#mRec{background-image:url(img/home/t_rec.webp?v=4)!important}#mHow{background-image:url(img/home/t_how.webp?v=4)!important}
+/* 地図の ステージ札（ピカピカ レトロ） */
+.smap .lb{background:linear-gradient(#1b2230,#0b0f17)!important;border:0!important;border-radius:9px!important;padding:3px 8px 2px!important;color:#fff!important;transform:translate(-50%,10px)!important;
+ box-shadow:0 0 0 1.5px #e9edf2,0 0 0 3px #7c8592,0 3px 6px rgba(0,0,0,.45)!important;display:flex!important;flex-direction:column;align-items:center;gap:0;transition:transform .2s;z-index:2}
+.smap .lb .sn{font-size:10.5px;line-height:1.25;text-shadow:0 1px 0 #000}
+.smap .lb .ss{display:flex;gap:1px;line-height:1}.smap .lb .ss i{font-style:normal;font-size:12px;color:#4a5160;text-shadow:0 1px 0 #000}
+.smap .lb .ss i.on{color:#ffd23f;text-shadow:0 0 4px rgba(255,190,40,.9),0 1px 0 #7a4a00}
+.smap .lb .bm{position:absolute;right:-12px;top:-8px}.smap .lb .bm img{height:18px}
+.smap .lb.ok{box-shadow:0 0 0 1.5px #fff,0 0 0 3px #c9ced6,0 3px 6px rgba(0,0,0,.45)!important}
+.smap .lb.cu{box-shadow:0 0 0 1.5px #ffe2a0,0 0 0 3.5px #ff8a1f,0 0 12px rgba(255,140,30,.9)!important;animation:lbg 1.2s ease-in-out infinite}
+@keyframes lbg{50%{box-shadow:0 0 0 1.5px #ffe2a0,0 0 0 3.5px #ff8a1f,0 0 20px rgba(255,140,30,1)}}
+.smap .lb.lk{opacity:.72;filter:saturate(.3)}.smap .lb.lk .sn{color:#b8bec8}
+.smap .lb.sel{transform:translate(-50%,10px) scale(1.45)!important;z-index:5;box-shadow:0 0 0 1.5px #fff,0 0 0 3.5px #ffb020,0 0 16px rgba(255,180,40,.95)!important}
+.smap .lb.sel:after{content:"もう一度 タップで くわしく";position:absolute;top:100%;margin-top:3px;font-size:7px;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:1px 5px;white-space:nowrap;font-family:system-ui,sans-serif;font-weight:900}
+.sgbar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:8;margin:10px 0 0;display:none;flex-direction:column;gap:6px;padding:10px 12px;border-radius:16px;color:#fff;
+ background:linear-gradient(#1b2230,#0b0f17);box-shadow:0 0 0 2px #e9edf2,0 0 0 4px #7c8592,0 0 14px rgba(255,170,40,.35),0 6px 14px rgba(0,0,0,.4)}
+.sgbar.on{display:flex}
+.sgbar .sbn{display:flex;align-items:center;justify-content:space-between;gap:8px}.sgbar .sbn .sn{font-size:19px;color:#ffd23f;text-shadow:0 0 8px rgba(255,190,40,.6)}
+.sgbar .ss.big{display:flex;gap:2px}.sgbar .ss.big i{font-style:normal;font-size:24px;color:#4a5160}.sgbar .ss.big i.on{color:#ffd23f;text-shadow:0 0 6px rgba(255,190,40,.9)}
+.sgbar .sbi{font-size:11px;font-weight:700;color:#cfd6df;line-height:1.5}
+.sgbar .sbb{display:flex;gap:8px}.sgbar .sbb button{flex:1;border:0;border-radius:999px;padding:9px 6px;font-family:'MochiyPop',system-ui,sans-serif;font-size:15px;color:#fff;cursor:pointer}
+.sgbar .sbd{background:linear-gradient(#5a6575,#323a46);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #1c222b}
+.sgbar .sbg{background:linear-gradient(#ff8a3d,#e8462a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #8e2410;flex:1.4!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -658,10 +680,18 @@ function menu(v){if(typeof v==='string')VIEW=v;$('menu').className='v-'+VIEW;scr
  $('lp').innerHTML=S.c10?'<div class="exs"><button data-x="0" class="'+(S.ex?'':'on')+'">🌱 ノーマル<small>ゆっくり・やさしい</small></button><button data-x="1" class="x '+(S.ex?'on':'')+'">🔥 エクストラ<small>本気スピード・車が 多い</small></button></div>':'🌱 ノーマルモード（ゆっくり・やさしい）<br>12ステージ ぜんぶ クリアで 🔥エクストラモード';$('lp').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.x;save();menu()});
  const PINS=[[35.43, 93.85], [54.82, 82.83], [40.78, 73.32], [56.96, 64.92], [40.9, 56.63], [56.84, 49.09], [40.43, 41.87], [56.84, 33.96], [37.46, 26.58], [56.48, 20.21], [50.06, 11.28], [50.06, 6.4]];let curI=0;STG.forEach((c,i)=>{if(i===0||S.st[i-1])curI=i});
  $('sg').className='';$('sg').innerHTML='<div class="rib">ステージを えらぶ</div><div class="smap" style="background-image:url(img/sel/map.webp?v=4)">'+STG.map((c,i)=>{const lock=i>0&&!S.st[i-1]&&!(S.ex&&S.c10),st=starsOf(i),P=PINS[i],pin=lock?'pin_lock':S.st[i]?'pin_ok':'pin';
-  return '<button data-i="'+i+'"'+(lock?' data-lock="1"':'')+' class="'+(i===curI&&!S.st[i]?'cur':'')+'" style="left:'+P[0]+'%;top:'+P[1]+'%;background-image:url(img/sel/'+pin+'.webp?v=4)">'+'</button><div class="lb" style="left:'+P[0]+'%;top:'+P[1]+'%"><span class="sn">'+c.n+'</span><br>'+[0,1,2].map(k=>'<img src="img/sel/'+(k<st?'star':'star_off')+'.webp?v=4" alt="">').join('')+(S.best[i]?' '+medal(i,S.best[i]):'')+'</div>'}).join('')+'</div>';
- $('sg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.lock){SE.lose();return}tone(880,.08);stageInfo(+b.dataset.i)});
+  return '<button data-i="'+i+'"'+(lock?' data-lock="1"':'')+' class="'+(i===curI&&!S.st[i]?'cur':'')+'" style="left:'+P[0]+'%;top:'+P[1]+'%;background-image:url(img/sel/'+pin+'.webp?v=4)">'+'</button><div class="lb '+(lock?'lk':i===curI&&!S.st[i]?'cu':S.st[i]?'ok':'')+'" data-l="'+i+'" style="left:'+P[0]+'%;top:'+P[1]+'%"><span class="sn">'+(lock?'🔒 ':'')+c.n+'</span><span class="ss">'+[0,1,2].map(k=>'<i class="'+(k<st?'on':'')+'">★</i>').join('')+'</span>'+(S.best[i]?'<span class="bm">'+medal(i,S.best[i])+'</span>':'')+'</div>'}).join('')+'</div><div class="sgbar" id="sgBar"></div>';
+ $('sg').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{if(b.dataset.lock){SE.lose();tip('まえの ステージを クリアしてね',1200);return}const i=+b.dataset.i;if(SELI===i){tone(1100,.08);stageInfo(i);return}tone(880,.08);selStage(i)});
+ SELI=-1;selStage(curI,1);
  setTimeout(()=>{const b=$('sg').querySelector('button[data-i="'+curI+'"]');if(b&&$('menu').style.display!=='none'){const r=b.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*.55),behavior:'smooth'})}},60)}
 $('goSt').onclick=()=>{tone(880,.08,'triangle',.05);menu('stage');setTimeout(()=>{const p=document.querySelector('#sg .cur,#sg .pin.cur');if(p)p.scrollIntoView({block:'center'})},60)};$('sBack').onclick=()=>menu('home');$('hT').onclick=()=>askBack('タイトル',goTitle,hideRes);
+let SELI=-1;
+// 地図で えらんだ ステージを 大きく 見せる（もう一度 タップで くわしく）
+function selStage(i,quiet){SELI=i;const c=STG[i],st=starsOf(i),RQ=starReq(i),md=S.ms[i]||0,mn=MSN[i].filter((m,k)=>md&(1<<k)).length;
+ document.querySelectorAll('#sg .lb').forEach(l=>l.classList.toggle('sel',+l.dataset.l===i));
+ const bar=$('sgBar');bar.innerHTML='<div class="sbn"><span class="sn">'+c.n+'</span><span class="ss big">'+[0,1,2].map(k=>'<i class="'+(k<st?'on':'')+'">★</i>').join('')+'</span></div><div class="sbi">🎯 ミッション '+mn+' / '+MSN[i].length+(S.best[i]?'　⏱ ベスト '+fmt(S.best[i]):'')+'<br>★2 ガソリン '+RQ.f+'％以上 ／ ★3 '+(RQ.m?'ミス '+RQ.m+'回いない':'ミス なし')+'</div><div class="sbb"><button class="sbd" id="sbD">くわしく</button><button class="sbg" id="sbG">スタート ▶</button></div>';
+ bar.classList.add('on');$('sbD').onclick=()=>{tone(1100,.08);stageInfo(i)};$('sbG').onclick=()=>start(i);
+ if(!quiet){const l=document.querySelector('#sg .lb[data-l="'+i+'"]');if(l){const r=l.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-170)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'smooth'})}}}
 function stageInfo(i){const c=STG[i],md=S.ms[i]||0,T=idealT(i);
  const RQ=starReq(i);showRes('<h2 class="sn">'+c.n+'</h2><div class="st">'+stars(starsOf(i))+'</div><div class="ml"><b>⭐ 星の じょうけん</b><div class="ta"><span>★1 ゴール ／ ★2 ガソリン '+RQ.f+'％以上 ／ ★3 '+(RQ.m?'スピン・落下 '+RQ.m+'回いない':'スピン・落下 なし')+'</span></div><b>🎯 ミッション（各 +20コイン）</b>'+MSN[i].map((m,k)=>'<div class="'+(md&(1<<k)?'ok':'')+'"><span>'+msText(m,i)+'</span></div>').join('')+
  '<b>⏱ タイムアタック</b><div class="ta"><span>'+MDI('gold')+' '+fmt(T*1.02).replace(/\.\d+$/,'')+'　'+MDI('silver')+' '+fmt(T*1.1).replace(/\.\d+$/,'')+'　'+MDI('bronze')+' '+fmt(T*1.22).replace(/\.\d+$/,'')+'</span></div>'+(S.best[i]?'<div class="ta"><span>ベスト '+fmt(S.best[i])+' '+medal(i,S.best[i])+'</span></div>':'')+'</div><div class="row"><button class="btn sub" id="sB">もどる</button><button class="btn" id="sGo">スタート！</button></div>');
