@@ -17,7 +17,7 @@
 #lp{text-align:center;font-weight:900;font-size:13px;margin:-2px 0 6px;color:#c87d2a}
 .ctl button.ib{background:center/contain no-repeat;border:0;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.3);width:72px;height:72px}.ctl button.ib.sm{width:52px;height:52px}.ctl button.ib.on{transform:scale(.9);filter:brightness(1.15)}.ctl button.ib.hint{animation:rp .25s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ff3b3b) brightness(1.2)}
 #title{position:fixed;inset:0;z-index:45;background:#7ec8f0 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 50px) 16px calc(env(safe-area-inset-bottom) + 34px)}
-#title img.lg{width:min(94vw,520px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:lgf 3s ease-in-out infinite}@keyframes lgf{50%{transform:translateY(-6px) rotate(-1deg)}}
+#title img.lg{width:min(100%,460px);max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:lgf 3s ease-in-out infinite}@keyframes lgf{50%{transform:translateY(-6px) rotate(-1deg)}}
 #title .go{border:0;border-radius:999px;padding:16px 52px;font:inherit;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(#ff8a3d,#e8462a);box-shadow:0 6px 0 #a8301a,0 10px 20px rgba(0,0,0,.3);border:3px solid #fff;letter-spacing:2px;animation:gop 1.2s ease-in-out infinite}@keyframes gop{50%{transform:scale(1.06)}}
 #title .back{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 8px);background:rgba(255,255,255,.85);border-radius:14px;padding:4px 12px;font-weight:900;font-size:13px;color:#5a3d2b;text-decoration:none}
 .ibtn{border:0;background:center/contain no-repeat;height:44px;aspect-ratio:3/1;max-width:31%;cursor:pointer;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}.ibtn:active{transform:scale(.95)}.box .row{flex-wrap:nowrap}
@@ -104,10 +104,20 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .hc img{width:38px;height:38px;object-fit:contain}.hc b{display:block;font-size:14px;color:#5a3d2b}.hc small{font-size:11.5px;font-weight:700;color:#8a6a48}
 .vhome .modes{grid-template-columns:repeat(4,1fr)}#mDaily,#mEnd{display:none!important}
 .sback{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.2);border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;padding:5px 14px;font:inherit;font-weight:900;color:#5a3d2b;margin:4px 0 6px;cursor:pointer}
+#title{overflow:hidden}
+.go3{position:relative;min-width:190px;padding:11px 34px 9px;border-radius:999px;border:2.5px solid rgba(255,255,255,.95);cursor:pointer;color:#fff;
+ background:radial-gradient(120% 90% at 50% 0%,#ffb067 0%,#ff7a2e 38%,#e8462a 72%,#b92d16 100%);
+ box-shadow:inset 0 -5px 8px rgba(120,20,0,.45),inset 0 3px 5px rgba(255,255,255,.55),0 5px 0 #8e2410,0 10px 18px rgba(0,0,0,.35);
+ display:flex;flex-direction:column;align-items:center;line-height:1;animation:go3 1.6s ease-in-out infinite}
+.go3:before{content:"";position:absolute;left:12%;right:12%;top:4px;height:40%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.go3 span{position:relative;font-family:'MochiyPop',system-ui,sans-serif;font-size:26px;letter-spacing:4px;text-shadow:0 2px 0 #9c2a12,0 0 8px rgba(255,220,150,.5)}
+.go3 small{position:relative;font-size:10px;font-weight:900;letter-spacing:3px;opacity:.95;margin-top:3px}
+.go3:active{transform:translateY(4px);box-shadow:inset 0 -3px 6px rgba(120,20,0,.45),inset 0 3px 5px rgba(255,255,255,.55),0 1px 0 #8e2410,0 4px 8px rgba(0,0,0,.3)}
+@keyframes go3{50%{transform:scale(1.04)}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
-<div id="title" style="background-image:url(img/title.webp?v=4)"><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go img" id="tGo" aria-label="スタート" style="background-image:url(img/btn/start.webp?v=4)"></button></div>
+<div id="title" style="background-image:url(img/title.webp?v=4)"><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
  <div class="vhome"><div class="hh">だれが 運転する？</div>
  <div class="drv" id="drv"><button data-k="colon"><img src="img/face/coron_n.webp?v=4" alt=""><span>コロン<small>あんてい運転<br>ハンドル◎ すべりにくい◎</small></span></button><button data-k="moon"><img src="img/face/moon_n.webp?v=4" alt=""><span>ムーン<small>スピード自慢<br>スピード◎ コイン吸いよせ◎</small></span></button></div>
