@@ -114,6 +114,17 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .go3 small{position:relative;font-size:10px;font-weight:900;letter-spacing:3px;opacity:.95;margin-top:3px}
 .go3:active{transform:translateY(4px);box-shadow:inset 0 -3px 6px rgba(120,20,0,.45),inset 0 3px 5px rgba(255,255,255,.55),0 1px 0 #8e2410,0 4px 8px rgba(0,0,0,.3)}
 @keyframes go3{50%{transform:scale(1.04)}}
+#bQ.pzb{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:6;width:36px;height:36px;border-radius:50%;border:2.5px solid #d9dde2;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#4a5566,#1b2230 70%);box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:5px;padding:0}
+#bQ.pzb i{display:block;width:5px;height:14px;border-radius:2px;background:#fff}
+#bQ.pzb.img{background:center/contain no-repeat;border:0;box-shadow:none}#bQ.pzb.img i{display:none}
+#tip{top:calc(env(safe-area-inset-top,0px) + 108px)!important}
+.rcb{width:74px;height:74px;border-radius:50%;border:3px solid #fff;padding:6px 0 0;cursor:pointer;display:none;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 40% 30%,#ffc061,#ff7a1f 55%,#d9480f);box-shadow:inset 0 -4px 6px rgba(120,30,0,.4),0 0 0 4px rgba(255,170,60,.45),0 4px 10px rgba(0,0,0,.35);animation:rcb .5s ease-in-out infinite}
+.rcb svg{width:38px;height:38px}.rcb small{color:#fff;font-size:9px;font-weight:900;margin-top:-2px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.rcb.on{display:flex}.rcb.img{background:center/contain no-repeat;border:0;box-shadow:none}.rcb.img svg,.rcb.img small{display:none}
+@keyframes rcb{50%{transform:scale(1.1);box-shadow:inset 0 -4px 6px rgba(120,30,0,.4),0 0 0 9px rgba(255,170,60,.25),0 4px 10px rgba(0,0,0,.35)}}
+.ctl #bG{transition:opacity .15s}.ctl .rcb.on~#bG,.ctl:has(.rcb.on) #bG{display:none}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -130,8 +141,8 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 <div id="play"><canvas id="cv"></canvas>
  <div class="hud hud2"><div class="hm"><i class="ndl" id="ndl"></i><span id="hSpd">0</span><small>km/h</small></div><div class="hp hd"><small id="hRemL">のこり</small><span id="hRem">-</span></div><div class="hp ht"><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel" class="f2"><div class="fi"><b id="fb"></b></div></div>
- <div id="warn"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><div id="cd"></div><div id="tip"></div>
- <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/ui/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bQ" class="ib sm" style="background-image:url(img/ui/pause.webp?v=4)"></button></div><button id="bR" class="ib" style="background-image:url(img/ui/right.webp?v=4)"></button></div>
+ <div id="warn"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
+ <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/ui/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bRc" class="rcb" aria-label="リカバリー"><svg viewBox="0 0 100 100"><path d="M74 30 A30 30 0 1 0 80 56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M60 22 L84 26 L78 48 Z" fill="#fff"/></svg><small>たてなおす</small></button></div><button id="bR" class="ib" style="background-image:url(img/ui/right.webp?v=4)"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
 <script src="../../../coins.js"></script><script src="../common.js"></script><script src="../../../fit.js" defer></script>
@@ -309,6 +320,7 @@ function gearSw(){S.gear=S.gear==='lo'?'hi':'lo';save();gearUI();tone(S.gear==='
 $('bG').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gearSw()});
 addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='g')gearSw()});
 gearUI();
+{const rb=$('bRc'),f=e=>{e.preventDefault();e.stopPropagation();if(G&&G.me&&G.me.sl&&G.state==='run')recEnd(true)};rb.addEventListener('touchstart',f,{passive:false});rb.addEventListener('mousedown',f)}
 $('bQ').onclick=()=>{if(!G||G.state!=='run'||G.pause)return;G.pause=1;engine(false);showRes('<h2>Ⅱ 一時停止</h2><div class="row"><button class="btn sub" id="pQ">やめる</button><button class="btn" id="pC">つづける</button></div>');$('pQ').onclick=menu;$('pC').onclick=()=>{hideRes();G.pause=0;last=performance.now()}};
 let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,mx:G?G.me.x:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBoundingClientRect(),u=r.width/360;IN.tx=drag.mx+(e.clientX-drag.x)/u*1.3});
@@ -342,8 +354,8 @@ function boom(sd){const me=G.me;G.r.spin++;dex('boom');me.boomT=1.3;me.sl=null;m
  tone(90,.5,'sawtooth',.06)}
 function crash(t,d){const me=G.me;if(me.inv>0||me.sl||me.jump>0)return false;SE.hit();G.r.hit++;d=d||(Math.random()<.5?-1:1);
  me.sl={d,t:DT().rec*((G.ez||1)<1?1.35:1),k0:{l:IN.l,r:IN.r},tx0:IN.tx};me.v*=.75;me.inv=2;me.boost=0;G.fuel=Math.max(0,G.fuel-3*DT().dmg);tip(t);G.shake=.3;
- $('rec').innerHTML='<span>'+(d>0?'◀':'▶')+' を押して！<small>リカバリー</small></span>';$('rec').classList.add('on');$(d>0?'bL':'bR').classList.add('hint');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return true}
-function recEnd(ok){const me=G.me;$('rec').classList.remove('on');$('bL').classList.remove('hint');$('bR').classList.remove('hint');
+ $('rec').innerHTML='<span>'+(d>0?'◀':'▶')+' か ↻ を押して！<small>'+(d>0?'左':'右')+'へ スワイプでも OK</small></span>';$('rec').classList.add('on');$('bRc').classList.add('on');$(d>0?'bL':'bR').classList.add('hint');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return true}
+function recEnd(ok){const me=G.me;$('rec').classList.remove('on');$('bRc').classList.remove('on');$('bL').classList.remove('hint');$('bR').classList.remove('hint');
  if(ok){G.r.rec++;G.score+=50;SE.get();tip('ナイスリカバリー！ +50');me.inv=1}else{G.r.spin++;me.spin=.8;me.v*=.35;G.fuel=Math.max(0,G.fuel-6*DT().dmg);tip('スピン…');me.inv=1.8;skid(.9)}me.sl=null}
 // ===== 道の はんい =====
 function onIn(t,s){return G.O.find(o=>o.t===t&&s>o.s&&s<o.e)}
@@ -453,7 +465,7 @@ function barHit(o){const w=rw(o.s),x=G.me.x;return o.side>0?x>w*.12-12:x<-w*.12+
 function ox_(o){if(o.t==='box')return o.x0;if(o.fork)return G.fork.side*(rw(o.s)+75);if(o.t==='cone')return o.lane*(rw(o.s)-6);return (o.lane||0)*(rw(o.s)-24)}
 // ===== おわり =====
 const MISSMAX=3;
-function end(ok){G.state='end';engine(false);$('zl').classList.remove('on');$('zr').classList.remove('on');$('rec').classList.remove('on');$('warn').classList.remove('on');$('carr').classList.remove('on');$('carr').dataset.s='';$('bL').classList.remove('hint');$('bR').classList.remove('hint');
+function end(ok){G.state='end';engine(false);$('zl').classList.remove('on');$('zr').classList.remove('on');$('rec').classList.remove('on');$('bRc').classList.remove('on');$('warn').classList.remove('on');$('carr').classList.remove('on');$('carr').dataset.s='';$('bL').classList.remove('hint');$('bR').classList.remove('hint');
  const r=G.r,si=G.si,mode=G.mode;S.tot.dist+=Math.round(G.me.s/10);S.tot.rec+=r.rec;S.tot.nm+=r.nm;let extra='',coin=r.coin;const miss=r.spin+r.fall;
  if(mode==='end'){const d=Math.round(G.me.s/10);S.end.push({d,dt:today(),dr:S.drv});S.end.sort((a,b)=>b.d-a.d);S.end=S.end.slice(0,10);const rk=S.end.findIndex(e=>e.d===d)+1;
   const rep=MC.report('drive','play');if(coin)MC.addCoins(coin);save();SE.lose();
