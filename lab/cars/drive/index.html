@@ -135,7 +135,7 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .drv.dc2 .win{position:absolute;left:19%;width:61%;top:10%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
 .drv.dc2 button.on .win{left:20%;width:59%;top:17.6%;height:39%;aspect-ratio:auto}
 .drv.dc2 .win img{width:100%!important;height:100%!important;object-fit:contain;display:block;transform:translateY(-9%) scale(.84);background:none!important;border-radius:0!important}
-.drv.dc2 .win img.bd{position:absolute;left:4%;width:92%!important;height:auto!important;top:auto;bottom:-8%;transform:none}.drv.dc2 .win img.fc{position:absolute;left:19%;width:62%!important;height:auto!important;top:3%;transform:none;z-index:1}
+.drv.dc2 .win img.bd{position:absolute;left:11%;width:78%!important;height:auto!important;top:auto;bottom:-8%;transform:none}.drv.dc2 .win img.fc{position:absolute;left:14%;width:72%!important;height:auto!important;top:-1%;transform:none;z-index:1}
 .drv.dc2 button:not(.on) .win img{filter:saturate(.55) brightness(.8)}
 .drv.dc2 .nm{position:absolute;left:50%;top:50%;transform:translateX(-50%);background:rgba(10,14,24,.85);color:#fff;border:2px solid #c9ced6;border-radius:999px;padding:2px 12px;font-family:'MochiyPop',system-ui,sans-serif;font-weight:400;font-size:14px;white-space:nowrap}
 .drv.dc2 button.on .nm{border-color:#ffb020;color:#ffd23f}
@@ -462,7 +462,7 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
   for(let i=O.length-1;i>=0;i--){const h=O[i];if(!MOVT.includes(h.t)||!bad(h,h.s,h.lane||0))continue;let ok2=false;
    for(const ds of [0,260,-260,520,-520])for(const ln of [.65,-.65,.4,-.4,0]){if(!ok2&&!bad(h,h.s+ds,ln)){h.s+=ds;h.lane=ln;ok2=true}}
    if(!ok2)O.splice(i,1)}}
- if(mode==='chase'){for(let s3=2600;s3<len-1500;s3+=3600*(.85+R()*.3)){let q=s3;while(inR(no,q)&&q<len-1500)q+=150;O.push({t:'tbo',s:q,lane:(R()*2-1)*.65})}}
+ if(mode==='chase'){for(let s3=2600;s3<len-1500;s3+=3000*(.85+R()*.3)){let q=s3;while(inR(no,q)&&q<len-1500)q+=150;O.push({t:'tbo',s:q,lane:(R()*2-1)*.65})}}
  O.sort((a,b)=>a.s-b.s);
  // ほかの車も 先に きめておく（毎回 おなじ）
  const TR=[],trs=['car','car','car','truck'].concat(c.tr||[]),lp=Math.min(loop||0,4),dens=c.dens*(mode!=='end'&&!loop?.7:1+.12*lp);
@@ -669,8 +669,8 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
   if(G.state==='caught')ch.v=Math.max(0,ch.v-500*dt);
   else if(ch.esc>0){ch.esc-=dt;ch.v=Math.max(ch.v,me.v*1.05,topP*1.15)}   // ぶつけられたら 少し にげる
   else{// 前のほうで ウロウロ：ふつうに 走るだけでは 追いつけない きょりを たもつ（ターボ・ダッシュで 追いつける）
-   ch.gt-=dt;if(ch.gt<=0){ch.gt=1.2+G.R()*1.8;ch.g0=230+L.lv*14+G.R()*200}
-   const late=me.s>c.len*.72?1:0,g0=ch.g0+late*120+Math.sin(G.t*.9)*60,cap=me.boost>0?.97+L.lv*.006:1.2;
+   ch.gt-=dt;if(ch.gt<=0){ch.gt=1.2+G.R()*1.8;ch.g0=170+L.lv*10+G.R()*150}
+   const late=me.s>c.len*.72?1:0,g0=ch.g0+late*80+Math.sin(G.t*.9)*60,cap=me.boost>0?.97+L.lv*.006:1.2;
    const want=Math.max(topP*.92,me.v)+(g0-gap)*1.1;ch.v+=(Math.max(topP*.72,Math.min(topP*cap,want))-ch.v)*Math.min(1,dt*3)}
   if(ch.hitT>0)ch.hitT-=dt;
   ch.s+=ch.v*dt;ch.wt-=dt;if(ch.wt<=0&&G.state!=='caught'){ch.tg=(G.R()*2-1)*w2;ch.wt=(gap<500?.9:1.6)+G.R()*1.4}
@@ -684,7 +684,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
    if(me.s>c.len-3500&&!ch.said.g){ch.said.g=1;radio('ゴールが ちかい！ いそいで！',2400,'e4')}
    if(me.s>c.len*.9&&!ch.said.e){ch.said.e=1;tip('🚨 にげきられる！ のこり わずか！',1800);radio('おねがい… つかまえて！',2400,'e7')}
    document.body.classList.toggle('chdng',me.s>c.len*.9);
-   if(ch.hitT<=0&&gap<44*.45+24&&Math.abs(ch.x-me.x)<20*.42+15&&!(me.boomT>0)){const pw=me.boost>0?2:1;const al=1-Math.min(1,Math.abs(ch.x-me.x)/(20*.42+15)),rel=Math.max(0,Math.min(.5,(me.v-ch.v)/topP)),dm=Math.round((2.6+3*al+9*rel)*(me.boost>0?1.25:1)*(S.drv==='moon'?1.08:1));ch.hits++;ch.hp=Math.max(0,ch.hp-dm);ch.hitT=1;ch.x+=Math.sign(ch.x-me.x||1)*24;ch.tg=ch.x;me.v*=.75;me.inv=Math.max(me.inv,.6);G.shake=.3;tone(180,.15,'square',.06);tone(520,.1,'triangle',.05,.08);
+   if(ch.hitT<=0&&gap<44*.45+24&&Math.abs(ch.x-me.x)<30&&!(me.boomT>0)){const pw=me.boost>0?2:1;const al=1-Math.min(1,Math.abs(ch.x-me.x)/30),rel=Math.max(0,Math.min(.5,(me.v-ch.v)/topP)),dm=Math.round((2.6+3*al+9*rel)*(me.boost>0?1.25:1)*(S.drv==='moon'?1.08:1));ch.hits++;ch.hp=Math.max(0,ch.hp-dm);ch.hitT=1;ch.x+=Math.sign(ch.x-me.x||1)*24;ch.tg=ch.x;me.v*=.75;me.inv=Math.max(me.inv,.6);G.shake=.3;tone(180,.15,'square',.06);tone(520,.1,'triangle',.05,.08);
     G.fx=G.fx||[];for(let k=0;k<10;k++){const a=Math.random()*6.28;G.fx.push({k:'fire',s:ch.s,x:ch.x,vs:Math.sin(a)*160,vx:Math.cos(a)*160,life:.5,t:0})}
     if(ch.hp<=0){G.state='caught';radio('つかまえた！ おやつを とりかえしたよ！',3000,'e9');SE.win();setTimeout(()=>{if(G&&G.ch===ch)end(true)},1800)}
     else{ch.esc=.45;ch.near=0;tip(dm>=10?'ナイス アタック！ -'+dm:al>.6?'ドン！ -'+dm:'かすった… -'+dm,900);if(G.R()<.45||ch.hp<=ch.mx*.25)radio(ch.hp<=ch.mx*.25?'あと すこし！ もう ひといき！':ch.hp<=Math.ceil(ch.mx/2)?'はんぶん きったよ！ その ちょうし！':'ききめ あり！ どんどん ぶつけよう！',2000,ch.hp<=ch.mx/2?'e6':'e2')}}}}
