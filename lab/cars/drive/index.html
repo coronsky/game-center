@@ -407,6 +407,13 @@ $('bQ').onclick=()=>{if(!G||G.state!=='run'||G.pause)return;G.pause=1;engine(fal
 let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,mx:G?G.me.x:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBoundingClientRect(),u=r.width/360;IN.tx=drag.mx+(e.clientX-drag.x)/u*1.3});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=null;IN.tx=null}));
+// コインの 音（おさんぽダッシュと 同じ 音。つづけて とると 少しずつ 高く）
+let COINB=0,coinCmb=0,coinT=0;
+function coinSE(){const n=performance.now();coinCmb=n-coinT<700?coinCmb+1:0;coinT=n;const rate=1+Math.min(coinCmb,12)*.025;
+ try{if(typeof AC==='undefined'||!AC){tone(900+Math.min(coinCmb,12)*55,.08,'sine',.06);return}if(AC.state==='suspended')AC.resume();
+  if(COINB===0){COINB=null;fetch('../../../osanpo-dash/snd/se_coin.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(d=>COINB=d).catch(()=>COINB=-1)}
+  if(COINB&&COINB!==-1){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.7;s.buffer=COINB;s.playbackRate.value=rate;s.connect(g);g.connect(AC.destination);s.start();return}}catch(e){}
+ tone(900+Math.min(coinCmb,12)*55,.08,'sine',.06)}
 function skid(d){try{if(typeof AC==='undefined'||!AC||(window.MCS&&MCS.off&&MCS.off()))return;const n=AC.currentTime,len=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,len,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=Math.random()*2-1;
  const src=AC.createBufferSource();src.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=9;f.frequency.setValueAtTime(2300,n);f.frequency.linearRampToValueAtTime(1500,n+d*.5);f.frequency.linearRampToValueAtTime(2100,n+d);
  const g=AC.createGain();g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.22,n+.04);g.gain.setValueAtTime(.22,n+d*.7);g.gain.linearRampToValueAtTime(0,n+d);src.connect(f);f.connect(g);g.connect(AC.destination);src.start(n);src.stop(n+d);
@@ -508,7 +515,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
   else if(o.t==='bone'&&ds<30&&dx<28){o.done=1;r.bGot++;G.fuel=Math.min(100,G.fuel+22);G.score+=100;SE.get();tip('ガソリン +22');dex('bone')}
   else if(o.t==='meat'&&ds<30&&dx<28){o.done=1;r.meat++;G.fuel=100;G.score+=300;SE.win();tip('⛽ ガソリン まんたん！');dex('meat')}
   else if(o.t==='gold'&&ds<30&&dx<28){o.done=1;r.gold++;G.score+=500;r.coin+=10;SE.win();tip('✨ 金のほね！ +10コイン');dex('gold')}
-  else if(o.t==='coin'&&ds<26*(DT().mag>1?1.3:1)&&dx<24*DT().mag){o.done=1;const v=o.row?1:3;r.coin+=v;r.coins=(r.coins||0)+1;G.score+=o.row?30:150;tone(1400+Math.random()*200,.06,'triangle',.05);if(!o.row)tip('+3コイン');dex('coin')}
+  else if(o.t==='coin'&&ds<26*(DT().mag>1?1.3:1)&&dx<24*DT().mag){o.done=1;const v=o.row?1:3;r.coin+=v;r.coins=(r.coins||0)+1;G.score+=o.row?30:150;coinSE();if(!o.row)tip('+3コイン');dex('coin')}
   else if(air)return;
   else if(o.t==='dash'&&ds<26&&dx<26){o.done=1;r.dash++;me.boost=DT().boost;SE.go();tip('ダッシュ！');dex('dash')}
   else if(o.t==='pud'&&ds<24&&dx<30){if(!o.in&&!air){o.in=1;r.pud++;me.wet=1.1*DT().wet;skid(.7);tip('つるっ！ すべる〜');dex('pud')}}
