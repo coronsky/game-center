@@ -277,6 +277,7 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 .zc img{height:34px!important}.zc b{position:static!important;width:auto!important;height:auto!important;background:none!important;color:#ffd23f!important;font-size:11px!important;line-height:1.1!important;white-space:nowrap}
 .zc .ar{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #ffcc1a;position:absolute;bottom:-12px;left:50%;margin-left:-9px}
 @keyframes zcb{0%{opacity:1}70%{opacity:1}85%{opacity:.35}}
+.gci{width:15px;height:15px;vertical-align:-3px;margin-right:2px}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -818,11 +819,15 @@ function rankHtml(){const k=rankInfo(),stamps=STG.map((c,i)=>(c.f||[]).includes(
 const DEX=[['bone','⛽','ガソリン缶'],['meat','🛢️','大きな ガソリン缶'],['gold','✨','金のほね'],['coin','🪙','コイン'],['dash','⏫','矢印パネル'],['pud','💧','水たまり'],['cone','🚧','工事のコーン'],['fork','❓','かくれ道'],['police','🚓','パトカー'],['hole','🕳️','道の へこみ'],['rest','⛽','休憩スポット'],['bigramp','🏞️','大ジャンプ台'],['gapok','🌉','川・海わたり'],['boom','💥','ばくはつ'],['barrier','⛔','行き止まりの さく'],['rock','🪨','落石'],['tunnel','🚇','トンネル'],['cargo','📦','荷物トラック'],['box','📦','おちてきた荷物'],['snowman','⛄','雪だるま'],['car','🚗','ワンコの車'],['truck','🚚','トラック'],['bus','🚌','バス'],['🏍️','バイク'],['catcar','🐱','ネコの車']];
 $('mDex').onclick=()=>{const n=DEX.filter(d=>S.dex[d[0]]).length;showRes('<h2>📖 ドライブずかん</h2><p>'+n+' / '+DEX.length+' はっけん</p><div class="dex">'+DEX.map(d=>S.dex[d[0]]?'<div><i>'+d[1]+'</i>'+d[2]+'<br><small>'+S.dex[d[0]]+'回</small></div>':'<div class="no"><i></i>？？？</div>').join('')+'</div><div class="row"><button class="btn" id="cl">とじる</button></div>');frameWin('dex');$('cl').onclick=hideRes};
 // ガレージ
-function garage(){const own=S.own,mine=k=>own.includes(k);
- const pv='<canvas id="cvp" width="140" height="170" style="width:140px;height:170px;display:block;margin:0 auto"></canvas>';im('ui2/garage_stand');
- showRes('<h2>🚗 ガレージ</h2><p style="font-size:12px">🪙 '+coins()+'（ゲームセンター共通）</p>'+pv+'<p style="font-size:13px;margin:2px 0"><b>'+myModel()[1]+'</b></p><h3>くるま</h3><div class="gar">'+MODELS.map(([k,n,p])=>{const lock=k==='my12'&&!S.c10&&!mine('m'+k);return '<div data-g="model" data-k="'+k+'" data-p="'+p+'" class="'+(S.car.model===k||(!S.car.model&&k==='my01')?'on':'')+'"'+(lock?' data-lock="1" style="opacity:.5"':'')+'><img src="img/car/'+k+'.webp?v=4" style="height:56px;display:block;margin:0 auto 2px" alt="">'+n+'<br>'+(mine('m'+k)||!p?'':lock?'🔒 ぜんぶクリア':'🪙'+p)+'</div>'}).join('')+'</div>'+
+let GARA=0,garRaf=0;
+function garage(){const own=S.own,mine=k=>own.includes(k),sc0=($('res').querySelector('.box')||{}).scrollTop||0;
+ const pv='<canvas id="cvp" width="280" height="340" style="width:140px;height:170px;display:block;margin:0 auto"></canvas>';im('ui2/garage_stand');
+ showRes('<h2>🚗 ガレージ</h2><p style="font-size:12px"><img class="gci" src="../../../img/coin_paw.webp" alt="">'+coins()+'（ゲームセンター共通）</p>'+pv+'<p style="font-size:13px;margin:2px 0"><b>'+myModel()[1]+'</b></p><div class="gar">'+MODELS.map(([k,n,p])=>{const lock=k==='my12'&&!S.c10&&!mine('m'+k);return '<div data-g="model" data-k="'+k+'" data-p="'+p+'" class="'+(S.car.model===k||(!S.car.model&&k==='my01')?'on':'')+'"'+(lock?' data-lock="1" style="opacity:.5"':'')+'><img src="img/car/'+k+'.webp?v=4" style="height:56px;display:block;margin:0 auto 2px" alt="">'+n+'<br>'+(mine('m'+k)||!p?'':lock?'🔒 ぜんぶクリア':'<img class="gci" src="../../../img/coin_paw.webp" alt="">'+p)+'</div>'}).join('')+'</div>'+
  '<div class="row"><button class="btn" id="cl">とじる</button></div>');frameWin('gar');
- const stI=im('ui2/garage_stand'),pc=$('cvp').getContext('2d'),dr=()=>{pc.clearRect(0,0,140,170);if(ok(stI))pc.drawImage(stI,0,15,140,140);drawMy(pc,70,85,0,3.2,false)};dr();setTimeout(dr,300);
+ const bx=$('res').querySelector('.box');if(bx)bx.scrollTop=sc0;
+ const stI=im('ui2/garage_stand'),cv0=$('cvp'),pc=cv0.getContext('2d');let lt=performance.now();
+ // ターンテーブルが まわる（車を かえても 角度は そのまま つづく）
+ const dr=now=>{if(!document.body.contains(cv0))return;const d=Math.min(.05,((now||performance.now())-lt)/1000);lt=now||performance.now();GARA+=d*.9;pc.setTransform(2,0,0,2,0,0);pc.clearRect(0,0,140,170);if(ok(stI)){pc.save();pc.translate(70,85);pc.rotate(GARA);pc.drawImage(stI,-70,-70,140,140);pc.restore()}drawMy(pc,70,85,GARA,3.2,false);garRaf=requestAnimationFrame(dr)};cancelAnimationFrame(garRaf);dr();
  $('cl').onclick=()=>{hideRes();menu()};
  $('box').querySelectorAll('.gar div').forEach(el=>el.onclick=()=>{const g=el.dataset.g,k=el.dataset.k,p=+el.dataset.p,id=(g==='model'?'m':'a')+k;if(el.dataset.lock){SE.lose();tip0('ぜんぶの ステージを クリアすると 買えるよ');return}
   if(p&&!own.includes(id)){try{const C=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((C.coins||0)<p){SE.lose();tip0('コインが たりないよ');return}C.coins-=p;C.spent=(C.spent||0)+p;localStorage.setItem('mcgc_p',JSON.stringify(C))}catch(e){return}own.push(id);SE.win()}else tone(880,.08);
