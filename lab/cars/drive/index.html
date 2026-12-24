@@ -154,6 +154,10 @@ body.full #mcSizeBtn,body.full #mcHome,body.full .top{display:none!important}
 .how2 img{width:100%;border-radius:9px;display:block;margin-bottom:4px}.how2 b{color:#e8553f}
 .pzm{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:10px}.pzm #pC{transform:scale(1.35);margin:6px 0 10px}.pzm .btn{min-width:200px}
 .sback.ttl{position:static;margin:0 0 6px;font-size:12px;padding:3px 12px}
+#rec img.swp{display:block;width:120px;margin:0 auto -6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#rec img.swp.l{animation:swl .55s ease-in-out infinite}#rec img.swp.r{animation:swr .55s ease-in-out infinite}
+@keyframes swl{0%{transform:translateX(26px);opacity:.3}60%{transform:translateX(-18px);opacity:1}100%{transform:translateX(-24px);opacity:0}}
+@keyframes swr{0%{transform:translateX(-26px);opacity:.3}60%{transform:translateX(18px);opacity:1}100%{transform:translateX(24px);opacity:0}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -386,7 +390,7 @@ function boom(sd){const me=G.me;G.r.spin++;dex('boom');me.boomT=1.3;me.sl=null;m
  tone(90,.5,'sawtooth',.06)}
 function crash(t,d){const me=G.me;if(me.inv>0||me.sl||me.jump>0)return false;SE.hit();G.r.hit++;d=d||(Math.random()<.5?-1:1);
  me.sl={d,t:DT().rec*((G.ez||1)<1?1.35:1),k0:{l:IN.l,r:IN.r},tx0:IN.tx};me.v*=.75;me.inv=2;me.boost=0;G.fuel=Math.max(0,G.fuel-3*DT().dmg);tip(t);G.shake=.3;
- $('rec').innerHTML='<span>'+(d>0?'◀ 左へ スワイプ！':'右へ スワイプ ▶')+'<small>'+(d>0?'◀':'▶')+' ボタンでも リカバリー</small></span>';$('rec').classList.add('on');$(d>0?'bL':'bR').classList.add('hint');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return true}
+ $('rec').innerHTML='<img class="swp '+(d>0?'l':'r')+'" src="img/ui/swipe_'+(d>0?'l':'r')+'.webp?v=4" alt=""><span>'+(d>0?'左へ スワイプ！':'右へ スワイプ！')+'<small>'+(d>0?'◀':'▶')+' ボタンでも リカバリー</small></span>';$('rec').classList.add('on');$(d>0?'bL':'bR').classList.add('hint');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return true}
 function recEnd(ok){const me=G.me;$('rec').classList.remove('on');$('bL').classList.remove('hint');$('bR').classList.remove('hint');
  if(ok){G.r.rec++;G.score+=50;SE.get();tip('ナイスリカバリー！ +50');me.inv=1}else{G.r.spin++;me.spin=.8;me.v*=.35;G.fuel=Math.max(0,G.fuel-6*DT().dmg);tip('スピン…');me.inv=1.8;skid(.9)}me.sl=null}
 // ===== 道の はんい =====
