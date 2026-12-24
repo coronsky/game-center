@@ -321,8 +321,8 @@ const MSN=[[['nm',3],['allb'],['rest']],[['dash',3],['nohole'],['time']],[['fork
 const idealT=i=>STG[i].len/(VMAX*(S.ex&&S.c10?1:.72));
 const MDI=k=>'<img src="img/md/'+k+'.webp?v=4" style="height:1.3em;vertical-align:-.3em" alt="">';
 const medal=(i,t)=>{const T=idealT(i);return t<=T*1.02?MDI('gold'):t<=T*1.1?MDI('silver'):t<=T*1.22?MDI('bronze'):''};
-function msText(m,i){const k=m[0],n=m[1];return {nm:'すれすれ '+n+'回',allb:'ガソリン缶を ぜんぶ ひろう',time:fmt(idealT(i)*1.1).replace(/\.\d+/,'')+' 以内に ゴール',dash:'矢印パネル '+n+'回',fork:'かくれ道を 通る',rec:'リカバリー '+n+'回 成功',nocone:'コーン・さくに ぶつからない',nocat:'ネコに ぶつからない',meat:'大きな ガソリン缶を ひろう',jump:'小さい ジャンプ台 '+n+'回',gold:'金のほねを ひろう',nocaught:'パトカーに つかまらない',coin:'コインを '+n+'まい あつめる',rest:'休憩スポットに よる',nohole:'へこみを ふまない',gapok:'ジャンプで わたりきる',norock:'落石に ぶつからない',nosnow:'雪だるまに ぶつからない',jamok:'クラクションで 行列を あける'}[k]}
-function msOk(m,R){const k=m[0],n=m[1];return {nm:R.nm>=n,allb:R.bAll>0&&R.bGot>=R.bAll,time:R.t<=idealT(R.si)*1.1,dash:R.dash>=n,fork:R.fork>0,rec:R.rec>=n,nocone:R.cone===0,nocat:R.cat===0,meat:R.meat>0,jump:R.jump>=n,gold:R.gold>0,nocaught:R.caught===0,coin:(R.coins||0)>=n,rest:R.rest>0,nohole:R.hole===0,gapok:R.gapok>0&&R.fall===0,norock:R.rock===0,nosnow:R.snow===0,jamok:R.jamok>0}[k]}
+function msText(m,i){const k=m[0],n=m[1];return {nm:'すれすれ '+n+'回',allb:'ガソリン缶を ほとんど ひろう（のがし 2こまで）',time:fmt(idealT(i)*1.1).replace(/\.\d+/,'')+' 以内に ゴール',dash:'矢印パネル '+n+'回',fork:'かくれ道を 通る',rec:'リカバリー '+n+'回 成功',nocone:'コーン・さくに ぶつからない',nocat:'ネコに ぶつからない',meat:'大きな ガソリン缶を ひろう',jump:'小さい ジャンプ台 '+n+'回',gold:'金のほねを ひろう',nocaught:'パトカーに つかまらない',coin:'コインを '+n+'まい あつめる',rest:'休憩スポットに よる',nohole:'へこみを ふまない',gapok:'ジャンプで わたりきる',norock:'落石に ぶつからない',nosnow:'雪だるまに ぶつからない',jamok:'クラクションで 行列を あける'}[k]}
+function msOk(m,R){const k=m[0],n=m[1];return {nm:R.nm>=n,allb:R.bAll>0&&R.bGot>=R.bAll-2,time:R.t<=idealT(R.si)*1.1,dash:R.dash>=n,fork:R.fork>0,rec:R.rec>=n,nocone:R.cone===0,nocat:R.cat===0,meat:R.meat>0,jump:R.jump>=n,gold:R.gold>0,nocaught:R.caught===0,coin:(R.coins||0)>=n,rest:R.rest>0,nohole:R.hole===0,gapok:R.gapok>0&&R.fall===0,norock:R.rock===0,nosnow:R.snow===0,jamok:R.jamok>0}[k]}
 
 // ===== 車のきせかえ =====
 // ===== 画像 =====
@@ -409,7 +409,7 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
   else if(f==='rock'){warn(s-650,'🪨 落石注意！ 道に 岩が あるよ');for(let q=0;q<3;q++)O.push({t:'rock',s:s+q*170,lane:(q%2?1:-1)*(.25+R()*.5)});no.push([s-150,s+550])}
   else if(f==='fork'){const fs=s;fork={s:fs,e:fs+1100,side:c.sea?-1:(R()<.5?-1:1)};O.push({t:'fsign',s:fs-380,side:fork.side});for(let q=0;q<4;q++)O.push({t:q===1?'gold':'coin',s:fs+260+q*200,fork:1});no.push([fs-150,fs+1150])}});
  // ほね
- for(let s=1300;s<len-700;s+=(c.bgap||2300)+R()*900){if(inR(no,s))continue;O.push({t:'bone',s,lane:(R()*2-1)*.75});bAll++}
+ for(let s=1300;s<len-700;s+=CANI*(.88+R()*.24)){let s1=s;while(inR(no,s1)&&s1<len-700)s1+=150;if(s1>=len-700)break;O.push({t:'bone',s:s1,lane:(R()*2-1)*.7});bAll++;s=s1}
  // 小さな しかけ
  const types=g.filter(x=>x!=='police');let s=2000;
  while(s<len-1400&&types.length){if(inR(no,s)||inR(no,s+700)){s+=400;continue}const t=types[R()*types.length|0];
@@ -427,6 +427,15 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
  for(let s=2400;s<len-2600;){if(blk.some(q=>q[1]>s-350&&q[0]<s+L+250)){s+=450;continue}
   const d=cur>40?-1:cur<-40?1:(R()<.5?-1:1),ny=cur+d*SH;cv.push([s,s+L,cur,d,DV,SC]);warn(s-620,(d>0?'↗ この先 右へ ななめに 曲がるよ':'↖ この先 左へ ななめに 曲がるよ'));
   O.push({t:'chev',s:s+L*.35,d});cur=ny;s+=L+2200+R()*2600}
+ {const GOODT=['coin','bone','meat','gold','dash'],MOVT=['pud','hole','rock','snowman','box'],HARD=O.filter(o=>o.t==='zone');
+  const goods=O.filter(o=>GOODT.includes(o.t)&&!o.fork);
+  // 工事・行き止まりの 中の コインは けす
+  for(let i=O.length-1;i>=0;i--){const o=O[i];if(GOODT.includes(o.t)&&!o.fork&&HARD.some(z=>o.s>z.s-80&&o.s<z.e+80&&(o.lane||0)*z.side>-.2))O.splice(i,1)}
+  // 水たまり・穴・岩・雪だるまは コインや ガソリン缶と 反対がわへ
+  const bad=(h,ss,ln)=>goods.some(g2=>O.includes(g2)&&Math.abs(g2.s-ss)<130&&Math.abs((g2.lane||0)-ln)<.45);
+  for(let i=O.length-1;i>=0;i--){const h=O[i];if(!MOVT.includes(h.t)||!bad(h,h.s,h.lane||0))continue;let ok2=false;
+   for(const ds of [0,260,-260,520,-520])for(const ln of [.65,-.65,.4,-.4,0]){if(!ok2&&!bad(h,h.s+ds,ln)){h.s+=ds;h.lane=ln;ok2=true}}
+   if(!ok2)O.splice(i,1)}}
  O.sort((a,b)=>a.s-b.s);
  // ほかの車も 先に きめておく（毎回 おなじ）
  const TR=[],trs=['car','car','car','truck'].concat(c.tr||[]),lp=Math.min(loop||0,4),dens=c.dens*(mode!=='end'&&!loop?.7:1+.12*lp);
@@ -537,6 +546,7 @@ function zoneAt(s){return G.O.find(o=>o.t==='zone'&&s>o.s-120&&s<o.e+60)}
 function step(dt){const me=G.me,c=G.c,r=G.r;
  if(G.state==='cd'){const p=Math.ceil(G.cd);G.cd-=dt;const q=Math.ceil(G.cd);$('cd').textContent=G.cd>0?(q<=3?q:''):'GO!';if(q!==p&&q>0&&q<=3)SE.cd();if(G.cd<=0){G.state='run';SE.go();engine(true,0);setTimeout(()=>$('cd').textContent='',600)}return}
  const run=G.state==='run';if(run){G.t+=dt;r.t=G.t}
+ G.gi=G.gi||0;while(G.gi<G.O.length&&G.O[G.gi].s<me.s-1500)G.gi++;
  if(me.boomT>0){me.boomT-=dt;me.v=0;me.vx=0;if(me.boomT<=0){me.x=0;me.v=VMAX*.25;me.inv=2;tip('ふっかつ！ もう いちど GO！',1100)}}
  if(G.fx){G.fx.forEach(q=>{q.t+=dt;q.s+=q.vs*dt;q.x+=q.vx*dt;q.vs*=.96;q.vx*=.96});G.fx=G.fx.filter(q=>q.t<q.life)}
  const top=VMAX*(G.ez||1)*DT().top*(S.gear==='lo'?LOW:1)*(me.boost>0?1.35:1)*(G.mode==='end'?Math.min(1.2,1+me.s/250000):1);
@@ -568,13 +578,15 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  const tn=onIn('tunnel',me.s);if(run&&tn&&!G.inT){G.inT=tn;dex('tunnel');tip('🚇 トンネルに 入ったよ');[600,450,330].forEach((f,i)=>tone(f,.25,'sine',.035,i*.12))}
  if(run&&!tn&&G.inT){G.inT=null;G.flash=.7;tip('まぶしい〜！');tone(1200,.2,'triangle',.04)}
  if(G.flash)G.flash=Math.max(0,G.flash-dt);if(G.hornT)G.hornT=Math.max(0,G.hornT-dt);
- if(run){G.fuel-=me.v*dt/VMAX*((G.ez||1)<1?.8:1)*(3+(G.mode==='end'?.5+me.s/60000:Math.min(G.si,8)*.12));G.score+=me.v*dt/10}
+ if(run){G.fuel-=G.mode==='end'?me.v*dt/VMAX*(3.5+me.s/60000):me.v*dt*FPI/CANI;G.score+=me.v*dt/10}
  // ほかの車（きまった順番で 出てくる）
  while(G.ti<G.TR.length&&G.TR[G.ti].sp<me.s+1400){const q=G.TR[G.ti++],T=TT[q.ty];if(q.sp<me.s+300)continue;
   const pk=trPick(q.ty,q.sd);G.tr.push({im:pk.id,L:pk.L,Wd:pk.Wd,hl:pk.L*.45,hw:pk.Wd*.42,s:q.sp,ty:q.ty,x:q.lane,lane:q.lane,v:VMAX*(T.sp[0]+q.vf*(T.sp[1]-T.sp[0]))*(c.spd||1)*G.spd*(G.ez||1),col:q.col,e:q.e,wv:T.wv||0,bl:0,mv:0,tg:q.lane,R:rng(q.sd)});dex(q.ty)}
  G.tr.forEach(t=>{t.s+=t.v*dt;const w2=rw(t.s)-34,z=zoneAt(t.s);if(!t.wt)t.wt=1+t.R()*2;
   if(t.wv&&!t.kb){if(t.bl>0){t.bl-=dt;if(t.bl<=0)t.mv=1}else if(t.mv){const d=t.tg-t.lane;t.lane+=Math.sign(d)*Math.min(Math.abs(d),70*dt);if(Math.abs(d)<1){t.mv=0;t.wt=1.5+t.R()*2.5}}else{t.wt-=dt;if(t.wt<=0&&Math.abs(t.s-me.s)<900&&laneFree(t)){t.tg=Math.max(-w2,Math.min(w2,t.lane+(t.R()<.5?-1:1)*(50+t.R()*40)));if(Math.abs(t.tg-t.lane)<20)t.tg=-t.lane;t.dir=Math.sign(t.tg-t.lane);t.bl=.9}}}
   if(z&&t.lane*z.side>-10)t.lane+=(-z.side*(w2*.6)-t.lane)*Math.min(1,dt*2);
+  if(!t.kb){const hw=(t.hw||20)+20;for(let k=G.gi||0;k<G.O.length;k++){const o=G.O[k];if(o.s>t.s+320)break;if(o.done||o.s<t.s-120||!GOODS[o.t]||o.fork)continue;const ax=ox_(o);
+   if(Math.abs(ax-t.lane)<hw){let tg=ax>t.lane?ax-hw-6:ax+hw+6;if(tg<-w2||tg>w2)tg=ax>t.lane?ax+hw+6:ax-hw-6;t.lane+=(Math.max(-w2,Math.min(w2,tg))-t.lane)*Math.min(1,dt*3);t.tg=t.lane;t.mv=0;break}}}
   t.lane=Math.max(-w2,Math.min(w2,t.lane));t.x=t.lane;
   const T={l:t.hl,w:t.hw};if(run&&!t.hit&&me.inv<=0&&!me.sl&&me.jump<=0&&Math.abs(t.s-me.s)<T.l+22&&Math.abs(t.x-me.x)<T.w+11){const d=Math.sign(me.x-t.x)||1;t.hit=1;crash('ごっつん！',d);t.kb=-d*170;t.spin=.7;t.v=Math.max(t.v,me.v*.9+60);G.boom={x:(t.x+me.x)/2,s:(t.s+me.s)/2,t:.5}}
   if(run&&me.inv<=0&&me.jump<=0&&Math.abs(t.s-me.s)<T.l+22&&Math.abs(t.x-me.x)<T.w+11){const ox=(T.w+11)-Math.abs(t.x-me.x),os=(T.l+22)-Math.abs(t.s-me.s);if(ox<os){me.x+=(Math.sign(me.x-t.x)||1)*ox;me.vx=0}else if(me.s<t.s){me.s=t.s-(T.l+22);me.v=Math.min(me.v,t.v)}else t.s=me.s-(T.l+22)}
@@ -618,7 +630,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  $('fb').style.width=Math.max(0,G.fuel)+'%';{const km=Math.round(me.v*.18);$('hSpd').textContent=km;G._nd=(G._nd||0)+(Math.min(1,km/180)-(G._nd||0))*Math.min(1,dt*8);$('ndl').style.transform='rotate('+(-102+203*G._nd)+'deg)'}
  if(G.mode==='end'){$('hRemL').textContent='きょり';$('hRem').textContent=Math.round(me.s/10)+'m'}else{$('hRemL').textContent='のこり';$('hRem').textContent=Math.max(0,Math.round((c.len-me.s)/10))+'m'}
  $('hTime').textContent=fmt(G.t).replace(/\.\d+$/,'');
- if(G.mode!=='end'){const p=Math.max(0,Math.min(1,me.s/c.len));$('mcar').style.bottom='calc('+(p*100)+'% * (1 - 20px / 100%) + 10px)';$('mcar').style.bottom=(10+p*($('mini').clientHeight-20))+'px';$('mdist').textContent=Math.round(me.s/10)+'m'}
+ if(G.mode!=='end'){const p=Math.max(0,Math.min(1,me.s/c.len));if(!G.miniH||(G._mhT=(G._mhT||0)+1)>120){G.miniH=$('mini').clientHeight;G._mhT=0}const mb=Math.round(10+p*(G.miniH-20)),md=Math.round(me.s/10);if(mb!==G._mb){G._mb=mb;$('mcar').style.bottom=mb+'px'}if(md!==G._md){G._md=md;$('mdist').textContent=md+'m'}}
  {const z=G.O.find(o=>o.t==='zone'&&o.s-me.s<950&&o.e>me.s-20);$('zl').classList.toggle('on',!!(z&&z.side<0&&run));$('zr').classList.toggle('on',!!(z&&z.side>0&&run))}
  if(run&&G.fuel<=0)end(false);else if(run&&me.s>=c.len)goalRun()}
 function laneFree(t){return !G.tr.some(o=>o!==t&&Math.abs(o.s-t.s)<(o.L+t.L)/2+40)}
@@ -631,9 +643,11 @@ function barHit(o){const w=rw(o.s),x=G.me.x;return o.side>0?x>w*.12-12:x<-w*.12+
 function ox_(o){if(o.t==='box')return o.x0;if(o.fork)return G.fork.side*(rw(o.s)+75);if(o.t==='cone')return o.lane*(rw(o.s)-6);return (o.lane||0)*(rw(o.s)-24)}
 // ===== おわり =====
 const MISSMAX=3;
+// ガソリン缶の 間かく と、その間に へる ガソリン（缶 +22 より 少なく → 1〜2こ 取りのがしても だいじょうぶ）
+const CANI=4300,FPI=16,GOODS={coin:1,bone:1,meat:1,gold:1,dash:1};
 // ★2・★3 の 条件（後半ほど きびしく。エクストラは さらに 少し きびしく）
-const STF=[30,30,35,35,40,45,45,50,50,55,60,65],STM=[5,5,4,4,4,3,3,3,2,2,2,1];
-function starReq(i,mode){if(mode==='daily'||i==null||i<0||i>=STG.length)return {f:50,m:MISSMAX};const ex=S.ex&&S.c10;return {f:Math.min(80,STF[i]+(ex?10:0)),m:Math.max(0,STM[i]-(ex?1:0))}}
+const STF=[30,30,35,35,40,40,45,45,50,50,55,55],STM=[5,5,4,4,4,3,3,3,2,2,2,1];
+function starReq(i,mode){if(mode==='daily'||i==null||i<0||i>=STG.length)return {f:50,m:MISSMAX};const ex=S.ex&&S.c10;return {f:Math.min(80,STF[i]+(ex?10:0)),m:Math.max(1,STM[i]-(ex?1:0))}}
 function end(ok){G.state='end';engine(false);$('zl').classList.remove('on');$('zr').classList.remove('on');$('rec').classList.remove('on');$('warn').classList.remove('on');$('carr').classList.remove('on');$('carr').dataset.s='';$('bL').classList.remove('hint');$('bR').classList.remove('hint');
  const r=G.r,si=G.si,mode=G.mode;S.tot.dist+=Math.round(G.me.s/10);S.tot.rec+=r.rec;S.tot.nm+=r.nm;let extra='',coin=r.coin;const miss=r.spin+r.fall;
  if(mode==='end'){const d=Math.round(G.me.s/10);S.end.push({d,dt:today(),dr:S.drv});S.end.sort((a,b)=>b.d-a.d);S.end=S.end.slice(0,10);const rk=S.end.findIndex(e=>e.d===d)+1;
