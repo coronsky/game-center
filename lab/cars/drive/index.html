@@ -273,6 +273,10 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 #lp .exs button.on{background:url(img/home/mode_n_on.webp?v=4) center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 #lp .exs button.x{background:url(img/home/mode_x.webp?v=4) center/100% 100% no-repeat!important}#lp .exs button.x.on{background:url(img/home/mode_x_on.webp?v=4) center/100% 100% no-repeat!important}
 #lp .exs button{font-size:13px!important;line-height:1.15!important;color:#fff!important;text-shadow:0 2px 2px rgba(0,0,0,.5)}#lp .exs button small{font-size:8.5px!important;white-space:nowrap}
+.zc{left:50%;right:auto!important;transform:translate(-50%,-50%);width:auto!important;height:auto!important;border-radius:14px!important;background:rgba(20,22,28,.82)!important;border:3px solid #ffcc1a!important;padding:5px 8px 4px!important;flex-direction:column;gap:1px;animation:zcb .5s steps(1) infinite!important}
+.zc img{height:34px!important}.zc b{position:static!important;width:auto!important;height:auto!important;background:none!important;color:#ffd23f!important;font-size:11px!important;line-height:1.1!important;white-space:nowrap}
+.zc .ar{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #ffcc1a;position:absolute;bottom:-12px;left:50%;margin-left:-9px}
+@keyframes zcb{0%{opacity:1}70%{opacity:1}85%{opacity:.35}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -288,7 +292,7 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 <div id="play"><canvas id="cv"></canvas>
  <div class="hud hud2"><div class="hm"><i class="ndl" id="ndl"></i><span id="hSpd">0</span><small>km/h</small></div><div class="hp hd"><small id="hRemL">のこり</small><span id="hRem">-</span></div><div class="hp ht"><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel" class="f2"><div class="fi"><b id="fb"></b></div></div>
- <div id="warn"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>!</b></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb img" style="background-image:url(img/btn/pause.webp?v=4)" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
+ <div id="warn"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb img" style="background-image:url(img/btn/pause.webp?v=4)" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
  <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/btn/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button></div><button id="bR" class="ib" style="background-image:url(img/btn/right.webp?v=4)"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
@@ -440,7 +444,7 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
  // ほかの車も 先に きめておく（毎回 おなじ）
  const TR=[],trs=['car','car','car','truck'].concat(c.tr||[]),lp=Math.min(loop||0,4),dens=c.dens*(mode!=='end'&&!loop?.7:1+.12*lp);
  const zones=O.filter(o=>o.t==='zone');
- for(let s=900;s<len-200;){const ty=trs[R()*trs.length|0],w2=(ws.find(q=>s>q.a-150&&s<q.b+150)?58:W0)-34;
+ for(let s=900;s<len-200;){if(zones.some(z=>s>z.s-1300&&s<z.e+350)){s+=180;continue}const ty=trs[R()*trs.length|0],w2=(ws.find(q=>s>q.a-150&&s<q.b+150)?58:W0)-34;
   const z=zones.find(o=>s>o.s-200&&s<o.e+80),nb=TR.filter(o=>s-o.sp<280);let lane=null;
   if(!inR(no,s)){if(nb.length<2){for(let k=0;k<12;k++){let L=(R()*2-1)*w2;if(z)L=-z.side*(10+R()*(w2-10));if(nb.every(o=>Math.abs(o.lane-L)>=80)){lane=L;break}}}}
   if(lane!==null){TR.push({sp:s,ty,lane,vf:R(),col:CC[R()*CC.length|0],e:ty==='catcar'?'🐱':['🐶','🐕','🐩','🐰'][R()*4|0],sd:R()*1e9|0});s+=(480+R()*420)/dens}else s+=180}
@@ -582,6 +586,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  // ほかの車（きまった順番で 出てくる）
  while(G.ti<G.TR.length&&G.TR[G.ti].sp<me.s+1400){const q=G.TR[G.ti++],T=TT[q.ty];if(q.sp<me.s+300)continue;
   const pk=trPick(q.ty,q.sd);G.tr.push({im:pk.id,L:pk.L,Wd:pk.Wd,hl:pk.L*.45,hw:pk.Wd*.42,s:q.sp,ty:q.ty,x:q.lane,lane:q.lane,v:VMAX*(T.sp[0]+q.vf*(T.sp[1]-T.sp[0]))*(c.spd||1)*G.spd*(G.ez||1),col:q.col,e:q.e,wv:T.wv||0,bl:0,mv:0,tg:q.lane,R:rng(q.sd)});dex(q.ty)}
+{const zn=G.O.find(o=>o.t==='zone'&&o.s-me.s<1400&&o.e>me.s-50);if(zn)G.tr.forEach(t=>{if(t.s>zn.s-500&&t.s<zn.e+400&&t.s>me.s-40)t.v=Math.max(t.v,me.v*1.25+80)})}
  G.tr.forEach(t=>{t.s+=t.v*dt;const w2=rw(t.s)-34,z=zoneAt(t.s);if(!t.wt)t.wt=1+t.R()*2;
   if(t.wv&&!t.kb){if(t.bl>0){t.bl-=dt;if(t.bl<=0)t.mv=1}else if(t.mv){const d=t.tg-t.lane;t.lane+=Math.sign(d)*Math.min(Math.abs(d),70*dt);if(Math.abs(d)<1){t.mv=0;t.wt=1.5+t.R()*2.5}}else{t.wt-=dt;if(t.wt<=0&&Math.abs(t.s-me.s)<900&&laneFree(t)){t.tg=Math.max(-w2,Math.min(w2,t.lane+(t.R()<.5?-1:1)*(50+t.R()*40)));if(Math.abs(t.tg-t.lane)<20)t.tg=-t.lane;t.dir=Math.sign(t.tg-t.lane);t.bl=.9}}}
   if(z&&t.lane*z.side>-10)t.lane+=(-z.side*(w2*.6)-t.lane)*Math.min(1,dt*2);
@@ -631,7 +636,6 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  if(G.mode==='end'){$('hRemL').textContent='きょり';$('hRem').textContent=Math.round(me.s/10)+'m'}else{$('hRemL').textContent='のこり';$('hRem').textContent=Math.max(0,Math.round((c.len-me.s)/10))+'m'}
  $('hTime').textContent=fmt(G.t).replace(/\.\d+$/,'');
  if(G.mode!=='end'){const p=Math.max(0,Math.min(1,me.s/c.len));if(!G.miniH||(G._mhT=(G._mhT||0)+1)>120){G.miniH=$('mini').clientHeight;G._mhT=0}const mb=Math.round(10+p*(G.miniH-20)),md=Math.round(me.s/10);if(mb!==G._mb){G._mb=mb;$('mcar').style.bottom=mb+'px'}if(md!==G._md){G._md=md;$('mdist').textContent=md+'m'}}
- {const z=G.O.find(o=>o.t==='zone'&&o.s-me.s<950&&o.e>me.s-20);$('zl').classList.toggle('on',!!(z&&z.side<0&&run));$('zr').classList.toggle('on',!!(z&&z.side>0&&run))}
  if(run&&G.fuel<=0)end(false);else if(run&&me.s>=c.len)goalRun()}
 function laneFree(t){return !G.tr.some(o=>o!==t&&Math.abs(o.s-t.s)<(o.L+t.L)/2+40)}
 function maxGap(s,list){const w=rw(s)-4,z=zoneAt(s);let sp=list.map(o=>[o.lane-o.Wd/2-3,o.lane+o.Wd/2+3]);if(z)sp.push(z.side>0?[w*.05,w]:[-w,-w*.05]);sp.sort((a,b)=>a[0]-b[0]);let x=-w,g=0;sp.forEach(q=>{g=Math.max(g,q[0]-x);x=Math.max(x,q[1])});return Math.max(g,w-x)}
@@ -764,7 +768,9 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
   const ex=toY(tn.e),cx=toX(0);if(ex>-40&&ex<H){const eg=c.createLinearGradient(0,ex-60*u,0,ex+30*u);eg.addColorStop(0,'rgba(255,255,240,0)');eg.addColorStop(.6,'rgba(255,255,240,'+(.55*k)+')');eg.addColorStop(1,'rgba(255,255,240,0)');c.fillStyle=eg;c.fillRect(cx-rw(tn.e)*u,ex-60*u,rw(tn.e)*2*u,90*u)}}}
  if(G.flash){c.fillStyle='rgba(255,255,245,'+(G.flash/.7*.85)+')';c.fillRect(-20,-20,W+40,H+40)}
  _s=me.s;if(st.night){const g=c.createRadialGradient(toX(me.x),PY-120*u,40*u,toX(me.x),PY-80*u,H*.72);g.addColorStop(0,'rgba(0,0,20,0)');g.addColorStop(1,'rgba(0,0,20,.62)');c.fillStyle=g;c.fillRect(-20,-20,W+40,H+40)}
- if(G.fuel<25&&G.state==='run'&&Math.floor(G.t*3)%2){c.fillStyle='rgba(232,85,63,.18)';c.fillRect(-20,-20,W+40,H+40)}}
+ if(G.fuel<25&&G.state==='run'&&Math.floor(G.t*3)%2){c.fillStyle='rgba(232,85,63,.18)';c.fillRect(-20,-20,W+40,H+40)}
+ {const z=G.state==='run'&&G.O.find(o=>o.t==='zone'&&o.s-me.s<1300&&o.e>me.s-20);['zl','zr'].forEach((id,k)=>{const el=$(id),on=!!(z&&(k?z.side>0:z.side<0));el.classList.toggle('on',on);
+  if(on){const sy=Math.max(me.s+260,Math.min(z.s,me.s+(H*.62)/u)),y=toY(sy),x=toX(z.side*rw(sy)*.52);el.style.left=Math.round(x)+'px';el.style.top=Math.round(Math.max(H*.2,Math.min(H*.42,y)))+'px'}})}}
 // ===== メニュー =====
 function starsOf(i){return [1,2,4].filter(b=>(S.st[i]||0)&b).length}
 let VIEW='home';
