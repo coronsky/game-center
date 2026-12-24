@@ -247,6 +247,12 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 #res .box:not(.gar):not(.rank) .ml div span,#res .box:not(.gar):not(.rank) .ta span{color:#3a2a1c!important}
 #res h2.rib span{color:#fff!important}
 #res .fw.man .fh{color:#fff!important}#res .fw.dex .fh{color:#5a3a10!important}
+.smap .lb{pointer-events:auto!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.smap .lb .sn{font-size:9.5px!important}.smap .lb .ss i{font-size:10.5px!important}
+.smap .lb.sel{transform:translate(-50%,10px) scale(1.2)!important;z-index:6!important}
+.smap .lb.sel:after{content:"もう一度 タップで くわしく"!important}
+.smap .lb.shk{animation:lbshk .35s}@keyframes lbshk{25%{margin-left:-5px}50%{margin-left:5px}75%{margin-left:-3px}}
+.smap .lb.lk:before{content:"";}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -737,7 +743,8 @@ function menu(v){if(typeof v==='string')VIEW=v;$('menu').className='v-'+VIEW;scr
  const PINS=[[35.43, 93.85], [54.82, 82.83], [40.78, 73.32], [56.96, 64.92], [40.9, 56.63], [56.84, 49.09], [40.43, 41.87], [56.84, 33.96], [37.46, 26.58], [56.48, 20.21], [50.06, 11.28], [50.06, 6.4]];let curI=0;STG.forEach((c,i)=>{if(i===0||S.st[i-1])curI=i});
  $('sg').className='';$('sg').innerHTML='<div class="rib">ステージを えらぶ</div><div class="smap" style="background-image:url(img/sel/map.webp?v=4)">'+STG.map((c,i)=>{const lock=i>0&&!S.st[i-1]&&!(S.ex&&S.c10),st=starsOf(i),P=PINS[i],pin=lock?'pin_lock':S.st[i]?'pin_ok':'pin';
   return '<button data-i="'+i+'"'+(lock?' data-lock="1"':'')+' class="'+(i===curI&&!S.st[i]?'cur':'')+'" style="left:'+P[0]+'%;top:'+P[1]+'%;background-image:url(img/sel/'+pin+'.webp?v=4)">'+'</button><div class="lb '+(lock?'lk':i===curI&&!S.st[i]?'cu':S.st[i]?'ok':'')+'" data-l="'+i+'" style="left:'+P[0]+'%;top:'+P[1]+'%"><span class="sn">'+(lock?'🔒 ':'')+c.n+'</span><span class="ss">'+[0,1,2].map(k=>'<i class="'+(k<st?'on':'')+'">★</i>').join('')+'</span>'+(S.best[i]?'<span class="bm">'+medal(i,S.best[i])+'</span>':'')+'</div>'}).join('')+'</div><div class="sgbar" id="sgBar"></div>';
- $('sg').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{if(b.dataset.lock){SE.lose();tip('まえの ステージを クリアしてね',1200);return}const i=+b.dataset.i;if(SELI===i){tone(1100,.08);stageInfo(i);return}tone(880,.08);selStage(i)});
+ const pinTap=i=>{const b=$('sg').querySelector('button[data-i="'+i+'"]');if(b&&b.dataset.lock){SE.lose();const l=$('sg').querySelector('.lb[data-l="'+i+'"]');if(l){l.classList.remove('shk');void l.offsetWidth;l.classList.add('shk')}return}if(SELI===i){tone(1100,.08);stageInfo(i);return}tone(880,.08);selStage(i,1)};
+ $('sg').querySelectorAll('button[data-i]').forEach(b=>b.onclick=e=>{e.stopPropagation();pinTap(+b.dataset.i)});$('sg').querySelectorAll('.lb[data-l]').forEach(l=>l.onclick=e=>{e.stopPropagation();pinTap(+l.dataset.l)});
  SELI=-1;selStage(curI,1);
  setTimeout(()=>{const b=$('sg').querySelector('button[data-i="'+curI+'"]');if(b&&$('menu').style.display!=='none'){const r=b.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top-innerHeight*.55),behavior:'smooth'})}},60)}
 $('goSt').onclick=()=>{tone(880,.08,'triangle',.05);menu('stage');setTimeout(()=>{const p=document.querySelector('#sg .cur,#sg .pin.cur');if(p)p.scrollIntoView({block:'center'})},60)};$('sBack').onclick=()=>menu('home');$('hT').onclick=()=>askBack('タイトル',goTitle,hideRes);
