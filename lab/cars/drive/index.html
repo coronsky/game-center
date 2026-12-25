@@ -315,6 +315,11 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=4)!
 .bgmb{font:inherit;font-size:15px;line-height:1;width:32px;height:32px;border-radius:50%;border:2px solid #c9a24a;background:#2a2116;color:#fff;padding:0;margin-left:auto;margin-right:6px;flex:0 0 auto;cursor:pointer}
 .bgmb.off{opacity:.6;filter:grayscale(1)}
 .bgmt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:5;width:40px;height:40px;font-size:19px;margin:0}
+/* 結果リボン：箱の まんなか・画像と 同じ 比率（文字の 位置が 端末で ずれない） */
+#res h2.rib{display:block!important;width:min(94%,340px)!important;max-width:none!important;height:auto!important;padding:0!important;margin:-6px auto 0!important;aspect-ratio:640/223;background-size:100% 100%!important;background-position:center!important}
+#res h2.rib.m{aspect-ratio:640/182}
+#res h2.rib span{top:58%!important;left:18%!important;right:18%!important}
+#res h2.rib.m span{top:49%!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM">🎵</button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
