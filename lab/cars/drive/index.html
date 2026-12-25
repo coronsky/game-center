@@ -312,10 +312,13 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=4)!
 #catch .cs small{display:block;font-size:16px;letter-spacing:.1em;margin-bottom:6px;text-shadow:none}
 #catch .cs rt{font-size:13px;letter-spacing:.2em}
 @keyframes cst{0%{transform:rotate(-8deg) scale(3);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.bgmb{font:inherit;font-size:15px;line-height:1;width:32px;height:32px;border-radius:50%;border:2px solid #c9a24a;background:#2a2116;color:#fff;padding:0;margin-left:auto;margin-right:6px;flex:0 0 auto;cursor:pointer}
+.bgmb.off{opacity:.6;filter:grayscale(1)}
+.bgmt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:5;width:40px;height:40px;font-size:19px;margin:0}
 </style></head><body><div class="wrap">
-<div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
+<div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM">🎵</button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
-<div id="title" style="background-image:url(img/title.webp?v=4)"><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
+<div id="title" style="background-image:url(img/title.webp?v=4)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM">🎵</button><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
  <div class="vhome"><button class="sback ttl" id="hT">タイトル</button><div class="pit"><div class="hh">DRIVER SELECT<small>だれが 運転する？</small></div><div class="drv dc2" id="drv"><button data-k="colon"><i class="win"><img class="fc" src="img/face/coron_e1.webp?v=5" alt=""></i><b class="nm">コロン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i></span></button><button data-k="moon"><i class="win"><img class="fc" src="img/face/moon_e1.webp?v=5" alt=""></i><b class="nm">ムーン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i></span></button></div><div class="spx" id="spx"></div></div>
  <button class="gost" id="goSt"></button>
@@ -731,7 +734,7 @@ function chaseMenu(){S.ch=S.ch||{};showRes('<h2>🚓 わんわんチェイス</h
  $('cl').onclick=hideRes;document.querySelectorAll('.chl button').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){SE.lose();return}start(+b.dataset.c,'chase')})}
 function chaseEnd(ok){const ch=G.ch,r=G.r,lv=ch.lv;document.body.classList.remove('chdng');G.state='end';engine(false);$('radio').classList.remove('on');$('lives').classList.remove('on');
  const rem=Math.max(0,1-G.me.s/G.c.len),st=ok?1+(rem>=.15?1:0)+(ch.booms===0?1:0):0;S.ch=S.ch||{};if(ok)S.ch[lv]=Math.max(S.ch[lv]||0,st);const coin=ok?20+st*10:5;
- const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();ok?SE.win():SE.lose();
+ const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();ok?JG('clear'):JG('miss');
  setTimeout(()=>{const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?pk(WT):pk(LT))+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
   '<p class="tm">ゴールまで '+Math.round(rem*100)+'％ のこし ／ ばくはつ '+ch.booms+'回</p><p class="tm"><img src="../../../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>'+
   '<div class="row"><button class="btn sub" id="rM">メニュー</button><button class="btn" id="rA">もういちど</button>'+(ok&&lv<CHL.length-1?'<button class="btn" id="rN">つぎへ</button>':'')+'</div>');
@@ -749,13 +752,13 @@ function end(ok){if(G.mode==='chase')return chaseEnd(ok);G.state='end';engine(fa
  let st=0,stars3=[0,0,0],newMs=[];
  const RQ=starReq(si,mode);if(ok){stars3=[1,G.fuel>=RQ.f?1:0,miss<=RQ.m?1:0];st=stars3.reduce((a,b)=>a+b,0)}
  if(mode==='daily'){const D=S.daily;let first=false;if(ok&&D.done!==today()){first=true;const y=new Date(Date.now()-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();D.streak=D.done===yd?(D.streak||0)+1:1;D.done=today();coin+=30}
-  const rep=MC.report('drive',ok?'clear':'play',{lv:11,stars:st});if(coin)MC.addCoins(coin);save();ok?SE.win():SE.lose();
+  const rep=MC.report('drive',ok?'clear':'play',{lv:11,stars:st});if(coin)MC.addCoins(coin);save();ok?JG('clear'):JG('miss');
   return setTimeout(()=>{showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?'きょうのドライブ クリア！':'ガソリンぎれ…')+'</span></h2>'+(ok?'<div class="st">'+stars(st)+'</div>':'')+(first?'<p>🎁 きょうのボーナス +30コイン<br>れんぞく '+S.daily.streak+'日目！</p>':ok?'<p>きょうの ボーナスは もらったよ</p>':'')+'<p>タイム '+fmt(r.t)+'</p>'+((rep&&rep.coins||0)+coin?'<p>🪙 +'+((rep&&rep.coins||0)+coin)+'</p>':'')+'<div class="row"><button class="btn sub" id="rA">もういちど</button><button class="btn" id="rM">メニュー</button></div>');$('rA').onclick=()=>start(0,'daily');$('rM').onclick=menu},900)}
  let nb=false;if(ok){const m=S.st[si]||0;S.st[si]=m|(stars3[0]?1:0)|(stars3[1]?2:0)|(stars3[2]?4:0);if(!S.best[si]||r.t<S.best[si]){S.best[si]=r.t;nb=true}
   MSN[si].forEach((m,k)=>{if(!((S.ms[si]||0)&(1<<k))&&msOk(m,r)){S.ms[si]=(S.ms[si]||0)|(1<<k);newMs.push(msText(m,si));coin+=20}});
   if(si===STG.length-1){if(!S.c10){S.c10=1;extra='ending'}if(G.loop){S.loop=(S.loop||1)+1;S.maxLoop=Math.max(S.maxLoop||0,S.loop)}}}
  const tot=[1,2,4].filter(b=>(S.st[si]||0)&b).length;
- const rep=MC.report('drive',ok?'clear':'play',{lv:si+1,stars:tot});if(coin)MC.addCoins(coin);save();ok?SE.win():SE.lose();
+ const rep=MC.report('drive',ok?'clear':'play',{lv:si+1,stars:tot});if(coin)MC.addCoins(coin);save();ok?JG('clear'):JG('miss');
  const md=ok?medal(si,r.t):'';
  setTimeout(()=>{showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?'ゴール！':'ガソリンぎれ…')+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><div class="ml">'+['ゴール','ガソリン '+RQ.f+'％以上（のこり '+Math.round(G.fuel)+'％）',(RQ.m?'スピン・落下 '+RQ.m+'回いない':'スピン・落下 なし')+'（いま '+miss+'回）'].map((t,k)=>'<div class="'+(stars3[k]?'ok':'')+'"><span>'+t+'</span></div>').join('')+'</div><p class="tm"><img src="img/win/ic_time.webp?v=4" alt="">タイム '+fmt(r.t)+' '+md+(nb?' <b style="color:#e2553f">ベスト！</b>':'')+'</p>':'<p>もう少し！ ガソリン缶と ⛽休憩スポットで ガソリンを たもとう</p>')+
   (newMs.length?'<p>🎯 ミッション たっせい！<br>'+newMs.join('<br>')+'</p>':'')+'<div class="ics">'+[['rec','リカバリー',r.rec],['nm','すれすれ',r.nm],['spin','スピン',r.spin],['fall','落下',r.fall]].map(q=>'<div><img src="img/win/ic_'+q[0]+'.webp?v=4" alt=""><b>'+q[2]+'</b><small>'+q[1]+'</small></div>').join('')+'</div>'+((rep&&rep.coins||0)+coin?'<p class="tm"><img src="../../../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>':'')+
@@ -954,6 +957,18 @@ $('mGar').onclick=garage;
  ['left','right','horn','high','low','pause'].map(x=>'ui/'+x),['meter','dist','time','fuel','fill','warn'].map(x=>'hud/'+x),['pin','pin_lock','pin_ok','star','star_off','ribbon','map'].map(x=>'sel/'+x),['curve_r','curve_l','chev_r','chev_l','paint_r','paint_l'].map(x=>'sg/'+x),['dry','wet','snow','night'].map(x=>'bg/diag_'+x),['daily','endless','garage','dex','rec','how'].map(x=>'mi/'+x),['gold','silver','bronze','wakaba','license','legend'].map(x=>'md/'+x),['start','cont','retry','next','menu','garage'].map(x=>'btn/'+x)).forEach(x=>L.push(x));
  let d=0;const fin=()=>{const e=$('load');if(e&&e.style.display!=='none'){e.style.display='none'}};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
  L.forEach(x=>{const i=im(x);if(i.complete&&i.naturalWidth)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});setTimeout(fin,15000)})();
+// ===== オリジナル BGM（タイトル・キャラ選択）＋ ジングル =====
+const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3'},BGA={};let bgmCur=null,bgmOK=false;
+function bgmOn(){if(S.bgm!=null)return S.bgm;try{const b=JSON.parse(localStorage.getItem('mc_bgm'))||{};return b.on!==false&&!b.mute}catch(e){return true}}
+function bgmScene(){const t=$('title');if(t&&t.style.display!=='none')return 'title';if($('play').classList.contains('on'))return null;return 'select'}
+function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;if(want===bgmCur)return;
+ if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
+ if(want){let a=BGA[want];if(!a){a=BGA[want]=new Audio(BGMF[want]);a.loop=true;a.volume=.5;a.preload='auto'}if(want==='title')a.currentTime=a.currentTime||0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
+function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent=bgmOn()?'🎵':'🔇'})}
+document.querySelectorAll('.bgmb').forEach(b=>b.onclick=e=>{e.stopPropagation();bgmOK=true;S.bgm=!bgmOn();save();bgmUI();bgmTick()});
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(!bgmOK){bgmOK=true;bgmTick()}},{capture:true}));
+document.addEventListener('visibilitychange',bgmTick);setInterval(bgmTick,400);bgmUI();
+const JGA={};function JG(k){try{if(!bgmOn()&&S.bgm===false&&0)return;let a=JGA[k];if(!a){a=JGA[k]=new Audio('snd/jg_'+k+'.mp3');a.volume=.7}a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>k==='clear'?SE.win():SE.lose())}catch(e){k==='clear'?SE.win():SE.lose()}}
 $('tGo').onclick=()=>{menu('home');tone(880,.1,'triangle',.06);tone(1320,.15,'triangle',.06,.1);$('title').style.display='none'};
 const BTNI={rA:'retry',rN:'next',rM:'menu',pC:'cont',pQ:'menu',iOk:'start',sGo:'start',dGo:'start',eOk:'next',tOk:'start'};
 function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage='url(img/btn/'+BTNI[id]+'.webp?v=4)'})}
