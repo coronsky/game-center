@@ -476,7 +476,8 @@ function drawHair(c,di,dw,dh,tm,mo,sp){const iw=di.naturalWidth,ih=di.naturalHei
  for(let i=0;i<N;i++){const y0=base*i/N,y1=base*(i+1)/N,k=1-i/N,ox=Math.sin(tm*f+mo*1.7+i*.9)*amp*k*k,oy=Math.abs(Math.sin(tm*f*.7+i))*amp*.25*k;
   c.drawImage(di,0,y0,iw,y1-y0+1,-dw/2+ox,-dh*.5+dh*(y0/ih)+oy,dw,dh*((y1-y0+1)/ih))}}
 // ほかの車の 画像（長さ L は 道の単位）
-const TRI={car:[[1,44,20],[2,46,20],[3,44,20],[4,38,20],[5,38,18],[6,44,21],[7,46,24],[8,44,22],[9,44,23],[10,46,23],[11,36,21],[12,46,23],[29,40,19],[21,52,22]],truck:[[16,70,26],[17,72,26],[22,60,24],[23,56,23],[24,56,23],[30,54,24]],bus:[[13,80,27],[14,80,27],[15,88,27],[19,70,22],[20,70,22]],catcar:[[28,40,21]]};
+// ほかの車の 大きさ：車は 自分の車と 同じくらい、トラック・バスは 太めで 短め（実物に ちかい 比率）
+const TRI={car:[[1,44,20],[2,46,20],[3,45,20],[4,38,20],[5,38,20],[6,41,20],[7,39,20],[8,40,20],[9,38,20],[10,40,20],[11,38,20],[12,40,20],[29,42,20],[21,46,20]],truck:[[16,64,25],[17,64,25],[22,64,25],[23,64,25],[24,64,25],[30,54,25]],bus:[[13,72,26],[14,72,26]],catcar:[[28,38,20]]};
 function trPick(ty,sd){const L=TRI[ty]||TRI.car,q=L[sd%L.length],id='tr'+String(q[0]).padStart(2,'0');return {id,L:q[1],Wd:q[2]}}
 function drawTr(c,id,x,y,a,L,Wd,u){const img=im('tr/'+id);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';rr(c,-Wd*u/2+2*u,-L*u/2+3*u,Wd*u,L*u,Wd*u*.22);c.fill();if(ok(img))c.drawImage(img,-Wd*u/2,-L*u/2,Wd*u,L*u);else{c.fillStyle='#999';rr(c,-Wd*u/2,-L*u/2,Wd*u,L*u,6);c.fill()}c.restore()}
 // 道路と 景色
@@ -709,7 +710,7 @@ function legal(s,x){const w=rw(s),f=G.fork;let lo=-w+14,hi=w-14;
   if(f.side>0){if(inE)hi=sc+26-12;else if(x>w)return {ok:x>sc-26+12&&x<sc+26-12,lo:sc-26+12,hi:sc+26-12}}
   else{if(inE)lo=sc-26+12;else if(x<-w)return {ok:x>sc-26+12&&x<sc+26-12,lo:sc-26+12,hi:sc+26-12}}}
  return {ok:x>lo&&x<hi,lo,hi}}
-const TT={car:{w:12,l:23,sp:[.35,.6]},truck:{w:15,l:32,sp:[.3,.4]},bus:{w:15,l:46,sp:[.32,.42]},bike:{w:7,l:15,sp:[.6,.78]},catcar:{w:12,l:23,sp:[.4,.55],wv:1}};
+const TT={car:{w:12,l:23,sp:[.35,.6]},truck:{w:15,l:30,sp:[.3,.4]},bus:{w:15,l:34,sp:[.32,.42]},bike:{w:7,l:15,sp:[.6,.78]},catcar:{w:12,l:23,sp:[.4,.55],wv:1}};
 function zoneAt(s){return G.O.find(o=>o.t==='zone'&&s>o.s-120&&s<o.e+60)}
 // ===== 1フレーム =====
 function step(dt){const me=G.me,c=G.c,r=G.r;
