@@ -437,8 +437,9 @@ body.full .hud{left:8px!important;right:8px!important}
  background:linear-gradient(#ffd85a 0%,#ffb21f 55%,#f08c00 100%)!important;border:2.5px solid #fff!important;border-radius:999px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #b86400,0 4px 6px rgba(0,0,0,.25)!important}
 #res .row .tbtn.tv{background:linear-gradient(#b9e57a 0%,#6cc24a 55%,#3f9a2e 100%)!important;text-shadow:-1.5px -1.5px 0 #1f5a14,1.5px -1.5px 0 #1f5a14,-1.5px 1.5px 0 #1f5a14,1.5px 1.5px 0 #1f5a14,0 2.5px 0 #1f5a14!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #2b6e1e,0 4px 6px rgba(0,0,0,.25)!important}
 .top h1{font-size:16px!important;overflow:visible!important;text-overflow:clip!important}
+#load.rdy{cursor:pointer}#load.rdy .lb{display:none}#load.rdy p{font-size:20px;color:#e8462a;animation:dmb .8s infinite alternate}
 </style></head><body><div class="wrap">
-<div class="top"><h1>ワンダフル・ロード</h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
+<div class="top"><h1></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
 <div id="title" style="background-image:url(img/title.webp?v=5)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
@@ -1197,7 +1198,9 @@ $('mGar').onclick=garage;
  ['ch/thief_bone','ch/thief_treat','ch/police_r','ch/police_b','title','logo','bg/road_dry','bg/road_wet','bg/road_snow','bg/road_night','bg/water_river','bg/water_sea'].concat(SIDE.map(x=>'bg/'+x),['side_wanko2','side_wanko3','side_wanko4'].map(x=>'bg/'+x),['coron','moon'].flatMap(d=>['n','w','s'].map(k=>'drv/'+d+'_'+k)),'ch/target','ch/target_label','fx/pow','fx/pow_big','fx/pow_s','fx/pow_blank',['coron','moon'].flatMap(d=>['n','c','h','e1','e2','e3','e4','e5','e6','e7','e8','e9'].map(k=>'face/'+d+'_'+k)),
  ['tunnel','rail','shop','gas','bigramp','ramp','cone','bar','rock','snowman','box','hole'].map(x=>'obj/'+x),['bone','meat','gold','coin','dash','pud'].map(x=>'it/'+x),['warn','work','noentry','rock','wind','rest'].map(x=>'sg/'+x),['cat1','cat2','shiba','poodle','dachs','golden'].map(x=>'an/'+x),
  ['left','right','horn','high','low','pause'].map(x=>'ui/'+x),['meter','dist','time','fuel','fill','warn'].map(x=>'hud/'+x),['pin','pin_lock','pin_ok','star','star_off','ribbon','map'].map(x=>'sel/'+x),['curve_r','curve_l','chev_r','chev_l','paint_r','paint_l'].map(x=>'sg/'+x),['dry','wet','snow','night'].map(x=>'bg/diag_'+x),['daily','endless','garage','dex','rec','how'].map(x=>'mi/'+x),['gold','silver','bronze','wakaba','license','legend'].map(x=>'md/'+x),['start','cont','retry','next','menu','garage'].map(x=>'btn/'+x)).forEach(x=>L.push(x));
- let d=0;const fin=()=>{const e=$('load');if(e&&e.style.display!=='none'){e.style.display='none'}};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
+ let d=0;const fin=()=>{const e=$('load');if(!e||e.style.display==='none'||e.dataset.ready)return;e.dataset.ready=1;$('lt').textContent='👆 タップして スタート！';e.classList.add('rdy');
+  // タップで はじめる（スマホは タップしないと 音が 出せないので、ここで タイトル曲を ならす）
+  e.addEventListener('click',()=>{e.style.display='none';bgmOK=true;bgmTick();demoSched()},{once:true})};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
  L.forEach(x=>{const i=im(x);if(i.complete&&i.naturalWidth)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});setTimeout(fin,15000)})();
 // エンジン音を 少し 大きく（BGMに うもれないように）
 const _tone0=tone;tone=function(){if(DEMO)return;return _tone0.apply(this,arguments)};
