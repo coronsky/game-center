@@ -396,7 +396,8 @@ const MODELS=[['my01','ブリーズ RS',0,.6],['my02','ソブリン GT',80,.6],[
 const ACC=[['','なし',0],['🎀','リボン',30],['🚩','はた',30],['🎩','ぼうし',50],['👑','おうかん',80],['🌸','おはな',30]];
 // 座席の位置（たて位置・左右のずれ・座席の幅。車の画像に 合わせて 1台ずつ）
 const SEAT={my01:[.58,.17,.3],my02:[.59,.18,.31],my03:[.61,.17,.3],my04:[.57,.17,.3],my05:[.56,.17,.3],my06:[.58,.18,.3],my07:[.48,.17,.27],my08:[.49,.18,.3],my09:[.47,.16,.28],my10:[.54,.15,.25],my11:[.47,.17,.27],my12:[.48,.18,.3],police:[.59,.17,.28],my13:[.69,.17,.28],my14:[.71,.17,.28],my15:[0.57,.17,.28],my16:[0.52,.17,.28],my17:[0.53,.17,.28],my18:[0.58,.17,.28],my19:[0.44,.17,.28],my20:[0.43,.17,.28],my21:[0.52,.17,.28],my22:[0.55,.17,.28],my23:[0.53,.17,.28],my24:[0.45,.17,.28]};
-function myModel(){if(G&&G.mode==='chase'&&document.body.classList.contains('chase'))return ['police','ワンワンパトカー',0,.59];const m=MODELS.find(x=>x[0]===S.car.model);return m||MODELS[0]}
+function myModel(){if(G&&G.mode==='chase'&&document.body.classList.contains('chase'))return ['police','ワンワンパトカー',0,.59];const m=MODELS.find(x=>x[0]===(GPV||S.car.model));return m||MODELS[0]}
+let GPV=null; // ガレージで 見ているだけの 車（まだ 買っていない）
 function drawMy(c,x,y,a,s,jump){const m=myModel(),k=s*(jump?1.18:1),L=32*k,Wd=L*ASP[m[0]],img=m[0]==='police'?im('ch/police_'+(Math.floor(performance.now()/220)%2?'r':'b')):im('car/'+m[0]);
  c.save();c.translate(x,y);c.rotate(a);
  c.fillStyle='rgba(0,0,0,'+(jump?.18:.28)+')';rr(c,-Wd/2+(jump?8*s:2*s),-L/2+(jump?10*s:3*s),Wd,L,Wd*.25);c.fill();
@@ -939,16 +940,18 @@ $('mDex').onclick=()=>{const n=DEX.filter(d=>S.dex[d[0]]).length;showRes('<h2>�
 let GARA=0,garRaf=0;
 function garage(){const own=S.own,mine=k=>own.includes(k),sc0=($('res').querySelector('.box')||{}).scrollTop||0;
  const pv='<canvas id="cvp" width="280" height="340" style="width:140px;height:170px;display:block;margin:0 auto"></canvas>';im('ui2/garage_stand');
- showRes('<h2>🚗 ガレージ</h2><p style="font-size:12px"><img class="gci" src="../../../img/coin_paw.webp" alt="">'+coins()+'（ゲームセンター共通）</p>'+pv+'<p style="font-size:13px;margin:2px 0"><b>'+myModel()[1]+'</b></p><div class="gar">'+MODELS.map(([k,n,p])=>{const lock=k==='my12'&&!S.c10&&!mine('m'+k);return '<div data-g="model" data-k="'+k+'" data-p="'+p+'" class="'+(S.car.model===k||(!S.car.model&&k==='my01')?'on':'')+'"'+(lock?' data-lock="1" style="opacity:.5"':'')+'><img src="img/car/'+k+'.webp?v=4" style="height:56px;display:block;margin:0 auto 2px" alt="">'+n+'<br>'+(mine('m'+k)||!p?'':lock?'🔒 ぜんぶクリア':'<img class="gci" src="../../../img/coin_paw.webp" alt="">'+p)+'</div>'}).join('')+'</div>'+
+ showRes('<h2>🚗 ガレージ</h2><p style="font-size:12px">'+(GPV?'<span style="display:inline-block;color:#fff;background:rgba(20,14,8,.8);border:1.5px solid #ffb020;border-radius:999px;padding:1px 10px;white-space:nowrap">見ているだけ（<img class="gci" src="../../../img/coin_paw.webp" alt="">'+myModel()[2]+'）もう一度 タップで 買う</span>':'<img class="gci" src="../../../img/coin_paw.webp" alt="">'+coins()+'（ゲームセンター共通）')+'</p>'+pv+'<p style="font-size:13px;margin:2px 0"><b>'+myModel()[1]+'</b>'+'</p><div class="gar">'+MODELS.map(([k,n,p])=>{const lock=k==='my12'&&!S.c10&&!mine('m'+k);return '<div data-g="model" data-k="'+k+'" data-p="'+p+'" class="'+((GPV?GPV===k:(S.car.model===k||(!S.car.model&&k==='my01')))?'on':'')+'"'+(lock?' data-lock="1" style="opacity:.5"':'')+'><img src="img/car/'+k+'.webp?v=4" style="height:56px;display:block;margin:0 auto 2px" alt="">'+n+'<br>'+(mine('m'+k)||!p?'':lock?'🔒 ぜんぶクリア':'<img class="gci" src="../../../img/coin_paw.webp" alt="">'+p)+'</div>'}).join('')+'</div>'+
  '<div class="row"><button class="btn" id="cl">とじる</button></div>');frameWin('gar');
  const bx=$('res').querySelector('.box');if(bx)bx.scrollTop=sc0;
  const stI=im('ui2/garage_stand'),cv0=$('cvp'),pc=cv0.getContext('2d');let lt=performance.now();
  // ターンテーブルが まわる（車を かえても 角度は そのまま つづく）
  const dr=now=>{if(!document.body.contains(cv0))return;const d=Math.min(.05,((now||performance.now())-lt)/1000);lt=now||performance.now();GARA+=d*.35;pc.setTransform(2,0,0,2,0,0);pc.clearRect(0,0,140,170);if(ok(stI)){pc.save();pc.translate(70,85);pc.rotate(GARA);pc.drawImage(stI,-70,-70,140,140);pc.restore()}drawMy(pc,70,85,GARA,3.2,false);garRaf=requestAnimationFrame(dr)};cancelAnimationFrame(garRaf);dr();
- $('cl').onclick=()=>{hideRes();menu()};
- $('box').querySelectorAll('.gar div').forEach(el=>el.onclick=()=>{const g=el.dataset.g,k=el.dataset.k,p=+el.dataset.p,id=(g==='model'?'m':'a')+k;if(el.dataset.lock){SE.lose();tip0('ぜんぶの ステージを クリアすると 買えるよ');return}
-  if(p&&!own.includes(id)){try{const C=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((C.coins||0)<p){SE.lose();tip0('コインが たりないよ');return}C.coins-=p;C.spent=(C.spent||0)+p;localStorage.setItem('mcgc_p',JSON.stringify(C))}catch(e){return}own.push(id);SE.win()}else tone(880,.08);
-  S.car[g]=k;save();garage()})}
+ $('cl').onclick=()=>{GPV=null;hideRes();menu()};
+ $('box').querySelectorAll('.gar div').forEach(el=>el.onclick=e=>{if(e)e.stopPropagation();const g=el.dataset.g,k=el.dataset.k,p=+el.dataset.p,id=(g==='model'?'m':'a')+k;if(el.dataset.lock){SE.lose();tip0('ぜんぶの ステージを クリアすると 買えるよ');return}
+  if(p&&!own.includes(id)){if(GPV!==k){GPV=k;tone(660,.06);garage();return}
+   const nm=(MODELS.find(x=>x[0]===k)||[])[1]||'';showRes('<h2>🚗 この 車を 買う？</h2><p><b>'+nm+'</b><br><img class="gci" src="../../../img/coin_paw.webp" alt="">'+p+' コイン つかいます<br><span style="font-size:12px">（いま '+coins()+'）</span></p><div class="row"><button class="btn sub" id="bN">やめる</button><button class="btn" id="bY">買う</button></div>');$('bN').onclick=e=>{e.stopPropagation();garage()};
+   $('bY').onclick=e=>{e.stopPropagation();try{const C=JSON.parse(localStorage.getItem('mcgc_p'))||{};if((C.coins||0)<p){SE.lose();tip0('コインが たりないよ');setTimeout(garage,1300);return}C.coins-=p;C.spent=(C.spent||0)+p;localStorage.setItem('mcgc_p',JSON.stringify(C))}catch(e){return}own.push(id);SE.win();GPV=null;S.car[g]=k;save();garage()};return}else tone(880,.08);
+  GPV=null;S.car[g]=k;save();garage()})}
 function tip0(t){const b=$('box').querySelector('h2');if(b){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1200)}}
 $('mGar').onclick=garage;
 (()=>{const L=[];const n2=(p,a,b)=>{for(let i=a;i<=b;i++)L.push(p+String(i).padStart(2,'0'))};n2('car/my',1,12);n2('tr/tr',1,30);n2('st/st',1,12);
