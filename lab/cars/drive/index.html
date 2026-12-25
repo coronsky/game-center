@@ -360,6 +360,8 @@ body:not(.full) #fuel.f2{bottom:112px!important}
 body.chase #fuel{display:none!important}
 #mini{top:86px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 178px)!important}
 body.full .hud{left:8px!important;right:8px!important}
+#res .row .tbtn{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important;background:linear-gradient(#ffe27a,#f0a81c)!important;color:#5a2d00!important;border:3px solid #fff!important;box-shadow:0 3px 0 #a86a00,0 4px 8px rgba(0,0,0,.25)!important;font-weight:900;min-width:0}
+#res .row #rV{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -817,8 +819,8 @@ function chaseEnd(ok){const ch=G.ch,r=G.r,lv=ch.lv;document.body.classList.remov
  const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();ok?JG('clear'):JG('miss');
  setTimeout(()=>{const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?pk(WT):pk(LT))+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
   '<p class="tm">ゴールまで '+Math.round(rem*100)+'％ のこし ／ ばくはつ '+ch.booms+'回</p><p class="tm"><img src="../../../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>'+
-  '<div class="row"><button class="btn sub" id="rM">もどる</button><button class="btn sub" id="rV">ばんめんを 見る</button>'+(ok&&lv<CHL.length-1?'<button class="btn" id="rN">つぎへ</button>':'<button class="btn" id="rA">もういちど</button>')+'</div>');
-  $('rM').onclick=()=>menu('home');if($('rA'))$('rA').onclick=()=>start(lv,'chase');if($('rN'))$('rN').onclick=()=>start(lv+1,'chase');$('rV').onclick=viewBoard},900)}
+  '<div class="row"><button class="btn tbtn" id="rL">🚓 レベル<br>えらび</button><button class="btn sub" id="rV">ばんめんを 見る</button>'+(ok&&lv<CHL.length-1?'<button class="btn" id="rN">つぎへ</button>':'<button class="btn" id="rA">もういちど</button>')+'</div>');
+  $('rL').onclick=()=>{menu('home');$('hC').click()};if($('rA'))$('rA').onclick=()=>start(lv,'chase');if($('rN'))$('rN').onclick=()=>start(lv+1,'chase');$('rV').onclick=viewBoard},900)}
 // 結果ウィンドウを かくして 盤面を 見る（どこかを タッチで もどる）
 function viewBoard(){const r=$('res');r.classList.remove('on');const b=document.createElement('div');b.id='vbd';b.innerHTML='<span>タッチで 結果に もどる</span>';document.body.appendChild(b);setTimeout(()=>b.onclick=()=>{b.remove();r.classList.add('on')},300)}
 // ガソリン缶の 間かく と、その間に へる ガソリン（缶 +22 より 少なく → 1〜2こ 取りのがしても だいじょうぶ）
@@ -845,8 +847,8 @@ function end(ok){if(DEMO){demoNext();return}if(G.mode==='chase')return chaseEnd(
  setTimeout(()=>{showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?'ゴール！':'ガソリンぎれ…')+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><div class="ml">'+['ゴール','ガソリン '+RQ.f+'％以上（のこり '+Math.round(G.fuel)+'％）',(RQ.m?'スピン・落下 '+RQ.m+'回いない':'スピン・落下 なし')+'（いま '+miss+'回）'].map((t,k)=>'<div class="'+(stars3[k]?'ok':'')+'"><span>'+t+'</span></div>').join('')+'</div><p class="tm"><img src="img/win/ic_time.webp?v=4" alt="">タイム '+fmt(r.t)+' '+md+(nb?' <b style="color:#e2553f">ベスト！</b>':'')+'</p>':'<p>もう少し！ ガソリン缶と ⛽休憩スポットで ガソリンを たもとう</p>')+
   (newMs.length?'<p>🎯 ミッション たっせい！<br>'+newMs.join('<br>')+'</p>':'')+'<div class="ics">'+[['rec','リカバリー',r.rec],['nm','すれすれ',r.nm],['spin','スピン',r.spin],['fall','落下',r.fall]].map(q=>'<div><img src="img/win/ic_'+q[0]+'.webp?v=4" alt=""><b>'+q[2]+'</b><small>'+q[1]+'</small></div>').join('')+'</div>'+((rep&&rep.coins||0)+coin?'<p class="tm"><img src="../../../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>':'')+
   (ok&&si===STG.length-1?(G.loop?'<p>🔥 エクストラ オールクリア！ つぎは 車が もっと ふえるよ</p>':'<p>🎉 オールクリア！ メニューで <b>エクストラモード</b>（本気スピード）が えらべるように なったよ</p>'):'')+
-  '<div class="row"><button class="btn sub" id="rA">もういちど</button>'+(ok?'<button class="btn" id="rN">つぎへ</button>':'')+'<button class="btn" id="rM">メニュー</button></div>');
-  $('rA').onclick=()=>start(si);if($('rN'))$('rN').onclick=()=>stageInfo(si<STG.length-1?si+1:0);$('rM').onclick=menu;if(extra==='ending')setTimeout(ending,300)},900)}
+  '<div class="row"><button class="btn sub" id="rA">もういちど</button>'+(ok?'<button class="btn" id="rN">つぎへ</button>':'')+'<button class="btn tbtn" id="rS">🗺️ ステージ<br>えらび</button></div>');
+  $('rA').onclick=()=>start(si);if($('rN'))$('rN').onclick=()=>stageInfo(si<STG.length-1?si+1:0);$('rS').onclick=()=>{menu('stage');try{selStage(ok&&si<STG.length-1?si+1:si,1)}catch(e){}};if(extra==='ending')setTimeout(ending,300)},900)}
 function faces(k){const a=k==='h'?['e9','e6']:k==='n'?['e7','e4']:[k,k];return '<div style="display:flex;justify-content:center;gap:6px;margin:-4px 0 2px"><img src="img/face/coron_'+a[0]+'.webp?v=5" style="width:64px;border-radius:50%"><img src="img/face/moon_'+a[1]+'.webp?v=5" style="width:64px;border-radius:50%"></div>'}
 function ending(){showRes(faces('h')+'<div class="big" style="font-size:44px">🐕🐩🐶🦮</div><h2>ドッグランに 到着！</h2><p>なかまの ワンコたちが まってたよ！<br>ぜんぶの ステージ クリア おめでとう！</p><p>🔁 ステージ1から 2周目が はじまるよ<br>♾️ エンドレスモードも あそべるように なったよ</p><div class="row"><button class="btn" id="eOk">やったー！</button></div>');$('eOk').onclick=()=>stageInfo(0)}
 // ===== 描画（道は まっすぐ たて） =====
