@@ -436,10 +436,11 @@ body.full .hud{left:8px!important;right:8px!important}
  text-shadow:-1.5px -1.5px 0 #7a3c00,1.5px -1.5px 0 #7a3c00,-1.5px 1.5px 0 #7a3c00,1.5px 1.5px 0 #7a3c00,0 2.5px 0 #7a3c00!important;
  background:linear-gradient(#ffd85a 0%,#ffb21f 55%,#f08c00 100%)!important;border:2.5px solid #fff!important;border-radius:999px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #b86400,0 4px 6px rgba(0,0,0,.25)!important}
 #res .row .tbtn.tv{background:linear-gradient(#b9e57a 0%,#6cc24a 55%,#3f9a2e 100%)!important;text-shadow:-1.5px -1.5px 0 #1f5a14,1.5px -1.5px 0 #1f5a14,-1.5px 1.5px 0 #1f5a14,1.5px 1.5px 0 #1f5a14,0 2.5px 0 #1f5a14!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #2b6e1e,0 4px 6px rgba(0,0,0,.25)!important}
+.top h1{font-size:16px!important;overflow:visible!important;text-overflow:clip!important}
 </style></head><body><div class="wrap">
-<div class="top"><a href="../">ホーム</a><h1>ワンダフル・ロード</h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
+<div class="top"><h1>ワンダフル・ロード</h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
-<div id="title" style="background-image:url(img/title.webp?v=5)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><a class="back" href="../">← ホーム</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
+<div id="title" style="background-image:url(img/title.webp?v=5)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
  <div class="vhome"><button class="sback ttl" id="hT">タイトル</button><div class="pit"><div class="hh">DRIVER SELECT<small>だれが 運転する？</small></div><div class="drv dc2" id="drv"><button data-k="colon"><i class="win"><img class="fc" src="img/face/coron_e1.webp?v=5" alt=""></i><b class="nm">コロン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i></span></button><button data-k="moon"><i class="win"><img class="fc" src="img/face/moon_e1.webp?v=5" alt=""></i><b class="nm">ムーン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i></span></button></div><div class="spx" id="spx"></div></div>
  <button class="gost" id="goSt"></button>
@@ -496,7 +497,7 @@ function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 function showRes(h){$('res').innerHTML='<div class="box">'+h+'</div>';$('res').classList.add('on')}
 function hideRes(){$('res').classList.remove('on')}
 
-</script><script src="../fit.js" defer></script>
+</script><script src="../home.js" data-pos="top"></script><script src="../fit.js" defer></script>
 <script>
 const KEY='mcdr_s2';
 const S=Object.assign({drv:'colon',tut:0,st:{},best:{},ms:{},car:{model:'my01',acc:''},own:['mmy01',''],dex:{},end:[],daily:{},tot:{dist:0,rec:0,nm:0},c10:0},ld(KEY,{}));
