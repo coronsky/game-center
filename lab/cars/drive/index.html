@@ -290,6 +290,7 @@ body.chase .tbo{display:block}body.chase #fuel{opacity:.25}
 body.chase .ctl button.tbo{display:block!important;width:auto!important;height:34px!important;min-width:0!important;aspect-ratio:auto!important;background-image:radial-gradient(120% 90% at 50% 0%,#ffd36b,#ff8a1f 45%,#d9480f)!important;background-size:auto!important;border-radius:999px!important;padding:0 12px!important;font-size:12px!important;color:#fff!important;text-indent:0!important;align-self:center}
 #lives{position:absolute;right:52px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:6;display:none;align-items:center;gap:3px;background:rgba(10,14,24,.75);border-radius:999px;padding:3px 8px;border:1.5px solid #e9edf2}
 #lives.on{display:flex}body.chdng #mini{animation:chd .5s infinite alternate}@keyframes chd{to{box-shadow:0 0 0 3px #ff3b30,0 0 18px #ff3b30}}#lives small{color:#fff;font-size:9px;font-weight:900;margin-right:2px}
+#lives .lvn{color:#ffd23f;font-size:12px;font-weight:900;margin-left:3px}
 #lives i{display:block;width:18px;height:18px;background:url(img/ch/police_r.webp?v=4) center/contain no-repeat}#lives i.x{filter:grayscale(1) brightness(.5);opacity:.5}
 #mth{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;margin-bottom:-8px;border-radius:50%;background:#8a2be2;border:2px solid #fff;box-shadow:0 0 6px rgba(160,60,255,.9);z-index:3;display:none}
 body.chase #mth{display:block}
@@ -377,6 +378,12 @@ body.full .hud{left:8px!important;right:8px!important}
 .dexl em{font-style:normal;font-size:11px;font-weight:900;color:#e8553f;white-space:nowrap}
 .dexl>div.no img{filter:grayscale(1) opacity(.55)}.dexl>div.no em{color:#a99}
 .dexl img.big{transform:scale(1.3)}
+/* のこりライフ：なくなった ぶんを はっきり */
+#lives i{position:relative}
+#lives i.x{filter:grayscale(1) brightness(.55)!important;opacity:.55!important;transform:scale(.85)}
+#lives i.x::after{content:'';position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 42%,#ff3b30 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#ff3b30 42% 58%,transparent 58%);filter:none}
+#lives i.lost{animation:lvl .6s ease-out}
+@keyframes lvl{0%{transform:scale(1.6)}100%{transform:scale(.85)}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -850,7 +857,7 @@ const MISSMAX=3;
 const THF=lv=>lv%2?'おやつどろぼう':'ほねどろぼう';
 const CHL=[['まちの ほねどろぼう',0,1800,.80,5],['マルシェの おやつどろぼう',1,1900,.80,5],['うみぞいの おいかけっこ',2,2000,.81,6],['こうじげんばを ぬけて',3,2100,.81,6],['レンガの まちの カーチェイス',4,2200,.82,7],['さくら なみきの 追跡',5,2300,.82,7],['ゆうやけ カーチェイス',6,2400,.83,8],['あめの なかの 追跡',7,2500,.83,8],['つきよの 追跡',8,2600,.84,9],['ワンダフル 大捕物',11,2800,.84,10]].map(([n,st,d,v,hp])=>({n,st,d,v,hp,len:Math.round(560*(d/(560*(1-v))+hp*(2.2+420/(560*(1-v))))*2.0/100)*100,lv:0})).map((L,i)=>(L.lv=i,L));
 function tboUI(n){const b=$('bT');if(!b)return;b.innerHTML='<b>'+n+'</b>';b.classList.toggle('off',n<=0)}
-function livesUI(n){const el=$('lives');if(!el)return;el.innerHTML='<small>のこり</small>'+[0,1,2].map(k=>'<i class="'+(k<3-n?'':'x')+'"></i>').join('');el.classList.add('on')}
+function livesUI(n){const el=$('lives');if(!el)return;el.innerHTML='<small>のこり</small>'+[0,1,2].map(k=>'<i class="'+(k<3-n?'':'x'+(k===3-n?' lost':''))+'"></i>').join('')+'<b class="lvn">×'+Math.max(0,3-n)+'</b>';el.classList.add('on')}
 function radio(t,ms,fe){const el=$('radio');if(!el)return;const pas=S.drv==='moon'?'coron':'moon';el.innerHTML='<img src="img/face/'+pas+'_'+(fe||'e1')+'.webp?v=5" alt=""><span>'+t+'</span>';el.classList.add('on');clearTimeout(radio.t);radio.t=setTimeout(()=>el.classList.remove('on'),ms||2400)}
 function chaseMenu(){S.ch=S.ch||{};showRes('<h2>🚓 わんわんチェイス</h2><p style="font-size:12px">おやつや ほねを もって にげた「どろぼう」を おいかけろ！<br>どろぼうは 前のほうで ウロウロ。ふつうに 走るだけでは 追いつけない！<br>⚡ ターボで 一気に 追いついて、まっすぐ うしろから ぶつけると ダメージ大 ／ 🏁 ゴールまでに つかまえないと にげられる ／ 💥 ばくはつ 3回で おしまい</p><div class="chl">'+CHL.map((L,i)=>{const lk=i>0&&!S.ch[i-1],st=S.ch[i]||0;return '<button data-c="'+i+'"'+(lk?' class="lk"':'')+'><b>'+(lk?'🔒 ':'')+'LEVEL '+(i+1)+'　'+L.n+'</b><small>'+stars(st)+'</small></button>'}).join('')+'</div><div class="row"><button class="btn" id="cl">もどる</button></div>');
  $('cl').onclick=hideRes;document.querySelectorAll('.chl button').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){SE.lose();return}start(+b.dataset.c,'chase')})}
