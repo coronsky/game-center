@@ -963,15 +963,22 @@ $('mGar').onclick=garage;
 // ===== オリジナル BGM（タイトル・キャラ選択）＋ ジングル =====
 const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3',chase:'snd/bgm_chase.mp3'},BGA={};let bgmCur=null,bgmOK=false;
 function bgmOn(){if(S.bgm!=null)return S.bgm;try{const b=JSON.parse(localStorage.getItem('mc_bgm'))||{};return b.on!==false&&!b.mute}catch(e){return true}}
-function bgmScene(){const t=$('title');if(t&&t.style.display!=='none')return 'title';if($('play').classList.contains('on'))return G&&G.mode==='chase'&&G.state!=='end'?'chase':null;return 'select'}
+function bgmScene(){const t=$('title');if(t&&t.style.display!=='none')return 'title';if($('play').classList.contains('on'))return G&&G.state!=='end'?(G.mode==='chase'?'chase':'stage'):null;return 'select'}
+// ふつうの ステージは ゲームセンター共通の BGM（同じ 曲の つづきから・おわったら べつの 曲）
+const GCN=29,gcSrc=i=>'../../../bgm/t'+String(i+1).padStart(2,'0')+'.mp3';
+function gcSt(){try{return JSON.parse(localStorage.getItem('mc_bgm'))||{}}catch(e){return {}}}
+function gcSave(a){try{const b=gcSt();b.i=a._i;b.t=a.currentTime||0;localStorage.setItem('mc_bgm',JSON.stringify(b))}catch(e){}}
+// 音量：ゲームセンター共通と そろえる（iPhone でも きくように WebAudio で 小さく）
+const BGV={title:.09,select:.09,chase:.09,stage:.06};
+function bgmVol(a,k){if(a._g)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const g=AC.createGain();g.gain.value=BGV[k]||.08;AC.createMediaElementSource(a).connect(g);g.connect(AC.destination);a._g=g}catch(e){a.volume=Math.min(1,(BGV[k]||.08)*6)}}
 function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;if(want===bgmCur)return;
  if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
- if(want){let a=BGA[want];if(!a){a=BGA[want]=new Audio(BGMF[want]);a.loop=true;a.volume=.5;a.preload='auto'}if(want==='chase')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
+ if(want){let a=BGA[want];if(!a){if(want==='stage'){const st=gcSt();a=BGA.stage=new Audio();a._i=(st.i>=0&&st.i<GCN)?st.i:Math.floor(Math.random()*GCN);a.src=gcSrc(a._i);const t0=st.t||0;a.addEventListener('loadedmetadata',()=>{try{a.currentTime=Math.min(t0,(a.duration||t0)-1)}catch(e){}},{once:true});a.addEventListener('ended',()=>{let n;do{n=Math.floor(Math.random()*GCN)}while(n===a._i);a._i=n;a.src=gcSrc(n);a.play().catch(()=>{})});setInterval(()=>{if(!a.paused)gcSave(a)},1500)}else{a=BGA[want]=new Audio(BGMF[want]);a.loop=true}a.preload='auto'}bgmVol(a,want);if(want==='chase')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
 function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent=bgmOn()?'🎵':'🔇'})}
 document.querySelectorAll('.bgmb').forEach(b=>b.onclick=e=>{e.stopPropagation();bgmOK=true;S.bgm=!bgmOn();save();bgmUI();bgmTick()});
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(!bgmOK){bgmOK=true;bgmTick()}},{capture:true}));
 document.addEventListener('visibilitychange',bgmTick);setInterval(bgmTick,400);bgmUI();
-const JGA={};function JG(k){try{if(!bgmOn()&&S.bgm===false&&0)return;let a=JGA[k];if(!a){a=JGA[k]=new Audio('snd/jg_'+k+'.mp3');a.volume=.7}a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>k==='clear'?SE.win():SE.lose())}catch(e){k==='clear'?SE.win():SE.lose()}}
+const JGA={};function JG(k){try{if(!bgmOn()&&S.bgm===false&&0)return;let a=JGA[k];if(!a){a=JGA[k]=new Audio('snd/jg_'+k+'.mp3');BGV['jg']=.14;bgmVol(a,'jg')}a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>k==='clear'?SE.win():SE.lose())}catch(e){k==='clear'?SE.win():SE.lose()}}
 $('tGo').onclick=()=>{menu('home');tone(880,.1,'triangle',.06);tone(1320,.15,'triangle',.06,.1);$('title').style.display='none'};
 const BTNI={rA:'retry',rN:'next',rM:'menu',pC:'cont',pQ:'menu',iOk:'start',sGo:'start',dGo:'start',eOk:'next',tOk:'start'};
 function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage='url(img/btn/'+BTNI[id]+'.webp?v=4)'})}
