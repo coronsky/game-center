@@ -923,7 +923,7 @@ function selStage(i,quiet){SELI=i;const c=STG[i],st=starsOf(i),RQ=starReq(i),md=
 function stageInfo(i){const c=STG[i],md=S.ms[i]||0,T=idealT(i);
  const RQ=starReq(i);showRes('<h2 class="sn">'+c.n+'</h2><div class="st">'+stars(starsOf(i))+'</div><div class="ml"><b>⭐ 星の じょうけん</b><div class="ta"><span>★1 ゴール ／ ★2 ガソリン '+RQ.f+'％以上 ／ ★3 '+(RQ.m?'スピン・落下 '+RQ.m+'回いない':'スピン・落下 なし')+'</span></div><b>🎯 ミッション（各 +20コイン）</b>'+MSN[i].map((m,k)=>'<div class="'+(md&(1<<k)?'ok':'')+'"><span>'+msText(m,i)+'</span></div>').join('')+
  '<b>⏱ タイムアタック</b><div class="ta"><span>'+MDI('gold')+' '+fmt(T*1.02).replace(/\.\d+$/,'')+'　'+MDI('silver')+' '+fmt(T*1.1).replace(/\.\d+$/,'')+'　'+MDI('bronze')+' '+fmt(T*1.22).replace(/\.\d+$/,'')+'</span></div>'+(S.best[i]?'<div class="ta"><span>ベスト '+fmt(S.best[i])+' '+medal(i,S.best[i])+'</span></div>':'')+'</div><div class="row"><button class="btn sub" id="sB">もどる</button><button class="btn" id="sGo">スタート！</button></div>');
- $('sB').onclick=hideRes;$('sGo').onclick=()=>start(i)}
+ $('sB').onclick=()=>{if(G||$('play').classList.contains('on')){menu('stage');try{selStage(i,1)}catch(e){}}else hideRes()};$('sGo').onclick=()=>start(i)}
 $('drv').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.drv=b.dataset.k;save();menu();drvFace(1)};
 // ドライバー選択の 表情（えらばれた子は キメ顔・ドヤ顔、もう1匹は にっこり・ウインク・あくび…）
 let DFI=0;function drvFace(tap){document.querySelectorAll('#drv button').forEach(b=>{const img=b.querySelector('.win img.fc');if(!img)return;const nm=b.dataset.k==='moon'?'moon':'coron',on=b.classList.contains('on');
