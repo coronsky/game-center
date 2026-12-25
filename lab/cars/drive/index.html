@@ -674,7 +674,10 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  if(me.boomT>0){me.boomT-=dt;me.v=0;me.vx=0;if(me.boomT<=0){me.x=0;me.v=VMAX*.25;me.inv=2;tip('ふっかつ！ もう いちど GO！',1100)}}
  if(G.fx){G.fx.forEach(q=>{q.t+=dt;q.s+=q.vs*dt;q.x+=q.vx*dt;q.vs*=.96;q.vx*=.96});G.fx=G.fx.filter(q=>q.t<q.life)}
  const top=VMAX*(G.ez||1)*DT().top*(S.gear==='lo'?LOW:1)*(me.boost>0?1.35:1)*(G.mode==='end'?Math.min(1.2,1+me.s/250000):1);
- if(me.spin>0)me.spin-=dt;else if(run&&!(me.boomT>0))me.v+=(top-me.v)*dt*(me.boost>0?1.2:me.v>top?1.4:.35);
+ // ギア：LOW＝出だしが 速いが スピードは 伸びない／HIGH＝出だしは もっさり、スピードに のると ぐんぐん 伸びる
+ const lo=S.gear==='lo',Tf=VMAX*(G.ez||1)*DT().top,acc=me.boost>0?1.2:me.v>top?1.4:lo?1.25:(.1+.34*Math.min(1,me.v/(Tf*.55)));
+ if(me.spin>0)me.spin-=dt;else if(run&&!(me.boomT>0))me.v+=(top-me.v)*dt*acc;
+ if(run&&!G._gh&&lo&&G.mode!=='chase'&&me.v>top*.93&&G.t>4){G._gh=1;tip('スピードに のったら HIGH に 切りかえよう！',1800)}
  if(!run)me.v=Math.max(0,me.v-(G.state==='caught'?200:400)*dt);
  ['inv','boost','wet','jump'].forEach(k=>{if(me[k]>0)me[k]=Math.max(0,me[k]-dt)});
  let want=0;if(run&&me.spin<=0&&!me.sl&&!(me.boomT>0)){if(IN.tx!=null){const d=IN.tx-me.x;want=Math.max(-1,Math.min(1,d/20))*(320+me.v*.2)*DT().steer}else want=((IN.r?1:0)-(IN.l?1:0))*(300+me.v*.2)*DT().steer}
@@ -755,8 +758,8 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  if(G.boom){G.boom.t-=dt;if(G.boom.t<=0)G.boom=null}if(G.splash){G.splash.t-=dt;if(G.splash.t<=0)G.splash=null}if(G.shake)G.shake=Math.max(0,G.shake-dt);
  if(run&&G.cp.length&&me.s>=G.cp[0]){G.cp.shift();G.fuel=Math.min(100,G.fuel+15);G.score+=200;SE.win();tip('チェックポイント！ ガソリン+15')}
  if(run&&G.fuel<25){G.lowT=(G.lowT||0)-dt;if(G.lowT<=0){G.lowT=1;tone(880,.08,'square',.03)}}
- engine(run&&!me.sl,me.v/VMAX*1.8*(G.inT?.75:1));
- $('fb').style.width=Math.max(0,G.fuel)+'%';{const km=Math.round(me.v*.18);$('hSpd').textContent=km;G._nd=(G._nd||0)+(Math.min(1,km/180)-(G._nd||0))*Math.min(1,dt*8);$('ndl').style.transform='rotate('+(-102+203*G._nd)+'deg)'}
+ engine(run&&!me.sl,(S.gear==='lo'?me.v/(VMAX*LOW)*1.45:me.v/VMAX*1.6)*(G.inT?.75:1));
+ $('fb').style.width=Math.max(0,G.fuel)+'%';{const km=Math.round(me.v*.18);$('hSpd').textContent=km;G._nd=(G._nd||0)+(Math.min(1,km/(VMAX*.18*1.12))-(G._nd||0))*Math.min(1,dt*(S.gear==='lo'?12:6));$('ndl').style.transform='rotate('+(-102+203*G._nd)+'deg)'}
  if(G.ch){const gp=G.ch.s-me.s;$('hRemL').textContent=gp>60?'どろぼうまで':'どろぼう HP';$('hRem').textContent=gp>60?Math.round(gp/10)+'m':Math.round(G.ch.hp/G.ch.mx*100)+'％'}else if(G.mode==='end'){$('hRemL').textContent='きょり';$('hRem').textContent=Math.round(me.s/10)+'m'}else{$('hRemL').textContent='のこり';$('hRem').textContent=Math.max(0,Math.round((c.len-me.s)/10))+'m'}
  $('hTime').textContent=fmt(G.t).replace(/\.\d+$/,'');
  if(G.ch){const P=Math.max(0,Math.min(1,G.ch.s/c.len)),mh=G.miniH||$('mini').clientHeight;$('mth').style.bottom=Math.round(10+P*(mh-20))+'px'}
