@@ -362,6 +362,11 @@ body.chase #fuel{display:none!important}
 body.full .hud{left:8px!important;right:8px!important}
 #res .row .tbtn{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important;background:linear-gradient(#ffe27a,#f0a81c)!important;color:#5a2d00!important;border:3px solid #fff!important;box-shadow:0 3px 0 #a86a00,0 4px 8px rgba(0,0,0,.25)!important;font-weight:900;min-width:0}
 #res .row #rV{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important}
+#catch .csi{display:flex;flex-direction:column;align-items:center;animation:cst .45s cubic-bezier(.2,1.6,.4,1) both}
+#catch .csi img{width:min(62vmin,240px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#catch .csi small{font:900 15px/1 'MochiyPop',system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 14px;border-radius:999px;margin-bottom:6px;letter-spacing:.08em}
+#res h2.ribi{margin:-8px auto 0!important;padding:0!important;background:none!important;border:0!important;text-align:center;width:min(92%,320px)}
+#res h2.ribi img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -619,7 +624,7 @@ cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBounding
 let COINB=0,coinCmb=0,coinT=0;
 // サイレン（どろぼうを みつけた とき：ウ〜 ウ〜）
 let sirenT=0;function catchStamp(ch){const W=[['確保！','かくほ'],['たいほ！',''],['御用だ！','ごようだ']],w=W[Math.floor(Math.random()*W.length)],who=ch.lv%2?'おやつどろぼう':'ほねどろぼう';
- $('catch').innerHTML='<div class="cs"><small>'+who+'</small>'+(w[1]?'<ruby>'+w[0].replace('！','')+'<rt>'+w[1]+'</rt></ruby>！':w[0])+'</div>';$('catch').classList.remove('on');void $('catch').offsetWidth;$('catch').classList.add('on');
+ const MI=['kakuho','taiho','goyou'][W.indexOf(w)];$('catch').innerHTML='<div class="csi"><small>'+who+'</small><img src="img/ch/msg_'+MI+'.webp?v=1" alt="'+w[0]+'"></div>';$('catch').classList.remove('on');void $('catch').offsetWidth;$('catch').classList.add('on');
  [0,.25,.5].forEach(d=>tone(1250,.18,'square',.035,d))}
 function siren(){if(DEMO)return;const n=performance.now();if(n-sirenT<6000)return;sirenT=n;
  try{if(window.MCS&&MCS.off&&MCS.off())return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
@@ -785,7 +790,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
   // 追いこさない（どろぼうの すぐ うしろで とまる）
   if(me.s>ch.s-30){me.s=ch.s-30;me.v=Math.min(me.v,ch.v)}
   if(run){if(gap<1000&&gap>400&&!ch.said.n){ch.said.n=1;radio('あと 100m！ もうすぐ だよ！',2400,'e6')}
-   if(gap<320&&!ch.near){ch.near=1;if(ch.ph===1){ch.ph=2;SE.win();tip('🚓 ほねどろぼうを つかまえろ！',1600)}radio(ch.hp<ch.mx?'また 追いついた！ ぶつけよう！':'みつけた！ ぶつけて とめよう！',2200,'e5')}
+   if(gap<320&&!ch.near){ch.near=1;if(ch.ph===1){ch.ph=2;SE.win();tip('🚓 '+THF(ch.lv)+'を つかまえろ！',1600)}radio(ch.hp<ch.mx?'また 追いついた！ ぶつけよう！':'みつけた！ ぶつけて とめよう！',2200,'e5')}
    if(gap>520)ch.near=0;
    if(me.s>c.len*.72&&!ch.said.l){ch.said.l=1;tip('⚠ どろぼうが スピードを あげた！',1500);radio('このままじゃ にげきられちゃう！ ターボだ！',2600,'e4')}
    if(me.s>c.len-3500&&!ch.said.g){ch.said.g=1;radio('ゴールが ちかい！ いそいで！',2400,'e4')}
@@ -817,7 +822,7 @@ function chaseMenu(){S.ch=S.ch||{};showRes('<h2>🚓 わんわんチェイス</h
 function chaseEnd(ok){const ch=G.ch,r=G.r,lv=ch.lv;document.body.classList.remove('chdng');G.state='end';engine(false);$('radio').classList.remove('on');$('lives').classList.remove('on');
  const rem=Math.max(0,1-G.me.s/G.c.len),st=ok?1+(rem>=.15?1:0)+(ch.booms===0?1:0):0;S.ch=S.ch||{};if(ok)S.ch[lv]=Math.max(S.ch[lv]||0,st);const coin=ok?20+st*10:5;
  const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();ok?JG('clear'):JG('miss');
- setTimeout(()=>{const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="rib '+(ok?'g':'m')+'"><span>'+(ok?pk(WT):pk(LT))+'</span></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
+ setTimeout(()=>{const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="ribi"><img src="img/win/'+(ok?pk(['rib_catch','rib_catch','rib_mission']):'rib_escape')+'.webp?v=1" alt="'+(ok?'つかまえた！':'にげられた…')+'"></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
   '<p class="tm">ゴールまで '+Math.round(rem*100)+'％ のこし ／ ばくはつ '+ch.booms+'回</p><p class="tm"><img src="../../../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>'+
   '<div class="row"><button class="btn tbtn" id="rL">🚓 レベル<br>えらび</button><button class="btn sub" id="rV">ばんめんを 見る</button>'+(ok&&lv<CHL.length-1?'<button class="btn" id="rN">つぎへ</button>':'<button class="btn" id="rA">もういちど</button>')+'</div>');
   $('rL').onclick=()=>{menu('home');$('hC').click()};if($('rA'))$('rA').onclick=()=>start(lv,'chase');if($('rN'))$('rN').onclick=()=>start(lv+1,'chase');$('rV').onclick=viewBoard},900)}
