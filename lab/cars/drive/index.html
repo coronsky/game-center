@@ -932,6 +932,12 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
  G.O.forEach(o=>{if(o.t!=='tunnel')return;[o.s,o.e].forEach((ps,i)=>{const y=toY(ps+(i?0:40));if(y<-160||y>H+60)return;const w=rw(ps)*u,cx=toX(0);if(!i){const tw=w*2+150*u;if(dImg(c,'obj/tunnel',cx,y-tw/1.228/2+20*u,tw))return}c.fillStyle='#6d5e4e';c.fillRect(cx-w-60*u,y-6*u,w*2+120*u,12*u);if(!i){c.fillStyle='#fff8e8';rr(c,cx-46*u,y-12*u,92*u,22*u,6*u);c.fill();c.fillStyle='#5a3d2b';c.font='bold '+(12*u)+'px sans-serif';c.fillText('わんわん トンネル',cx,y)}})});
  G.cp.forEach(s=>{const y=toY(s);if(y>-30&&y<H+30){const w=rw(s)*u,cx=toX(0);c.fillStyle='rgba(255,226,122,.9)';c.fillRect(cx-w,y-5*u,w*2,10*u);c.fillStyle='#5a3d2b';c.font='bold '+(12*u)+'px sans-serif';c.fillText('CHECK POINT',cx,y)}});
  if(G.mode!=='end'){const y=toY(st.len);if(y>-30&&y<H+30){const w=rw(st.len)*u,cx=toX(0);for(let i=0;i<12;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#222':'#fff';c.fillRect(cx-w+i*w/6,y+j*8*u-8*u,w/6,8*u)}c.font=(20*u)+'px sans-serif';c.fillText('🐾 ゴール',cx,y-20*u)}}
+ // 工事・行き止まりの 手前：道路に 「よけて」の 矢印を ペイント（ふさがった 車線に、あいている 側へ 曲がる 矢印）
+ G.O.forEach(z=>{if(z.t!=='zone')return;const sd=z.side||1;[1800,1450,1100,780,480].forEach((d,k)=>{const ps=z.s-d,y=toY(ps);if(y<-60||y>H+60)return;_s=ps;const x=toX(sd*rw(ps)*.5),S2=u*1.35;
+  c.save();c.translate(x,y);c.globalAlpha=.88;c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1.5*u;c.beginPath();
+  // 下から まっすぐ 上へ → 上で あいている 側（-sd）へ まがる 矢印
+  const q=sd;c.moveTo(-5*S2*q,30*S2);c.lineTo(5*S2*q,30*S2);c.lineTo(5*S2*q,-2*S2);c.quadraticCurveTo(5*S2*q,-12*S2,(-6)*S2*q,-14*S2);c.lineTo(-6*S2*q,-22*S2);c.lineTo(-24*S2*q,-9*S2);c.lineTo(-6*S2*q,4*S2);c.lineTo(-6*S2*q,-4*S2);c.quadraticCurveTo(-5*S2*q,-4*S2,-5*S2*q,-1*S2);c.closePath();
+  c.fill();c.stroke();c.restore()})});
  // しかけ
  G.O.forEach(o=>{if(['zone','bridge','gap','rest'].includes(o.t))return;const y=toY(o.s);if(y<-50||y>H+50)return;const x=toX(o.x!=null?o.x:ox_(o)),cx=toX(0);
   if(o.t==='warn'){const sx=toX(rw(o.s)+26);if(dImg(c,'sg/'+signOf(o.txt),sx,y,34*u))return;c.fillStyle='#f0c000';c.beginPath();c.moveTo(sx,y-14*u);c.lineTo(sx+13*u,y+9*u);c.lineTo(sx-13*u,y+9*u);c.closePath();c.fill();c.fillStyle='#222';c.font='bold '+(13*u)+'px sans-serif';c.fillText('!',sx,y+2*u);return}
