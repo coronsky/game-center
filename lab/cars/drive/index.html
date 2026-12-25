@@ -354,6 +354,12 @@ body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 .hdots{display:flex;gap:6px}.hdots i{width:8px;height:8px;border-radius:50%;background:#d8c7a6;cursor:pointer}.hdots i.on{background:#e8553f;transform:scale(1.25)}
 #vbd{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(env(safe-area-inset-bottom) + 120px);cursor:pointer}
 #vbd span{background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:13px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.7);animation:dmb 1s infinite alternate}
+/* HUD 整理：ガソリンは 下の まんなか（ギアの 上）、ミニコースは 左ボタンに かさならない */
+#fuel.f2{left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 112px)!important;transform:translateX(-50%);width:168px!important;height:42px!important;z-index:4}
+body:not(.full) #fuel.f2{bottom:112px!important}
+body.chase #fuel{display:none!important}
+#mini{top:86px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 178px)!important}
+body.full .hud{left:8px!important;right:8px!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
