@@ -683,8 +683,11 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  if(G.flash)G.flash=Math.max(0,G.flash-dt);if(G.hornT)G.hornT=Math.max(0,G.hornT-dt);
  if(run&&G.mode!=='chase'){G.fuel-=G.mode==='end'?me.v*dt/VMAX*(3.5+me.s/60000):me.v*dt*FPI/CANI;G.score+=me.v*dt/10}
  // ほかの車（きまった順番で 出てくる）
+ const VA=H*.74/(W/430)+70;
  while(G.ti<G.TR.length&&G.TR[G.ti].sp<me.s+1400){const q=G.TR[G.ti++],T=TT[q.ty];if(q.sp<me.s+300)continue;
-  const pk=trPick(q.ty,q.sd);G.tr.push({im:pk.id,L:pk.L,Wd:pk.Wd,hl:pk.L*.45,hw:pk.Wd*.42,s:q.sp,ty:q.ty,x:q.lane,lane:q.lane,v:VMAX*(T.sp[0]+q.vf*(T.sp[1]-T.sp[0]))*(c.spd||1)*G.spd*(G.ez||1),col:q.col,e:q.e,wv:T.wv||0,bl:0,mv:0,tg:q.lane,R:rng(q.sd)});dex(q.ty)}
+  // 画面に 見えている 場所には いきなり 出さない（画面の 上の 外から 出てくる）
+  const sp0=q.sp<me.s+VA?me.s+VA+(q.sp-me.s)*.25:q.sp;
+  const pk=trPick(q.ty,q.sd);G.tr.push({im:pk.id,L:pk.L,Wd:pk.Wd,hl:pk.L*.45,hw:pk.Wd*.42,s:sp0,ty:q.ty,x:q.lane,lane:q.lane,v:VMAX*(T.sp[0]+q.vf*(T.sp[1]-T.sp[0]))*(c.spd||1)*G.spd*(G.ez||1),col:q.col,e:q.e,wv:T.wv||0,bl:0,mv:0,tg:q.lane,R:rng(q.sd)});dex(q.ty)}
 {const zn=G.O.find(o=>o.t==='zone'&&o.s-me.s<1400&&o.e>me.s-50);if(zn)G.tr.forEach(t=>{if(t.s>zn.s-500&&t.s<zn.e+400&&t.s>me.s-40)t.v=Math.max(t.v,me.v*1.25+80)})}
  G.tr.forEach(t=>{t.s+=t.v*dt;const w2=rw(t.s)-34,z=zoneAt(t.s);if(!t.wt)t.wt=1+t.R()*2;
   if(t.wv&&!t.kb){if(t.bl>0){t.bl-=dt;if(t.bl<=0)t.mv=1}else if(t.mv){const d=t.tg-t.lane;t.lane+=Math.sign(d)*Math.min(Math.abs(d),70*dt);if(Math.abs(d)<1){t.mv=0;t.wt=1.5+t.R()*2.5}}else{t.wt-=dt;if(t.wt<=0&&Math.abs(t.s-me.s)<900&&laneFree(t)){t.tg=Math.max(-w2,Math.min(w2,t.lane+(t.R()<.5?-1:1)*(50+t.R()*40)));if(Math.abs(t.tg-t.lane)<20)t.tg=-t.lane;t.dir=Math.sign(t.tg-t.lane);t.bl=.9}}}
