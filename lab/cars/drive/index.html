@@ -333,7 +333,9 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=6)!
 /* デモ画面：うしろで ゲームが 走る */
 #title{transition:background-color .6s}
 #title.demo{background-image:none!important;background-color:transparent!important;background:linear-gradient(rgba(0,20,60,.45),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 70%,rgba(0,0,0,.45))!important}
-#title.demo::after{content:'DEMO PLAY';position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);font:900 12px/1 system-ui,sans-serif;letter-spacing:.3em;color:#fff;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:999px;animation:dmb 1.2s infinite alternate}
+#title.demo::after{content:'DEMO PLAY';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 26px/1 system-ui,sans-serif;letter-spacing:.25em;color:#fff;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.8);padding:12px 22px 12px 28px;border-radius:14px;text-shadow:0 2px 6px rgba(0,0,0,.6);white-space:nowrap;animation:dmb 1.2s infinite alternate;pointer-events:none}
+#title.demo .lg,#title.demo .go3,#title.demo .back{visibility:hidden!important}
+#title.demo{cursor:pointer}
 @keyframes dmb{to{opacity:.4}}
 body.demo #play>*:not(#cv){visibility:hidden!important}
 </style></head><body><div class="wrap">
@@ -558,6 +560,8 @@ function pauseWin(){showRes('<h2>Ⅱ 一時停止</h2><div class="pzm"><button c
 function askBack(w,go,back){showRes('<h2>ほんとうに もどる？</h2><p>'+w+'に もどると、いまの ドライブは<br>きろく されないよ。</p><div class="row"><button class="btn sub" id="aN">いいえ</button><button class="btn" id="aY">はい、もどる</button></div>');$('aY').onclick=go;$('aN').onclick=back||pauseWin}
 function goTitle(){menu('home');$('title').style.display='';demoSched()}
 setTimeout(()=>{if(titleOn())demoSched()},0);
+// デモ中に どこを タッチしても タイトルに もどる
+$('title').addEventListener('click',e=>{if(!DEMO||e.target.closest('.bgmb'))return;e.stopPropagation();e.preventDefault();demoStop();demoSched()},true);
 // ===== タイトルの デモ画面（タイトル曲は そのまま・セーブには のこさない） =====
 let demoT=0,demoEnd=0;
 function demoAP(){const me=G.me;if(me.sl){IN.l=me.sl.d>0?1:0;IN.r=me.sl.d<0?1:0;return}
