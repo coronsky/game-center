@@ -965,6 +965,8 @@ $('mGar').onclick=garage;
  ['left','right','horn','high','low','pause'].map(x=>'ui/'+x),['meter','dist','time','fuel','fill','warn'].map(x=>'hud/'+x),['pin','pin_lock','pin_ok','star','star_off','ribbon','map'].map(x=>'sel/'+x),['curve_r','curve_l','chev_r','chev_l','paint_r','paint_l'].map(x=>'sg/'+x),['dry','wet','snow','night'].map(x=>'bg/diag_'+x),['daily','endless','garage','dex','rec','how'].map(x=>'mi/'+x),['gold','silver','bronze','wakaba','license','legend'].map(x=>'md/'+x),['start','cont','retry','next','menu','garage'].map(x=>'btn/'+x)).forEach(x=>L.push(x));
  let d=0;const fin=()=>{const e=$('load');if(e&&e.style.display!=='none'){e.style.display='none'}};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
  L.forEach(x=>{const i=im(x);if(i.complete&&i.naturalWidth)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});setTimeout(fin,15000)})();
+// エンジン音を 少し 大きく（BGMに うもれないように）
+const _eng0=engine;engine=function(on,v){_eng0(on,v);try{if(eng)eng.g.gain.value=G&&G.mode==='chase'?.024:.018}catch(e){}};
 // ===== オリジナル BGM（タイトル・キャラ選択）＋ ジングル =====
 const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3',chase:'snd/bgm_chase.mp3'},BGA={};let bgmCur=null,bgmOK=false;
 function bgmOn(){if(S.bgm!=null)return S.bgm;try{const b=JSON.parse(localStorage.getItem('mc_bgm'))||{};return b.on!==false&&!b.mute}catch(e){return true}}
@@ -974,7 +976,7 @@ const GCN=29,gcSrc=i=>'../../../bgm/t'+String(i+1).padStart(2,'0')+'.mp3';
 function gcSt(){try{return JSON.parse(localStorage.getItem('mc_bgm'))||{}}catch(e){return {}}}
 function gcSave(a){try{const b=gcSt();b.i=a._i;b.t=a.currentTime||0;localStorage.setItem('mc_bgm',JSON.stringify(b))}catch(e){}}
 // 音量：ゲームセンター共通と そろえる（iPhone でも きくように WebAudio で 小さく）
-const BGV={title:.09,select:.09,chase:.09,stage:.06};
+const BGV={title:.09,select:.09,chase:.04,stage:.045};
 function bgmVol(a,k){if(a._g)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const g=AC.createGain();g.gain.value=BGV[k]||.08;AC.createMediaElementSource(a).connect(g);g.connect(AC.destination);a._g=g}catch(e){a.volume=Math.min(1,(BGV[k]||.08)*6)}}
 function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;if(want===bgmCur)return;
  if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
