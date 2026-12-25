@@ -303,8 +303,8 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=4)!
 .drv.dc2 .nm{top:59.6%!important;font-size:13px!important;padding:1px 12px!important;line-height:1.35;z-index:3}.drv.dc2 button.on .nm{top:62.4%!important}
 .drv.dc2 .bars{top:70%!important;bottom:4%!important;padding:3.5% 6%!important}.drv.dc2 button.on .bars{top:72.6%!important;bottom:3.5%!important;padding:2.5% 6%!important}
 /* 結果リボン：文字は 赤い帯の まんなか・はみ出ない */
-#res h2.rib span{top:65.5%!important;left:17%!important;right:17%!important;overflow:hidden;text-align:center;display:block}
-#res h2.rib.m span{top:58%!important}
+#res h2.rib span{top:62.5%!important;left:17%!important;right:17%!important;overflow:hidden;text-align:center;display:block}
+#res h2.rib.m span{top:56%!important}
 /* 確保スタンプ（盤面を のこして 余韻） */
 #catch{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:30;background:radial-gradient(circle,rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
 #catch.on{display:flex}
@@ -976,6 +976,6 @@ $('tGo').onclick=()=>{menu('home');tone(880,.1,'triangle',.06);tone(1320,.15,'tr
 const BTNI={rA:'retry',rN:'next',rM:'menu',pC:'cont',pQ:'menu',iOk:'start',sGo:'start',dGo:'start',eOk:'next',tOk:'start'};
 function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage='url(img/btn/'+BTNI[id]+'.webp?v=4)'})}
 const _sr=showRes;showRes=h=>{_sr(h);const b=$('res').querySelector('.box');if(b){b.id='box';imgBtns(b)}fitRib()};
-function fitRib(){requestAnimationFrame(()=>document.querySelectorAll('#res h2.rib span').forEach(sp=>{sp.style.fontSize='';let fs=parseFloat(getComputedStyle(sp).fontSize);while(sp.scrollWidth>sp.clientWidth+1&&fs>10){fs-=1;sp.style.fontSize=fs+'px'}}))}
+function fitRib(){requestAnimationFrame(()=>document.querySelectorAll('#res h2.rib span').forEach(sp=>{let fs=Math.max(12,Math.min(22,sp.parentNode.offsetWidth*.078));sp.style.fontSize=fs+'px';sp.style.lineHeight='1.15';while(sp.scrollWidth>sp.clientWidth+1&&fs>10){fs-=1;sp.style.fontSize=fs+'px'}}))}
 menu();
 </script></body></html>
