@@ -320,10 +320,18 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=6)!
 #res h2.rib.m{aspect-ratio:640/182}
 #res h2.rib span{top:58%!important;left:18%!important;right:18%!important}
 #res h2.rib.m span{top:49%!important}
+/* タイトル文字：画面の はし ぎりぎりまで */
+#title img.lg{width:calc(100vw - 8px)!important;max-width:640px!important;margin-left:-12px;margin-right:-12px}
+/* BGMボタン：レコード（再生中は くるくる・停止で ストップ） */
+.bgmb{border:2px solid #c9a24a!important;font-size:0!important;color:transparent!important;
+ background:radial-gradient(circle,#2a2116 0 7%,#e8462a 8% 26%,#f7c948 27% 29%,transparent 30%),conic-gradient(from 0deg,rgba(255,255,255,0) 0 40deg,rgba(255,255,255,.28) 55deg,rgba(255,255,255,0) 75deg 220deg,rgba(255,255,255,.2) 235deg,rgba(255,255,255,0) 255deg),repeating-radial-gradient(circle,#111 0 1.5px,#2b2b2b 1.5px 3px)!important;
+ box-shadow:0 2px 4px rgba(0,0,0,.45)!important;animation:recspin 1.8s linear infinite}
+.bgmb.off{animation-play-state:paused;filter:grayscale(.6) brightness(.85)!important;opacity:.85!important}
+@keyframes recspin{to{transform:rotate(360deg)}}
 </style></head><body><div class="wrap">
-<div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM">🎵</button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
+<div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
-<div id="title" style="background-image:url(img/title.webp?v=4)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM">🎵</button><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
+<div id="title" style="background-image:url(img/title.webp?v=4)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><a class="back" href="../../">← ラボ</a><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
  <div class="vhome"><button class="sback ttl" id="hT">タイトル</button><div class="pit"><div class="hh">DRIVER SELECT<small>だれが 運転する？</small></div><div class="drv dc2" id="drv"><button data-k="colon"><i class="win"><img class="fc" src="img/face/coron_e1.webp?v=5" alt=""></i><b class="nm">コロン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i></span></button><button data-k="moon"><i class="win"><img class="fc" src="img/face/moon_e1.webp?v=5" alt=""></i><b class="nm">ムーン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i></span></button></div><div class="spx" id="spx"></div></div>
  <button class="gost" id="goSt"></button>
@@ -981,7 +989,7 @@ function bgmVol(a,k){if(a._g)return;try{AC=AC||new (window.AudioContext||window.
 function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;if(want===bgmCur)return;
  if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
  if(want){let a=BGA[want];if(!a){if(want==='stage'){const st=gcSt();a=BGA.stage=new Audio();a._i=(st.i>=0&&st.i<GCN)?st.i:Math.floor(Math.random()*GCN);a.src=gcSrc(a._i);const t0=st.t||0;a.addEventListener('loadedmetadata',()=>{try{a.currentTime=Math.min(t0,(a.duration||t0)-1)}catch(e){}},{once:true});a.addEventListener('ended',()=>{let n;do{n=Math.floor(Math.random()*GCN)}while(n===a._i);a._i=n;a.src=gcSrc(n);a.play().catch(()=>{})});setInterval(()=>{if(!a.paused)gcSave(a)},1500)}else{a=BGA[want]=new Audio(BGMF[want]);a.loop=true}a.preload='auto'}bgmVol(a,want);if(want==='chase')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
-function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent=bgmOn()?'🎵':'🔇'})}
+function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent='';b.setAttribute('aria-label',bgmOn()?'BGM オン':'BGM オフ')})}
 document.querySelectorAll('.bgmb').forEach(b=>b.onclick=e=>{e.stopPropagation();bgmOK=true;S.bgm=!bgmOn();save();bgmUI();bgmTick()});
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(!bgmOK){bgmOK=true;bgmTick()}},{capture:true}));
 document.addEventListener('visibilitychange',bgmTick);setInterval(bgmTick,400);bgmUI();
