@@ -961,12 +961,12 @@ $('mGar').onclick=garage;
  let d=0;const fin=()=>{const e=$('load');if(e&&e.style.display!=='none'){e.style.display='none'}};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
  L.forEach(x=>{const i=im(x);if(i.complete&&i.naturalWidth)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});setTimeout(fin,15000)})();
 // ===== オリジナル BGM（タイトル・キャラ選択）＋ ジングル =====
-const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3'},BGA={};let bgmCur=null,bgmOK=false;
+const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3',chase:'snd/bgm_chase.mp3'},BGA={};let bgmCur=null,bgmOK=false;
 function bgmOn(){if(S.bgm!=null)return S.bgm;try{const b=JSON.parse(localStorage.getItem('mc_bgm'))||{};return b.on!==false&&!b.mute}catch(e){return true}}
-function bgmScene(){const t=$('title');if(t&&t.style.display!=='none')return 'title';if($('play').classList.contains('on'))return null;return 'select'}
+function bgmScene(){const t=$('title');if(t&&t.style.display!=='none')return 'title';if($('play').classList.contains('on'))return G&&G.mode==='chase'&&G.state!=='end'?'chase':null;return 'select'}
 function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;if(want===bgmCur)return;
  if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
- if(want){let a=BGA[want];if(!a){a=BGA[want]=new Audio(BGMF[want]);a.loop=true;a.volume=.5;a.preload='auto'}if(want==='title')a.currentTime=a.currentTime||0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
+ if(want){let a=BGA[want];if(!a){a=BGA[want]=new Audio(BGMF[want]);a.loop=true;a.volume=.5;a.preload='auto'}if(want==='chase')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{bgmCur=null})}}
 function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent=bgmOn()?'🎵':'🔇'})}
 document.querySelectorAll('.bgmb').forEach(b=>b.onclick=e=>{e.stopPropagation();bgmOK=true;S.bgm=!bgmOn();save();bgmUI();bgmTick()});
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{if(!bgmOK){bgmOK=true;bgmTick()}},{capture:true}));
