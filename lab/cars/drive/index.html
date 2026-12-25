@@ -378,7 +378,7 @@ body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 const KEY='mcdr_s2';
 const S=Object.assign({drv:'colon',tut:0,st:{},best:{},ms:{},car:{model:'my01',acc:''},own:['mmy01',''],dex:{},end:[],daily:{},tot:{dist:0,rec:0,nm:0},c10:0},ld(KEY,{}));
 let DEMO=false;const save=()=>{if(!DEMO)sv(KEY,S)};
-const VMAX=700,LOW=.6;
+const VMAX=700,LOW=.6,KMH=.3;
 // 運転の とくちょう：コロン＝あんてい（ハンドルが よく きく・リカバリーの ゆうよが 長い）／ムーン＝スピード（さいこう速度・ダッシュが 長い）
 const DRT={colon:{top:1,steer:1.12,rec:.95,boost:2.2,grip:1.25,wet:.55,mag:1,dmg:.5,name:'コロン',sk:'あんてい運転'},moon:{top:1.07,steer:1,rec:.68,boost:2.8,grip:1,wet:1.25,mag:1.9,dmg:1,name:'ムーン',sk:'スピード自慢'}};const DT=()=>DRT[S.drv]||DRT.colon;
 // ===== ステージ =====
@@ -759,7 +759,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  if(run&&G.cp.length&&me.s>=G.cp[0]){G.cp.shift();G.fuel=Math.min(100,G.fuel+15);G.score+=200;SE.win();tip('チェックポイント！ ガソリン+15')}
  if(run&&G.fuel<25){G.lowT=(G.lowT||0)-dt;if(G.lowT<=0){G.lowT=1;tone(880,.08,'square',.03)}}
  engine(run&&!me.sl,(S.gear==='lo'?me.v/(VMAX*LOW)*1.45:me.v/VMAX*1.6)*(G.inT?.75:1));
- $('fb').style.width=Math.max(0,G.fuel)+'%';{const km=Math.round(me.v*.18);$('hSpd').textContent=km;G._nd=(G._nd||0)+(Math.min(1,km/(VMAX*.18*1.12))-(G._nd||0))*Math.min(1,dt*(S.gear==='lo'?12:6));$('ndl').style.transform='rotate('+(-102+203*G._nd)+'deg)'}
+ $('fb').style.width=Math.max(0,G.fuel)+'%';{const km=Math.round(me.v*KMH);$('hSpd').textContent=km;G._nd=(G._nd||0)+(Math.min(1,km/(VMAX*KMH*1.12))-(G._nd||0))*Math.min(1,dt*(S.gear==='lo'?12:6));$('ndl').style.transform='rotate('+(-102+203*G._nd)+'deg)'}
  if(G.ch){const gp=G.ch.s-me.s;$('hRemL').textContent=gp>60?'どろぼうまで':'どろぼう HP';$('hRem').textContent=gp>60?Math.round(gp/10)+'m':Math.round(G.ch.hp/G.ch.mx*100)+'％'}else if(G.mode==='end'){$('hRemL').textContent='きょり';$('hRem').textContent=Math.round(me.s/10)+'m'}else{$('hRemL').textContent='のこり';$('hRem').textContent=Math.max(0,Math.round((c.len-me.s)/10))+'m'}
  $('hTime').textContent=fmt(G.t).replace(/\.\d+$/,'');
  if(G.ch){const P=Math.max(0,Math.min(1,G.ch.s/c.len)),mh=G.miniH||$('mini').clientHeight;$('mth').style.bottom=Math.round(10+P*(mh-20))+'px'}
