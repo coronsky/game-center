@@ -338,6 +338,9 @@ body.chase .ctl button.tbo.off{background-image:url(img/btn/turbo_off.webp?v=6)!
 #title.demo{cursor:pointer}
 @keyframes dmb{to{opacity:.4}}
 body.demo #play>*:not(#cv){visibility:hidden!important}
+/* 左右ボタン：大きく・少し上に */
+.ctl #bL,.ctl #bR{width:92px!important;height:92px!important}
+body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
