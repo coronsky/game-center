@@ -355,10 +355,10 @@ body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 #vbd{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(env(safe-area-inset-bottom) + 120px);cursor:pointer}
 #vbd span{background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:13px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.7);animation:dmb 1s infinite alternate}
 /* HUD 整理：ガソリンは 下の まんなか（ギアの 上）、ミニコースは 左ボタンに かさならない */
-#fuel.f2{left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 112px)!important;transform:translateX(-50%);width:168px!important;height:42px!important;z-index:4}
-body:not(.full) #fuel.f2{bottom:112px!important}
+#fuel.f2{left:50%!important;right:auto!important;bottom:auto!important;top:68px!important;transform:translateX(-50%);width:min(168px,calc(100% - 140px))!important;height:40px!important;z-index:4}
+body.full #fuel.f2{top:calc(env(safe-area-inset-top,0px) + 68px)!important}
 body.chase #fuel{display:none!important}
-#mini{top:86px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 178px)!important}
+#mini{top:104px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 178px)!important}
 body.full .hud{left:8px!important;right:8px!important}
 #res .row .tbtn{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important;background:linear-gradient(#ffe27a,#f0a81c)!important;color:#5a2d00!important;border:3px solid #fff!important;box-shadow:0 3px 0 #a86a00,0 4px 8px rgba(0,0,0,.25)!important;font-weight:900;min-width:0}
 #res .row #rV{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important}
@@ -367,6 +367,8 @@ body.full .hud{left:8px!important;right:8px!important}
 #catch .csi small{font:900 15px/1 'MochiyPop',system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 14px;border-radius:999px;margin-bottom:6px;letter-spacing:.08em}
 #res h2.ribi{margin:-8px auto 0!important;padding:0!important;background:none!important;border:0!important;text-align:center;width:min(92%,320px)}
 #res h2.ribi img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+/* あそびかた：赤い帯の 見出しを 白く はっきり */
+#res .box.fw.man .fh,#res .box.fw.man h2{color:#fff!important;text-shadow:0 0 3px #5a0000,0 2px 0 #5a0000,0 0 6px rgba(0,0,0,.5)!important;font-weight:900}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
