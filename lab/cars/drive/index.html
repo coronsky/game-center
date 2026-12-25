@@ -370,6 +370,12 @@ body.full .hud{left:8px!important;right:8px!important}
 /* あそびかた：赤い帯の 見出しを 白く はっきり */
 #res .box.fw.man .fh,#res .box.fw.man h2{color:#fff!important;text-shadow:0 0 3px #5a0000,0 2px 0 #5a0000,0 0 6px rgba(0,0,0,.5)!important;font-weight:900}
 .fw.dex .dex i img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px}
+.dexl{display:flex;flex-direction:column;gap:5px;text-align:left}
+.dexl>div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:2px solid #e2cfb2;border-radius:12px;padding:4px 8px}
+.dexl img{width:38px;height:38px;object-fit:contain;flex:0 0 auto}
+.dexl span{flex:1;min-width:0;line-height:1.3}.dexl b{display:block;font-size:13px;color:#5a3a10}.dexl small{display:block;font-size:10.5px;color:#6b5140;font-weight:700}
+.dexl em{font-style:normal;font-size:11px;font-weight:900;color:#e8553f;white-space:nowrap}
+.dexl>div.no img{filter:grayscale(1) opacity(.55)}.dexl>div.no em{color:#a99}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">ラボ</a><h1>ワンダフル・ロード <span class="tag">叩き台</span></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../../../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
 <div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
@@ -1057,9 +1063,9 @@ function rankInfo(){let p=0;for(let i=0;i<STG.length;i++){p+=[1,2,4].filter(b=>(
  const RK=[[0,'🔰 わかばドライバー'],[10,'🚗 まちのドライバー'],[25,'🚙 じょうずなドライバー'],[40,'🏎️ スピードスター'],[55,'🏆 ゴールド免許'],[75,'👑 伝説のワンコドライバー']];let r=RK[0],nx=null;RK.forEach((x,i)=>{if(p>=x[0]){r=x;nx=RK[i+1]||null}});return {p,r,nx}}
 function rankHtml(){const k=rankInfo(),stamps=STG.map((c,i)=>(c.f||[]).includes('rest')?'<span style="display:inline-block;width:42px;text-align:center;font-size:20px;opacity:'+((S.stamp||{})[i]?1:.25)+'">'+c.e+'<br><small style="font-size:9px">'+(i+1)+'</small></span>':'').join('');
  const ri=['wakaba','wakaba','wakaba','license','license','legend'][[0,10,25,40,55,75].indexOf(k.r[0])];return '<h3>🪪 ドライバーランク</h3><div style="align-items:center"><span><img src="img/md/'+ri+'.webp?v=4" style="height:34px;vertical-align:middle;margin-right:6px" alt="">'+k.r[1]+'</span><span>'+k.p+' pt</span></div>'+(k.nx?'<div><span style="font-size:11px">つぎ：'+k.nx[1]+'</span><span style="font-size:11px">あと '+(k.nx[0]-k.p)+' pt</span></div>':'')+'<h3>⛽ 休憩スポット スタンプ帳</h3><div style="justify-content:center;flex-wrap:wrap">'+stamps+'</div>'}
-// ずかんは 道の アイテム 30しゅるい（新しい 24 ＋ もとからの 6）
-const DEX=ITM.map(a=>['i_'+a[0],'itm/'+a[0],a[2]+' '+'★'.repeat(a[3])]).concat([['coin','it/coin2','肉球コイン'],['bone','it/gas','ガソリン缶'],['meat','it/gasbig','大きな ガソリン缶'],['gold','it/gold','金のほね'],['dash','it/panel','矢印パネル'],['tbo','it/turbo','ターボ']]);
-$('mDex').onclick=()=>{const n=DEX.filter(d=>S.dex[d[0]]).length;showRes('<h2>📖 ドライブずかん</h2><p>'+n+' / '+DEX.length+' はっけん</p><div class="dex">'+DEX.map(d=>S.dex[d[0]]?'<div><i><img src="img/'+d[1]+'.webp?v='+(IMV[d[1]]||4)+'" alt=""></i>'+d[2]+'<br><small>'+S.dex[d[0]]+'回</small></div>':'<div class="no"><i></i>？？？</div>').join('')+'</div><div class="row"><button class="btn" id="cl">とじる</button></div>');frameWin('dex');$('cl').onclick=hideRes};
+// ずかん：よく 出る アイテムの こうか（10こ）
+const DEX=[['coin','it/coin2','肉球コイン','あつめると コインが ふえる。ならんだ コインは まとめて とろう'],['bone','it/gas','ガソリン缶','ガソリン ＋22'],['meat','it/gasbig','大きな ガソリン缶','ガソリン まんたん！'],['gold','it/gold','金のほね','＋10コイン＆スコア 大'],['dash','it/panel','矢印パネル','上を 走ると ぐんと 加速'],['rest','obj/shop','休憩スポット','右に よると ガソリン まんたん＆スタンプ'],['bigramp','obj/bigramp','大ジャンプ台','HIGHギアで のって 川や 海を とびこえる'],['tbo','it/turbo','ターボ','チェイスで つかう。T ボタンで 一気に 追いつく'],['pud','it/pud','水たまり','のると すべる。はんたいへ スワイプで 立てなおす'],['hole','obj/hole','道の へこみ','ガタン！ スピードが おちる。よけよう']];
+$('mDex').onclick=()=>{const n=DEX.filter(d=>S.dex[d[0]]).length;showRes('<h2>📖 ドライブずかん</h2><p>'+n+' / '+DEX.length+' はっけん</p><div class="dexl">'+DEX.map(d=>'<div class="'+(S.dex[d[0]]?'':'no')+'"><img src="img/'+d[1]+'.webp?v='+(IMV[d[1]]||4)+'" alt=""><span><b>'+d[2]+'</b><small>'+d[3]+'</small></span><em>'+(S.dex[d[0]]?S.dex[d[0]]+'回':'まだ')+'</em></div>').join('')+'</div><div class="row"><button class="btn" id="cl">とじる</button></div>');frameWin('dex');$('cl').onclick=hideRes};
 // ガレージ
 let GARA=0,garRaf=0;
 function garage(){const own=S.own,mine=k=>own.includes(k),sc0=($('res').querySelector('.box')||{}).scrollTop||0;
