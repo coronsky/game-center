@@ -676,7 +676,10 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
   if(lane!==null){TR.push({sp:s,ty,lane,vf:R(),col:CC[R()*CC.length|0],e:ty==='catcar'?'🐱':['🐶','🐕','🐩','🐰'][R()*4|0],sd:R()*1e9|0});s+=(480+R()*420)/dens}else s+=180}
  return {O,bAll,fork,ws,TR,dens,cv}}
 // ===== 開始 =====
-function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;{const vb=$('vbd');if(vb)vb.remove()}{const ce=$('catch');if(ce)ce.classList.remove('on')}
+// まえの ゲームの 「ハンドルを 押したまま」「リカバリー 表示」などを のこさない
+function inReset(){IN.l=IN.r=IN.a=0;IN.tx=null;drag=null;['bL','bR'].forEach(k=>$(k)&&$(k).classList.remove('on','hint'));['rec','warn','carr','zl','zr','radio'].forEach(k=>$(k)&&$(k).classList.remove('on'));if($('carr'))$('carr').dataset.s='';if($('tip')){clearTimeout(tip.t);$('tip').innerHTML=''}}
+addEventListener('blur',()=>{IN.l=IN.r=0;IN.tx=null});
+function start(si,mode){inReset();const daily=mode==='daily',end=mode==='end';let c;{const vb=$('vbd');if(vb)vb.remove()}{const ce=$('catch');if(ce)ce.classList.remove('on')}
  if(end){c=Object.assign({},STG[9],{side:'side_out',n:'エンドレス',len:1e9,g:STG[9].g.filter(x=>x!=='police'),f:[],tr:['catcar','bus']})}
  else if(daily){const d=today(),h=hash(d),b=STG[h%Math.max(1,Math.min(STG.length,clearedCount()+1))];c=Object.assign({},b,{side:SIDE[STG.indexOf(b)],n:'きょうのドライブ',len:48000,g:b.g.filter(x=>x!=='police'),f:(b.f||[]).slice(0,3)})}
  else if(mode==='chase'){const L=CHL[si],b=STG[L.st];c=Object.assign({},b,{side:SIDE[L.st],n:L.n,len:L.len,g:['dash','pud','hole'],f:[],tr:['car'],dens:.45,police:0})}
@@ -791,7 +794,7 @@ function goalStep(dt){const me=G.me;G.goalT+=dt;me.v=Math.min(me.v+420*dt,VMAX*1
 function loop_(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(G&&!G.pause){if(G.state==='goal')goalStep(dt);else{if(DEMO&&G.state==='run')demoAP();step(dt)}}if(G){draw();raf=requestAnimationFrame(loop_)}}
 function dex(k){if(DEMO)return;S.dex[k]=(S.dex[k]||0)+1}
 // ===== ぶつかる・リカバリー =====
-function boom(sd){const me=G.me;G.r.spin++;if(G.ch){G.ch.booms++;livesUI(G.ch.booms);if(G.ch.booms>=3){G.ch.why='boom';setTimeout(()=>{if(G&&G.state==='run')end(false)},1500)}}dex('boom');me.boomT=1.3;me.sl=null;me.spin=0;me.boost=0;me.inv=3.2;G.fuel=Math.max(0,G.fuel-8*DT().dmg);G.shake=.6;G.flash=.35;
+function boom(sd){const me=G.me;G.r.spin++;if(G.ch){G.ch.booms++;livesUI(G.ch.booms);if(G.ch.booms>=3){G.ch.why='boom';setTimeout(()=>{if(G&&G.me===me&&G.state==='run')end(false)},1500)}}dex('boom');me.boomT=1.3;me.sl=null;me.spin=0;me.boost=0;me.inv=3.2;G.fuel=Math.max(0,G.fuel-8*DT().dmg);G.shake=.6;G.flash=.35;
  $('rec').classList.remove('on');$('bL').classList.remove('hint');$('bR').classList.remove('hint');tip('ドカーン！ 車が ばくはつ！',1600);
  G.fx=G.fx||[];const s0=me.s,x0=me.x;for(let i=0;i<26;i++){const a=Math.random()*6.28,v=60+Math.random()*220;G.fx.push({k:i<16?'deb':'fire',s:s0,x:x0,vs:Math.sin(a)*v,vx:Math.cos(a)*v-sd*60,life:.6+Math.random()*.7,t:0,r:Math.random()*6,c:['#3a3a3a','#e8553f','#ffd23f','#777'][i%4]})}
  for(let i=0;i<10;i++)G.fx.push({k:'smoke',s:s0+(Math.random()-.5)*20,x:x0+(Math.random()-.5)*20,vs:20+Math.random()*40,vx:(Math.random()-.5)*30,life:1.4+Math.random()*.8,t:0,r:0});
@@ -853,7 +856,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  // 川・海に おちた？
  const gp=onIn('gap',me.s);if(run&&gp&&me.jump<=0){r.fall++;SE.hit();tone(200,.5,'sine',.06);G.splash={x:me.x,s:me.s,t:.8};tip('ザブン！ おちちゃった…',1500);
   if(me.sl)recEnd(true),r.rec--;gp.ok=-1;G.gapT=0;me.jump=0;me.s=gp.e+40;me.x=0;me.vx=0;me.v=200;me.inv=2;me.boost=0;G.fuel=Math.max(0,G.fuel-10);G.shake=.3}
- const lg=legal(me.s,me.x);if(run&&!lg.ok&&me.jump<=0){const nx=me.x<lg.lo?lg.lo+2:lg.hi-2,sd=me.x<lg.lo?-1:1;const hard=Math.abs(me.vx)>330&&me.v>VMAX*.55*(G.ez||1)||me.sl&&me.v>VMAX*.6*(G.ez||1);me.x=nx;me.vx=0;if(hard&&me.inv<=0&&!(me.boomT>0))boom(sd);else if(!me.sl&&me.inv<=0)crash(onIn('bridge',me.s)?'橋の さくに ぶつかった！':'ガードレールに ぶつかった！',-sd);else if(me.sl)me.sl.d=-sd}
+ const lg=legal(me.s,me.x);if(run&&!lg.ok&&me.jump<=0){const nx=me.x<lg.lo?lg.lo+2:lg.hi-2,sd=me.x<lg.lo?-1:1;const hard=Math.abs(me.vx)>330&&me.v>VMAX*.55*(G.ez||1)||me.sl&&me.v>VMAX*.6*(G.ez||1);me.x=nx;me.vx=0;if(G.t<3){me.sl=null}else if(hard&&me.inv<=0&&!(me.boomT>0))boom(sd);else if(!me.sl&&me.inv<=0)crash(onIn('bridge',me.s)?'橋の さくに ぶつかった！':'ガードレールに ぶつかった！',-sd);else if(me.sl)me.sl.d=-sd}
  else if(run&&!lg.ok){me.x=me.x<lg.lo?lg.lo+2:lg.hi-2}
  if(G.fork&&run&&me.s>G.fork.s+200&&me.s<G.fork.e-200&&Math.abs(me.x)>rw(me.s)&&!G.inFork){G.inFork=1;r.fork=1;dex('fork');tip('かくれ道 はっけん！');SE.win()}
  const rs=onIn('rest',me.s);if(run&&rs&&!rs.used&&me.x>rw(me.s)+10){rs.used=1;r.rest++;G.fuel=100;G.score+=300;SE.win();dex('rest');tip('⛽ 休憩スポット！ ガソリン まんたん',1600);if(G.mode==='stage'||!G.mode){S.stamp=S.stamp||{};S.stamp[G.si]=1}}
@@ -865,7 +868,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  const VA=H*.74/(W/430)+70;
  while(G.ti<G.TR.length&&G.TR[G.ti].sp<me.s+1400){const q=G.TR[G.ti++],T=TT[q.ty];if(q.sp<me.s+300)continue;
   // 画面に 見えている 場所には いきなり 出さない（画面の 上の 外から 出てくる）
-  const sp0=q.sp<me.s+VA?me.s+VA+(q.sp-me.s)*.25:q.sp;
+  const sp0=q.sp<me.s+VA?me.s+VA+(q.sp-me.s)*.25:q.sp;if(G.ch&&Math.abs(sp0-G.ch.s)<200)continue;
   const pk=trPick(q.ty,q.sd);G.tr.push({im:pk.id,L:pk.L,Wd:pk.Wd,hl:pk.L*.45,hw:pk.Wd*.42,s:sp0,ty:q.ty,x:q.lane,lane:q.lane,v:VMAX*(T.sp[0]+q.vf*(T.sp[1]-T.sp[0]))*(c.spd||1)*G.spd*(G.ez||1),col:q.col,e:q.e,wv:T.wv||0,bl:0,mv:0,tg:q.lane,R:rng(q.sd)});dex(q.ty)}
 {const zn=G.O.find(o=>o.t==='zone'&&o.s-me.s<1400&&o.e>me.s-50);if(zn)G.tr.forEach(t=>{if(t.s>zn.s-500&&t.s<zn.e+400&&t.s>me.s-40)t.v=Math.max(t.v,me.v*1.25+80)})}
  G.tr.forEach(t=>{t.s+=t.v*dt;const w2=rw(t.s)-34,z=zoneAt(t.s);if(!t.wt)t.wt=1+t.R()*2;
@@ -928,8 +931,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
    const late=me.s>c.len*.72?1:0,g0=ch.g0+late*80+Math.sin(G.t*.9)*60,cap=me.boost>0?.97+L.lv*.006:1.2;
    const want=Math.max(topP*.92,me.v)+(g0-gap)*1.1;ch.v+=(Math.max(topP*.72,Math.min(topP*cap,want))-ch.v)*Math.min(1,dt*3)}
   if(ch.hitT>0)ch.hitT-=dt;
-  ch.s+=ch.v*dt;ch.wt-=dt;if(ch.wt<=0&&G.state!=='caught'){ch.tg=(G.R()*2-1)*w2;ch.wt=(gap<500?.9:1.6)+G.R()*1.4}
-  const dx=ch.tg-ch.x;ch.x+=Math.sign(dx)*Math.min(Math.abs(dx),(gap<500?85:55)*dt);ch.x=Math.max(-w2,Math.min(w2,ch.x));
+  thiefDrive(ch,dt,w2);ch.wt-=dt;if(ch.wt<=0&&G.state!=='caught'){ch.tg=(G.R()*2-1)*w2;ch.wt=(gap<500?.9:1.6)+G.R()*1.4}
   // 追いこさない（どろぼうの すぐ うしろで とまる）
   if(me.s>ch.s-30){me.s=ch.s-30;me.v=Math.min(me.v,ch.v)}
   if(run){if(gap<1000&&gap>400&&!ch.said.n){ch.said.n=1;radio('あと 100m！ もうすぐ だよ！',2400,'e6')}
@@ -939,12 +941,40 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
    if(me.s>c.len-3500&&!ch.said.g){ch.said.g=1;radio('ゴールが ちかい！ いそいで！',2400,'e4')}
    if(me.s>c.len*.9&&!ch.said.e){ch.said.e=1;tip('🚨 にげきられる！ のこり わずか！',1800);radio('おねがい… つかまえて！',2400,'e7')}
    document.body.classList.toggle('chdng',me.s>c.len*.9);
-   if(ch.hitT<=0&&gap<44*.45+24&&Math.abs(ch.x-me.x)<30&&!(me.boomT>0)){const pw=me.boost>0?2:1;const al=1-Math.min(1,Math.abs(ch.x-me.x)/30),rel=Math.max(0,Math.min(.5,(me.v-ch.v)/topP)),dm=Math.round((2.6+3*al+9*rel)*(me.boost>0?1.25:1)*(S.drv==='moon'?1.08:1));ch.hits++;ch.hp=Math.max(0,ch.hp-dm);{const W=dm>=10?['ドッカーン！','バコーン！']:al>.6?['ガン！','ゴン！','ドカッ！','バコン！']:['ゴツッ','コツン'];(G.pows=G.pows||[]).push({s:(ch.s+me.s)/2,x:(ch.x+me.x)/2,t0:performance.now(),w:W[Math.floor(G.R()*W.length)],big:dm>=10,lv:dm>=10?2:al>.6?1:0})}ch.hitT=1;ch.x+=Math.sign(ch.x-me.x||1)*24;ch.tg=ch.x;me.v*=.75;me.inv=Math.max(me.inv,.6);G.shake=.3;tone(180,.15,'square',.06);tone(520,.1,'triangle',.05,.08);
+   if(ch.hitT<=0&&gap<44*.45+24&&Math.abs(ch.x-me.x)<30&&!(me.boomT>0)){const pw=me.boost>0?2:1;const al=1-Math.min(1,Math.abs(ch.x-me.x)/30),rel=Math.max(0,Math.min(.5,(me.v-ch.v)/topP)),dm=Math.round((2.6+3*al+9*rel)*(me.boost>0?1.25:1)*(S.drv==='moon'?1.08:1));ch.hits++;ch.hp=Math.max(0,ch.hp-dm);{const W=dm>=10?['ドッカーン！','バコーン！']:al>.6?['ガン！','ゴン！','ドカッ！','バコン！']:['ゴツッ','コツン'];(G.pows=G.pows||[]).push({s:(ch.s+me.s)/2,x:(ch.x+me.x)/2,t0:performance.now(),w:W[Math.floor(G.R()*W.length)],big:dm>=10,lv:dm>=10?2:al>.6?1:0})}ch.hitT=1;ch.kx=Math.sign(ch.x-me.x||1)*24;ch.tg=ch.x+ch.kx;me.v*=.75;me.inv=Math.max(me.inv,.6);G.shake=.3;tone(180,.15,'square',.06);tone(520,.1,'triangle',.05,.08);
     G.fx=G.fx||[];for(let k=0;k<10;k++){const a=Math.random()*6.28;G.fx.push({k:'fire',s:ch.s,x:ch.x,vs:Math.sin(a)*160,vx:Math.cos(a)*160,life:.5,t:0})}
     if(ch.hp<=0){G.state='caught';const tn=ch.lv%2?'おやつ':'ほね';radio('つかまえた！ '+tn+'を とりかえしたよ！',3200,'e9');catchStamp(ch);setTimeout(()=>{$('catch').classList.remove('on')},3400);setTimeout(()=>{if(G&&G.ch===ch)end(true)},5200)}
     else{ch.esc=.45;ch.near=0;tip(dm>=10?'ナイス アタック！ -'+dm:al>.6?'ドン！ -'+dm:'かすった… -'+dm,900);if(G.R()<.45||ch.hp<=ch.mx*.25)radio(ch.hp<=ch.mx*.25?'あと すこし！ もう ひといき！':ch.hp<=Math.ceil(ch.mx/2)?'はんぶん きったよ！ その ちょうし！':'ききめ あり！ どんどん ぶつけよう！',2000,ch.hp<=ch.mx/2?'e6':'e2')}}}}
  if(run&&G.fuel<=0)end(false);else if(run&&me.s>=c.len){if(G.ch){G.ch.why='goal';end(false)}else goalRun()}}
-function laneFree(t){return !G.tr.some(o=>o!==t&&Math.abs(o.s-t.s)<(o.L+t.L)/2+40)}
+// どろぼうの 車：前の 車・穴・水たまり・コーンを よけて 走る。ほかの 車とは ぜったいに 重ならない
+const TRAP={pud:43,hole:40,cone:34,rock:38,box:34,snowman:38,bar:38,cat:42};
+function thiefDrive(ch,dt,w2){const wW=w2;w2+=12;const L=46,Wd=26,B=[],me=G.me;
+ G.tr.forEach(t=>{const d=t.s-ch.s;if(d>-160&&d<620)B.push({t,d,ny:(t.L+L)/2+6,x:t.x,n:(t.Wd+Wd)/2+5,cv:ch.v-t.v,car:1})});
+ for(let k=G.gi||0;k<G.O.length;k++){const o=G.O[k];if(o.s>ch.s+620)break;if(!TRAP[o.t]||o.done||o.s<ch.s-60)continue;const ox=ox_(o);B.push({d:o.s-ch.s,ny:48,x:ox,n:Math.min(TRAP[o.t],w2+Math.abs(ox)-1),cv:ch.v})}
+ // どこを 走るか：前の じゃまもの・そこまで 間に合うか・ウロウロしたい 場所 から えらぶ
+ const LS=250,want=Math.max(-wW,Math.min(wW,ch.tg));let best=ch.x,bs=1e9,dg=0;
+ for(let i=-1;i<=Math.ceil(2*w2/5);i++){const x=i<0?Math.max(-w2,Math.min(w2,ch.x)):Math.min(w2,-w2+i*5);let c=Math.abs(x-want)*.5+Math.abs(x-ch.x)*.35+(ch.pt!=null&&Math.abs(x-ch.pt)<6?-12:0),z=0;
+  for(const b of B){const m=b.n+4-Math.abs(x-b.x),far=Math.max(0,b.d-b.ny),tc=b.d<-b.ny?1e9:b.cv>5?far/b.cv:(far>60?1e9:far/5);
+   if(m>0&&b.d>-b.ny&&tc<2.6){c+=(b.car?1500:900)*(1.15-tc/2.8)+m*8;z=1}
+   // とちゅうを 横ぎる：そこに 着く前に わたりきれるか
+   const a=Math.min(x,ch.x),e=Math.max(x,ch.x);if(b.d>-b.ny&&b.x>a&&b.x<e&&(b.car?tc:far/(VMAX*.16))<(Math.abs(b.x-ch.x)+b.n)/LS+.12)c+=3000}
+  if(c<bs){bs=c;best=x}if(i<0)dg=z}
+ ch.pt=best;let dx=best-ch.x;const sp=(dg||Math.abs(ch.x-best)>2&&B.some(b=>b.d>-b.ny&&b.d<330&&Math.abs(b.x-ch.x)<b.n+30))?LS:(ch.s-me.s<500?85:55);
+ const vw=Math.max(-sp,Math.min(sp,dx/.12));ch.lv2=(ch.lv2||0)+(vw-(ch.lv2||0))*Math.min(1,dt*14);let nx=ch.x+ch.lv2*dt;if(ch.kx){const q=ch.kx*Math.min(1,dt*10);nx+=q;ch.kx-=q;if(Math.abs(ch.kx)<.5)ch.kx=0}
+ nx=Math.max(-w2,Math.min(w2,nx));
+ // よこに ならんだ 車・穴などへは 入っていかない
+ for(const b of B)if(Math.abs(b.d)<b.ny&&Math.abs(nx-b.x)<b.n&&Math.abs(ch.x-b.x)>=b.n-.5){nx=b.x+Math.sign(ch.x-b.x||1)*b.n;ch.lv2=0}
+ ch.x=Math.max(-w2,Math.min(w2,nx));
+ // よけきれない ときは ブレーキ
+ ch.brk=0;for(const b of B)if(b.car&&b.d>0&&Math.abs(ch.x-b.x)<b.n){const mv=b.t.v+Math.sqrt(2*900*Math.max(0,b.d-b.ny));if(ch.v>mv){ch.v=mv;ch.brk=1}}
+ // 穴などは よけきるまで スピードを おとす
+ for(const b of B)if(!b.car&&b.d>0){const w=Math.abs(ch.x-b.x),q=(best-b.x)*(ch.x-b.x)<0?b.n+w:b.n-w;if(q>0){const mv=Math.max(VMAX*.1,(b.d-b.ny)/(q/LS+.14));if(ch.v>mv){ch.v=mv;ch.brk=1}}}
+ ch.s+=ch.v*dt;
+ // さいごの 当たり判定：重なったら うしろの 車が 下がる／横に ならんでいたら はなれる
+ for(const b of B){if(!b.car)continue;const t=b.t,d=t.s-ch.s,q=Math.abs(t.x-ch.x);if(Math.abs(d)>=b.ny||q>=b.n)continue;
+  if(b.n-q<14){const g=(Math.sign(t.x-ch.x)||1)*(b.n-q),lim=rw(t.s)-t.Wd/2-4,tx=Math.max(-lim,Math.min(lim,t.x+g));t.lane=t.x=tx;t.tg=tx;t.mv=0;t.bl=0;const r=b.n-Math.abs(tx-ch.x);if(r>0)ch.x=Math.max(-w2-2,Math.min(w2+2,ch.x-Math.sign(g)*r));continue}
+  if(d>0){ch.s=t.s-b.ny;ch.v=Math.min(ch.v,t.v)}else{t.s=ch.s-b.ny;t.v=Math.min(t.v,Math.max(60,ch.v))}}}
+function laneFree(t){return !(G.ch&&Math.abs(G.ch.s-t.s)<170)&&!G.tr.some(o=>o!==t&&Math.abs(o.s-t.s)<(o.L+t.L)/2+40)}
 function maxGap(s,list){const w=rw(s)-4,z=zoneAt(s);let sp=list.map(o=>[o.lane-o.Wd/2-3,o.lane+o.Wd/2+3]);if(z)sp.push(z.side>0?[w*.05,w]:[-w,-w*.05]);sp.sort((a,b)=>a[0]-b[0]);let x=-w,g=0;sp.forEach(q=>{g=Math.max(g,q[0]-x);x=Math.max(x,q[1])});return Math.max(g,w-x)}
 function sepTraffic(dt){const T=G.tr.slice().sort((a,b)=>a.s-b.s),me=G.me;
  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],need=(a.L+b.L)/2+8,ds=b.s-a.s;if(ds>need+120)break;
@@ -962,7 +992,7 @@ function livesUI(n){const el=$('lives');if(!el)return;el.innerHTML='<small>の�
 function radio(t,ms,fe){const el=$('radio');if(!el)return;const pas=S.drv==='moon'?'coron':'moon';el.innerHTML='<img src="img/face/'+pas+'_'+(fe||'e1')+'.webp?v=5" alt=""><span>'+t+'</span>';el.classList.add('on');clearTimeout(radio.t);radio.t=setTimeout(()=>el.classList.remove('on'),ms||2400)}
 function chaseMenu(){S.ch=S.ch||{};showRes('<h2>🚓 わんわんチェイス</h2><p style="font-size:12px">おやつや ほねを もって にげた「どろぼう」を おいかけろ！<br>どろぼうは 前のほうで ウロウロ。ふつうに 走るだけでは 追いつけない！<br>⚡ ターボで 一気に 追いついて、まっすぐ うしろから ぶつけると ダメージ大 ／ 🏁 ゴールまでに つかまえないと にげられる ／ 💥 ばくはつ 3回で おしまい</p><div class="chl">'+CHL.map((L,i)=>{const lk=i>0&&!S.ch[i-1],st=S.ch[i]||0;return '<button data-c="'+i+'"'+(lk?' class="lk"':'')+'><b>'+(lk?'🔒 ':'')+'LEVEL '+(i+1)+'　'+L.n+'</b><small>'+stars(st)+'</small></button>'}).join('')+'</div><div class="row"><button class="btn" id="cl">もどる</button></div>');
  $('cl').onclick=hideRes;document.querySelectorAll('.chl button').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){SE.lose();return}start(+b.dataset.c,'chase')})}
-function chaseEnd(ok){const ch=G.ch,r=G.r,lv=ch.lv;document.body.classList.remove('chdng');G.state='end';engine(false);$('radio').classList.remove('on');$('lives').classList.remove('on');
+function chaseEnd(ok){inReset();const ch=G.ch,r=G.r,lv=ch.lv;document.body.classList.remove('chdng');G.state='end';engine(false);$('radio').classList.remove('on');$('lives').classList.remove('on');
  const rem=Math.max(0,1-G.me.s/G.c.len),st=ok?1+(rem>=.15?1:0)+(ch.booms===0?1:0):0;S.ch=S.ch||{};if(ok)S.ch[lv]=Math.max(S.ch[lv]||0,st);const coin=ok?20+st*10:5;
  const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();
  // ファンファーレは 盤面では 鳴らさず、結果ウィンドウが 出る ときに 鳴らす
@@ -1086,7 +1116,7 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
  // ほかの車
  G.tr.forEach(t=>{const y=toY(t.s);if(y<-90||y>H+90)return;const x=toX(t.x),a=(t.spin>0?t.spin*12:(t.mv?t.dir*.18:0))+Math.atan((rc(t.s+8)-rc(t.s-8))/16);drawTr(c,t.im,x,y,a,t.L,t.Wd,u);
   if(t.bl>0&&Math.floor(t.bl*8)%2){c.fillStyle='#ff9a1f';const bx=x+t.dir*t.Wd*.5*u;c.beginPath();c.arc(bx,y-t.L*.42*u,4*u,0,7);c.arc(bx,y+t.L*.42*u,4*u,0,7);c.fill()}});
- if(G.ch){const ch=G.ch,y=toY(ch.s);if(!(y>-40&&y<H+90))ch.vis=0;if(y>-90&&y<H+90){const x=toX(ch.x),a=Math.atan((rc(ch.s+8)-rc(ch.s-8))/16)+(ch.hitT>0?Math.sin(ch.hitT*40)*.12:0);{const ti=im('ch/'+(ch.lv%2?'thief_treat':'thief_bone')),tw=46*(ch.lv%2?.6:.559);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';rr(c,-tw*u/2+2*u,-23*u+3*u,tw*u,46*u,tw*u*.22);c.fill();if(ok(ti))c.drawImage(ti,-tw*u/2,-23*u,tw*u,46*u);c.restore()}
+ if(G.ch){const ch=G.ch,y=toY(ch.s);if(!(y>-40&&y<H+90))ch.vis=0;if(y>-90&&y<H+90){const x=toX(ch.x),a=Math.atan((rc(ch.s+8)-rc(ch.s-8))/16)+(G.state==='run'?(ch.lv2||0)/900:0)+(ch.hitT>0?Math.sin(ch.hitT*40)*.12:0);{const ti=im('ch/'+(ch.lv%2?'thief_treat':'thief_bone')),tw=46*(ch.lv%2?.6:.559);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';rr(c,-tw*u/2+2*u,-23*u+3*u,tw*u,46*u,tw*u*.22);c.fill();if(ok(ti))c.drawImage(ti,-tw*u/2,-23*u,tw*u,46*u);c.restore()}
    {// ターゲット：照準マーク（点滅）＋ 吹き出し
     const now=performance.now();if(!ch.vis){ch.vis=1;ch.tg0=now;if(G.state==='run')siren()}
     if(G.state==='run'&&ch.hp>0){const bl=(Math.floor(now/260)%2)?1:.45,ag=now/900,r=(30+4*Math.sin(now/160))*u,ti2=im('ch/target');
