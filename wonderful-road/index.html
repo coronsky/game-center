@@ -568,7 +568,7 @@ function drawHair(c,di,dw,dh,tm,mo,sp){const iw=di.naturalWidth,ih=di.naturalHei
   c.drawImage(di,0,y0,iw,y1-y0+1,-dw/2+ox,-dh*.5+dh*(y0/ih)+oy,dw,dh*((y1-y0+1)/ih))}}
 // ほかの車の 画像（長さ L は 道の単位）
 // ほかの車の 大きさ：車は 自分の車と 同じくらい、トラック・バスは 太めで 短め（実物に ちかい 比率）
-const TRI={car:[[1,44,20],[2,46,20],[3,45,20],[4,38,20],[5,38,20],[6,41,20],[7,39,20],[8,40,20],[9,38,20],[10,40,20],[11,38,20],[12,40,20],[29,42,20],[21,46,20]],truck:[[16,64,25],[17,64,25],[22,64,25],[23,64,25],[24,64,25],[30,54,25]],bus:[[13,72,26],[14,72,26]],catcar:[[28,38,20]]};
+const TRI={car:[[1,44,20],[2,46,20],[3,45,20],[4,38,20],[5,38,20],[6,41,20],[7,39,20],[8,40,20],[9,38,20],[10,40,20],[11,38,20],[12,40,20],[29,42,20],[21,46,20]],truck:[[16,76,30],[17,76,30],[22,76,30],[23,76,30],[24,76,30],[30,64,30]],bus:[[13,72,26],[14,72,26]],catcar:[[28,38,20]]};
 function trPick(ty,sd){const L=TRI[ty]||TRI.car,q=L[sd%L.length],id='tr'+String(q[0]).padStart(2,'0');return {id,L:q[1],Wd:q[2]}}
 function drawTr(c,id,x,y,a,L,Wd,u){const img=im('tr/'+id);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';rr(c,-Wd*u/2+2*u,-L*u/2+3*u,Wd*u,L*u,Wd*u*.22);c.fill();if(ok(img))c.drawImage(img,-Wd*u/2,-L*u/2,Wd*u,L*u);else{c.fillStyle='#999';rr(c,-Wd*u/2,-L*u/2,Wd*u,L*u,6);c.fill()}c.restore()}
 // 道路と 景色
@@ -688,7 +688,7 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;{const
   O:GN.O,cv:GN.cv,fork:GN.fork,ws:GN.ws,TR:GN.TR,ti:0,spd:1+.04*Math.min(loop,4),ez:end?.82:mode==='chase'?(S.ex&&S.c10?1:.8):loop?1:.72,cp:end?[]:[c.len/3,c.len*2/3],tr:[],
   r:{si,t:0,nm:0,bAll:GN.bAll,bGot:0,dash:0,fork:0,pud:0,rec:0,cone:0,cat:0,meat:0,jump:0,gold:0,caught:0,hit:0,coin:0,spin:0,fall:0,rest:0,hole:0,gapok:0,rock:0,snow:0,jamok:0},
   pol:c.g.includes('police')?{on:0,d:700}:null,pause:0,ch:mode==='chase'?{lv:si,L:CHL[si],ph:1,s:CHL[si].d,x:0,v:0,hp:S.ex&&S.c10?95:80,mx:S.ex&&S.c10?95:80,hits:0,g0:300,gt:0,tg:0,wt:1,hitT:0,esc:0,turbo:3,booms:0,said:{}}:null,side:c.side!==undefined?c.side:SIDE[STG.indexOf(c)]};
- document.body.classList.toggle('chase',mode==='chase');if(mode==='chase'){tboUI(3);livesUI(0);setTimeout(()=>radio(THF(si)+'が にげた！ おいかけよう！',2600,'e4'),3600)}
+ document.body.classList.toggle('chase',mode==='chase');$('lives').classList.remove('on');if(mode==='chase'){tboUI(3);livesUI(0);setTimeout(()=>radio(THF(si)+'が にげた！ おいかけよう！',2600,'e4'),3600)}
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&mode!=='chase'&&!DEMO&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
  if(!S.tut&&!DEMO){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
@@ -811,7 +811,7 @@ function legal(s,x){const w=rw(s),f=G.fork;let lo=-w+14,hi=w-14;
   if(f.side>0){if(inE)hi=sc+26-12;else if(x>w)return {ok:x>sc-26+12&&x<sc+26-12,lo:sc-26+12,hi:sc+26-12}}
   else{if(inE)lo=sc-26+12;else if(x<-w)return {ok:x>sc-26+12&&x<sc+26-12,lo:sc-26+12,hi:sc+26-12}}}
  return {ok:x>lo&&x<hi,lo,hi}}
-const TT={car:{w:12,l:23,sp:[.35,.6]},truck:{w:15,l:30,sp:[.3,.4]},bus:{w:15,l:34,sp:[.32,.42]},bike:{w:7,l:15,sp:[.6,.78]},catcar:{w:12,l:23,sp:[.4,.55],wv:1}};
+const TT={car:{w:12,l:23,sp:[.35,.6]},truck:{w:18,l:36,sp:[.3,.4]},bus:{w:15,l:34,sp:[.32,.42]},bike:{w:7,l:15,sp:[.6,.78]},catcar:{w:12,l:23,sp:[.4,.55],wv:1}};
 function zoneAt(s){return G.O.find(o=>o.t==='zone'&&s>o.s-120&&s<o.e+60)}
 // ===== 1フレーム =====
 function step(dt){const me=G.me,c=G.c,r=G.r;
@@ -834,10 +834,18 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  // 横風
  const brw=onIn('bridge',me.s);if(run&&brw&&brw.wind&&me.jump<=0){const f=brw.wind*(70+45*Math.sin(G.t*2.2)+25*Math.sin(G.t*5.1));me.x+=f*dt;G.windF=f}else G.windF=0;
  // 荷物トラック
- G.O.forEach(o=>{if(o.t!=='cargo')return;if(!o.on&&me.s>o.s-600){o.on=1;o.ts=me.s+260;o.k=0;o.dt=.8;dex('cargo');tip('📦 荷物が おちてくるよ！')}
-  if(!o.on||o.gone)return;const away=o.ts>o.s+1900;o.ts+=VMAX*(away?1.3:.55)*dt;o.tx=o.lane*(rw(o.ts)-30)+Math.sin(o.ts*.006)*25;if(o.ts-me.s>1600)o.gone=1;
-  if(!away&&run){o.dt-=dt;if(o.dt<=0){o.dt=.9+o.seq[o.k%12]*.5;const v=o.seq[(o.k+5)%12];G.O.push({t:'box',s:o.ts-40,x0:o.tx+(v-.5)*20,drop:.35});o.k++;tone(260,.08,'square',.03)}}
-  if(run&&me.inv<=0&&!me.sl&&me.jump<=0&&Math.abs(o.ts-me.s)<58&&Math.abs(o.tx-me.x)<25){crash('トラックに ぶつかった！',Math.sign(me.x-o.tx)||1);o.ts=me.s+80}});
+ G.O.forEach(o=>{if(o.t!=='cargo')return;const VT=H*.74/(W/430)+90;
+  // 画面の 上の 外から 出てきて、じぶんの 車の 前を はしる
+  if(!o.on&&me.s>o.s-600){o.on=1;o.ts=me.s+VT;o.k=0;o.dt=1.3;o.av=0;dex('cargo');tip('📦 荷物が おちてくるよ！')}
+  if(!o.on||o.gone)return;const away=o.ts>o.s+2300,gp=o.ts-me.s;
+  o.ts+=Math.max(0,away?Math.max(me.v,VMAX*.5)+VMAX*.45:me.v+Math.max(-VMAX*.6,Math.min(VMAX*.5,(410-gp)*1.1)))*dt;
+  // 前の 車を よける
+  const lim=rw(o.ts)-34,bx=o.lane*(rw(o.ts)-34)+Math.sin(o.ts*.006)*25;let want=0;const nr=G.tr.filter(t=>t.s>o.ts-110&&t.s<o.ts+330&&Math.abs(t.x-(bx+(o.av||0)))<(t.Wd+30)/2+10).sort((a,b)=>Math.abs(a.s-o.ts)-Math.abs(b.s-o.ts))[0];
+  if(nr){const g=(nr.Wd+30)/2+12,A=[nr.x-g,nr.x+g].filter(x=>Math.abs(x)<=lim).sort((a,b)=>Math.abs(a-bx-(o.av||0))-Math.abs(b-bx-(o.av||0)));want=(A.length?A[0]:-Math.sign(nr.x||1)*lim)-bx}
+  o.av=(o.av||0)+(want-(o.av||0))*Math.min(1,dt*(nr?6:1.2));o.tx=Math.max(-lim,Math.min(lim,bx+o.av));
+  if(away&&o.ts-me.s>VT+60){o.gone=1;return}
+  if(!away&&run&&me.v>VMAX*.2&&gp<VT-60){o.dt-=dt;if(o.dt<=0){o.dt=.65+o.seq[o.k%12]*.4;const v=o.seq[(o.k+5)%12];G.O.push({t:'box',s:o.ts-46,x0:o.tx+(v-.5)*20,drop:.35});o.k++;tone(260,.08,'square',.03)}}
+  if(run&&me.inv<=0&&!me.sl&&me.jump<=0&&Math.abs(o.ts-me.s)<64&&Math.abs(o.tx-me.x)<27)crash('トラックに ぶつかった！',Math.sign(me.x-o.tx)||1)});
  // ワンコの行列
  G.O.forEach(o=>{if(o.t!=='jam')return;if(o.open&&o.k<1)o.k=Math.min(1,o.k+dt*1.8);if(o.wait>0){o.wait-=dt;if(o.wait<=0){o.open=1;o.k=o.k||0;tip('ワン！ どうぞ〜')}}
   if(!o.seen&&o.s-me.s<700){o.seen=1;dex('jam')}
@@ -1071,7 +1079,7 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
   else if(o.t==='cone'){c.save();if(o.fly){const k=Math.min(1,(G.t-(o.ft=o.ft||G.t))*2);c.globalAlpha=1-k;c.translate(x+k*40*u,y-k*40*u);c.rotate(k*6)}else c.translate(x,y);if(!dImg(c,'obj/cone',0,0,22*u)){c.fillStyle='#ff7a1f';c.beginPath();c.moveTo(0,-12*u);c.lineTo(9*u,9*u);c.lineTo(-9*u,9*u);c.closePath();c.fill()}c.restore()}
   else if(o.t==='cat'){const jy=o.jumpT>0?Math.sin((.8-o.jumpT)/.8*Math.PI)*30*u:0;if(!dImg(c,'an/cat'+(1+(Math.floor(o.s)%2)),x,y-jy,56*u,0,o.dir<0)){c.font=(26*u)+'px sans-serif';c.save();c.translate(x,y-jy);if(o.dir<0)c.scale(-1,1);c.fillText('🐈',0,0);c.restore()}
    if(!o.go||(o.go&&!o.hit&&Math.floor(G.t*4)%2)){c.fillStyle='#fff';rr(c,x-16*u,y-34*u,32*u,16*u,8*u);c.fill();c.fillStyle='#e8553f';c.font='bold '+(11*u)+'px sans-serif';c.fillText('ニャ!',x,y-26*u)}}});
- G.O.forEach(o=>{if(o.t==='cargo'&&o.on&&!o.gone){const y=toY(o.ts);if(y<-80||y>H+80)return;drawTr(c,'tr18',toX(o.tx),y,0,72,27,u)}
+ G.O.forEach(o=>{if(o.t==='cargo'&&o.on&&!o.gone){const y=toY(o.ts);if(y<-80||y>H+80)return;drawTr(c,'tr18',toX(o.tx),y,Math.atan((rc(o.ts+8)-rc(o.ts-8))/16),84,30,u)}
   if(o.t==='jam'){const y=toY(o.s);if(y<-60||y>H+60)return;const cx=toX(0),w=rw(o.s),E=['🐕','🐩','🐶','🦮','🐕‍🦺','🐶'];for(let i=0;i<o.n;i++){const bx=-w+20+(i+.5)*(2*w-40)/o.n,sd=bx<0?-1:1,x=bx+(o.k||0)*sd*(w+30-Math.abs(bx)),bob=Math.sin(G.t*8+i)*3*u;const dg=['shiba','poodle','dachs','golden'][i%4];if(!dImg(c,'an/'+dg,toX(x),y+bob,(dg==='golden'?70:dg==='dachs'?66:60)*u,0,o.open?sd<0:(i%2===1))){c.font=(24*u)+'px sans-serif';c.fillText(E[i%6],toX(x),y+bob)}}
    if(!o.open&&Math.floor(G.t*3)%2){c.fillStyle='#fff';rr(c,cx-40*u,y-36*u,80*u,18*u,9*u);c.fill();c.fillStyle='#e8553f';c.font='bold '+(11*u)+'px sans-serif';c.fillText('📢 プップー!',cx,y-27*u)}}});
  if(G.boom){const y=toY(G.boom.s),k=1+(.5-G.boom.t)*2;c.globalAlpha=Math.min(1,G.boom.t*3);c.font=(40*u*k)+'px sans-serif';c.fillText('💥',toX(G.boom.x),y);c.globalAlpha=1}
@@ -1251,7 +1259,7 @@ menu();
 </script><script>
 // ===== 画像の いっかつ よみこみ =====
 // 画像は 1つの ファイル img.bin に まとめてある（つくりかた：python3 wonderful-road/pack.py。img/ を かえたら かならず 実行）
-const PKV='338f9a58',PKN=3353323,PK={};
+const PKV='934fbb58',PKN=3365827,PK={};
 // 'img/xxx.webp' を 手もとの 画像の アドレスに おきかえる（まとめに ない ものは そのまま）
 const pk=h=>String(h).replace(/(^|[^\w\/.-])img\/([\w\/]+)\.webp(\?v=\d+)?/g,(a,b,n)=>PK[n]?b+PK[n]:a);
 (async()=>{
