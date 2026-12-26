@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>コロン＆ムーンのワンダフル・ロード</title><link rel="preload" as="image" href="img/title.webp?v=5"><style>
+<!DOCTYPE html><html lang="ja" data-noload><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex"><title>コロン＆ムーンのワンダフル・ロード</title><link rel="preload" as="image" href="img/logo.webp?v=5"><link rel="preload" as="font" type="font/woff2" href="font/mochiy.woff2?v=1" crossorigin><style>
 /* もと lab.css / cars.css */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;overscroll-behavior:none}
@@ -268,8 +268,8 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 .fw.dex .frm{aspect-ratio:714/900;background:url(img/ui2/dex_frame.webp?v=4) center/100% 100% no-repeat}
 .fw.dex .fh{position:absolute;left:25%;right:18%;top:6.5%;height:8%;margin:0!important;display:flex;align-items:center;justify-content:center;color:#5a3a10;font-size:16px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .fw.dex .frin{top:17%;left:12%;right:8%;bottom:6%}
-.fw.dex .dex div{background:url(img/ui2/dex_slot.webp?v=4) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px!important;font-size:9px!important;line-height:1.2}
-.fw.dex .dex div.no{background-image:url(img/ui2/dex_slot_no.webp?v=4)!important;opacity:1!important;color:transparent}
+.fw.dex .dex div{background:none center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px!important;font-size:9px!important;line-height:1.2}
+.fw.dex .dex div.no{background-image:none!important;opacity:1!important;color:transparent}
 .fw.dex .dex i{font-size:22px!important}
 .fw.rank>.fh,.fw.rank>h2{color:#ffd23f;text-shadow:0 0 8px rgba(255,190,40,.7),0 2px 0 #000;margin:0 0 6px!important;font-size:19px}
 .fw.rank .frm{width:min(100%,330px);margin:0 auto;aspect-ratio:658/900;background:url(img/ui2/rank_board.webp?v=4) center/100% 100% no-repeat}
@@ -438,47 +438,35 @@ body.full .hud{left:8px!important;right:8px!important}
 #res .row .tbtn.tv{background:linear-gradient(#b9e57a 0%,#6cc24a 55%,#3f9a2e 100%)!important;text-shadow:-1.5px -1.5px 0 #1f5a14,1.5px -1.5px 0 #1f5a14,-1.5px 1.5px 0 #1f5a14,1.5px 1.5px 0 #1f5a14,0 2.5px 0 #1f5a14!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #2b6e1e,0 4px 6px rgba(0,0,0,.25)!important}
 .top h1{font-size:16px!important;overflow:visible!important;text-overflow:clip!important}
 #load.rdy{cursor:pointer}#load.rdy .lb{display:none}#load.rdy p{font-size:20px;color:#e8462a;animation:dmb .8s infinite alternate}
-</style></head><body><div class="wrap">
+</style><script>
+// CSS の 画像は まとめファイル（img.bin）が とどくまで よみに いかない
+const _st=document.currentScript.previousElementSibling,_css=_st.textContent;_st.textContent=_css.replace(/url\(img\/[^)]*\)/g,'none');
+</script></head><body><div class="wrap">
 <div class="top"><h1></h1><button id="bgmB" class="bgmb" aria-label="BGM"></button><div class="cpill"><img src="../img/coin_paw.webp" alt=""><span id="coin">0</span></div></div>
-<div id="load"><img src="img/logo.webp?v=4" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
-<div id="title" style="background-image:url(img/title.webp?v=5)"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><img class="lg" src="img/logo.webp?v=4" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
+<div id="load"><img src="img/logo.webp?v=5" alt=""><div class="lb"><b id="lbar"></b></div><p id="lt">よみこみ中… 0%</p></div>
+<div id="title" data-b="img/title.webp?v=5"><button id="bgmT" class="bgmb bgmt" aria-label="BGM"></button><img class="lg" src="img/logo.webp?v=5" alt="ワンダフル・ロード"><button class="go3" id="tGo" aria-label="スタート"><span>START</span><small>スタート</small></button></div>
 <div id="menu">
- <div class="vhome"><button class="sback ttl" id="hT">タイトル</button><div class="pit"><div class="hh">DRIVER SELECT<small>だれが 運転する？</small></div><div class="drv dc2" id="drv"><button data-k="colon"><i class="win"><img class="fc" src="img/face/coron_e1.webp?v=5" alt=""></i><b class="nm">コロン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i></span></button><button data-k="moon"><i class="win"><img class="fc" src="img/face/moon_e1.webp?v=5" alt=""></i><b class="nm">ムーン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i></span></button></div><div class="spx" id="spx"></div></div>
+ <div class="vhome"><button class="sback ttl" id="hT">タイトル</button><div class="pit"><div class="hh">DRIVER SELECT<small>だれが 運転する？</small></div><div class="drv dc2" id="drv"><button data-k="colon"><i class="win"><img class="fc" data-s="img/face/coron_e1.webp?v=5" alt=""></i><b class="nm">コロン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i></span></button><button data-k="moon"><i class="win"><img class="fc" data-s="img/face/moon_e1.webp?v=5" alt=""></i><b class="nm">ムーン</b><span class="bars"><i class="srow"><em>ハンドル</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>あんてい</em><span class="pip"><u class="on"></u><u class="on"></u><u class=""></u><u class=""></u><u class=""></u></span></i><i class="srow"><em>スピード</em><span class="pip"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span></i></span></button></div><div class="spx" id="spx"></div></div>
  <button class="gost" id="goSt"></button>
  <div class="hub" id="hub"></div>
- <div class="modes"><button id="mDaily"><i><img src="img/mi/daily.webp?v=4" style="height:30px" alt=""></i>きょうの<br>ドライブ</button><button id="mEnd"><i>♾️</i>エンドレス</button><button id="mGar"><i><img src="img/mi/garage.webp?v=4" style="height:30px" alt=""></i>ガレージ</button><button id="mDex"><i><img src="img/mi/dex.webp?v=4" style="height:30px" alt=""></i>ずかん</button><button id="mRec"><i><img src="img/mi/rec.webp?v=4" style="height:30px" alt=""></i>きろく</button><button id="mHow"><i><img src="img/mi/how.webp?v=4" style="height:30px" alt=""></i>あそびかた</button></div>
+ <div class="modes"><button id="mDaily"><i><img data-s="img/mi/daily.webp?v=4" style="height:30px" alt=""></i>きょうの<br>ドライブ</button><button id="mEnd"><i>♾️</i>エンドレス</button><button id="mGar"><i><img data-s="img/mi/garage.webp?v=4" style="height:30px" alt=""></i>ガレージ</button><button id="mDex"><i><img data-s="img/mi/dex.webp?v=4" style="height:30px" alt=""></i>ずかん</button><button id="mRec"><i><img data-s="img/mi/rec.webp?v=4" style="height:30px" alt=""></i>きろく</button><button id="mHow"><i><img data-s="img/mi/how.webp?v=4" style="height:30px" alt=""></i>あそびかた</button></div>
 </div>
  <div class="vstage"><button class="sback" id="sBack">もどる</button><div id="lp"></div><div class="sg" id="sg"></div></div>
 </div>
 <div id="play"><canvas id="cv"></canvas>
  <div class="hud hud2"><div class="hm"><i class="ndl" id="ndl"></i><span id="hSpd">0</span><small>km/h</small></div><div class="hp hd"><small id="hRemL">のこり</small><span id="hRem">-</span></div><div class="hp ht"><small>タイム</small><span id="hTime">0:00</span></div></div>
  <div id="fuel" class="f2"><div class="fi"><b id="fb"></b></div></div>
- <div id="warn"></div><div id="catch"></div><div id="radio"></div><div id="lives"></div><div id="carr"></div><div id="zl" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="zr" class="zc"><img src="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="mini"><div class="mt"></div><img class="mf mg" src="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" src="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" src="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mth"></div><div id="mcar"><i class="mc"><img class="mcc" src="img/mi/c_car.webp?v=4" alt=""><img class="mcf" src="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb img" style="background-image:url(img/btn/pause.webp?v=4)" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
- <div class="ctl"><button id="bL" class="ib" style="background-image:url(img/btn/left.webp?v=4)"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo" aria-label="ターボ"><b>3</b></button></div><button id="bR" class="ib" style="background-image:url(img/btn/right.webp?v=4)"></button></div>
+ <div id="warn"></div><div id="catch"></div><div id="radio"></div><div id="lives"></div><div id="carr"></div><div id="zl" class="zc"><img data-s="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="zr" class="zc"><img data-s="img/obj/cone.webp?v=4" alt=""><b>⚠ 工事中</b><i class="ar"></i></div><div id="mini"><div class="mt"></div><img class="mf mg" data-s="img/mi/c_arch.webp?v=4" alt=""><img class="mf mgf" data-s="img/mi/c_goal.webp?v=4" alt=""><img class="mf ms" data-s="img/mi/c_start.webp?v=4" alt=""><div id="mm"></div><div id="mth"></div><div id="mcar"><i class="mc"><img class="mcc" data-s="img/mi/c_car.webp?v=4" alt=""><img class="mcf" data-s="img/face/coron_c.webp?v=4" alt=""></i><span id="mdist">0m</span></div></div><div id="rec"></div><button id="bQ" class="pzb img" data-b="img/btn/pause.webp?v=4" aria-label="一時停止"><i></i><i></i></button><div id="cd"></div><div id="tip"></div>
+ <div class="ctl"><button id="bL" class="ib" data-b="img/btn/left.webp?v=4"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo" aria-label="ターボ"><b>3</b></button></div><button id="bR" class="ib" data-b="img/btn/right.webp?v=4"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
-<script src="../coins.js"></script><script>
+<script src="../coins.js"></script><script type="text/plain" class="late">
 // もと lab/cars/common.js
 // 車ゲーム（ラボ叩き台）共通：画像・車の絵・音・画面
 const $=id=>document.getElementById(id);
-const IMG={};['colon_h','moon_h','colon_n','moon_n'].forEach(k=>{const i=new Image();i.src='img/lab/'+k+'.webp';IMG[k]=i});
+
 const DRV={colon:{n:'コロン',c:'#e8553f',img:'colon_h'},moon:{n:'ムーン',c:'#2f7fd6',img:'moon_h'}};
 const RIV=[{n:'ゴン太',c:'#f0b000',e:'🐕'},{n:'ショコラ',c:'#8a5a3b',e:'🐩'},{n:'モコ',c:'#9b5fd0',e:'🐶'},{n:'レオ',c:'#3fae4a',e:'🦮'},{n:'ブル蔵',c:'#555',e:'🐕‍🦺'},{n:'チャコ',c:'#ff8a1f',e:'🐾'},{n:'ジェット',c:'#e2508f',e:'🐕'}];
-// 上から見た車（ang=0で上向き）。顔は回さずに運転席へ
-function drawCar(c,x,y,ang,col,s,face,emo){
-  c.save();c.translate(x,y);c.rotate(ang);
-  c.fillStyle='rgba(0,0,0,.25)';rr(c,-11*s+2,-19*s+3,22*s,38*s,7*s);c.fill();
-  c.fillStyle='#222';[[-12,-13],[8,-13],[-12,6],[8,6]].forEach(([a,b])=>{rr(c,a*s,b*s,4*s,8*s,2*s);c.fill()});
-  c.fillStyle=col;rr(c,-10*s,-19*s,20*s,38*s,8*s);c.fill();
-  c.fillStyle='rgba(255,255,255,.35)';rr(c,-7*s,-17*s,14*s,6*s,3*s);c.fill();
-  c.fillStyle='#fff8';c.fillRect(-6*s,13*s,12*s,3*s);
-  c.restore();
-  c.save();c.translate(x,y);
-  c.fillStyle='#fffaf0';c.beginPath();c.arc(0,0,9*s,0,7);c.fill();
-  if(face&&IMG[face].complete){c.save();c.beginPath();c.arc(0,0,8.4*s,0,7);c.clip();c.drawImage(IMG[face],-10*s,-10*s,20*s,20*s);c.restore()}
-  else if(emo){c.font=(12*s)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(emo,0,1*s)}
-  c.restore();
-}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 // 音
 let AC=null;
@@ -499,7 +487,7 @@ function showRes(h){$('res').innerHTML='<div class="box">'+h+'</div>';$('res').c
 function hideRes(){$('res').classList.remove('on')}
 
 </script><script src="../home.js" data-pos="top"></script><script src="../fit.js" defer></script>
-<script>
+<script type="text/plain" class="late">
 const KEY='mcdr_s2';
 const S=Object.assign({drv:'colon',tut:0,st:{},best:{},ms:{},car:{model:'my01',acc:''},own:['mmy01',''],dex:{},end:[],daily:{},tot:{dist:0,rec:0,nm:0},c10:0},ld(KEY,{}));
 let DEMO=false;const save=()=>{if(!DEMO)sv(KEY,S)};
@@ -532,7 +520,7 @@ function msOk(m,R){const k=m[0],n=m[1];return {nm:R.nm>=n,allb:R.bAll>0&&R.bGot>
 
 // ===== 車のきせかえ =====
 // ===== 画像 =====
-const IMS={};const IMV={'it/turbo':6};function im(p){if(!IMS[p]){const i=new Image();i.src='img/'+p+'.webp?v='+(IMV[p]||4);IMS[p]=i}return IMS[p]}
+const IMS={};const IMV={'it/turbo':6};function im(p){if(!IMS[p]){const i=new Image();i.src=pk('img/'+p+'.webp?v='+(IMV[p]||4));IMS[p]=i}return IMS[p]}
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 // 赤い ガソリン缶（画像が ないあいだの 手がき）big=1 は 大きい まんたん缶
 function drawCan(c,x,y,u,big){const k=u*(big?1.3:1),w=22*k,h=26*k,t=G?G.t:0;c.save();c.translate(x,y+Math.sin(t*4)*1.5*u);
@@ -694,7 +682,7 @@ function start(si,mode){const daily=mode==='daily',end=mode==='end';let c;{const
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&mode!=='chase'&&!DEMO&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
  if(!S.tut&&!DEMO){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
-function buildMini(){const mi=$('mini');const mc=$('mcar');const mf=mc.querySelector('.mcf');if(mf)mf.src='img/face/'+(S.drv==='moon'?'moon':'coron')+'_c.webp?v=4';mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
+function buildMini(){const mi=$('mini');const mc=$('mcar');const mf=mc.querySelector('.mcf');if(mf)mf.src=pk('img/face/'+(S.drv==='moon'?'moon':'coron')+'_c.webp?v=4');mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
  G.cp.forEach(s=>h+='<u style="bottom:'+(s/L*100)+'%"></u>');G.O.forEach(o=>{if(ic[o.t]&&!(o.t==='zone'&&!o.hard&&0))h+='<i style="bottom:'+(o.s/L*100)+'%">'+ic[o.t]+'</i>'});(G.cv||[]).forEach(q=>h+='<i style="bottom:'+(q[0]/L*100)+'%">'+(q[3]>0?'↗':'↖')+'</i>');$('mm').innerHTML=h}
 // 画像の 枠に はめる ウインドウ（kind: man=マニュアル / dex=ずかん / rank=ランキング / gar=ガレージ）
 function frameWin(kind){const box=$('res').querySelector('.box');if(!box)return;const h2=box.querySelector('h2'),rows=[...box.children].filter(e=>e.classList.contains('row')),row=rows[rows.length-1];
@@ -723,7 +711,7 @@ bindHold($('bL'),'l');bindHold($('bR'),'r');
 function horn(){if(!G||G.state!=='run'||G.pause)return;if(G.hornT>0)return;G.hornT=.6;tone(440,.18,'square',.05);tone(440,.25,'square',.05,.22);const me=G.me;let ok=0;
  G.O.forEach(o=>{if(o.t==='jam'&&!o.open&&o.s-me.s<750&&o.s-me.s>-20){o.open=1;o.k=o.k||0;o.wait=0;ok=1;G.r.jamok++;G.score+=150}});tip(ok?'ワンワン！ 道を あけてくれた！ +150':'プップー！')}
 addEventListener('keydown',e=>{if(e.key==='h'||e.key==='Enter')horn()});
-function gearUI(){const b=$('bG');b.style.backgroundImage='url(img/ui/'+(S.gear==='lo'?'low':'high')+'.webp?v=4)'}
+function gearUI(){const b=$('bG');b.style.backgroundImage=pk('url(img/ui/'+(S.gear==='lo'?'low':'high')+'.webp?v=4)')}
 function gearSw(){S.gear=S.gear==='lo'?'hi':'lo';save();gearUI();tone(S.gear==='lo'?440:880,.1,'square',.04);if(G&&G.state==='run')tip(S.gear==='lo'?'ギア LOW：ゆっくり 安全運転':'ギア HIGH：スピード アップ！')}
 $('bG').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gearSw()});
 addEventListener('keydown',e=>{if(e.key==='Shift'||e.key==='g')gearSw()});
@@ -779,7 +767,7 @@ function skid(d){try{if(typeof AC==='undefined'||!AC||(window.MCS&&MCS.off&&MCS.
  const o=AC.createOscillator(),og=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(900,n);o.frequency.linearRampToValueAtTime(620,n+d);og.gain.setValueAtTime(.018,n);og.gain.linearRampToValueAtTime(0,n+d);o.connect(og);og.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
 // メッセージは 標識の かたちで 出す（画像が とどいたら TIPIMG に キーを 足す）
 const TIPK=[['slip',/すべる|スピン/,'w','🌀'],['hole',/穴/,'w','🕳️'],['fall',/おち/,'w','🌊'],['police',/パトカー|つかま/,'w','🚨'],['cargo',/荷物/,'w','📦'],['glare',/まぶしい/,'w','☀️'],['crash',/ぶつか|ごっつん|さく|ばくはつ/,'w','💥'],['dog',/ワン|プップー|とおせんぼ/,'i','🐕'],['tunnel',/トンネル/,'i','🚇'],['jump',/ジャンプ/,'g','🛫'],['dash',/ダッシュ/,'g','⚡'],['fuel',/ガソリン|休憩/,'g','⛽'],['coin',/コイン/,'g','🪙'],['good',/./,'g','⭐']];
-const TIPIMG={};TIPK.forEach(k=>{TIPIMG[k[0]]=1;const i=new Image();i.src='img/tip/'+k[0]+'.webp?v=4'});
+const TIPIMG={};TIPK.forEach(k=>{TIPIMG[k[0]]=1;const i=new Image();i.src=pk('img/tip/'+k[0]+'.webp?v=4')});
 function tip(t,ms){const k=TIPK.find(x=>x[1].test(t))||TIPK[TIPK.length-1],txt=t.replace(/^[^\wぁ-んァ-ヶ一-龠！+〜…]+\s*/u,'');
  const ic=TIPIMG[k[0]]?'<img src="img/tip/'+k[0]+'.webp?v=4" alt="">':'<i class="tg '+k[2]+'"><em>'+k[3]+'</em></i>';
  $('tip').innerHTML='<div class="tsg '+k[2]+'">'+ic+'<b>'+txt+'</b></div>';clearTimeout(tip.t);tip.t=setTimeout(()=>$('tip').innerHTML='',ms||1300)}
@@ -1161,7 +1149,7 @@ function stageInfo(i){const c=STG[i],md=S.ms[i]||0,T=idealT(i);
 $('drv').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.drv=b.dataset.k;save();menu();drvFace(1)};
 // ドライバー選択の 表情（えらばれた子は キメ顔・ドヤ顔、もう1匹は にっこり・ウインク・あくび…）
 let DFI=0;function drvFace(tap){document.querySelectorAll('#drv button').forEach(b=>{const img=b.querySelector('.win img.fc');if(!img)return;const nm=b.dataset.k==='moon'?'moon':'coron',on=b.classList.contains('on');
- const L=on?['e5','e3','e9','e6','e5']:['e1','e2','e1','e8','e4'];const f=tap&&on?'e3':L[DFI%L.length];img.src='img/face/'+nm+'_'+f+'.webp?v=5'})}
+ const L=on?['e5','e3','e9','e6','e5']:['e1','e2','e1','e8','e4'];const f=tap&&on?'e3':L[DFI%L.length];img.src=pk('img/face/'+nm+'_'+f+'.webp?v=5')})}
 setInterval(()=>{if($('menu').style.display==='none'||!document.querySelector('#drv'))return;DFI++;drvFace(0)},2600);setTimeout(()=>drvFace(0),300);
 $('mHow').onclick=()=>howTo(hideRes,1);
 $('mDaily').onclick=()=>{const D=S.daily,done=D.done===today();showRes('<h2>📅 きょうのドライブ</h2><p>毎日 ちがう コース！<br>クリアで ボーナス 30コイン（1日1回）</p><p>れんぞく：'+(D.streak||0)+'日'+(done?'<br>きょうは クリアずみ ✅':'')+'</p><div class="row"><button class="btn sub" id="dB">もどる</button><button class="btn" id="dGo">スタート！</button></div>');$('dB').onclick=hideRes;$('dGo').onclick=()=>start(0,'daily')};
@@ -1194,14 +1182,11 @@ function garage(){const own=S.own,mine=k=>own.includes(k),sc0=($('res').querySel
   GPV=null;S.car[g]=k;save();garage()})}
 function tip0(t){const b=$('box').querySelector('h2');if(b){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1200)}}
 $('mGar').onclick=garage;
-(()=>{const L=[];const n2=(p,a,b)=>{for(let i=a;i<=b;i++)L.push(p+String(i).padStart(2,'0'))};n2('car/my',1,12);n2('tr/tr',1,30);n2('st/st',1,12);
- ['ch/thief_bone','ch/thief_treat','ch/police_r','ch/police_b','title','logo','bg/road_dry','bg/road_wet','bg/road_snow','bg/road_night','bg/water_river','bg/water_sea'].concat(SIDE.map(x=>'bg/'+x),['side_wanko2','side_wanko3','side_wanko4'].map(x=>'bg/'+x),['coron','moon'].flatMap(d=>['n','w','s'].map(k=>'drv/'+d+'_'+k)),'ch/target','ch/target_label','fx/pow','fx/pow_big','fx/pow_s','fx/pow_blank',['coron','moon'].flatMap(d=>['n','c','h','e1','e2','e3','e4','e5','e6','e7','e8','e9'].map(k=>'face/'+d+'_'+k)),
- ['tunnel','rail','shop','gas','bigramp','ramp','cone','bar','rock','snowman','box','hole'].map(x=>'obj/'+x),['bone','meat','gold','coin','dash','pud'].map(x=>'it/'+x),['warn','work','noentry','rock','wind','rest'].map(x=>'sg/'+x),['cat1','cat2','shiba','poodle','dachs','golden'].map(x=>'an/'+x),
- ['left','right','horn','high','low','pause'].map(x=>'ui/'+x),['meter','dist','time','fuel','fill','warn'].map(x=>'hud/'+x),['pin','pin_lock','pin_ok','star','star_off','ribbon','map'].map(x=>'sel/'+x),['curve_r','curve_l','chev_r','chev_l','paint_r','paint_l'].map(x=>'sg/'+x),['dry','wet','snow','night'].map(x=>'bg/diag_'+x),['daily','endless','garage','dex','rec','how'].map(x=>'mi/'+x),['gold','silver','bronze','wakaba','license','legend'].map(x=>'md/'+x),['start','cont','retry','next','menu','garage'].map(x=>'btn/'+x)).forEach(x=>L.push(x));
- let d=0;const fin=()=>{const e=$('load');if(!e||e.style.display==='none'||e.dataset.ready)return;e.dataset.ready=1;$('lt').textContent='👆 タップして スタート！';e.classList.add('rdy');
+// 画像は もう ぜんぶ 手もとに あるので、絵に ひろげてから はじめる（はじめて 出る ときに チラつかない）
+(()=>{const fin=()=>{const e=$('load');if(!e||e.style.display==='none'||e.dataset.ready)return;e.dataset.ready=1;$('lt').textContent='👆 タップして スタート！';e.classList.add('rdy');
   // タップで はじめる（スマホは タップしないと 音が 出せないので、ここで タイトル曲を ならす）
-  e.addEventListener('click',()=>{e.style.display='none';bgmKick();demoSched()},{once:true})};const tick=()=>{d++;const p=Math.round(d/L.length*100);$('lbar').style.width=p+'%';$('lt').textContent='よみこみ中… '+p+'%';if(d>=L.length)setTimeout(fin,250)};
- L.forEach(x=>{const i=im(x);if(i.complete&&i.naturalWidth)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});setTimeout(fin,15000)})();
+  e.addEventListener('click',()=>{e.style.display='none';bgmKick();demoSched()},{once:true})};
+ Promise.race([Promise.all(Object.keys(PK).map(k=>{const i=im(k);return i.decode?i.decode().catch(()=>{}):0}).concat(document.fonts?document.fonts.load("20px MochiyPop",'あ').catch(()=>{}):0)),new Promise(r=>setTimeout(r,5000))]).then(fin)})();
 // エンジン音を 少し 大きく（BGMに うもれないように）
 const _tone0=tone;tone=function(){if(DEMO)return;return _tone0.apply(this,arguments)};
 const _eng0=engine;engine=function(on,v){if(DEMO)on=false;_eng0(on,v);try{if(eng)eng.g.gain.value=G&&G.mode==='chase'?.024:.018}catch(e){}};
@@ -1234,8 +1219,41 @@ const JGA={};function jgEl(k){let a=JGA[k];if(!a){a=JGA[k]=new Audio('snd/jg_'+k
 function JG(k){if(DEMO)return;try{if(!bgmOn()&&S.bgm===false&&0)return;const a=jgEl(k);a.muted=false;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>k==='clear'?SE.win():SE.lose())}catch(e){k==='clear'?SE.win():SE.lose()}}
 $('tGo').onclick=()=>{demoStop();menu('home');tone(880,.1,'triangle',.06);tone(1320,.15,'triangle',.06,.1);$('title').style.display='none'};
 const BTNI={rS:'stage',rL:'level',rV:'view',rA:'retry',rN:'next',rM:'menu',pC:'cont',pQ:'menu',iOk:'start',sGo:'start',dGo:'start',eOk:'next',tOk:'start'};
-function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage='url(img/btn/'+BTNI[id]+'.webp?v=4)'})}
+function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage=pk('url(img/btn/'+BTNI[id]+'.webp?v=4)')})}
 const _sr=showRes;showRes=h=>{_sr(h);const b=$('res').querySelector('.box');if(b){b.id='box';imgBtns(b)}fitRib()};
 function fitRib(){requestAnimationFrame(()=>document.querySelectorAll('#res h2.rib span').forEach(sp=>{let fs=Math.max(12,Math.min(22,sp.parentNode.offsetWidth*.078));sp.style.fontSize=fs+'px';sp.style.lineHeight='1.15';while(sp.scrollWidth>sp.clientWidth+1&&fs>10){fs-=1;sp.style.fontSize=fs+'px'}}))}
 menu();
-</script></body></html>
+</script><script>
+// ===== 画像の いっかつ よみこみ =====
+// 画像は 1つの ファイル img.bin に まとめてある（つくりかた：python3 wonderful-road/pack.py。img/ を かえたら かならず 実行）
+const PKV='177cd883',PKN=3372025,PK={};
+// 'img/xxx.webp' を 手もとの 画像の アドレスに おきかえる（まとめに ない ものは そのまま）
+const pk=h=>String(h).replace(/(^|[^\w\/.-])img\/([\w\/]+)\.webp(\?v=\d+)?/g,(a,b,n)=>PK[n]?b+PK[n]:a);
+(async()=>{
+ const E=k=>document.getElementById(k),u='img.bin?v='+PKV;
+ try{
+  let C=null,res=null;try{C=await caches.open('keep-wonderful-road');res=await C.match(u)}catch(e){C=null}
+  let buf;
+  if(res)buf=await res.arrayBuffer();
+  else{
+   res=await fetch(u);if(!res.ok)throw 0;
+   if(res.body&&res.body.getReader){const rd=res.body.getReader(),ar=new Uint8Array(PKN);let n=0;for(;;){const q=await rd.read();if(q.done)break;ar.set(q.value,n);n+=q.value.length;const p=Math.min(99,Math.round(n/PKN*100));E('lbar').style.width=p+'%';E('lt').textContent='よみこみ中… '+p+'%'}if(n!==PKN)throw 0;buf=ar.buffer}
+   else buf=await res.arrayBuffer();
+   // つぎからは すぐ 始まるように とっておく（古いのは 消す）
+   if(C)try{for(const k of await C.keys())await C.delete(k);await C.put(u,new Response(buf.slice(0)))}catch(e){}
+  }
+  const n=new DataView(buf).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+  for(const k in ix)PK[k]=URL.createObjectURL(new Blob([new Uint8Array(buf,4+n+ix[k][0],ix[k][1])],{type:'image/webp'}));
+ }catch(e){} // だめな ときは 1まいずつ よむ
+ E('lbar').style.width='100%';E('lt').textContent='じゅんび中…';
+ _st.textContent=pk(_css);
+ // ゲームセンター共通の 小さな アイコンも 先に よむ
+ let vt='natural';try{vt=localStorage.getItem('mc_vt')||vt}catch(e){}'bolt book burst dog flag gear lock target timer tap'.split(' ').forEach(k=>{new Image().src='../img/ico/'+vt+'_'+k+'.webp'});
+ document.querySelectorAll('[data-s]').forEach(e=>{e.src=pk(e.dataset.s)});
+ document.querySelectorAll('[data-b]').forEach(e=>{e.style.backgroundImage=pk('url('+e.dataset.b+')')});
+ const D=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+ Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:D.get,set(h){D.set.call(this,typeof h==='string'&&h.includes('img/')?pk(h):h)}});
+ document.querySelectorAll('script.late').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)});
+})();
+</script>
+</body></html>
