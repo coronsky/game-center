@@ -603,6 +603,16 @@ let cv=$('cv'),ctx=cv.getContext('2d'),W,H,DPR,G=null,raf=0,last=0;
 const CC=['#f0b000','#3fae4a','#9b5fd0','#2f7fd6','#e2508f','#ff8a1f','#8a5a3b','#7aa'];
 const DIAG={"dry": {"h": 5.249, "w": 2.624, "cb": 1.299, "c": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0044, 0.0104, 0.0192, 0.0311, 0.0473, 0.0651, 0.0843, 0.105, 0.1287, 0.1553, 0.182, 0.2115, 0.2411, 0.2707, 0.3018, 0.3328, 0.3609, 0.3905, 0.4186, 0.4438, 0.4704, 0.4926, 0.5148, 0.5325, 0.5503, 0.5651, 0.5754, 0.5858, 0.5917, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5947, 0.5962]}, "wet": {"h": 3.538, "w": 1.769, "cb": 0.787, "c": [0.001, -0.0008, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.0061, 0.0113, 0.0217, 0.032, 0.0441, 0.0614, 0.077, 0.0925, 0.1098, 0.1271, 0.1443, 0.1616, 0.1823, 0.1996, 0.2169, 0.2376, 0.2549, 0.2756, 0.2929, 0.3136, 0.3309, 0.3482, 0.3654, 0.3793, 0.3948, 0.4052, 0.4138, 0.4207, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242, 0.4242]}, "snow": {"h": 3.53, "w": 1.765, "cb": 0.786, "c": [-0.0016, 0.0001, 0.0001, 0.0001, -0.0016, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0001, 0.0035, 0.0122, 0.0208, 0.0328, 0.0449, 0.0604, 0.0759, 0.0914, 0.1087, 0.1259, 0.1432, 0.1621, 0.1811, 0.1983, 0.2173, 0.2363, 0.2535, 0.2725, 0.2914, 0.3104, 0.3293, 0.3449, 0.3604, 0.3776, 0.3897, 0.4035, 0.4121, 0.4173, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224]}, "night": {"h": 3.531, "w": 1.766, "cb": 0.786, "c": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0052, 0.0121, 0.0207, 0.031, 0.0448, 0.0603, 0.0759, 0.0931, 0.1086, 0.1259, 0.1448, 0.1638, 0.181, 0.1983, 0.2172, 0.2362, 0.2552, 0.2741, 0.2931, 0.3121, 0.3293, 0.3448, 0.3638, 0.3776, 0.3931, 0.4034, 0.4121, 0.4172, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224, 0.4224]}};
 function dv(st){return st.rain?'wet':st.snow?'snow':st.night?'night':'dry'}
+// ===== 路面の つなぎ目（くり返し・カーブの 前後）を なめらかに =====
+// [1まいの センターラインの本数, その位置, カーブ画像の 入口側ライン, 出口側ライン]（road_*.webp / diag_*.webp に 合わせた 値）
+const RPH={dry:[6,.0754,.0597,.8944],wet:[5,.113,.0563,.9611],snow:[5,.1119,.0576,.9611],night:[5,.113,.0722,.9597]},CVZ=120;
+// まっすぐな 区間ごとに、前後の カーブと センターラインが そろう 位置と のび率を 決める
+function roadSeg(RTH){if(G._rs)return G._rs;const cv=G.cv||[],a=[];for(let i=0;i<=cv.length;i++){const A=cv[i-1],B=cv[i],q=RPH[(A||B||[])[4]];
+  if(!q){a.push([0,0,1]);continue}const P=RTH/q[0],c=q[1]*RTH,sA=A?A[0]+(A[1]-A[0])*q[3]:0,sB=B?B[0]+(B[1]-B[0])*q[2]:0;
+  if(A&&B){const n=Math.max(1,Math.round((sB-sA)/P));a.push([sA,c,n*P/(sB-sA)])}else a.push([A?sA:sB,c,1])}
+ return G._rs=a}
+// 上下に すこし 続きを 足した 路面（つなぎ目で 引きのばされて チラつくのを 防ぐ）
+function roadTile(rd){IMS._r=IMS._r||{};let t=IMS._r[rd.src];if(!t){const h=rd.naturalHeight,w=rd.naturalWidth;t=document.createElement('canvas');t.width=w;t.height=h+48;const q=t.getContext('2d');[-1,0,1].forEach(k=>q.drawImage(rd,0,24+k*h));IMS._r[rd.src]=t}return t}
 function cvAt(s){const P=G&&G.cv;if(!P)return null;for(const q of P){if(s<q[0])return null;if(s<q[1])return q}return null}
 function dc(q,t){const c=DIAG[q[4]].c,f=Math.max(0,Math.min(64,t*64)),i=Math.floor(f),k=f-i;return c[i]+(c[Math.min(64,i+1)]-c[i])*k}
 function rc(s){const P=G&&G.cv;if(!P||!P.length)return 0;let y=0;for(const q of P){if(s<q[0])return y;const e=q[2]+q[3]*DIAG[q[4]].c[64]*q[5];if(s<q[1])return q[2]+q[3]*dc(q,(s-q[0])/(q[1]-q[0]))*q[5];y=e}return y}
@@ -993,7 +1003,7 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
  const sideRow=(y,s)=>{if(!sideOk)return;const fr=((s%TH)+TH)%TH;
   const B=TH*.16;
   [0,1].forEach(lr=>{const img=sideAt(s,lr),nh=img.naturalHeight,sh=Math.max(1,4/u/TH*nh),sy=Math.max(0,Math.min(nh-sh,(1-fr/TH)*nh-sh));
-   const dr=(im2,yy)=>{if(lr)c.drawImage(flipOf(im2),0,yy,im2.naturalWidth,sh,toX(-w0)-TW*u,y-4,TW*u,4.6);else c.drawImage(im2,0,yy,im2.naturalWidth,sh,toX(w0),y-4,TW*u,4.6)};
+   const dr=(im2,yy)=>{const h2=Math.min(sh*1.15,im2.naturalHeight-yy);if(lr)c.drawImage(flipOf(im2),0,yy,im2.naturalWidth,h2,toX(-w0)-TW*u,y-4,TW*u,4.6);else c.drawImage(im2,0,yy,im2.naturalWidth,h2,toX(w0),y-4,TW*u,4.6)};
    dr(img,sy);
    // 景色が かわる さかいめは ふんわり まぜる（芝生⇔広場 などが ぶつっと 切れないように）
    if(SIDEV[G.side]){let o=null,a=0,oy=0;
@@ -1001,6 +1011,7 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
     else if(fr>TH-B){o=sideAt(s+TH,lr);a=.5*(1-(TH-fr)/B);oy=Math.max(0,o.naturalHeight-((TH-fr)/TH)*o.naturalHeight-sh)}
     if(o&&o!==img&&a>.01){c.globalAlpha=a;dr(o,oy);c.globalAlpha=1}}})};
  const rdOk=ok(rd),RTH=200*rd.naturalHeight/(rd.naturalWidth||1),wt=im('bg/water_'+(st.sea?'sea':'river')),wtOk=ok(wt),WTH=300,wrow=(y,s,sea)=>{const t2=sea?im('bg/water_sea'):wt;if(ok(t2)){const fr=(((s+G.t*(sea?20:60))%WTH)+WTH)%WTH,sy=(1-fr/WTH)*t2.naturalHeight,sh=Math.max(1,4/u/WTH*t2.naturalHeight);c.drawImage(t2,0,Math.max(0,Math.min(t2.naturalHeight-sh,sy-sh)),t2.naturalWidth,sh,-20,y-4,W+40,4.6);return true}return false};
+ const rt=rdOk&&roadTile(rd),RS=rdOk&&roadSeg(RTH),roadRow=(y,s,k,cx,w,h)=>{const g=RS[k],q=g[1]+(s-g[0])*g[2],fr=((q%RTH)+RTH)%RTH,nh=rd.naturalHeight,m=nh/RTH/u*g[2];c.drawImage(rt,0,24+(1-fr/RTH)*nh-4*m,rt.width,h*m,cx-w,y-4,w*2,h)};
  for(let y=H+4;y>-6;y-=4){const s=me.s+(PY-y)/u,w=rw(s)*u;_s=s;const cx=toX(0);sideRow(y,s);
   const tn=onIn('tunnel',s);if(tn){const k=s-tn.s<40||tn.e-s<40;c.fillStyle=k?'#8b7b68':'#2e2f36';c.fillRect(-20,y-4,W+40,4);c.fillStyle='#45464d';c.fillRect(cx-w-16*u,y-4,16*u,4);c.fillRect(cx+w,y-4,16*u,4);c.fillStyle='#5a5c63';c.fillRect(cx-w,y-4,w*2,4);if(Math.floor(s/60)%2){c.fillStyle='#e8d070';c.fillRect(cx-2*u,y-4,4*u,4)}continue}
   const gp=onIn('gap',s);if(gp){if(!wrow(y,s,gp.sea)){c.fillStyle=water(gp.sea);c.fillRect(-20,y-4,W+40,4)}if(Math.floor(s/26+G.t*2)%5===0){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(cx-w*.8+((s*7)%(w*1.6)),y-4,22*u,2)}continue}
@@ -1011,8 +1022,13 @@ function draw(){if(!G)return;const me0=G.me,me=G.camS!=null?Object.assign({},me0
   if(inF){const sc=cx+f.side*(w+75*u);c.fillStyle='#c9c9c9';c.fillRect(sc-30*u,y-4,60*u,4);c.fillStyle='#b5946a';c.fillRect(sc-26*u,y-4,52*u,4);
    if(inE){c.fillStyle='#b5946a';const a=f.side>0?cx+w:sc+26*u,b=f.side>0?sc-26*u:cx-w;c.fillRect(Math.min(a,b),y-4,Math.abs(b-a),4)}}
   if(!br&&!ok(side)){const gl=!(inE&&f.side<0),gr=!(inE&&f.side>0)&&!rs;c.fillStyle=Math.floor(s/36)%2?'#fff':'#c9c9c9';if(gl)c.fillRect(cx-w-7*u,y-4,7*u,4);if(gr)c.fillRect(cx+w,y-4,7*u,4)}
-  const dq=cvAt(s);if(dq){const di=dImgC('bg/diag_'+dq[4],dq[3]<0),DD=DIAG[dq[4]];if(di){const t=(s-dq[0])/(dq[1]-dq[0]),ih=di.height,sh=Math.max(1,4/u/(dq[1]-dq[0])*ih),sy=Math.max(0,Math.min(ih-sh,(1-t)*ih-sh)),cbW=(dq[3]>0?DD.cb:DD.w-DD.cb)*dq[5];c.drawImage(di,0,sy,di.width,sh,toX(dq[2]-cbW-rc(s)),y-4,DD.w*dq[5]*u,4.6);continue}}
-  if(rdOk){const fr=((s%RTH)+RTH)%RTH,sy=(1-fr/RTH)*rd.naturalHeight,sh=Math.max(1,4/u/RTH*rd.naturalHeight);c.drawImage(rd,0,Math.max(0,Math.min(rd.naturalHeight-sh,sy-sh)),rd.naturalWidth,sh,cx-w,y-4,w*2,4.6)}
+  const dq=cvAt(s);if(dq){const di=dImgC('bg/diag_'+dq[4],dq[3]<0),DD=DIAG[dq[4]];if(di){const L=dq[1]-dq[0],t=(s-dq[0])/L,ih=di.height,k=ih/L/u,yt=Math.max(0,(1-t)*ih-4*k),cbW=(dq[3]>0?DD.cb:DD.w-DD.cb)*dq[5];c.drawImage(di,0,yt,di.width,Math.min(4.6*k,ih-yt),toX(dq[2]-cbW-rc(s)),y-4,DD.w*dq[5]*u,4.6);
+   // カーブの 入口と 出口：まっすぐな 路面を 重ねて すこしずつ 切りかえる
+   if(rdOk){const d0=s-dq[0],d1=dq[1]-s,d=Math.min(d0,d1);if(d<CVZ){let e=1-d/CVZ;e=e*e*(3-2*e);c.globalAlpha=e;roadRow(y,s,G.cv.indexOf(dq)+(d0<d1?0:1),cx,w*1.03,4.6);c.globalAlpha=1}}
+   continue}}
+  if(rdOk){let k=0;const cv=G.cv||[];while(k<cv.length&&s>=cv[k][1])k++;
+   // カーブの 手前と 直後は 道はばを カーブ画像に そろえていく
+   const n=Math.min(k<cv.length?cv[k][0]-s:999,k?s-cv[k-1][1]:999),wd=w*(1+.03*Math.max(0,1-n/80));roadRow(y,s,k,cx,wd,4.6)}
   else{c.fillStyle=st.night?'#4a4f5e':st.rain?'#7b7e86':br?'#9c8f80':st.snow?'#b7c2cf':'#8d8f94';c.fillRect(cx-w,y-4,w*2,4);if(Math.floor(s/60)%2){c.fillStyle='#ffe27a';c.fillRect(cx-2*u,y-4,4*u,4)}}
   if(br){c.fillStyle='rgba(140,100,60,.25)';c.fillRect(cx-w,y-4,w*2,4)}}
  c.textAlign='center';c.textBaseline='middle';c.font=(28*u)+'px sans-serif';
@@ -1235,7 +1251,7 @@ menu();
 </script><script>
 // ===== 画像の いっかつ よみこみ =====
 // 画像は 1つの ファイル img.bin に まとめてある（つくりかた：python3 wonderful-road/pack.py。img/ を かえたら かならず 実行）
-const PKV='177cd883',PKN=3372025,PK={};
+const PKV='338f9a58',PKN=3353323,PK={};
 // 'img/xxx.webp' を 手もとの 画像の アドレスに おきかえる（まとめに ない ものは そのまま）
 const pk=h=>String(h).replace(/(^|[^\w\/.-])img\/([\w\/]+)\.webp(\?v=\d+)?/g,(a,b,n)=>PK[n]?b+PK[n]:a);
 (async()=>{
