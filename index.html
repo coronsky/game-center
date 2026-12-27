@@ -81,6 +81,13 @@ body[data-theme=natural] .plate>img.bgp{filter:drop-shadow(0 3px 5px rgba(90,61,
 body[data-theme=natural] .plate .in{color:#5a3d2b;text-shadow:none;left:30%}
 body[data-theme=natural] .plate.coin .in{left:32%;font-family:Georgia,serif;font-weight:900}
 /* ===== 検索・タブ ===== */
+.gdBar{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:10px 12px 0;padding:10px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gdBar .ei{height:30px;width:auto;margin:0}.gdBar span{flex:1;min-width:0}.gdBar b{display:block;font-size:14.5px;font-weight:900}.gdBar small{display:block;font-size:11.5px;color:var(--sub);font-weight:700}.gdBar i{font-style:normal;font-size:12px;color:var(--sub)}
+.gdLead{text-align:center;font-size:13.5px;line-height:1.7;font-weight:700;margin-bottom:10px}
+.gd details{border-radius:14px;border:1.5px solid var(--line);background:var(--card);margin-bottom:8px;overflow:hidden}
+.gd summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:14.5px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"＋";font-size:16px}.gd details[open] summary::after{content:"－"}
+.gd ul{margin:0;padding:0 14px 12px 28px;font-size:13.5px;line-height:1.7}.gd li{margin-bottom:4px}
 .search{margin:12px 14px 0;display:none}
 .search.show{display:block}
 .search input{width:100%;border-radius:22px;border:2px solid var(--line);padding:10px 16px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);outline:none}
@@ -266,6 +273,7 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
     <button class="giftBtn" id="giftBtn" aria-label="ログインボーナス"></button>
   </section>
 
+  <button class="gdBar" id="gdGo"><img class="ei" src="img/rd/ic/memo.webp" alt=""><span><b>ゲームセンターの使い方</b><small>はじめての方は ここを見てね</small></span><i>▶</i></button>
   <section class="mis" id="mis" style="display:none"></section>
   <div class="instBar" id="instBar"><span><img class="ei" src="img/rd/ic/addhome.webp" alt=""> ホーム画面に追加すると、アプリみたいに開けるよ</span><button id="instGo">追加する</button><button class="x" id="instX"><img class="ei" src="img/rd/ic/close.webp" alt=""></button></div>
   <div class="search" id="search"><input id="q" type="search" placeholder="ゲームの名前でさがす"></div>
@@ -289,6 +297,7 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
   <div class="lb">プレイヤー名</div>
   <input class="txt" id="nameIn" maxlength="12" placeholder="ゲスト">
   <div class="row"><span>効果音</span><button class="sw" id="swSound"></button></div>
+  <button class="btn c" id="gdSet" style="margin-top:10px"><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの使い方</button>
   <button class="btn c" id="instSet" style="margin-top:10px">📲 ホーム画面に追加</button>
   <button class="btn c" id="updSet" style="margin-top:8px"><img class="ei" src="img/rd/ic/retry.webp" alt=""> 最新版に更新</button>
   <div class="acts"><button class="btn" data-close="mSet">とじる</button></div>
@@ -315,6 +324,40 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
   <div class="acts"><button class="btn" data-close="mGift">やったー！</button></div>
 </div></div>
 
+<!-- 使い方 -->
+<div class="modal" id="mGuide"><div class="card gd">
+  <h2><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの使い方</h2>
+  <div class="gdLead">コロンと ムーンと いっしょに、<b id="gdN"></b>の ゲームで 遊べるよ！<br>会員登録は いりません。ぜんぶ 無料です。</div>
+  <details open><summary>ゲームの えらび方</summary><ul>
+    <li>遊びたいゲームの <b>「あそぶ」</b>を 押すと 始まるよ。</li>
+    <li>一覧の 上にある タブで、<b>パズル・対戦・アクション</b>などに 分けて 見られるよ。</li>
+    <li>ハートを 押すと <b>お気に入り</b>に 入って、一覧の 先頭に ならぶよ。</li>
+    <li>下の <b>「つづきから」</b>で、さいごに 遊んだゲームを すぐ 開けるよ。</li></ul></details>
+  <details><summary>コインの ため方</summary><ul>
+    <li><b>ゲームで 遊ぶ</b>：勝ったり クリアしたりすると、たくさん もらえるよ。</li>
+    <li><b>ログインボーナス</b>：プレゼント箱を 1日1回 押してね。つづけて 来ると、おまけが つく日も あるよ。</li>
+    <li><b>今日のミッション</b>：毎日 3つ。ぜんぶ できると ボーナス！</li></ul></details>
+  <details><summary>コインの 使い道</summary><ul>
+    <li><b>ワンコ図鑑ガチャ</b>：ワンコのカードを 集めて、図鑑を うめよう。</li>
+    <li><b>ジュークボックス</b>：ガチャの画面の「ジューク」で、聞ける曲を ふやせるよ。</li>
+    <li>コインは 遊んで ためるだけ。お金では 買えません。</li></ul></details>
+  <details><summary>ランクと バッジ</summary><ul>
+    <li><b>ランク</b>：ためたコインの 合計で 上がるよ。コインを 使っても 下がりません。</li>
+    <li><b>バッジ</b>：「15種類のゲームで 遊ぶ」などの 目標を クリアすると もらえて、コインも つくよ。</li></ul></details>
+  <details><summary>見た目・音・文字の 大きさ</summary><ul>
+    <li><b>スキン</b>：右上の ボタンで、ナチュラル・レトロ・サイバーネオンに 変えられるよ。</li>
+    <li><b>音楽</b>：左上の 音符ボタンから。効果音は「せってい」で 消せるよ。</li>
+    <li><b>文字拡大</b>：右上の ボタンで、文字の 大きさを 変えられるよ。</li>
+    <li><b>名前</b>：「せってい」で 好きな名前に できるよ。</li></ul></details>
+  <details><summary>記録の 保存（大切）</summary><ul>
+    <li>コインや 成績は、<b>いま 使っている スマホ・パソコンの中</b>に 保存されるよ。</li>
+    <li>ブラウザの <b>履歴やデータを 消すと、記録も 消えることが あります</b>。</li>
+    <li>機種変更の 前には、「せってい」の <b>「データのバックアップ・引っ越し」</b>で 保存してね。</li></ul></details>
+  <details><summary>こまったときは</summary><ul>
+    <li><b>表示が おかしい・新しいゲームが 出ない</b>：「せってい」の「最新版に更新」を 押してね。記録は 消えません。</li>
+    <li><b>音が 出ない</b>：スマホの 消音と 音量、「せってい」の 効果音を たしかめてね。</li>
+    <li><b>すぐに 開きたい</b>：「せってい」の「ホーム画面に追加」が 便利だよ。</li></ul></details>
+  <div class="acts"><button class="btn" data-close="mGuide">とじる</button></div></div></div>
 <div class="modal" id="mInst"><div class="card"><h2>📲 ホーム画面に追加</h2>
   <div class="iosSteps" id="instSteps"></div>
   <div class="acts"><button class="btn" data-close="mInst">わかった</button></div></div></div>
@@ -516,6 +559,7 @@ async function doInstall(){ actx();
    ? '<b>iPhone・iPadの場合（Safari）</b><br>① 画面下の <b>共有ボタン（□↑）</b> を押す<br>② <b>「ホーム画面に追加」</b> を選ぶ<br>③ 右上の <b>「追加」</b> を押す'
    : '<b>Androidの場合（Chrome）</b><br>① 右上の <b>︙ メニュー</b> を押す<br>② <b>「ホーム画面に追加」</b> または <b>「アプリをインストール」</b> を選ぶ<br>③ <b>「追加」</b> を押す';
   $('mInst').classList.add('show'); }
+const openGuide=()=>{actx();SFX.tap();$('gdN').textContent=GAMES.length+'種類';$('mSet').classList.remove('show');$('mGuide').classList.add('show');$('mGuide').querySelector('.card').scrollTop=0};$('gdGo').onclick=$('gdSet').onclick=openGuide;
 $('instGo').onclick=doInstall; $('instSet').onclick=doInstall;
 $('instX').onclick=()=>{P.instHide=true;save();$('instBar').classList.remove('show')};
 if(isIOS()) showInstBar();
