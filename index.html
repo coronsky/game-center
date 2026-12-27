@@ -88,6 +88,20 @@ body[data-theme=natural] .plate.coin .in{left:32%;font-family:Georgia,serif;font
 .gd summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:14.5px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
 .gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"＋";font-size:16px}.gd details[open] summary::after{content:"－"}
 .gd ul{margin:0;padding:0 14px 12px 28px;font-size:13.5px;line-height:1.7}.gd li{margin-bottom:4px}
+#tour{position:fixed;inset:0;z-index:300;display:none;font-family:"Zen Maru Gothic",sans-serif;touch-action:none;color:#5a3d2b;--tm:#56705A;--tl:#c9a06a;--tb:#fffaf1}
+#tour.on{display:block}html.touring #mcSkinPop,html.touring #mcSizeTip{display:none!important}#tour *{box-sizing:border-box}
+#tour .hole{position:absolute;border-radius:16px;box-shadow:0 0 0 3px #ffd34a,0 0 0 200vmax rgba(20,10,5,.68);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+#tour .hole.no{box-shadow:0 0 0 200vmax rgba(20,10,5,.68)}
+#tour .bub{position:absolute;left:12px;right:12px;margin:0 auto;max-width:400px;background:var(--tb);border:3px solid var(--tl);border-radius:22px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#tour .trH{display:flex;align-items:center;gap:10px}#tour .trH img{width:50px;height:50px;object-fit:contain;flex:none}#tour .trH b{flex:1;font-size:17px;font-weight:900;line-height:1.35}#tour .trH small{font-size:12px;font-weight:700;opacity:.75;white-space:nowrap}
+#tour .tx{font-size:14.5px;line-height:1.7;font-weight:700;margin:6px 0 10px}
+#tour .op{display:flex;gap:8px;margin-bottom:10px}#tour .op:empty{display:none}
+#tour button{font:inherit;font-weight:900;font-size:14.5px;border-radius:16px;border:2px solid var(--tl);background:transparent;color:inherit;padding:10px 4px;flex:1;min-width:0;cursor:pointer}
+#tour .op button.on{background:#ffd34a;color:#5a2a00;border-color:#e0a520}
+#tour .nx{background:var(--tm)!important;border-color:var(--tm)!important;color:#fff!important;flex:1.6!important}
+#tour input{flex:1;min-width:0;width:100%;font:inherit;font-weight:700;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--tl);background:#fff;color:#5a3d2b;outline:none;touch-action:auto}
+#tour .ft{display:flex;gap:8px}#tour .ft button{white-space:nowrap}
+#tour[data-t=retro]{color:#ffe9b8;--tm:#b83a28;--tl:#d59a3a;--tb:#2f150a}#tour[data-t=neon]{color:#fff;--tm:#c72fa6;--tl:#3ff0ff;--tb:#140a38}
 .search{margin:12px 14px 0;display:none}
 .search.show{display:block}
 .search input{width:100%;border-radius:22px;border:2px solid var(--line);padding:10px 16px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);outline:none}
@@ -273,7 +287,7 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
     <button class="giftBtn" id="giftBtn" aria-label="ログインボーナス"></button>
   </section>
 
-  <button class="gdBar" id="gdGo"><img class="ei" src="img/rd/ic/memo.webp" alt=""><span><b>ゲームセンターの使い方</b><small>はじめての方は ここを見てね</small></span><i>▶</i></button>
+  <button class="gdBar" id="gdGo"><img class="ei" src="img/rd/ic/memo.webp" alt=""><span><b>ゲームセンターの遊び方</b><small>画面を 見ながら 案内するよ・設定も できるよ</small></span><i>▶</i></button>
   <section class="mis" id="mis" style="display:none"></section>
   <div class="instBar" id="instBar"><span><img class="ei" src="img/rd/ic/addhome.webp" alt=""> ホーム画面に追加すると、アプリみたいに開けるよ</span><button id="instGo">追加する</button><button class="x" id="instX"><img class="ei" src="img/rd/ic/close.webp" alt=""></button></div>
   <div class="search" id="search"><input id="q" type="search" placeholder="ゲームの名前でさがす"></div>
@@ -297,7 +311,7 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
   <div class="lb">プレイヤー名</div>
   <input class="txt" id="nameIn" maxlength="12" placeholder="ゲスト">
   <div class="row"><span>効果音</span><button class="sw" id="swSound"></button></div>
-  <button class="btn c" id="gdSet" style="margin-top:10px"><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの使い方</button>
+  <button class="btn c" id="gdSet" style="margin-top:10px"><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの遊び方</button>
   <button class="btn c" id="instSet" style="margin-top:10px">📲 ホーム画面に追加</button>
   <button class="btn c" id="updSet" style="margin-top:8px"><img class="ei" src="img/rd/ic/retry.webp" alt=""> 最新版に更新</button>
   <div class="acts"><button class="btn" data-close="mSet">とじる</button></div>
@@ -326,7 +340,8 @@ img.ei{display:inline-block!important;height:1.35em!important;width:auto!importa
 
 <!-- 使い方 -->
 <div class="modal" id="mGuide"><div class="card gd">
-  <h2><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの使い方</h2>
+  <h2><img class="ei" src="img/rd/ic/memo.webp" alt=""> ゲームセンターの遊び方</h2>
+  <button class="btn" id="gdTour" style="margin-bottom:12px">画面を 見ながら 案内してもらう</button>
   <div class="gdLead">コロンと ムーンと いっしょに、<b id="gdN"></b>の ゲームで 遊べるよ！<br>会員登録は いりません。ぜんぶ 無料です。</div>
   <details open><summary>ゲームの えらび方</summary><ul>
     <li>遊びたいゲームの <b>「あそぶ」</b>を 押すと 始まるよ。</li>
@@ -559,12 +574,56 @@ async function doInstall(){ actx();
    ? '<b>iPhone・iPadの場合（Safari）</b><br>① 画面下の <b>共有ボタン（□↑）</b> を押す<br>② <b>「ホーム画面に追加」</b> を選ぶ<br>③ 右上の <b>「追加」</b> を押す'
    : '<b>Androidの場合（Chrome）</b><br>① 右上の <b>︙ メニュー</b> を押す<br>② <b>「ホーム画面に追加」</b> または <b>「アプリをインストール」</b> を選ぶ<br>③ <b>「追加」</b> を押す';
   $('mInst').classList.add('show'); }
-const openGuide=()=>{actx();SFX.tap();$('gdN').textContent=GAMES.length+'種類';$('mSet').classList.remove('show');$('mGuide').classList.add('show');$('mGuide').querySelector('.card').scrollTop=0};$('gdGo').onclick=$('gdSet').onclick=openGuide;
+const openGuide=()=>{actx();SFX.tap();$('gdN').textContent=GAMES.length+'種類';$('mSet').classList.remove('show');$('mGuide').classList.add('show');$('mGuide').querySelector('.card').scrollTop=0};$('gdGo').onclick=$('gdSet').onclick=$('gdTour').onclick=()=>startTour();
 $('instGo').onclick=doInstall; $('instSet').onclick=doInstall;
 $('instX').onclick=()=>{P.instHide=true;save();$('instBar').classList.remove('show')};
 if(isIOS()) showInstBar();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const Q=store.get('p',{}); if(Q.coins!=null&&Q.coins!==P.coins){P.coins=Q.coins;drawPlayer()} drawMis(); } });
+// --- 遊び方：画面を 照らしながら 案内（その場で 設定も できる） ---
+const TR=document.createElement('div'); TR.id='tour';
+TR.innerHTML='<div class="hole"></div><div class="bub" role="dialog" aria-label="遊び方の案内"><div class="trH"><img alt=""><b></b><small></small></div><div class="tx"></div><div class="op"></div><div class="ft"></div></div>';
+document.documentElement.appendChild(TR); // bodyの 拡大（文字サイズ）の 影響を うけない所に 置く
+const tq=q=>TR.querySelector(q); let ti=0;
+const opts=(L,cur,fn)=>{const o=tq('.op'); o.innerHTML=''; L.forEach(([k,n])=>{const b=document.createElement('button'); b.textContent=n; b.className=k===cur()?'on':''; b.onclick=()=>{actx(); fn(k); SFX.tap(); opts(L,cur,fn); placeSoon()}; o.appendChild(b)})};
+const sizeNow=()=>{try{return localStorage.getItem('mc_size')||'m'}catch(e){return 'm'}};
+const sndOpts=()=>{ const o=tq('.op'), M=window.MCBGM; o.innerHTML=''; const mk=(n,on,f)=>{const b=document.createElement('button'); b.textContent=n+'：'+(on?'ON':'OFF'); b.className=on?'on':''; b.onclick=()=>{actx();f();setTimeout(()=>{if(TR.classList.contains('on')&&TOUR[ti].snd)sndOpts()},350)}; o.appendChild(b)};
+  if(M) mk('音楽',M.playing(),()=>M.toggle()); mk('効果音',P.sound,()=>{P.sound=!P.sound;save();drawSet();SFX.tap()}); };
+const TOUR=[
+ {d:1,t:'ようこそ！',x:()=>`コロンと ムーンの ゲームセンターへ！<br>${GAMES.length}種類の ゲームが あるよ。画面を 見ながら 案内するね。名前や 見た目も いっしょに 決めよう！`},
+ {d:2,q:['#plProf','#pinfo'],up:1,t:'名前を 決めよう',x:'ここに きみの 名前と ランクが 出るよ。あとから 変えても だいじょうぶ。',op(){const o=tq('.op');o.innerHTML='<input maxlength="12" placeholder="名前を 入れてね" aria-label="名前">';const n=o.firstChild;n.value=P.name;n.oninput=()=>{P.name=n.value.trim().slice(0,12);save();drawPlayer()};n.onkeydown=e=>{if(e.key==='Enter')n.blur()}}},
+ {d:1,q:['#hdrChip'],t:'見た目を えらぼう',x:'好きな スキンを 押してみてね。すぐに 変わるよ。いつでも 右上の ボタンで 変えられるよ。',op(){opts(THEMES.map(k=>[k,k==='neon'?'ネオン':TNAME[k]]),T,k=>{P.theme=k;save();render();drawSet();TR.dataset.t=k})}},
+ {d:2,q:['#mcSizeBtn'],t:'文字の 大きさ',x:'見やすい 大きさを えらんでね。',op(){opts([['s','小'],['m','中'],['l','大']],sizeNow,k=>{const b=$('mcSizeBtn');for(let i=0;b&&i<3&&sizeNow()!==k;i++)b.click()})}},
+ {d:1,snd:1,q:['#mcBgm'],t:'音楽と 効果音',x:'この 音符ボタンで、音楽を 止めたり 曲を 変えたり できるよ。',op:sndOpts},
+ {d:2,q:['#giftBtn'],t:'ログインボーナス',x:'プレゼント箱は 1日1回。押すと コインが もらえるよ。案内が 終わったら 押してみてね！'},
+ {d:1,q:['#plCoin','#pCoins'],t:'コイン',x:'ゲームで 遊ぶと コインが たまるよ。ためた 合計で ランクも 上がるよ。使っても ランクは 下がらないよ。'},
+ {d:2,q:['#exBtn'],t:'ワンコ図鑑ガチャ',x:'ためた コインで ワンコの カードを 集めよう。バッジや、曲を ふやせる ジュークボックスも ここだよ。'},
+ {d:1,q:['#mis'],t:'今日のミッション',x:'毎日 3つの おだいが 出るよ。クリアすると コインが もらえて、全部できたら ボーナス！'},
+ {d:2,q:['#tabs'],t:'ゲームを さがす',x:'新作・パズル・対戦・アクションなどに 分けて 見られるよ。'},
+ {d:1,q:['#list>a'],t:'ゲームで 遊ぶ',x:'遊びたい ゲームを 押すと 始まるよ。ハートを 押すと お気に入りに 入って、先頭に ならぶよ。'},
+ {d:2,q:['.nb[data-n=cont]'],t:'つづきから',x:'さいごに 遊んだ ゲームを すぐに 開けるよ。'},
+ {d:1,q:['.nb[data-n=set]'],t:'せってい',x:'記録は この スマホ・パソコンの中に 残るよ。機種変更の 前には、ここの「データのバックアップ・引っ越し」で 保存してね。'},
+ {d:2,t:'じゅんび できたよ！',x:'これで 案内は おしまい。この 案内は「ゲームセンターの遊び方」から いつでも 見られるよ。さあ、遊ぼう！'}];
+const tTarget=()=>{for(const q of TOUR[ti].q||[]){const e=document.querySelector(q);if(e&&e.getClientRects().length&&e.offsetWidth)return e}return null};
+// ブラウザによって bodyを 拡大したときの 座標の 数え方が ちがうので、目印で はかって 直す
+function tRect(e){const m=document.createElement('i');m.style.cssText='position:fixed;left:100px;top:0;width:1px;height:1px';document.body.appendChild(m);const l=m.getBoundingClientRect().left||100;m.remove();const z=(parseFloat(document.body.style.zoom)||1)*100/l,r=e.getBoundingClientRect();return {x:r.left*z,y:r.top*z,w:r.width*z,h:r.height*z}}
+function tPlace(){ if(!TR.classList.contains('on'))return; const h=tq('.hole'),b=tq('.bub'),W=innerWidth,H=innerHeight,e=tTarget(),bh=b.offsetHeight;
+  if(!e){h.className='hole no';h.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0`;b.style.top=Math.max(10,(H-bh)/2)+'px';return}
+  const r=tRect(e),p=6,x=Math.max(4,r.x-p),y=Math.max(4,r.y-p),w=Math.min(W-4,r.x+r.w+p)-x,hh=Math.min(H-4,r.y+r.h+p)-y; h.className='hole'; h.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px`;
+  const dn=y+hh+14,up=y-14-bh; let ty=TOUR[ti].up&&up>=8?up:dn+bh<=H-8?dn:up>=8?up:H-bh-8; b.style.top=Math.max(8,ty)+'px'; }
+function placeSoon(){tPlace();[80,300,800].forEach(t=>setTimeout(tPlace,t))}
+function tScroll(){const e=tTarget(); if(!e){return} if(e.closest('.bnav'))return; if(ti<=6){window.scrollTo(0,0);return} window.scrollBy(0,tRect(e).y-54)}
+function tShow(){ const s=TOUR[ti],L=TOUR.length-1; TR.dataset.t=T(); tq('.trH img').src=s.d===1?'img/colon.webp':'img/moon.webp'; tq('.trH b').textContent=s.t; tq('.trH small').textContent=ti&&ti<L?ti+' / '+(L-1):''; tq('.tx').innerHTML=typeof s.x==='function'?s.x():s.x; tq('.op').innerHTML=''; if(s.op)s.op();
+  const f=tq('.ft'); f.innerHTML=''; const B=(n,c,fn)=>{const b=document.createElement('button');b.textContent=n;b.className=c;b.onclick=()=>{actx();SFX.tap();fn()};f.appendChild(b)};
+  if(!ti){B('文章で 読む','',()=>{tEnd();openGuide()});B('とじる','',tEnd);B('はじめる','nx',()=>tGo(1))}
+  else if(ti===L){B('もどる','',()=>tGo(-1));B('遊ぶ！','nx',()=>{tEnd();window.scrollTo({top:0,behavior:'smooth'})})}
+  else{B('おわる','',tEnd);B('もどる','',()=>tGo(-1));B('つぎへ','nx',()=>tGo(1))}
+  tScroll(); placeSoon(); }
+function tGo(d){ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur(); ti=Math.max(0,Math.min(TOUR.length-1,ti+d)); tShow(); }
+function tEnd(){ TR.classList.remove('on'); document.documentElement.classList.remove('touring'); }
+function startTour(){ actx();SFX.tap(); document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); ti=0; TR.classList.add('on'); document.documentElement.classList.add('touring'); tShow(); }
+addEventListener('resize',()=>placeSoon()); addEventListener('scroll',tPlace,{passive:true});
+TR.addEventListener('touchmove',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()},{passive:false}); TR.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 window.MC_HOST={P,save,addCoins,toast,drawPlayer,SFX,actx};
 render(); drawMis();
 })();
