@@ -228,7 +228,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
           <li>長時間続けて遊ぶときは、ときどき休憩してください。</li>
           <li>音が出ます。まわりに気をつけて、右上のボタンで音を消せます。</li>
           <li>名前やメールアドレスなどの個人情報は集めていません。ベストスコアや迷子札の記録は、お使いのスマホ・ブラウザの中だけに保存されます。ブラウザのデータを消すと記録も消えます。</li>
-          <li>通信量は最初に開いたとき約0.4MBです。</li>
+          <li>通信量は最初に開いたとき約0.4MBです。あそびかたの動画を見ると、さらに約0.5MBかかります。</li>
           <li>おすすめの環境:iPhone の Safari、Android の Chrome(どちらも最新版)。古い機種では動きがゆっくりになることがあります。</li>
           <li>このゲームを使ったことによるトラブルや損害について、制作者は責任を負いかねます。内容は予告なく変更・終了することがあります。</li>
           <li>イラスト・画像の無断転載や再配布はご遠慮ください。遊んだ記録の画像をSNSでシェアするのは大歓迎です。</li>
@@ -266,6 +266,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
   <div class="hint">画面タップ/スペース/↑ でジャンプ ・ X でわざ ・ C でこうたい(エキスパート) ・ P でひとやすみ ・ M で音</div>
 </div>
 
+<script src="../tutor.js"></script>
 <script>
 const SITE_URL='https://coronsky.github.io/osanpo-run/';
 // ショップのURLを入れると、図鑑にリンクが出ます
@@ -525,11 +526,38 @@ function placeEnemy(cx,s,rain){
 }
 const enemyY=e=>e.type==='crow'?e.y:e.gy+(e.ty||0)-e.h/2;
 
+/* ---------- 1かい目：チュートリアル（手前で とまって、おなじ 動きを したら すすむ） ---------- */
+let TO=null;
+function tutO(){
+  $('manual').hidden=true;newGame('normal');const k=G.char,colon=k==='colon';
+  // 決まった コース：おやつ → 谷 → 敵 → 高い台 → いが栗
+  G.ground=[{x0:-200,x1:1240,y:0},{x0:1345,x1:5200,y:0}];G.genX=5200;G.lastY=0;G.first=false;G.enemies=[];G.puds=[];G.treats=[];G.nextTagX=Math.max(G.nextTagX,6500);G.nextGoldX=Math.max(G.nextGoldX,6500);
+  for(let i=0;i<5;i++)addTreat(720+i*32,-70-Math.sin(i/4*Math.PI)*46,'boro');for(let i=0;i<5;i++)addTreat(1235+i*28,-60-Math.sin(i/4*Math.PI)*60,'boro');
+  G.plats=[{x0:2560,x1:2760,y:-98}];addTreat(2600,-124,'boro');addTreat(2650,-124,'bone');addTreat(2700,-124,'boro');for(let i=0;i<8;i++)addTreat(3850+i*70,-26,i%4===3?'sasami':'boro');
+  G.enemies.push({type:'vac',x:1960,gy:0,dir:0,s0:1900,s1:2020,w:44,h:30},{type:'burr',x:3330,gy:0,w:26,h:24});
+  const wx=()=>G.worldX+PX,T=TO={hold:false,ok:'',can:a=>T.hold&&T.ok===a};let base=0;
+  const run=x=>({quiet:1,enter(){T.hold=false},when:()=>wx()>=x});
+  const jump=(t,x)=>({t,x,hole:'#jumpBtn',ok:'#cv,#jumpBtn',tap:1,light:1,top:54,nos:1,enter(){T.hold=true;T.ok='j'},when:()=>{if(P.buffer>0){T.hold=false;return true}return false}});
+  const all='#cv,#jumpBtn,#skillBtn';
+  MCTut.start([
+    {t:'お散歩に しゅっぱつ！',x:`${CH[k].name}は 右へ <b>自動で</b> 走るよ。操作は <b>ジャンプ</b>と <b>わざ</b>の 2つだけ！`,btn:'やってみる',enter(){T.hold=true;T.ok=''}},
+    run(620),jump('ジャンプ！','ジャンプボタンか、画面を <b>タップ</b>してね。空の おやつを 取ろう。'),
+    run(1165),jump('谷を とびこえよう','道が とぎれているよ！ 落ちると ハートが へっちゃう。'),
+    run(1960-150),jump('敵は 上から ふもう',colon?'そうじ機や カラスは、<b>上から ふむ</b>と たおせるよ。':'そうじ機や カラスは、<b>上から ふむ</b>と たおせるよ。'),
+    run(2430),jump('ながおしで 高く！',colon?'ボタンを <b>長く おす</b>と、高く とべるよ。台の 上の 骨ガムを 取ろう。':'ボタンを <b>長く おす</b>と 高く とべて、ふわっと おりるよ。台の 上の 骨ガムを 取ろう。'),
+    run(3330-(colon?120:200)),
+    {t:colon?'わざ「ダッシュ」':'わざ「シャボン」',x:colon?'とげとげの いが栗は ふめないよ。<b>ダッシュ</b>の 体当たりで たおそう！':'とげとげの いが栗は ふめないよ。<b>シャボン</b>は 1回だけ 守ってくれるよ！',hole:'#skillBtn',ok:'#skillBtn',tap:1,light:1,top:54,nos:1,enter(){T.hold=true;T.ok='s';G.cd[k]=0},when:()=>{if(P.dashT>0||P.shield>0){T.hold=false;return true}return false}},
+    run(3640),
+    {t:'じゅんび OK！',x:'ハートは 3つ。<b>1000mごと</b>に お掃除ロボが 来るから、3回 ふんで やっつけよう！',btn:'このまま 走る！',enter(){T.hold=true;T.ok=''}}
+  ],{img:CARD[k],end(sk){MCTut.mark('osanpo');const on=!!TO;TO=null;P.holding=false;if(sk&&on)newGame('normal')}});
+}
+MCTut.video($('manual').querySelector('.man'),'osanpo','さいしょの お散歩の うごき',()=>tutO());
+
 /* ---------- input ---------- */
-function press(){if(G.state!=='play')return;P.holding=true;P.buffer=.13;}
+function press(){if(G.state!=='play'||(TO&&!TO.can('j')))return;P.holding=true;P.buffer=.13;}
 function release(){if(G.state!=='play')return;P.holding=false;if(P.vy<-220)P.vy*=.55;}
 function skill(){
-  if(G.state!=='play'||G.cd[G.char]>0)return;const ch=CH[G.char];
+  if(G.state!=='play'||G.cd[G.char]>0||(TO&&!TO.can('s')))return;const ch=CH[G.char];
   if(G.char==='moon'){sfx('shield');P.shield=7;pop(G.worldX+PX,P.py-96,'シャボン!','#3b7fd1');}
   else{sfx('dash');P.dashT=.65;P.vy=Math.min(P.vy,0);pop(G.worldX+PX,P.py-96,'ダッシュ!','#c06a1c');G.shake=.15;}
   G.cd[G.char]=ch.cd;
@@ -567,8 +595,8 @@ addEventListener('keydown',e=>{
   if(e.key==='m'||e.key==='M'){audioInit();setMute(!AU.muted);}
 });
 addEventListener('keyup',e=>{if([' ','ArrowUp','w','W','z','Z'].includes(e.key))release();});
-$('startBtn').onclick=()=>newGame('normal');$('expertBtn').onclick=()=>newGame('expert');$('dailyBtn').onclick=()=>newGame('daily');$('retryBtn').onclick=()=>newGame(G.mode);
-function toMenu(){bgmStop();for(const id of ['over','pause','shareView','zukan','manual'])$(id).hidden=true;$('title').hidden=false;$('pauseBtn').hidden=true;G.state='title';G.camY=-LH*CAMF;showBest();}
+$('startBtn').onclick=()=>MCTut.done('osanpo')?newGame('normal'):tutO();$('expertBtn').onclick=()=>newGame('expert');$('dailyBtn').onclick=()=>newGame('daily');$('retryBtn').onclick=()=>newGame(G.mode);
+function toMenu(){if(TO){TO=null;MCTut.end(true)}bgmStop();for(const id of ['over','pause','shareView','zukan','manual'])$(id).hidden=true;$('title').hidden=false;$('pauseBtn').hidden=true;G.state='title';G.camY=-LH*CAMF;showBest();}
 $('menuBtn').onclick=toMenu;$('quitBtn').onclick=toMenu;
 function pause(){if(G.state!=='play')return;G.state='pause';bgmStop();$('pause').hidden=false;}
 $('pauseBtn').onclick=pause;
@@ -1099,7 +1127,7 @@ function draw(){
 let last=performance.now();
 function loop(now){const dt=Math.max(0,Math.min((now-last)/1000,.033));last=now;
   if(G.state!=='pause')themeTick(dt);
-  if(G.state==='play')update(dt);
+  if(G.state==='play'){if(!(TO&&TO.hold)){update(dt);if(TO)G.hp[G.char]=G.maxHp;}}
   else if(G.state==='title'){G.t+=dt;G.worldX+=90*dt;G.camY=-LH*CAMF;}
   else if(G.state==='over')G.t+=dt;
   draw();requestAnimationFrame(loop);}

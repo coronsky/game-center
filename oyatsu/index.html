@@ -110,6 +110,7 @@ body[data-skin=neon] .grid button span{text-shadow:0 0 5px #000a}
 <div class="row"><button class="btn" id="nx">つぎへ</button><button class="btn" id="re3">★3に ちょうせん！</button><button class="btn sub" id="ag">ばんめんを みる</button><button class="btn sub" id="rs">ステージえらび</button></div></div></div>
 
 <script src="engine.js"></script>
+<script src="../tutor.js"></script>
 <script>
 const {W,H,FLOOR,R,ITEMS,DOG,STAGES,World,itemSeg,dogGeo,REACH}=ENG,$=id=>document.getElementById(id);
 const cv=$('cv'),x=cv.getContext('2d'),DPR=Math.min(3,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
@@ -306,6 +307,7 @@ function tutGhost(){if(!tut||tut.see||(tut.i!==3&&tut.i!==4))return;const g=st.s
 function tutHand(){if(!tut||tut.see||mode||!HAND.complete||!HAND.naturalWidth||(tut.i!==3&&tut.i!==4))return;const it=placed[0],g=st.sol[0];if(!it)return;const u=((performance.now()-tut.t0)/1700)%1,e=Math.min(1,u*1.35),q=e*e*(3-2*e);let px,py;
  if(tut.i===3){px=it.x+(g.x-it.x)*q;py=it.y+(g.y-it.y)*q}else{const a=(it.a+(g.a-it.a)*q)*Math.PI/180;px=g.x+42*Math.cos(a);py=g.y-42*Math.sin(a)}
  const z=46;x.save();x.globalAlpha=u>.88?(1-u)/.12:1;x.drawImage(HAND,px-z*.4,py-2,z,z*HAND.naturalHeight/HAND.naturalWidth);x.restore()}
+MCTut.video('#mHow .how','oyatsu','ステージ1の うごき');
 addEventListener('resize',tutPlace);addEventListener('scroll',tutPlace,{passive:true});
 
 /* ---------- 描画 ---------- */

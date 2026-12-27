@@ -323,6 +323,13 @@ html body .panel{margin:4px 0 0!important}
   <div class="acts" style="flex-wrap:wrap"><button class="btn c" data-close="mRes">盤面を見る</button><button class="btn g" id="bAgain">もう一回！</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="mHow"><div class="card help"><h2>❓ あそびかた</h2>
+<p>マレット（まるい ワンコ）を ゆびで 動かして、パックを 相手の ゴールへ 打ちこもう！ 先に 決まった点を とったら 勝ちだよ。</p>
+<p><b>アイテム</b>：打ったパックを あてると つかえるよ。<br>⚡ パックが ビュンと はやくなる<br>❄️ 相手が しばらく こおる<br>🐾 パックが 1つ ふえる</p>
+<p><b>ギミック</b>：クッションは パックを はじき、おじゃまは 左右に 動くよ。</p>
+<p><b>ぼうけん</b>：全5ステージ。勝つたびに 相手が 強くなって、さいごは ボスの ドラゴン！</p>
+<div class="acts"><button class="btn g" data-close="mHow">わかった！</button></div></div></div>
+<script src="../tutor.js"></script>
 <script>(()=>{
 const PK={dog:'colon',order:'first'};
 function askPick(onGo,o){ o=o||{};
@@ -451,8 +458,9 @@ function stepPhys(dt){ const out=[];
     collide(p,m1,1); collide(p,m2,2);
     if(p.y<WY-PR*.3) out.push([p,1]); else if(p.y>GH-WY+PR*.3) out.push([p,2]); }
   return out; }
+let TA=0,TAi=0; // 1面の チュートリアル中
 function goal(by,p){ state='goal'; goalT=1.5; lastBy=by; sc[by-1]++; SFX.ok(); try{ bark(by) }catch(e){}
-  burstAt(innerWidth/2,innerHeight*.45,['🐾','✨','🦴'],8,90); pucks=pucks.filter(q=>q!==p); if(sc[by-1]>=E.win){ over(by); } }
+  burstAt(innerWidth/2,innerHeight*.45,['🐾','✨','🦴'],8,90); pucks=pucks.filter(q=>q!==p); if(!TA&&sc[by-1]>=E.win){ over(by); } }
 function over(w){ state='over'; const me=w===1; let o;
   if(mode==='pvp'){ SFX.win(); confetti(['🐾','⭐']); o={title:w===1?'コロンの勝ち！':'ムーンの勝ち！',msg:'いい勝負だったね！',rec:'',btn:'もう一回！'}; afterFn=()=>start(); }
   else if(mode==='free'){ if(me){ P.wins++; sv(); report('win',{lv}); SFX.win(); confetti(['🐾','⭐','✨']); } else SFX.lose();
@@ -464,23 +472,23 @@ function over(w){ state='over'; const me=w===1; let o;
   $('bAgain').textContent=o.btn;
   showResult({winner:w,title:o.title,score:sc[0]+' - '+sc[1],msg:o.msg,rec:o.rec,delay:900}); }
 const ITM={bolt:{e:'⚡'},ice:{e:'❄️'},paw:{e:'🐾'}};
-function applyItem(t,who){ SFX.ok(); const opp=who===1?m2:m1;
+function applyItem(t,who){ SFX.ok(); TAi++; const opp=who===1?m2:m1;
   if(t==='bolt'){ for(const p of pucks){ const s=Math.hypot(p.vx,p.vy)||1; const k=Math.max(520,s*1.5)/s; p.vx*=k; p.vy*=k; capV(p,820); } }
   else if(t==='ice'){ opp.frz=1.6; }
   else if(t==='paw'){ const a=Math.random()*Math.PI*2; pucks.push(newPuck(GW/2,MID,Math.cos(a)*220,Math.sin(a)*220,true)); } }
-function update(dt){
+function update(dt){ if(TA==='hold') return; if(TA){ m2.frz=m2.frz>0?.2:0; m2.x=88; m2.y=90; itemT=99; }
   if(state==='count'){ cd-=dt; tgt1=clampM(m1,tgt1,false); moveM(m1,tgt1,1400,dt,false); if(E.pvp) moveM(m2,tgt2,1400,dt,true); if(cd<=0){ state='play'; tStart=Date.now(); SFX.ok(); } return; }
   if(state==='goal'){ goalT-=dt; moveM(m1,{x:GW/2,y:GH-90},500,dt,false); moveM(m2,{x:GW/2,y:90},500,dt,true);
-    if(goalT<=0&&sc[0]<E.win&&sc[1]<E.win){ serve(lastBy===1?2:1); state='play'; } return; }
+    if(goalT<=0&&(TA||sc[0]<E.win&&sc[1]<E.win)){ serve(TA?1:lastBy===1?2:1); state='play'; } return; }
   if(state!=='play') return;
   m1.frz=Math.max(0,m1.frz-dt); m2.frz=Math.max(0,m2.frz-dt);
   const sub=3,h=dt/sub;
   for(let s=0;s<sub;s++){
     moveM(m1,tgt1,1400,h,false);
-    if(E.pvp) moveM(m2,tgt2,1400,h,true); else { aiThink(h); moveM(m2,{x:ai.tx,y:ai.ty},E.sp,h,true); }
+    if(E.pvp) moveM(m2,tgt2,1400,h,true); else if(!TA){ aiThink(h); moveM(m2,{x:ai.tx,y:ai.ty},E.sp,h,true); }
     const res=stepPhys(h); if(res.length){ const [p,by]=res[0]; goal(by,p); return; } }
   for(const o of obs){ if(o.mv){ o.x+=o.vx*dt; if(o.x<50){o.x=50;o.vx=Math.abs(o.vx)} if(o.x>GW-50){o.x=GW-50;o.vx=-Math.abs(o.vx)} } }
-  for(const p of pucks){ const sp=Math.hypot(p.vx,p.vy); p.stall=sp<35?p.stall+dt:Math.min(0,p.stall); if(p.rx==null){ p.rx=p.x; p.ry=p.y; p.rt=0; } if(Math.hypot(p.x-p.rx,p.y-p.ry)>28){ p.rx=p.x; p.ry=p.y; p.rt=0; } else { p.rt+=dt; if(p.rt>1.8){ p.stall=3; p.rt=0; } } if(p.stall>2){ p.stall=-1.5; p.rx=null; if(p.extra){ p.life=0; } else { p.x=GW/2; p.y=MID; const d=(lastBy===1?-1:1); p.vx=(Math.random()*120-60); p.vy=d*200; p.last=0; burstAt(innerWidth/2,innerHeight*.5,['✨','🐾'],6,70); } sfxHit(150); } }
+  for(const p of pucks){ const sp=Math.hypot(p.vx,p.vy); p.stall=sp<35?p.stall+dt:Math.min(0,p.stall); if(p.rx==null){ p.rx=p.x; p.ry=p.y; p.rt=0; } if(Math.hypot(p.x-p.rx,p.y-p.ry)>28){ p.rx=p.x; p.ry=p.y; p.rt=0; } else { p.rt+=dt; if(p.rt>1.8){ p.stall=3; p.rt=0; } } if(p.stall>2){ p.stall=-1.5; p.rx=null; if(p.extra){ p.life=0; } else { p.x=GW/2; p.y=MID; const d=TA?1:(lastBy===1?-1:1); p.vx=(Math.random()*120-60); p.vy=d*200; p.last=0; burstAt(innerWidth/2,innerHeight*.5,['✨','🐾'],6,70); } sfxHit(150); } }
   for(const p of pucks){ if(p.extra){ p.life-=dt; } } pucks=pucks.filter(p=>!(p.extra&&p.life<=0));
   itemT-=dt; if(itemT<=0&&!items.length){ const k=['bolt','ice','paw'][(Math.random()*3)|0]; items.push({t:k,x:60+Math.random()*(GW-120),y:GH*.4+Math.random()*GH*.2,life:9}); itemT=(E.boss?4:7)+Math.random()*4; }
   for(const it of items){ it.life-=dt; for(const p of pucks){ if(p.last&&Math.hypot(p.x-it.x,p.y-it.y)<PR+18){ it.life=0; applyItem(it.t,p.last); } } } items=items.filter(i=>i.life>0);
@@ -522,7 +530,8 @@ mm.innerHTML=`<div class="card" style="text-align:center"><h2>🏒 エアホッ�
 <div class="lb">フリー対戦</div><div class="mrow" id="mkLv"></div>
 <button class="btn c" id="mkPvp" style="width:100%;margin:6px 0 10px">👥 ふたり対戦</button>
 <div class="lb">ギミック（フリー・ふたり）</div><div class="mrow" id="mkGm"></div>
-<button class="btn c" id="mkSet" style="width:100%;margin-top:10px">⚙ おと・せってい</button></div>`;
+<button class="btn c" id="mkHow" style="width:100%;margin-top:10px">❓ あそびかた</button>
+<button class="btn c" id="mkSet" style="width:100%;margin-top:6px">⚙ おと・せってい</button></div>`;
 document.body.appendChild(mm);
 const sty=document.createElement('style'); sty.textContent='.mrow{display:flex;gap:6px}.mrow button{flex:1;padding:9px 2px;border:2px solid #e2cfb2;border-radius:12px;background:#fffaf1;font:inherit;font-weight:900;font-size:13px;color:#5a3d2b;cursor:pointer}.mrow button.on{background:#56705A;color:#fff;border-color:#56705A}.card .lb{font-size:12px;font-weight:900;opacity:.7;margin:2px 0 4px}'; document.head.appendChild(sty);
 function menuSync(){ $('mkStory').textContent=st>0?'⚔️ ぼうけん つづきから（STAGE '+(st+1)+'）':'⚔️ ぼうけん（スタート）'; $('mkNew').style.display=st>0?'':'none';
@@ -530,8 +539,22 @@ function menuSync(){ $('mkStory').textContent=st>0?'⚔️ ぼうけん つづ�
   $('mkGm').innerHTML=['なし','🧸クッション','🌀おじゃま'].map((n,i)=>`<button data-i="${i}" class="${i===GM?'on':''}">${n}</button>`).join('');
   $('mkLv').querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();mode='free';lv=+b.dataset.i;P.lv=lv;sv();closeM('mMenu');start()});
   $('mkGm').querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();GM=+b.dataset.i;P.gm=GM;sv();menuSync()}); }
-$('mkStory').onclick=()=>{actx();SFX.tap();mode='story';closeM('mMenu');start()};
-$('mkNew').onclick=()=>{actx();SFX.tap();st=0;P.st=0;sv();mode='story';closeM('mMenu');menuSync();start()};
+// ---- 1面：チュートリアル
+function tutA(){ document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show')); mode='story'; st=0; start(); state='play'; cd=0; TA='hold'; TAi=0; pucks=[]; let mvd=0,lx=m1.x,ly=m1.y;
+  const box=(x0,y0,x1,y1)=>()=>{ const r=cv.getBoundingClientRect(),f=r.width/GW; return [r.left+x0*f,r.top+y0*f,r.left+x1*f,r.top+y1*f]; };
+  MCTut.start([{t:'エアホッケー！',x:'下の コロンを 動かして、パックを <b>上の ゴール</b>へ 打ちこもう。先に 3点 とったら 勝ちだよ。',hole:box(GW/2-GOAL/2,8,GW/2+GOAL/2,WY+8),btn:'やってみる'},
+   {t:'コロンを 動かそう',x:'画面を おさえたまま、ゆびを 動かしてね。',hole:box(WX,MID,GW-WX,GH-WY),ok:'#cv',light:1,top:6,enter:()=>{TA=1;lx=m1.x;ly=m1.y},when:()=>{ mvd+=Math.hypot(m1.x-lx,m1.y-ly); lx=m1.x; ly=m1.y; return mvd>130; }},
+   {t:'パックを 打とう',x:'コロンを パックに <b>ぶつける</b>と、はじけて とんでいくよ！',hole:()=>{ const p=pucks[0]; return p?box(p.x-26,p.y-26,p.x+26,p.y+26)():null; },ok:'#cv',light:1,top:6,enter:()=>{ pucks=[newPuck(GW/2,GH*.63)]; },when:()=>pucks.some(p=>p.last===1)},
+   {t:'ゴールを ねらおう',x:'上の ゴールに 入れてみよう！ いまは 相手が 休んでいるよ。',hole:box(GW/2-GOAL/2,8,GW/2+GOAL/2,WY+8),ok:'#cv',light:1,when:()=>sc[0]>0},
+   {t:'アイテムを つかおう',x:'打った パックを <b>アイテムに あてる</b>と つかえるよ。これは パックが ビュンと はやくなる イナズマ！',hole:()=>{ const t=items[0]; return t?box(t.x-26,t.y-26,t.x+26,t.y+26)():null; },ok:'#cv',light:1,top:6,enter:()=>{TAi=0},when:()=>{ if(state==='play'&&!items.length&&!TAi) items=[{t:'bolt',x:GW/2,y:MID-40,life:1e9}]; return TAi>0; }},
+   {t:'じゅんび OK！',x:'ほかにも、相手を こおらせる <b>こおり</b>や、パックが ふえる <b>肉球</b>が 出るよ。ねこさんと 3点 しょうぶだ！',btn:'しょうぶ スタート！'}],
+   {end:()=>{ MCTut.mark(GID); TA=0; start(); }}); }
+const story=()=>{ if(st===0&&!MCTut.done(GID)) tutA(); else start(); };
+MCTut.video('#mHow .card','airhockey','ステージ1の うごき',()=>{closeM('mHow');tutA()}); { const h=$('mHow').querySelector('h2'),f=$('mHow').querySelector('.mcVid'); h.after(f); }
+$('mkHow').onclick=()=>{actx();SFX.tap();closeM('mMenu');openM('mHow')};
+$('mHow').querySelector('[data-close]').addEventListener('click',()=>{menuSync();openM('mMenu')});
+$('mkStory').onclick=()=>{actx();SFX.tap();mode='story';closeM('mMenu');story()};
+$('mkNew').onclick=()=>{actx();SFX.tap();st=0;P.st=0;sv();mode='story';closeM('mMenu');menuSync();story()};
 $('mkPvp').onclick=()=>{actx();SFX.tap();mode='pvp';closeM('mMenu');start()};
 $('mkSet').onclick=()=>{closeM('mMenu');syncHelp();openM('mHelp')};
 $('bMenu').onclick=()=>{actx();SFX.tap();menuSync();openM('mMenu')};

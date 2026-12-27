@@ -136,6 +136,7 @@ body[data-vt=natural] #title .box h2{display:none}body[data-vt=natural] #title .
   <div class="ov" id="over"><div class="wf res"><div class="hd"><img id="ovh" alt="" style="display:none"><b class="hdt" id="ot">ゲームオーバー</b></div><div class="in"><div class="scr ctr"><img id="ovimg" alt=""><div class="phr" id="op"></div><div class="big" id="os"></div><div id="om"></div></div><div class="pbr"><button class="pb cr" id="ob">メニュー</button><button class="pb" id="oa">もう一回！</button></div></div></div></div>
  </div>
 </div>
+<script src="../tutor.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 document.body.dataset.vt='natural'
@@ -265,6 +266,7 @@ function tuTick(){if(tu.w)return true;const L=TUL[tu.i];if(!L||dog.z<L.z-tuD(L)|
 function tuAct(k){if(!tu||tu.free)return true;if(!tu.w||tu.w.a!==k)return false;tu.w=null;tu.i++;tuShow(null);note(['いいね！','じょうず！','そのちょうし！','ナイス！'][tu.i%4]);return true}
 $('tuN').onclick=()=>{if(!tu||!tu.w)return;if(tu.w.a==='end'){LS.set('mcr3_tut',1);start();return}tu.w=null;tu.i++;tuShow(null)};
 $('tuS').onclick=()=>{LS.set('mcr3_tut',1);start()};
+MCTut.video('#hw .scr','run3d','チュートリアルの うごき');
 /* ---- 入力 ---- */
 function lane(d){if(st!=='play'||!tuAct('lane'))return;dog.lane=Math.max(-1,Math.min(1,dog.lane+d));se('lane',.12,()=>tone(520,.06,'triangle',.05))}
 function jump(){if(st!=='play'||flyT>0||!tuAct('jump'))return;if(!dog.air){jumpN++;dog.vy=who==='colon'?10.4:9.2;dog.air=true;dog.slideT=0;se('jump',.9,()=>tone(660,.12,'square',.04))}}

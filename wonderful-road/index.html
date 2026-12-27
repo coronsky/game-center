@@ -389,6 +389,8 @@ body.demo #play>*:not(#cv){visibility:hidden!important}
 .ctl #bL,.ctl #bR{width:92px!important;height:92px!important}
 body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 /* あそびかた：1まいずつ スライド */
+#res .mcVid{margin:0 0 6px}#res .mcVid video{width:104px}#res .mcVid button{margin-top:3px;padding:6px 12px;font-size:12.5px}
+
 .hsl{overflow:hidden;touch-action:pan-y;width:100%;user-select:none;-webkit-user-select:none}
 .htr{display:flex;width:100%}
 .hsd{flex:0 0 100%;box-sizing:border-box;padding:2px 6px;text-align:center}
@@ -460,7 +462,7 @@ const _st=document.currentScript.previousElementSibling,_css=_st.textContent;_st
  <div class="ctl"><button id="bL" class="ib" data-b="img/btn/left.webp?v=4"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo" aria-label="ターボ"><b>3</b></button></div><button id="bR" class="ib" data-b="img/btn/right.webp?v=4"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
-<script src="../coins.js"></script><script type="text/plain" class="late">
+<script src="../tutor.js"></script><script src="../coins.js"></script><script type="text/plain" class="late">
 // もと lab/cars/common.js
 // 車ゲーム（ラボ叩き台）共通：画像・車の絵・音・画面
 const $=id=>document.getElementById(id);
@@ -679,7 +681,20 @@ function gen(c,R,mode,loop){const O=[],ws=[],no=[],nz=[],len=Math.min(c.len,3000
 // まえの ゲームの 「ハンドルを 押したまま」「リカバリー 表示」などを のこさない
 function inReset(){IN.l=IN.r=IN.a=0;IN.tx=null;drag=null;['bL','bR'].forEach(k=>$(k)&&$(k).classList.remove('on','hint'));['rec','warn','carr','zl','zr','radio'].forEach(k=>$(k)&&$(k).classList.remove('on'));if($('carr'))$('carr').dataset.s='';if($('tip')){clearTimeout(tip.t);$('tip').innerHTML=''}}
 addEventListener('blur',()=>{IN.l=IN.r=0;IN.tx=null});
-function start(si,mode){inReset();Object.values(JGA).forEach(a=>{if(!a._un)a.pause()});const daily=mode==='daily',end=mode==='end';let c;{const vb=$('vbd');if(vb)vb.remove()}{const ce=$('catch');if(ce)ce.classList.remove('on')}
+// ===== ステージ1：チュートリアル（ハンドル → ギア → ガソリン → よける → リカバリー） =====
+function tutD(){const g=G,me=G.me;S.tut=1;S.seen=S.seen||{};S.seen[0]=1;save();g.pause=1;g.tu={};g.O=g.O.filter(o=>o.s>9500||['rest','tunnel','bridge'].includes(o.t));g.TR=g.TR.filter(t=>t.sp>9500);g.cv=(g.cv||[]).filter(q=>q[0]>9500);g._rs=null;g._gh=1;
+ const T=g.tu,can=()=>{if(!T.can||T.can.done||T.can.s<me.s-40){T.can={t:'bone',s:me.s+900,lane:me.x>0?-.5:.5};g.O.push(T.can);g.O.sort((a,b)=>a.s-b.s);g.gi=0}},car=()=>{const p=trPick('car',1),x=Math.max(-30,Math.min(30,me.x));T.car={im:p.id,L:p.L,Wd:p.Wd,hl:p.L*.45,hw:p.Wd*.42,s:me.s+760,ty:'car',x,lane:x,v:VMAX*.3,col:'#e33',e:'🐶',wv:0,bl:0,mv:0,tg:x,R:rng(5)};g.tr.push(T.car)};
+ const w={quiet:1,enter(){g.pause=0},when:()=>g.state==='run'&&g.t>.8},P={light:1,top:96,nos:1};
+ MCTut.start([{t:'ドライブへ しゅっぱつ！',x:'車は <b>自動で</b> 走るよ。ハンドルを きって、ゴールまで ドライブしよう！',btn:'やってみる'},w,
+  {...P,t:'みぎへ',x:'▶ ボタンを <b>おしつづける</b>か、画面を みぎへ なぞってね。',hole:'#bR',ok:'#bR,#cv',tap:1,when:()=>me.x>30},
+  {...P,t:'ひだりへ',x:'こんどは ◀ で ひだりへ！',hole:'#bL',ok:'#bL,#cv',tap:1,when:()=>me.x<-30},
+  {...P,t:'ギアを HIGHに',x:'ギアを <b>HIGH</b>に すると スピード アップ！ あぶない時は LOWに もどそう。',hole:'#bG',ok:'#bG',tap:1,when:()=>S.gear==='hi'},
+  {...P,t:'ガソリン缶を とろう',x:'走ると ガソリンが へるよ。道の <b>ガソリン缶</b>を とって 回復しよう！',ok:'#bL,#bR,#cv',enter(){T.b=g.r.bGot;can()},when:()=>{can();return g.r.bGot>T.b}},
+  {...P,t:'前の 車を よけよう',x:'ぶつかると すべっちゃうよ。左右に よけて <b>追いこそう</b>！',ok:'#bL,#bR,#cv',enter(){T.t0=g.t;car()},when:()=>T.car.s<me.s-60||g.t>T.t0+14},
+  {...P,t:'リカバリー！',x:'すべったら、<b>すべる 向きと 反対</b>へ スワイプ（または 反対の ボタン）で 立てなおそう！',hole:()=>{const r=$('bL').getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]},ok:'#bL,#bR,#cv,#rec',tap:1,enter(){IN.l=IN.r=0;IN.tx=null;me.boost=0;me.inv=0;me.guard=0;me.jump=0;me.sl=null;me.x=0;me.vx=0;g.tu.sl=1;crash('つるっ！',1)},when:()=>!me.sl},
+  {t:'じゅんび OK！',x:'ここからは じぶんで ゴールを めざそう！ ガソリンを のこして、ミスを 少なくすると <b>★3つ</b>。道の 右の <b>休憩スポット</b>で まんたんに できるよ。',btn:'このまま 走る！',enter(){g.pause=1;IN.l=IN.r=0;IN.tx=null}}],
+ {img:'../img/'+(S.drv==='moon'?'moon':'colon')+'.webp',end(){MCTut.mark('drive');g.tu=null;if(G!==g)return;g.pause=0;me.sl=null;$('rec').classList.remove('on');$('bL').classList.remove('hint');$('bR').classList.remove('hint');g.fuel=100;last=performance.now()}})}
+function start(si,mode){if(window.MCTut&&MCTut.on)MCTut.end(true);inReset();Object.values(JGA).forEach(a=>{if(!a._un)a.pause()});const daily=mode==='daily',end=mode==='end';let c;{const vb=$('vbd');if(vb)vb.remove()}{const ce=$('catch');if(ce)ce.classList.remove('on')}
  if(end){c=Object.assign({},STG[9],{side:'side_out',n:'エンドレス',len:1e9,g:STG[9].g.filter(x=>x!=='police'),f:[],tr:['catcar','bus']})}
  else if(daily){const d=today(),h=hash(d),b=STG[h%Math.max(1,Math.min(STG.length,clearedCount()+1))];c=Object.assign({},b,{side:SIDE[STG.indexOf(b)],n:'きょうのドライブ',len:48000,g:b.g.filter(x=>x!=='police'),f:(b.f||[]).slice(0,3)})}
  else if(mode==='chase'){const L=CHL[si],b=STG[L.st];c=Object.assign({},b,{side:SIDE[L.st],n:L.n,len:L.len,g:['dash','pud','hole'],f:[],tr:['car'],dens:.45,police:0})}
@@ -694,6 +709,7 @@ function start(si,mode){inReset();Object.values(JGA).forEach(a=>{if(!a._un)a.pau
  document.body.classList.toggle('chase',mode==='chase');$('lives').classList.remove('on');if(mode==='chase'){tboUI(3);livesUI(0);setTimeout(()=>radio(THF(si)+'が にげた！ おいかけよう！',2600,'e4'),3600)}
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&mode!=='chase'&&!DEMO&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
+ if(!DEMO&&!mode&&si===0&&!MCTut.done('drive')){tutD();return}
  if(!S.tut&&!DEMO){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
 function buildMini(){const mi=$('mini');const mc=$('mcar');const mf=mc.querySelector('.mcf');if(mf)mf.src=pk('img/face/'+(S.drv==='moon'?'moon':'coron')+'_c.webp?v=4');mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
  G.cp.forEach(s=>h+='<u style="bottom:'+(s/L*100)+'%"></u>');G.O.forEach(o=>{if(ic[o.t]&&!(o.t==='zone'&&!o.hard&&0))h+='<i style="bottom:'+(o.s/L*100)+'%">'+ic[o.t]+'</i>'});(G.cv||[]).forEach(q=>h+='<i style="bottom:'+(q[0]/L*100)+'%">'+(q[3]>0?'↗':'↖')+'</i>');$('mm').innerHTML=h}
@@ -705,7 +721,7 @@ function frameWin(kind){const box=$('res').querySelector('.box');if(!box)return;
  const inn=document.createElement('div');inn.className='frin';rest.filter(e=>!e.classList.contains('rk2')).forEach(e=>inn.appendChild(e));fr.appendChild(inn);box.appendChild(fr);rest.filter(e=>e.classList.contains('rk2')).forEach(e=>box.appendChild(e));if(row)box.appendChild(row)}
 function howTo(cb,back){const H=[['h1','<b>そうさ</b>：指で 左右に スライド（◀ ▶ ボタンでも OK）'],['h2','<b>リカバリー</b>：すべったら <b>反対の 方向へ スワイプ</b>（または 反対の ◀▶ ボタン）で 立てなおす'],['h3','<b>アイテム</b>：⛽ガソリン缶で 回復、≫矢印パネルで 加速、肉球コインを あつめよう'],['h4','<b>気をつけて</b>：コーン・穴・水たまり・ほかの車に ぶつかると すべる。ガードレールに いきおいよく ぶつかると ばくはつ！'],['h5','<b>ジャンプ</b>：大きな ジャンプ台から 川や 海を 飛びこえよう'],['h6','<b>ゴール</b>：★1 ゴール ／ ★2 ガソリンが のこっている ／ ★3 ミスが 少ない（くわしい じょうけんは ステージごとに ちがうよ。後半ほど きびしい！）']];
  H.push([null,'⚙️ <b>HIGH／LOW</b> で スピード切りかえ<br>🐶 えらんだ子が 運転席に すわるよ<br>（コロン＝あんてい運転、ムーン＝スピード自慢）<br>🎯 ステージごとの <b>ミッション</b>で コイン']);
- showRes('<h2>🚗 あそびかた</h2><div class="hsl"><div class="htr">'+H.map((h,i)=>'<div class="hsd">'+(h[0]?'<img src="img/how/'+h[0]+'.webp?v=5" alt="">':'<div class="hx">🏁</div>')+'<p>'+h[1]+'</p></div>').join('')+'</div></div><div class="hnav"><button class="hp" id="hPv">◀</button><span class="hdots">'+H.map((_,i)=>'<i data-i="'+i+'"></i>').join('')+'</span><button class="hp" id="hNx">▶</button></div><div class="row">'+(back?'<button class="btn" id="tBk">もどる</button>':'<button class="btn" id="tOk">OK！</button>')+'</div>');frameWin('man');$(back?'tBk':'tOk').onclick=cb;
+ showRes('<h2>🚗 あそびかた</h2><div class="hsl"><div class="htr">'+H.map((h,i)=>'<div class="hsd">'+(h[0]?'<img src="img/how/'+h[0]+'.webp?v=5" alt="">':'<div class="hx">🏁</div>')+'<p>'+h[1]+'</p></div>').join('')+'</div></div><div class="hnav"><button class="hp" id="hPv">◀</button><span class="hdots">'+H.map((_,i)=>'<i data-i="'+i+'"></i>').join('')+'</span><button class="hp" id="hNx">▶</button></div><div class="row">'+(back?'<button class="btn" id="tBk">もどる</button>':'<button class="btn" id="tOk">OK！</button>')+'</div>');frameWin('man');$(back?'tBk':'tOk').onclick=cb;if(back)MCTut.video($('res').querySelector('.hsl').parentNode,'drive','ステージ1の うごき',()=>{hideRes();try{localStorage.removeItem('mctu_drive')}catch(e){}start(0)});
  // 1まいずつ 左右に スワイプ
  const sl=$('res').querySelector('.hsl'),tr=sl.querySelector('.htr'),n=H.length;let ix=0,x0=null,dx=0;
  const go=i=>{ix=Math.max(0,Math.min(n-1,i));tr.style.transition='transform .3s';tr.style.transform='translateX('+(-ix*100)+'%)';$('res').querySelectorAll('.hdots i').forEach((d,k)=>d.classList.toggle('on',k===ix));$('hPv').style.visibility=ix?'visible':'hidden';$('hNx').style.visibility=ix<n-1?'visible':'hidden'};
@@ -831,7 +847,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  ['inv','boost','wet','jump'].forEach(k=>{if(me[k]>0)me[k]=Math.max(0,me[k]-dt)});
  let want=0;if(run&&me.spin<=0&&!me.sl&&!(me.boomT>0)){if(IN.tx!=null){const d=IN.tx-me.x;want=Math.max(-1,Math.min(1,d/20))*(320+me.v*.2)*DT().steer}else want=((IN.r?1:0)-(IN.l?1:0))*(300+me.v*.2)*DT().steer}
  const grip=(me.wet>0?2:c.snow?3.2:c.rain?5:14)*DT().grip;me.vx+=(want-me.vx)*Math.min(1,dt*grip);
- if(me.sl){const L=me.sl;L.t-=dt;me.vx=L.d*150;const need=L.d>0?'l':'r';const press=(IN[need]&&!L.k0[need])||(IN.tx!=null&&L.tx0!=null&&(IN.tx-L.tx0)*L.d<-25)||(IN.tx!=null&&L.tx0==null&&(IN.tx-me.x)*L.d<-25);if(!IN[need])L.k0[need]=0;if(press)recEnd(true);else if(L.t<=0)recEnd(false)}
+ if(me.sl){const L=me.sl;if(!G.tu)L.t-=dt;me.vx=G.tu?0:L.d*150;const need=L.d>0?'l':'r';const press=(IN[need]&&!L.k0[need])||(IN.tx!=null&&L.tx0!=null&&(IN.tx-L.tx0)*L.d<-25)||(IN.tx!=null&&L.tx0==null&&(IN.tx-me.x)*L.d<-25);if(!IN[need])L.k0[need]=0;if(press)recEnd(true);else if(L.t<=0)recEnd(false)}
  const rc0=rc(me.s);me.x+=me.vx*dt;me.s+=me.v*dt;me.x-=rc(me.s)-rc0;
  // 横風
  const brw=onIn('bridge',me.s);if(run&&brw&&brw.wind&&me.jump<=0){const f=brw.wind*(70+45*Math.sin(G.t*2.2)+25*Math.sin(G.t*5.1));me.x+=f*dt;G.windF=f}else G.windF=0;

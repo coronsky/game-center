@@ -309,6 +309,7 @@ html body[data-vt=neon] .app .vtBtn{background-image:url(../img/ui/neon_skin.web
   <div class="acts" style="flex-wrap:wrap"><button class="btn g" id="bRetry" style="flex:1 1 100%">🔁 もう一度チャレンジ（最短にちょうせん）</button><button class="btn c" data-close="mRes">盤面を見る</button><button class="btn g" id="bAgain">もう一回！</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<script src="../tutor.js"></script>
 <script>(()=>{
 const PK={dog:'colon',order:'first'};
 function askPick(onGo,o){ o=o||{};
@@ -392,7 +393,7 @@ function swipe(el,cb){ let sx=0,sy=0,on=false; el.addEventListener('touchstart',
 function keys(cb){ addEventListener('keydown',e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(k){e.preventDefault();cb(k)}}); }
 function lvRow(el,names,cur,starsOf,onPick){ el.innerHTML=names.map((n,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${n}${starsOf&&starsOf(i)?'<i>'+'★'.repeat(starsOf(i))+'</i>':''}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();onPick(+b.dataset.i)}); const on=el.querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'}); }
-if(!store.get('seen')){ store.set('seen',1); setTimeout(()=>openM('mHelp'),400); }
+
 const LV=[{"d": 8, "g": "110010111101010000010010001110010001000111001011110100111111110011010101", "c": 45, "m": 52}, {"d": 11, "g": "010010011100110001001110111010110100001010010001011011111110011101110011", "c": 46, "m": 51}, {"d": 14, "g": "101010111111010101001010010111011010010010010100110100101010001101110100", "c": 64, "m": 71}, {"d": 17, "g": "011010111010010110000110101001010111010010111000110110100010000100110100", "c": 64, "m": 71}, {"d": 19, "g": "100010110000110000001111111010010001001111011010011110011010111000011110", "c": 47, "m": 17}, {"d": 21, "g": "000010100011010010000111000101110100101110010001011111010011000000011011", "c": 48, "m": 7}, {"d": 22, "g": "001010000001011010000011100001011001001111011010111000000010100110010000", "c": 66, "m": 59}, {"d": 23, "g": "100010000011011100011011010000011000001110011011010110011010100010010001", "c": 63, "m": 53}, {"d": 24, "g": "010010000010011110100110100001010001011010011000010110001110100010110000", "c": 30, "m": 53}, {"d": 25, "g": "000010000111011110110010000110010010000110011001010010011010100000010000", "c": 57, "m": 62}, {"d": 26, "g": "101010000001010110101011110001011110010010100001010100101010001000011110", "c": 1, "m": 59}, {"d": 27, "g": "010010100101010000100011110101110000001110111011010110001010100000010000", "c": 48, "m": 53}, {"d": 28, "g": "000010000011110010010010100011111000010011011010010010001010100100010001", "c": 39, "m": 53}, {"d": 28, "g": "100010101101110011100111011010010000010011101001010100010010010000010000", "c": 27, "m": 50}, {"d": 29, "g": "100010011100110100001110000010010110011011000010010001011010110000010000", "c": 29, "m": 62}, {"d": 29, "g": "100010000000110110110011000111010011000010100011110110001010010000011000", "c": 57, "m": 43}, {"d": 30, "g": "110010111000110001011011100000010010101010010011010010011010110000010000", "c": 45, "m": 33}, {"d": 30, "g": "100010000001111110101010100001011001101010011001010100010010010000010000", "c": 39, "m": 52}, {"d": 31, "g": "010010110000110100011110000000111110110010010001010110011010110000010000", "c": 46, "m": 41}, {"d": 31, "g": "010010010100110111001010000010010110010111000010010011001010100100010001", "c": 21, "m": 62}, {"d": 32, "g": "000010010011011000000111001110011100001010010011010110010010010000010000", "c": 37, "m": 41}, {"d": 33, "g": "000010100011110110000010110111010010000010100011110110001010100000010000", "c": 57, "m": 7}, {"d": 34, "g": "001010000001010000001010110010011010010110010010010010001010100000010000", "c": 1, "m": 51}, {"d": 35, "g": "000010100011110110001010010010010110011010110011010110001010100100010001", "c": 29, "m": 7}, {"d": 36, "g": "000010100011010010001010100101110101001010100011010110001010100100010001", "c": 48, "m": 7}, {"d": 37, "g": "001010000010011110010110010010011010011010010011010110000010110111110000", "c": 9, "m": 23}, {"d": 38, "g": "000010100011110010010111010010010010010010010011010110001010100000010000", "c": 20, "m": 7}, {"d": 39, "g": "000010100011110100010010010010111010010010010010010010001010100000010000", "c": 21, "m": 16}, {"d": 40, "g": "001010000001011100011010110010010010010111010010010010001010100100010001", "c": 1, "m": 23}, {"d": 40, "g": "010010001010111100010010010001010100101010101001010100011010110000010000", "c": 0, "m": 23}];
 const W=9,H=8;
 const P=Object.assign({cur:0,stars:{}},store.get('prog30',{}));
@@ -422,6 +423,20 @@ function step(d){ if(done) return; actx(); const [dx,dy]={l:[-1,0],r:[1,0],u:[0,
   if(c===gc&&m===gm){ done=true; const L=LV[P.cur]; const s=mv<=L.d?3:mv<=L.d*1.5?2:1; P.stars[P.cur]=Math.max(P.stars[P.cur]||0,s); store.set('prog30',P);
     report('clear',{stars:s}); SFX.win(); confetti(['💕','🐾','✨']); sayText(1,'やったね！',true); sayText(2,'なかよし〜♪',true); setStatus('クリア！'); draw(); const _st=P.cur;
     setTimeout(()=>{ if(P.cur!==_st||!done) return; showResult({winner:0,title:'💕 ステージ'+(P.cur+1)+' クリア！',score:mv+'手',msg:'★'.repeat(s)+'☆'.repeat(3-s),rec:'最短：'+L.d+'手'}); },2600); } }
+// ---- 1面：チュートリアル（最短の 手順を いっしょに 進める）
+function solve(){ const st=c*100+m,prev=new Map([[st,null]]),q=[st]; const D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+  for(let h=0;h<q.length;h++){ const a=q[h],cc=(a/100)|0,mm=a%100; if(cc===gc&&mm===gm){ const o=[]; let k=a; while(prev.get(k)){ const [b,d]=prev.get(k); o.unshift([d,(b/100)|0,b%100,(k/100)|0,k%100]); k=b; } return o; }
+    for(const d in D){ const [dx,dy]=D[d],n=mvp(cc,dx,dy)*100+mvp(mm,-dx,dy); if(!prev.has(n)){ prev.set(n,[a,d]); q.push(n); } } } return []; }
+function tutB(){ document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show')); load(0); const sol=solve(),N={u:'うえ',d:'した',l:'ひだり',r:'みぎ'},seen={};
+  const steps=[{t:'ふたりを ハートへ！',x:'コロンと ムーンを <b>同時に</b> 動かして、上の ハートの 両どなりへ つれていこう。',hole:'#bd',btn:'やってみる',top:6}];
+  sol.forEach(([d,c0,m0,c1,m1],i)=>{ const stop=c0===c1||m0===m1,lr=d==='l'||d==='r'; let t=N[d]+'を おそう',x;
+    if(stop&&!seen.s){ seen.s=1; x='しげみや 道のはしに ぶつかった子は <b>その場で 止まるよ</b>。これで ふたりの 位置を そろえよう。'; }
+    else if(lr&&!seen.lr){ seen.lr=1; x='ひだり・みぎは、<b>ムーンだけ 反対に</b> 動くよ。見ててね！'; }
+    else if(!lr&&!seen.ud){ seen.ud=1; x='うえ・したは、<b>ふたりとも 同じ向き</b>に 動くよ。'; }
+    else x=i===sol.length-1?'さいごの 1手！ ふたり いっしょに 着いたら クリアだよ。':pick(['そのちょうし！','いいね！ つづけて おしてね。','どっちに 動くか、よく 見てね。']);
+    steps.push({t,x,hole:'.pad [data-d='+d+']',ok:'.pad [data-d='+d+']',tap:1,light:1,top:6,when:()=>mv>i}); });
+  MCTut.start(steps,{end:sk=>{ MCTut.mark(GID); if(sk&&!done) load(0); }}); }
+MCTut.video('#mHelp .card','binary','ステージ1の うごき',()=>{closeM('mHelp');tutB()}); { const h=$('mHelp').querySelector('h2'),f=$('mHelp').querySelector('.mcVid'); h.after(f); }
 $('bUndo').onclick=()=>{ if(!hist.length) return; [c,m]=hist.pop(); mv--; done=false; SFX.tap(); draw(); };
 $('bReset').onclick=()=>{actx();SFX.tap();load(P.cur)}; $('bNext').onclick=()=>load(P.cur+1);
 $('bRetry').onclick=()=>{closeM('mRes');load(P.cur)};
@@ -429,11 +444,11 @@ $('bAgain').textContent='つぎのステージ'; $('bAgain').onclick=()=>{closeM
 const isDone=i=>!!P.stars[i], unlocked=i=>i===0||isDone(i-1)||isDone(i);
 function listM(){ const tot=LV.reduce((a,_,i)=>a+(P.stars[i]||0),0); $('lsSum').textContent='★ '+tot+' / '+LV.length*3;
   $('qg').innerHTML=LV.map((L,i)=>{ const u=unlocked(i); return `<button data-i="${i}" class="${isDone(i)?'ok':''} ${u?'':'lk'} ${i===P.cur?'cur':''} ${i>=20?'hd':''}">${u?'':'🔒'}${i+1}<small>${u?(P.stars[i]?'★'.repeat(P.stars[i]):'最短'+L.d+'手'):'？'}</small></button>`; }).join('');
-  $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(!unlocked(i)){toast('前のステージをクリアするとあくよ');return} actx();SFX.tap();closeM('mList');load(i); }); }
+  $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(!unlocked(i)){toast('前のステージをクリアするとあくよ');return} actx();SFX.tap();closeM('mList');load(i); if(i===0&&!MCTut.done(GID)) tutB(); }); }
 $('bList').onclick=()=>{actx();SFX.tap();listM();openM('mList')};
 if(!unlocked(P.cur)) P.cur=0;
 document.querySelectorAll('.pad [data-d]').forEach(b=>b.onclick=()=>step(b.dataset.d)); swipe($('bd'),step); keys(step);
-load(P.cur);
+load(P.cur); if(P.cur===0&&!MCTut.done(GID)) setTimeout(tutB,500);
 
 
 ;(function(){var h=document.getElementById('header');['homeBtn','vtBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(e){e.stopPropagation()})}})})();
