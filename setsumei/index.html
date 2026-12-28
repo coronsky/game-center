@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>説明画面の かくにん</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;background:#f6efe0;color:#5a3d2b;-webkit-text-size-adjust:100%}
+#list{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px 40px}h1{font-size:22px;margin:4px 0 6px}p{font-size:14px;line-height:1.7;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.g button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;background:#fffaf1;border:2px solid #d9bd8f;border-radius:16px;padding:9px;cursor:pointer}
+.g img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}.g b{display:block;font-size:15.5px}.g small{display:block;font-size:12.5px;line-height:1.5;margin-top:2px}
+#v{position:fixed;inset:0;display:none;flex-direction:column;background:#3b2a1d}#v.on{display:flex}#bar{display:flex;gap:8px;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 8px 4px;color:#fffaf1}#bar b{flex:1;font-size:14px;text-align:center;line-height:1.25}
+#bar button{font:inherit;font-weight:700;font-size:13px;min-height:40px;padding:0 12px;border-radius:12px;border:2px solid #d9bd8f;background:#fffaf1;color:#5a3d2b;cursor:pointer}#tip{color:#ffe9b8;font-size:12.5px;text-align:center;padding:0 8px 6px;line-height:1.4}
+#f{flex:1;min-height:0;width:100%;border:0;background:#fff}@media(min-width:700px){#f{max-width:400px;max-height:780px;margin:0 auto 12px;border-radius:14px}}</style></head><body>
+<div id="list"><h1>説明画面の かくにん</h1><p>「はじめて 遊ぶ人」と 同じ 状態で ゲームが ひらきます。何回でも 見られます。<br><b>ここで 遊んでも、いつもの 記録・コイン・★は 変わりません。</b></p></div>
+<div id="v"><div id="bar"><button id="bk">← 一覧</button><b id="nm"></b><button id="re">はじめから</button></div><div id="tip"></div><iframe id="f" title="ゲーム" allow="autoplay; fullscreen"></iframe></div>
+<script>
+const L=[['1面を 説明しながら クリア（パズル）',[['wanwan','わんわんトレイン','wanwan-train/','「スタート！」を おすと 出ます'],['mastermind','ワンコ探偵団','mastermind/','「スタート」を おすと 出ます'],['ponpon','ポンポンパズル','ponpon/','「標準モード」を おすと 出ます'],['lead','お散歩リードパズル','lead-puzzle/','「はじめる」を おすと 出ます'],['oyatsu','おやつキャッチ','oyatsu/','「スタート」を おすと 1面が 説明に なっています']]],
+['最初の 1回だけの 短い案内（パズル）',[['mines','マインスイーパー','mines/','「ステージ 1 からはじめる」を おすと 出ます'],['lights','ライツアウト','lights/','「スタート！」を おすと 出ます'],['tsume','詰将棋','tsume/','ひらくと すぐに 出ます'],['match','マッチ棒パズル','match/','ひらくと すぐに 出ます']]],
+['1面が チュートリアル（アクション・たいせん）',[['osanpo','お散歩ラン','osanpo/','「スタート」を おすと 出ます'],['run3d','お散歩ダッシュ','osanpo-dash/','「スタート！」→「お散歩スタート！」で 出ます'],['drive','ワンダフル・ロード','wonderful-road/','START →「ステージを えらぶ」→ ステージ1 で 出ます'],['chase','ドキドキ鬼ごっこ','chase/','「この設定ではじめる！」→ ステージ1 で 出ます'],['radar','レーダー海戦','radar/','「ステージ」→ 1面 で 出ます'],['airhockey','エアホッケー','airhockey/','「ぼうけん（スタート）」を おすと 出ます'],['binary','なかよしミラー','binary/','ひらくと すぐに 出ます']]],
+['ゲームセンター',[['','トップページの 案内','','「ゲームセンターの遊び方」を おすと はじまります']]]];
+const $=i=>document.getElementById(i),f=$('f');let cur=null,n=0;
+L.forEach(([h,a])=>{const t=document.createElement('h2');t.textContent=h;const g=document.createElement('div');g.className='g';a.forEach(x=>{const b=document.createElement('button');b.innerHTML='<img src="'+(x[0]?'../img/thumb/'+x[0]+'.webp':'../icons/icon-192.png')+'" alt=""><span><b>'+x[1]+'</b><small>'+x[3]+'</small></span>';b.onclick=()=>{cur=x;history.pushState({v:1},'');open_()};g.appendChild(b)});$('list').append(t,g)});
+function go(){try{f.contentWindow.location.replace('../'+cur[2]+'?hajimete='+(++n))}catch(e){f.src='../'+cur[2]+'?hajimete='+n}}
+function open_(){$('nm').textContent=cur[1];$('tip').textContent=cur[3];$('v').classList.add('on');go()}
+function close_(){$('v').classList.remove('on');cur=null;f.contentWindow.location.replace('about:blank')}
+$('bk').onclick=close_;$('re').onclick=go;addEventListener('popstate',()=>{if(cur)close_()});
+// ゲームの 中の「ホーム」などで 外へ 出たら 一覧へ もどす（本物の 記録に さわらないように）
+f.onload=()=>{if(!cur)return;let u='';try{u=f.contentWindow.location.href}catch(e){}if(u!=='about:blank'&&!/[?&]hajimete=/.test(u))close_()};
+</script></body></html>
