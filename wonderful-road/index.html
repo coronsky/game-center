@@ -327,8 +327,8 @@ body{background:#14110f url(img/ui2/bg_main.webp?v=4) center top/100% auto repea
 .gci{width:15px;height:15px;vertical-align:-3px;margin-right:2px}
 #hC.hc{background-image:url(img/home/panel_rank.webp?v=4)!important}#hC.hc b{color:#ff8a7a!important;text-shadow:0 0 6px rgba(255,90,60,.7)}
 .tbo{display:none;border:0;border-radius:999px;padding:8px 12px;font-family:'MochiyPop',system-ui,sans-serif;font-size:12px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#ffd36b,#ff8a1f 45%,#d9480f);box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 3px 0 #8e2410,0 0 0 2px #fff;white-space:nowrap}
-body.chase .tbo{display:block}body.chase #fuel{opacity:.25}
-#radio{position:absolute;left:8px;top:calc(env(safe-area-inset-top,0px) + 96px);z-index:6;display:none;align-items:center;gap:6px;max-width:72%;pointer-events:none;animation:tsg .25s ease-out}
+body.chase .tbo{display:block}
+#radio{position:absolute;left:8px;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:6;display:none;align-items:center;gap:6px;max-width:72%;pointer-events:none;animation:tsg .25s ease-out}
 #radio.on{display:flex}#radio img{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 #radio span{background:rgba(10,14,24,.85);color:#fff;border:2px solid #7ff6ff;border-radius:12px;padding:5px 9px;font-size:12px;font-weight:900;line-height:1.35;box-shadow:0 0 8px rgba(80,230,255,.5)}
 .chl{display:flex;flex-direction:column;gap:6px;margin:6px 0}.chl button{border:0;border-radius:12px;padding:8px 10px;text-align:left;background:linear-gradient(#1b2230,#0b0f17);color:#fff;box-shadow:0 0 0 2px #e9edf2,0 0 0 4px #7c8592;cursor:pointer}
@@ -406,7 +406,7 @@ body.full .ctl{bottom:calc(env(safe-area-inset-bottom,0px) + 42px)!important}
 /* HUD 整理：ガソリンは 下の まんなか（ギアの 上）、ミニコースは 左ボタンに かさならない */
 #fuel.f2{left:50%!important;right:auto!important;bottom:auto!important;top:68px!important;transform:translateX(-50%);width:min(168px,calc(100% - 140px))!important;height:40px!important;z-index:4}
 body.full #fuel.f2{top:calc(env(safe-area-inset-top,0px) + 68px)!important}
-body.chase #fuel{display:none!important}
+body.chase #fuel.f2{left:8px!important;transform:none!important;width:150px!important}
 #mini{top:104px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 178px)!important}
 body.full .hud{left:8px!important;right:8px!important}
 #res .row .tbtn{font-size:12px!important;line-height:1.15!important;padding:6px 12px!important;border-radius:999px!important;background:linear-gradient(#ffe27a,#f0a81c)!important;color:#5a2d00!important;border:3px solid #fff!important;box-shadow:0 3px 0 #a86a00,0 4px 8px rgba(0,0,0,.25)!important;font-weight:900;min-width:0}
@@ -777,7 +777,7 @@ cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=cv.getBounding
 let COINB=0,coinCmb=0,coinT=0;
 // サイレン（どろぼうを みつけた とき：ウ〜 ウ〜）
 let sirenT=0;function catchStamp(ch){const W=[['確保！','かくほ'],['たいほ！',''],['御用だ！','ごようだ']],w=W[Math.floor(Math.random()*W.length)],who=ch.lv%2?'おやつどろぼう':'ほねどろぼう';
- const MI=['kakuho','taiho','goyou'][W.indexOf(w)];$('catch').innerHTML='<div class="csi"><small>'+who+'</small><img src="img/ch/msg_'+MI+'.webp?v=1" alt="'+w[0]+'"></div>';$('catch').classList.remove('on');void $('catch').offsetWidth;$('catch').classList.add('on')}
+ const MI=['kakuho','taiho','goyou'][W.indexOf(w)];$('catch').innerHTML='<div class="csi"><small>'+who+'</small><img src="img/ch/msg_'+MI+'.webp?v=2" alt="'+w[0]+'"></div>';$('catch').classList.remove('on');void $('catch').offsetWidth;$('catch').classList.add('on')}
 function siren(){if(DEMO)return;const n=performance.now();if(n-sirenT<6000)return;sirenT=n;
  try{if(window.MCS&&MCS.off&&MCS.off())return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
   const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='triangle';o2.type='square';o2.detune.value=8;
@@ -878,7 +878,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
  const tn=onIn('tunnel',me.s);if(run&&tn&&!G.inT){G.inT=tn;dex('tunnel');tip('🚇 トンネルに 入ったよ');[600,450,330].forEach((f,i)=>tone(f,.25,'sine',.035,i*.12))}
  if(run&&!tn&&G.inT){G.inT=null;G.flash=.7;tip('まぶしい〜！');tone(1200,.2,'triangle',.04)}
  if(G.flash)G.flash=Math.max(0,G.flash-dt);if(G.hornT)G.hornT=Math.max(0,G.hornT-dt);
- if(run&&G.mode!=='chase'){G.fuel-=G.mode==='end'?me.v*dt/VMAX*(3.5+me.s/60000):me.v*dt*FPI/CANI;G.score+=me.v*dt/10}
+ if(run){G.fuel-=G.mode==='end'?me.v*dt/VMAX*(3.5+me.s/60000):me.v*dt*(G.ch?FPC:FPI)/CANI;if(!G.ch)G.score+=me.v*dt/10;else if(G.fuel<25&&!G.ch.said.f){G.ch.said.f=1;radio('ガソリンが すくないよ！ ガソリン缶を とって！',2600,'e4')}else if(G.fuel>40)G.ch.said.f=0}
  // ほかの車（きまった順番で 出てくる）
  const VA=H*.74/(W/430)+70;
  while(G.ti<G.TR.length&&G.TR[G.ti].sp<me.s+1400){const q=G.TR[G.ti++],T=TT[q.ty];if(q.sp<me.s+300)continue;
@@ -960,7 +960,7 @@ function step(dt){const me=G.me,c=G.c,r=G.r;
     G.fx=G.fx||[];for(let k=0;k<10;k++){const a=Math.random()*6.28;G.fx.push({k:'fire',s:ch.s,x:ch.x,vs:Math.sin(a)*160,vx:Math.cos(a)*160,life:.5,t:0})}
     if(ch.hp<=0){G.state='caught';const tn=ch.lv%2?'おやつ':'ほね';radio('つかまえた！ '+tn+'を とりかえしたよ！',3200,'e9');catchStamp(ch);bgmTick();JG('clear');setTimeout(()=>{$('catch').classList.remove('on')},3400);setTimeout(()=>{if(G&&G.ch===ch)end(true)},5200)}
     else{ch.esc=.45;ch.near=0;tip(dm>=10?'ナイス アタック！ -'+dm:al>.6?'ドン！ -'+dm:'かすった… -'+dm,900);if(G.R()<.45||ch.hp<=ch.mx*.25)radio(ch.hp<=ch.mx*.25?'あと すこし！ もう ひといき！':ch.hp<=Math.ceil(ch.mx/2)?'はんぶん きったよ！ その ちょうし！':'ききめ あり！ どんどん ぶつけよう！',2000,ch.hp<=ch.mx/2?'e6':'e2')}}}}
- if(run&&G.fuel<=0)end(false);else if(run&&me.s>=c.len){if(G.ch){G.ch.why='goal';end(false)}else goalRun()}}
+ if(run&&G.fuel<=0){if(G.ch)G.ch.why='fuel';end(false)}else if(run&&me.s>=c.len){if(G.ch){G.ch.why='goal';end(false)}else goalRun()}}
 // どろぼうの 車：前の 車・穴・水たまり・コーンを よけて 走る。ほかの 車とは ぜったいに 重ならない
 const TRAP={pud:43,hole:40,cone:34,rock:38,box:34,snowman:38,bar:38,cat:42};
 function thiefDrive(ch,dt,w2){const wW=w2;w2+=12;const L=46,Wd=26,B=[],me=G.me;
@@ -1011,14 +1011,14 @@ function chaseEnd(ok){inReset();const ch=G.ch,r=G.r,lv=ch.lv;document.body.class
  const rem=Math.max(0,1-G.me.s/G.c.len),st=ok?1+(rem>=.15?1:0)+(ch.booms===0?1:0):0;S.ch=S.ch||{};if(ok)S.ch[lv]=Math.max(S.ch[lv]||0,st);const coin=ok?20+st*10:5;
  const rep=MC.report('drive',ok?'clear':'play',{lv:20+lv,stars:st});if(coin)MC.addCoins(coin);save();
  // つかまえた ときの ファンファーレは 逮捕の 瞬間に 鳴らしてある（ここでは 2回 鳴らさない）
- setTimeout(()=>{if(!ok)JG('miss');const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="ribi"><img src="img/win/'+(ok?pk(['rib_catch','rib_catch','rib_mission']):'rib_escape')+'.webp?v=1" alt="'+(ok?'つかまえた！':'にげられた…')+'"></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
+ setTimeout(()=>{if(!ok)JG('miss');const tn=lv%2?'おやつ':'ほね',WT=['つかまえた！','確保！',tn+'どろぼう 確保！','どろぼう たいほ！','ミッション クリア！'],LT=['にげられた…','にがした…','みうしなった…'],pk=a=>a[Math.floor(Math.random()*a.length)];showRes('<h2 class="ribi"><img src="img/win/'+(ok?pk(['rib_catch','rib_catch','rib_mission']):'rib_escape')+'.webp?v=1" alt="'+(ok?'つかまえた！':'にげられた…')+'"></h2>'+faces(ok?'h':'n')+(ok?'<div class="st">'+stars(st)+'</div><p>🦴 '+tn+'を とりかえしたよ！</p><p style="font-size:11px">★1 つかまえる ／ ★2 ゴールまで 15％以上 のこして ／ ★3 ばくはつ なし</p>':ch.why==='fuel'?'<p>ガソリンが なくなって、にげられちゃった…<br>道の ガソリン缶を ひろいながら 追いかけよう！</p>':ch.why==='boom'?'<p>車が 3回 ばくはつして しまった…<br>ガードレールに 気をつけよう！</p>':'<p>ゴールまでに つかまえられず、にげられちゃった…<br>ターボを つかって 追いつこう！</p>')+
   '<p class="tm">ゴールまで '+Math.round(rem*100)+'％ のこし ／ ばくはつ '+ch.booms+'回</p><p class="tm"><img src="../img/coin_paw.webp" alt="">+'+((rep&&rep.coins||0)+coin)+' コイン</p>'+
   '<div class="row"><button class="btn tbtn" id="rL">レベルえらび</button><button class="btn tbtn tv" id="rV">ばんめんを見る</button>'+(ok&&lv<CHL.length-1?'<button class="btn" id="rN">つぎへ</button>':'<button class="btn" id="rA">もういちど</button>')+'</div>');
   $('rL').onclick=()=>{menu('home');$('hC').click()};if($('rA'))$('rA').onclick=()=>start(lv,'chase');if($('rN'))$('rN').onclick=()=>start(lv+1,'chase');$('rV').onclick=viewBoard},900)}
 // 結果ウィンドウを かくして 盤面を 見る（どこかを タッチで もどる）
 function viewBoard(){Object.values(JGA).forEach(a=>a.pause());const r=$('res');r.classList.remove('on');const b=document.createElement('div');b.id='vbd';b.innerHTML='<span>タッチで 結果に もどる</span>';document.body.appendChild(b);setTimeout(()=>b.onclick=()=>{b.remove();r.classList.add('on')},300)}
 // ガソリン缶の 間かく と、その間に へる ガソリン（缶 +22 より 少なく → 1〜2こ 取りのがしても だいじょうぶ）
-const CANI=4300,FPI=16,GOODS={coin:1,bone:1,meat:1,gold:1,dash:1,tbo:1,itm:1};
+const CANI=4300,FPI=16,FPC=15,GOODS={coin:1,bone:1,meat:1,gold:1,dash:1,tbo:1,itm:1};
 // ★2・★3 の 条件（後半ほど きびしく。エクストラは さらに 少し きびしく）
 const STF=[30,30,35,35,40,40,45,45,50,50,55,55],STM=[5,5,4,4,4,3,3,3,2,2,2,1];
 function starReq(i,mode){if(mode==='daily'||i==null||i<0||i>=STG.length)return {f:50,m:MISSMAX};const ex=S.ex&&S.c10;return {f:Math.min(80,STF[i]+(ex?10:0)),m:Math.max(1,STM[i]-(ex?1:0))}}
@@ -1271,9 +1271,9 @@ $('mGar').onclick=garage;
   // タップで はじめる（スマホは タップしないと 音が 出せないので、ここで タイトル曲を ならす）
   e.addEventListener('click',()=>{e.style.display='none';bgmKick();demoSched()},{once:true})};
  Promise.race([Promise.all(Object.keys(PK).map(k=>{const i=im(k);return i.decode?i.decode().catch(()=>{}):0}).concat(document.fonts?document.fonts.load("20px MochiyPop",'あ').catch(()=>{}):0)),new Promise(r=>setTimeout(r,5000))]).then(fin)})();
-// エンジン音を 少し 大きく（BGMに うもれないように）
+// エンジン音は 小さく（BGMが きこえるように）
 const _tone0=tone;tone=function(){if(DEMO)return;return _tone0.apply(this,arguments)};
-const _eng0=engine;engine=function(on,v){if(DEMO)on=false;_eng0(on,v);try{if(eng)eng.g.gain.value=G&&G.mode==='chase'?.024:.018}catch(e){}};
+const _eng0=engine;engine=function(on,v){if(DEMO)on=false;_eng0(on,v);try{if(eng)eng.g.gain.value=G&&G.mode==='chase'?.005:.005}catch(e){}};
 // ===== オリジナル BGM（タイトル・キャラ選択）＋ ジングル =====
 const BGMF={title:'snd/bgm_title.mp3',select:'snd/bgm_select.mp3',chase:'snd/bgm_chase.mp3'},BGA={};let bgmCur=null,bgmOK=false;
 function bgmOn(){if(S.bgm!=null)return S.bgm;try{const b=JSON.parse(localStorage.getItem('mc_bgm'))||{};return b.on!==false&&!b.mute}catch(e){return true}}
@@ -1283,32 +1283,35 @@ const GCN=29,gcSrc=i=>'../bgm/t'+String(i+1).padStart(2,'0')+'.mp3';
 function gcSt(){try{return JSON.parse(localStorage.getItem('mc_bgm'))||{}}catch(e){return {}}}
 function gcSave(a){try{const b=gcSt();b.i=a._i;b.t=a.currentTime||0;localStorage.setItem('mc_bgm',JSON.stringify(b))}catch(e){}}
 // 音量：ゲームセンター共通と そろえる（iPhone でも きくように WebAudio で 小さく）
-const BGV={title:.09,select:.09,chase:.04,stage:.045};
+const BGV={title:.09,select:.09,chase:.13,stage:.075};
 function bgmVol(a,k){if(a._g)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const g=AC.createGain();g.gain.value=BGV[k]||.08;AC.createMediaElementSource(a).connect(g);g.connect(AC.destination);a._g=g}catch(e){a.volume=Math.min(1,(BGV[k]||.08)*6)}}
 const SILENT='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 function bgmEl(want){let a=BGA[want];if(!a){if(want==='stage'){const st=gcSt();a=BGA.stage=new Audio(SILENT);a._i=(st.i>=0&&st.i<GCN)?st.i:Math.floor(Math.random()*GCN);const t0=st.t||0;
   // 共通BGMは ステージが 始まるまで 読みこまない（それまでは 無音）
   a._real=()=>{a._real=null;a.src=gcSrc(a._i);a.addEventListener('loadedmetadata',()=>{try{a.currentTime=Math.min(t0,(a.duration||t0)-1)}catch(e){}},{once:true})};
   a.addEventListener('ended',()=>{if(a._real||bgmCur!=='stage')return;let n;do{n=Math.floor(Math.random()*GCN)}while(n===a._i);a._i=n;a.src=gcSrc(n);a.play().catch(()=>{})});setInterval(()=>{if(!a.paused&&!a._real)gcSave(a)},1500)}else{a=BGA[want]=new Audio(BGMF[want]);a.loop=true}a.preload='auto'}bgmVol(a,want);return a}
-function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;
+let bgmNo0=0;function bgmTick(){const want=bgmOK&&bgmOn()&&!document.hidden?bgmScene():null;
  // いまの 場面の 曲 いがいは かならず 止める（オリジナル曲と 共通BGMが かさならない）
  for(const k in BGA)if(k!==want&&!BGA[k]._un&&!BGA[k].paused)BGA[k].pause();
- if(want===bgmCur)return;
+ if(want===bgmCur){const a=want&&BGA[want];if(!a||!a.paused||a._un||a._pl)return;const pr=a.play();a._pl=1;const f=()=>{a._pl=0};if(pr&&pr.then)pr.then(f,f);else f();return}
  if(bgmCur&&BGA[bgmCur]){BGA[bgmCur].pause()}bgmCur=want;
- if(want){const a=bgmEl(want);bgmVol(a,want);if(a._real)a._real();if(want==='chase')a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(bgmCur===want)bgmCur=null})}}
+ if(want){const a=bgmEl(want);bgmVol(a,want);if(a._real)a._real();if(want==='chase'&&!bgmNo0)try{a.currentTime=0}catch(e){}const pr=a.play();a._pl=1;const f=()=>{a._pl=0};if(pr&&pr.then)pr.then(f,f);else f()}}
 function bgmUI(){document.querySelectorAll('.bgmb').forEach(b=>{b.classList.toggle('off',!bgmOn());b.textContent='';b.setAttribute('aria-label',bgmOn()?'BGM オン':'BGM オフ')})}
 document.querySelectorAll('.bgmb').forEach(b=>b.onclick=e=>{e.stopPropagation();bgmOK=true;S.bgm=!bgmOn();save();bgmUI();bgmTick()});
 // スマホは「指を はなした とき（touchend / click）」しか 音を 出せない → そのたびに 音の 出口を 開いて、止まっていたら 鳴らしなおす
 let bgmUn=0;function bgmUnlock(){if(bgmUn)return;bgmUn=1;
  const un=(a,k)=>{const g=a._g&&a._g.gain,v=BGV[k]||.08;a._un=1;a.muted=true;if(g)g.value=0;let d=0;
   const done=()=>{if(d)return;d=1;a._un=0;if(bgmCur!==k)a.pause();a.muted=false;if(g)g.value=v};const pr=a.play();if(pr&&pr.then)pr.then(done,done);setTimeout(done,1500)};
- try{const cur=bgmScene();['title','select','chase','stage'].forEach(k=>{if(k!==cur)un(bgmEl(k),k)});['clear','miss'].forEach(k=>un(jgEl(k),'jg'))}catch(e){}}
+ try{const cur=bgmScene();['title','select','chase','stage'].forEach(k=>{if(k!==cur)un(bgmEl(k),k)});}catch(e){}}
 function bgmKick(){bgmOK=true;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}
- const w=bgmOn()&&!document.hidden?bgmScene():null;if(w&&(!BGA[w]||BGA[w].paused))bgmCur=null;bgmTick();if(bgmOn())bgmUnlock()}
+ const w=bgmOn()&&!document.hidden?bgmScene():null;if(w&&(!BGA[w]||BGA[w].paused)){bgmNo0=w===bgmCur;bgmCur=null}bgmTick();bgmNo0=0;['clear','miss'].forEach(jgLoad);if(bgmOn())bgmUnlock()}
 ['touchend','click','keydown'].forEach(t=>addEventListener(t,bgmKick,{capture:true}));
 document.addEventListener('visibilitychange',bgmTick);setInterval(bgmTick,400);bgmUI();
-const JGA={};function jgEl(k){let a=JGA[k];if(!a){a=JGA[k]=new Audio('snd/jg_'+k+'.mp3');BGV['jg']=.14;bgmVol(a,'jg')}return a}
-function JG(k){if(DEMO)return;try{if(!bgmOn()&&S.bgm===false&&0)return;const a=jgEl(k);a.muted=false;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>k==='clear'?SE.win():SE.lose())}catch(e){k==='clear'?SE.win():SE.lose()}}
+const JGA={},JGB={};function jgLoad(k){if(JGB[k]!==undefined||!AC)return;JGB[k]=null;fetch('snd/jg_'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>AC.decodeAudioData(b,ok,ng))).then(d=>{JGB[k]=d}).catch(()=>{JGB[k]=undefined})}
+function JG(k){if(DEMO)return;const alt=()=>k==='clear'?SE.win():SE.lose();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();if(!JGB[k]){jgLoad(k);alt();return}
+  Object.values(JGA).forEach(a=>a.pause());const o=AC.createBufferSource(),g=AC.createGain(),me={paused:false,pause(){if(!me.paused){me.paused=true;try{o.stop()}catch(e){}}}};g.gain.value=.32;o.buffer=JGB[k];o.connect(g);g.connect(AC.destination);o.onended=()=>{me.paused=true};o.start();JGA[k]=me}catch(e){alt()}}
+// スタートの タップの 中で すぐに 曲を きりかえる（スマホで 鳴らないのを ふせぐ）
+const _start0=start;start=function(){const r=_start0.apply(this,arguments);if(bgmOK)bgmTick();return r};
 $('tGo').onclick=()=>{demoStop();menu('home');tone(880,.1,'triangle',.06);tone(1320,.15,'triangle',.06,.1);$('title').style.display='none'};
 const BTNI={rS:'stage',rL:'level',rV:'view',rA:'retry',rN:'next',rM:'menu',pC:'cont',pQ:'menu',iOk:'start',sGo:'start',dGo:'start',eOk:'next',tOk:'start'};
 function imgBtns(root){Object.keys(BTNI).forEach(id=>{const b=root.querySelector('#'+id);if(!b)return;b.setAttribute('aria-label',b.textContent);b.textContent='';b.className='ibtn';b.style.backgroundImage=pk('url(img/btn/'+BTNI[id]+'.webp?v=4)')})}
@@ -1318,7 +1321,7 @@ menu();
 </script><script>
 // ===== 画像の いっかつ よみこみ =====
 // 画像は 1つの ファイル img.bin に まとめてある（つくりかた：python3 wonderful-road/pack.py。img/ を かえたら かならず 実行）
-const PKV='9df88a4d',PKN=3355187,PK={};
+const PKV='da76b227',PKN=3360825,PK={};
 // 'img/xxx.webp' を 手もとの 画像の アドレスに おきかえる（まとめに ない ものは そのまま）
 const pk=h=>String(h).replace(/(^|[^\w\/.-])img\/([\w\/]+)\.webp(\?v=\d+)?/g,(a,b,n)=>PK[n]?b+PK[n]:a);
 (async()=>{
