@@ -633,7 +633,7 @@ function tutA(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList
     {t:'ここが ほねっこ！',x:'タップして あしあとを つけよう。（マスの 長おしでも つけられるよ）',hole:c(15),ok:c(15),tap:true,light:true,when:()=>flag[15]},
     {t:'「ほる」に もどそう',x:'つぎは 安全な マスを ひらくよ。',hole:'#mOpen',ok:'#mOpen',tap:true,when:()=>!flagMode},
     {t:'ここは 安全！',x:'右上の「1」の ほねっこは、もう 見つけた 1こ。だから この マスには <b>いない</b>と わかるね。',hole:c(22),ok:c(22),tap:true,light:true,when:()=>open[22]},
-    {t:'その ちょうし！',x:'あとは 同じように、数字を 見て「ほねっこ」と「安全」を さがしてね。こまったら ヒントも つかえるよ。',btn:'つづきを あそぶ'}],
+    {t:'その ちょうし！',x:'あとは 同じように「ほねっこ」と「安全」を さがしてね。<br><b>★を 3つ とるには？</b>'+MCTut.stars(['クリアする','ヒントと やりなおしが <b>あわせて 2回まで</b>','ヒント <b>なし</b>・やりなおし <b>なし</b>'],'やりなおし＝ほねっこを ふんで セーフに なった回数だよ。'),btn:'つづきを あそぶ'}],
     {end:()=>{TU=false;MCTut.mark(GID);if(flagMode)$('mOpen').onclick()}}); }
 MCTut.again('#mHelp .acts',()=>tutA()); $('mHelp').querySelector('.acts').style.flexWrap='wrap';
 load(P.cur); openMenu();

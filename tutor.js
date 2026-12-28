@@ -44,6 +44,9 @@ T.video=function(box,id,cap,onTry){if(typeof box==='string')box=document.querySe
  var v=f.querySelector('video');v.muted=true;v.dataset.src=BASE+'video/'+id+'.mp4';if(onTry)f.querySelector('button').onclick=function(){v.pause();onTry()};
  box.insertBefore(f,box.firstChild);var vis=function(on){if(on){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()};
  if('IntersectionObserver' in window)new IntersectionObserver(function(a){vis(a[a.length-1].isIntersecting)},{threshold:.2}).observe(f);else v.src=v.dataset.src};
+// ★の とりかた：rows=[★1の条件,★2,★3]。stars=表だけ ／ starSteps=「けっかが 出るのを まつ → 表を 見せる」の 2ステップ（クリアの あとに 入れる）
+T.stars=function(rows,note){return '<div style="margin:4px 0">'+rows.map(function(r,k){return '<div style="display:flex;gap:8px;align-items:center;padding:6px 4px;border-top:1px dashed #d9bd8f"><span style="flex:none;width:54px;color:#eaa417;font-size:16px;letter-spacing:-1px;white-space:nowrap">'+'★★★'.slice(0,k+1)+'</span><span style="flex:1">'+r+'</span></div>'}).join('')+'</div>'+(note?'<div style="font-size:12.5px;opacity:.85">'+note+'</div>':'')};
+T.starSteps=function(shown,rows,note){var z=0;return [{quiet:true,light:true,enter:function(){z=Date.now()},when:function(){return Date.now()-z>600&&(shown()||Date.now()-z>7000)}},{t:'★を 3つ とるには？',x:T.stars(rows,note),btn:'けっかを 見る'}]};
 // あそびかたに「はじめての あんない」ボタンを 足す（動画のない ゲーム用）
 T.again=function(box,fn){if(typeof box==='string')box=document.querySelector(box);if(!box)return;var b=document.createElement('button');b.type='button';b.className='btn c mcAgain';b.style.cssText='width:100%;margin:4px 0 10px';b.textContent='はじめての あんないを 見る';b.onclick=fn;box.insertBefore(b,box.firstChild)};
 window.MCTut=T;

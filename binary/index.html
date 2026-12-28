@@ -435,6 +435,7 @@ function tutB(){ document.querySelectorAll('.modal.show').forEach(e=>e.classList
     else if(!lr&&!seen.ud){ seen.ud=1; x='うえ・したは、<b>ふたりとも 同じ向き</b>に 動くよ。'; }
     else x=i===sol.length-1?'さいごの 1手！ ふたり いっしょに 着いたら クリアだよ。':pick(['そのちょうし！','いいね！ つづけて おしてね。','どっちに 動くか、よく 見てね。']);
     steps.push({t,x,hole:'.pad [data-d='+d+']',ok:'.pad [data-d='+d+']',tap:1,light:1,top:6,when:()=>mv>i}); });
+  steps.push(...MCTut.starSteps(()=>$('mRes').classList.contains('show'),['ふたりを ハートへ つれていく','<b>最短の 1.5倍</b> までの 手数','<b>最短の 手数</b>'],'最短の 手数は 画面の 上に 出ているよ。手数は「もどす」で へらせるよ。'));
   MCTut.start(steps,{end:sk=>{ MCTut.mark(GID); if(sk&&!done) load(0); }}); }
 MCTut.video('#mHelp .card','binary','ステージ1の うごき',()=>{closeM('mHelp');tutB()}); { const h=$('mHelp').querySelector('h2'),f=$('mHelp').querySelector('.mcVid'); h.after(f); }
 $('bUndo').onclick=()=>{ if(!hist.length) return; [c,m]=hist.pop(); mv--; done=false; SFX.tap(); draw(); };

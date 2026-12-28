@@ -1208,7 +1208,7 @@ function tutW(){
   steps.push({t:'ぜんぶ つながった！',x:'スターを 3つとも 通る 道だよ。スターを ぜんぶ とると <b>★3つ！</b>',hole:box(-.45,0,4.45,4),light:true,btn:'つぎへ',enter(){TU.m=null}},
     {t:'しゅっぱつ！',x:'じゅんびが できたら おしてね。<br>ふだんは 6びょうで かってに 出発するから、いそいで つなごう！',hole:'#bGo',ok:'#bGo',tap:true,when:()=>G.state!=='ready'},
     {t:'「はやく」で スピードアップ',x:'線路が つながっていたら、おして 早送り できるよ。',hole:'#bFast',ok:'#bFast',tap:true,light:true,when:()=>G.fast||G.state!=='run'},
-    {quiet:true,light:true,when:()=>G.state!=='run'});
+    {quiet:true,light:true,when:()=>G.state!=='run'},...MCTut.starSteps(()=>$('#mMsg').classList.contains('show'),['ゴールする','スターを <b>2つ</b> とって ゴール','スターを <b>ぜんぶ</b> とって ゴール'],'ヒントを つかうと ★2つまで。近道だと スターが とれないから、スターを 通る 道を つくろう！'));
   MCTut.start(steps,{end:sk=>{TU=null;G.hintT=0;MCTut.mark('wanwan');if(sk&&(G.state==='ready'||G.state==='run'))newStage()}});
 }
 MCTut.video('#mHelp .card','wanwan','ステージ1の うごき',()=>{G.state='ready';tutW()});{const h=$('#mHelp h2'),f=$('#mHelp .mcVid'),w=document.createElement('div');w.style.cssText='max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 4px;margin-bottom:6px';h.after(w);w.append(f,...document.querySelectorAll('#mHelp .card>p'));f.querySelector('video').style.width='165px'}

@@ -931,7 +931,7 @@ function tutA(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList
     {t:'「成る」を えらぼう',x:'飛車が 竜に パワーアップ！ ななめ 1マスにも うごけるよ。',hole:'#prA',ok:'#prA',tap:true,when:()=>plyN>0},
     {quiet:true,light:true,when:()=>plyN===2&&!busy},
     {t:'持ち駒の 金を タップ',x:'ムーンが 銀で 王手を ふせいだね。こんどは <b>持ち駒</b>を つかおう。',hole:gold,ok:gold,tap:true,light:true,when:()=>sel&&sel.drop&&sel.t===5},
-    {t:'ここに 打とう',x:'ここなら 玉は にげられない。これで <b>詰み</b>！',hole:sq(16),ok:sq(16),tap:true,light:true,when:()=>over}],
+    {t:'ここに 打とう',x:'ここなら 玉は にげられない。これで <b>詰み</b>！',hole:sq(16),ok:sq(16),tap:true,light:true,when:()=>over},...MCTut.starSteps(()=>$('mRes').classList.contains('show'),['玉を 詰ませる','まちがい か ヒントの <b>どちらかだけ</b>','まちがい <b>なし</b>・ヒント <b>なし</b>'],'すぐに 動かさず、詰みまで 頭の中で 考えてから 指すのが コツ！')],
     {end:sk=>{ if(sk&&!over){ closeM('mPro'); loadProblem(3,0); } }}); }
 MCTut.again('#mHelp .acts',()=>tutA());
 buildUI(); { const l=store.get('last',{lv:3,idx:0}); loadProblem(PROBS[l.lv]?l.lv:3,PROBS[l.lv]&&PROBS[l.lv][l.idx]?l.idx:0); }

@@ -200,7 +200,7 @@ function tutM(){leaveTitle();$('mHow').style.display='none';const D=k=>SETS.dog.
   {t:'ヒントが 出たよ！',x:PA+' <b>ぴったり</b>＝犬も 場所も あっている。それが 1こ。<br>→ 「しばいぬが 左」か「ムーンが 右」の <b>どちらか 1つ</b>が 正解！',hole:row,btn:'なるほど'},
   put(sh,0,'「しばいぬが 左」を たしかめよう','もういちど <b>しばいぬ</b>を 左に。'),put(co,1,'右を コロンに かえてみる','<b>コロン</b>を 右に 入れよう。'),go(2,'どんな ヒントが 出るかな？'),
   {t:'こんどは「おしい」！',x:PB+' <b>おしい</b>＝いるけど <b>場所が ちがう</b>。<br>ぴったりが ない → しばいぬは 左じゃない。だから <b>ムーンが 右</b>！<br>コロンは いるけど 右じゃない → <b>コロンが 左</b>！',hole:row,btn:'わかった！'},
-  put(co,0,'こたえを 入れよう','<b>コロン</b>が 左。'),put(mo,1,'さいごは','<b>ムーン</b>が 右！'),go(3,'これで 事件かいけつ！')],
+  put(co,0,'こたえを 入れよう','<b>コロン</b>が 左。'),put(mo,1,'さいごは','<b>ムーン</b>が 右！'),go(3,'これで 事件かいけつ！'),...MCTut.starSteps(()=>$('res').style.display==='flex',['事件を かいけつする','<b>'+(ST[0].max-2)+'かい以内</b>・ヒントは 1回まで','<b>'+ST[0].par+'かい以内</b>・ヒントなし'],'回数は じけんごとに ちがうよ。あそんでいる 画面の <b>上</b>に 出ているから 見てね。')],
   {img:'../img/colon.webp',end:sk=>{MCTut.mark('mastermind');if(sk&&!over)begin({...ST[0],i:0,mode:'st'});else fitPlay()}})}
 {const _b2=begin;begin=function(c){if(c.mode==='st'&&c.i===0&&!c.tut&&!MCTut.on&&!MCTut.done('mastermind'))return tutM();return _b2.apply(this,arguments)}}
 MCTut.video('#mHow .box','mastermind',' ',()=>tutM());$('mHow').querySelector('.mcVid video').style.width='190px';$('mHow').querySelector('b').after($('mHow').querySelector('.mcVid'));

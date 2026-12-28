@@ -494,7 +494,7 @@ function tutC(){ document.querySelectorAll('.modal.show').forEach(e=>e.classList
    go('こおり','つぎは 右はしを <b>した</b>へ。こおりを とると、おいかけ役が <b>数びょう 止まる</b>よ。',cell(8,2),()=>S2.ice>0),
    go('くさむらに かくれよう','くさむらの 中に いると、'+CN()+'が きみを <b>見失う</b>よ。',cell(8,4,8,5),()=>S2.hide>.15),
    go('バリア','バリアが あると、<b>1回だけ</b> つかまっても へいき！',cell(8,6),()=>pl.bar||S2.bar>0),
-   go('さあ、にげきろう！',CN()+'が 動きだしたよ！ つかまる前に <b>おうち</b>へ！',cell(8,8),()=>done,()=>{tuW=0;wait=.4})],
+   go('さあ、にげきろう！',CN()+'が 動きだしたよ！ つかまる前に <b>おうち</b>へ！',cell(8,8),()=>done,()=>{tuW=0;wait=.4}),...MCTut.starSteps(()=>$('mRes').classList.contains('show'),['おうちに ゴールする','<b>おやつを ぜんぶ</b> とって ゴール','おやつを ぜんぶ とって、<b>じかんいない</b>に ゴール'],'じかんは ステージごとに ちがうよ。盤面の 近くの メッセージに 出るよ。')],
    {img:'../img/'+ST.me+'.webp',end:sk=>{ MCTut.mark(GID); tuW=0; IN.t=null; if(sk&&!done) load(0); }}); }
 MCTut.video('#mHelp .card','chase','ステージ1の うごき',()=>{closeM('mHelp');tutC()}); { const h=$('mHelp').querySelector('h2'),f=$('mHelp').querySelector('.mcVid'); h.after(f); }
 // ---- 動き

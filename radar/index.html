@@ -501,7 +501,8 @@ body[data-vt=natural] #mStage button.b{color:#fff}
       { t:'連射砲', x:'さいごは <b>3発 つづけて</b> 撃てる 連射砲！', hole:'#skR', ok:'#skR', tap:1, light:1, when:() => armed === 'rapid' },
       { ...hit('1発め', '1発ごとに マスを えらべるよ。', 4, 0), when:() => shot(4, 0) && phase === 'player' },
       { ...hit('2発め', 'ハズレ！ となりを ねらおう。', 4, 1), when:() => shot(4, 1) && phase === 'player' },
-      hit('3発め！', 'これで さいごの船を 撃沈だ！', 4, 2)
+      hit('3発め！', 'これで さいごの船を 撃沈だ！', 4, 2),
+      ...MCTut.starSteps(() => $('mRes').classList.contains('show'), ['敵に 勝つ', 'もう1つ：<b>ミッション</b>を たっせい', 'もう1つ：<b>砲撃の 回数</b>を 少なく'], 'このステージは「' + mLabel(MISSION[0]) + '」と「砲撃' + STAGES[0].s3 + '回以内」。ステージを えらぶと 見られるよ。')
     ], { img:'../img/colon.webp', end:sk => { MCTut.mark('radar'); if (sk && phase !== 'gameover') startGame({ stage:0 }); } });
   }
   MCTut.video('#scHelp .help', 'radar', 'ステージ1の うごき', () => tutR());

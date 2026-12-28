@@ -275,7 +275,7 @@ const TUT=[
  {t:'いたを 出そう',x:'とどかなかったね。てんてんが おやつの とおった道だよ。「いた」を おして、はねかえそう！',hole:'.tray [data-k=plank]',ok:'.tray [data-k=plank]',top:1},
  {t:'ゆびで うごかそう',x:'いたを ゆびで おさえたまま、うすく 見える おてほんの ところまで うごかしてね。',hole:[70,45,330,235],ok:'#cv'},
  {t:'むきを かえよう',x:'いたの はしの ○を おさえて まわすと、むきが かわるよ。おてほんと おなじ むきに してね。',hole:[70,125,210,255],ok:'#cv'},
- {t:'できた！ はっしゃ！',x:'もういちど「はっしゃ！」を おしてね。<br>キャッチ・コイン・はっしゃ3回以内で ★が 3つ もらえるよ。',hole:'#go',ok:'#go',top:1}];
+ {t:'できた！ はっしゃ！',x:'もういちど「はっしゃ！」を おしてね。<br><b>★を 3つ とるには？</b>'+MCTut.stars(['おやつを キャッチ','もう1つ：<b>コインを ぜんぶ</b> とる','もう1つ：はっしゃ <b>3回以内</b>']),hole:'#go',ok:'#go',top:1}];
 let TE=null;
 function tutUI(){if(TE)return TE;const c=document.createElement('style');c.textContent=`#tut{position:fixed;inset:0;z-index:60;display:none;pointer-events:none;font-family:"Zen Maru Gothic",sans-serif;color:#5a3d2b}#tut.on{display:block}#tut.see .bubT,#tut.see .holeT{opacity:0;pointer-events:none}
 #tut.lt .holeT{box-shadow:0 0 0 3px #ffd34a,0 0 0 200vmax rgba(20,10,5,.25)}#tut *{box-sizing:border-box}#tut .holeT{position:absolute;border-radius:14px;box-shadow:0 0 0 3px #ffd34a,0 0 0 200vmax rgba(20,10,5,.55);transition:all .25s}

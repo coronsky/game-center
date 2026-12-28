@@ -430,6 +430,7 @@ function tutL(){hide();TU={i:-1,t:0};load(1);const nm=i=>{const P=PAIRS[B.ch[i]]
   'さいごの 1本！ あいている マスを <b>ぜんぶ うめて</b> つなぐと <b>★3つ</b>だよ。'];
  const steps=[{t:'ワンコと 飼い主さんを つなごう',x:'おなじ 色の まるが ペアだよ。ぜんぶの ペアを リードで つないだら、おさんぽに しゅっぱつ！',hole:'#bd',btn:'やってみる'}];
  B.pairs.forEach((_,i)=>{const [d,o]=nm(i);steps.push({t:d+'から '+o+'まで',x:W[Math.min(i,2)],hole:'#bd',ok:'#bd',enter(){TU.i=i;TU.t=performance.now();draw()},when:()=>complete(i)&&cur<0})});
+ steps.push(...MCTut.starSteps(()=>$('ov').style.display==='flex',['ぜんぶの ペアを つなぐ','さらに、ほねを <b>おなじ色の リード</b>で ひろう','さらに、マスを <b>ぜんぶ うめる</b>'],'ほねが ない ステージでは、2つめの ★は つなぐだけで もらえるよ。ヒントを つかうと ★2つまで。'));
  MCTut.start(steps,{end:sk=>{TU=null;MCTut.mark('lead');if(sk&&!done)load(1);else draw()}})}
 {const _l=load;load=function(s,m){if((m||'stage')==='stage'&&s===1&&!TU&&!MCTut.on&&!MCTut.done('lead'))return tutL();return _l.apply(this,arguments)};
  const _s=settings;settings=function(){_s();const f=()=>MCTut.video('#bx .how','lead','ステージ1の うごき',()=>tutL());f();new MutationObserver(()=>{if($('bx').querySelector('.how'))f()}).observe($('bx'),{childList:true})};$('tSet').onclick=$('bSet').onclick=()=>settings()}
