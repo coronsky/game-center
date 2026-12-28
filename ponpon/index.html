@@ -455,7 +455,7 @@ var iv=setInterval(function(){var p=stat(),el=Date.now()-t0;bar.style.width=Math
   </div>
 </main>
 
-<script>
+<script src="../tutor.js"></script><script>
 (()=>{
 const W=360,H=640,G=1400,MAXPULL=90,COLS=7,PULL_VIS=54;
 // テーマ(背景+フレーム)。レベルごとに 森→春→海→秋→冬 の順で切りかわる
@@ -778,6 +778,32 @@ function dropHit(x,y){
   return fy;
 }
 
+/* ---------- 1面チュートリアル(3発で全部消す: よわく → つよく → れんさ) ---------- */
+let TU=null;
+const tuSay=t=>{const x=document.querySelector('#mcT .x');if(x&&TU&&TU.m!==t){TU.m=t;x.innerHTML=t;}};
+// その場所に落ちたら、同じ絵が3つ以上つながるか
+function tuHit(p){if(!p||p.fail||!p.cell||!shot)return false;const k=shot.kind,seen=new Set([key(...p.cell)]),q=[p.cell];
+  for(let j=0;j<q.length;j++)for(const [a,b] of nbrs(...q[j])){if(!valid(a,b)||seen.has(key(a,b)))continue;const n=grid.get(key(a,b));if(n&&n.kind===k){seen.add(key(a,b));q.push([a,b]);}}
+  return q.length>=3;}
+function tuAim(){if(!ghost||!shot)return;if(tuHit(ghost)){tuSay('<b style="color:#c0392b">いまだ！ 指を はなして！</b>');return;}
+  let s=0,n=0;grid.forEach(b=>{if(b.kind===shot.kind){s+=b.x;n++;}});if(!n)return;const x=ghost.fail||!ghost.cell?999:cellXY(...ghost.cell).x;
+  tuSay(x>s/n?'もっと <b>下へ</b> 引っぱろう。つよく 飛んで、左へ いくよ。':'ちょっと 引っぱりすぎ！ すこし <b>もどして</b>。');}
+function tutP(){
+  ['startOv','aboutOv','howOv','pauseOv','clearOv','overOv'].forEach(hide);guideMode=null;TU={q:[],m:''};beginGame('normal',1);
+  const A=1,B=6,C=4,D=0;grid=new Map();[[0,0,A],[0,1,A],[0,2,B],[0,3,B],[0,4,C],[0,5,C],[0,6,D],[1,5,D],[1,2,C]].forEach(([r,i,k])=>{const p=cellXY(r,i);grid.set(key(r,i),{kind:k,ice:false,cham:false,hp:0,target:true,r,i,x:p.x,y:p.y});});
+  shot.kind=D;nextKind=A;TU.q=[B];drawNext();
+  const box=(x0,y0,x1,y1)=>()=>{const r=cv.getBoundingClientRect(),k=r.width/W;return[r.left+x0*k,r.top+y0*k,r.left+x1*k,r.top+y1*k];};
+  const lane=()=>box(DIV,REST_Y-30,R,FLOOR)(),no=k=>()=>![...grid.values()].some(b=>b.kind===k)&&!settling&&!popping.length,top=()=>cv.getBoundingClientRect().top+cv.getBoundingClientRect().height*.2;
+  const tp=top();
+  MCTut.start([{quiet:true,light:true,when:()=>readyT<=0},
+    {t:'おなじ絵を 3つ くっつけよう',x:'右下の 玉を バネで 飛ばすよ。おなじ絵が <b>3つ 以上</b> くっつくと 消える。玉を ぜんぶ 消したら クリア！',hole:lane,light:true,top:tp,btn:'やってみる'},
+    {t:'画面を 下に 引っぱって はなす',x:'まずは <b>よわく</b>。すこしだけ 引っぱると、右に 落ちるよ。光っている 玉を ねらってね。',hole:lane,ok:'#cv',tap:true,light:true,top:tp,enter(){TU.m='';},when:no(D)},
+    {t:'こんどは つよく！',x:'下まで <b>いっぱい</b> 引っぱると、左まで 飛ぶよ。点線は 玉が 落ちる 場所。',hole:lane,ok:'#cv',tap:true,light:true,top:tp,enter(){TU.m='';},when:no(A)},
+    {t:'さいごは れんさ！',x:'まん中の ハートを ねらおう。上の 玉が 落ちて、つぎの 3つも くっつくよ。',hole:lane,ok:'#cv',tap:true,light:true,top:tp,enter(){TU.m='';},when:no(B)},
+    {quiet:true,light:true,when:()=>state!=='play'}],
+    {end:sk=>{TU=null;MCTut.mark('ponpon');if(sk&&state==='play'){loadStage(1);}}});
+}
+
 /* ---------- ステージ作り ---------- */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function makeGrid(d,seed){
@@ -832,7 +858,7 @@ function loadStage(n){
 }
 // 盤面に残っている絵だけが次の玉として出てくる(最後の1個まで消せるように)
 const presentKinds=()=>{const s=new Set();grid.forEach(b=>{if(isPic(b.kind))s.add(b.kind);});return[...s];};
-function rollNext(){shots++;if(mode==='expert')return pickKind();/* エキスパートはアイテムなし */if(shots-lastItemShot>=6&&grid.size>6&&Math.random()<.18){lastItemShot=shots;if(mode!=='normal')return BOMB;/* エキスパート・パズルは全消し(まほう玉)なし、ボムだけ */return def.lv>=1&&Math.random()<.5?BOMB:ITEM;}return pickKind();}
+function rollNext(){shots++;if(TU&&TU.q.length)return TU.q.shift();if(mode==='expert')return pickKind();/* エキスパートはアイテムなし */if(shots-lastItemShot>=6&&grid.size>6&&Math.random()<.18){lastItemShot=shots;if(mode!=='normal')return BOMB;/* エキスパート・パズルは全消し(まほう玉)なし、ボムだけ */return def.lv>=1&&Math.random()<.5?BOMB:ITEM;}return pickKind();}
 function pickKind(){const p=presentKinds();return p.length?p[Math.floor(Math.random()*p.length)]:0;}
 function spawnReady(){
   const p=presentKinds();if(!isShotItem(nextKind)&&p.length&&!p.includes(nextKind))nextKind=pickKind();
@@ -863,6 +889,7 @@ function swapShot(k){
 function launch(){
   if(readyT>0||!shot||shot.phase!=='ready')return;
   if(pull<MIN_PULL){pull=0;return;}
+  if(TU&&!tuHit(predict(pull))){pull=0;ghost=null;ghostPull=-1;TU.m='';tuSay('おしい！ もういちど 引っぱって、光っている 玉の 所を ねらおう。');return;}
   shot.phase='fly';shot.y=REST_Y;shot.acc=0;shot.vy=-speedOf(pull);shot.vx=0;sfx.launch(pull/MAXPULL);
   plungerKick=pull;pull=0;ghost=null;ghostPull=-1;
 }
@@ -1070,7 +1097,7 @@ function update(dt){
   if(!busy)findGroups();
   plungerKick=Math.max(0,plungerKick-dt*900);
   if(state==='play'&&guideOn()&&shot&&shot.phase==='ready'&&pull>=MIN_PULL){
-    if(Math.abs(pull-ghostPull)>.4||busy||(mode==='puzzle'&&Math.random()<.15)){ghost=predict(pull);ghostPull=pull;}
+    if(Math.abs(pull-ghostPull)>.4||busy||(mode==='puzzle'&&Math.random()<.15)){ghost=predict(pull);ghostPull=pull;if(TU)tuAim();}
   }else ghost=null;
   if(state==='clearing'){clearT+=dt;if(!clearFx&&clearT>.35)startClearFx();if(clearT>AFTER.clearWin)showClear();return;}
   // パズル: 全体がじわじわ上がり、1段ぶん上がったら下の段が入る
@@ -1080,7 +1107,7 @@ function update(dt){
     if(riseOff>=ROW_H&&!busy)pushRow();
   }
   // 砂時計 → 床がせり上がる(標準・エキスパート)
-  else sandT-=dt;
+  else if(!TU)sandT-=dt;
   if(mode!=='puzzle'&&sandT<=0){
     {if(mode==='normal')curSand=Math.max(def.sandMin,curSand*.88);sandT=mode==='normal'?curSand:def.sand;rise++;grid.forEach(b=>b.y-=RISE);sfx.rise();addText({x:158,y:floorY()-40,t:0,s:'せりあがり！',small:true});}}
   if(!busy&&(mode==='puzzle'?aboveGoal()===0&&stageT>1:(mode==='expert'&&cleared>=def.quota)||![...grid.values()].some(b=>isPic(b.kind)))){state='clearing';clearT=0;clearFx=false;if(shot&&shot.phase==='ready')shot=null;
@@ -1286,6 +1313,7 @@ function render(){
   const pw=ready?pull/MAXPULL:0;
   ctx.fillStyle=pw>.8?'#FF7FA8':'#E9B44C';ctx.fillRect(170,622,128*pw,10);
   // ガイド線
+  if(TU&&MCTut.on&&shot&&shot.phase==='ready')grid.forEach(b=>{if(b.kind!==shot.kind)return;ctx.save();ctx.strokeStyle='#FFE45C';ctx.lineWidth=3+1.5*Math.sin(time*7);ctx.beginPath();ctx.arc(b.x,b.y,BR+1.5,0,7);ctx.stroke();ctx.restore();});
   if(ghost){ctx.fillStyle=ghost.fail?'rgba(255,90,90,.7)':'rgba(255,247,232,.75)';
     ghost.pts.forEach((p,i)=>{if(i%2===0){ctx.beginPath();ctx.arc(p[0],p[1],1.8,0,7);ctx.fill();}});
     if(ghost.cell){const p=cellXY(ghost.cell[0],ghost.cell[1]);ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle='#FFF7E8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,BR-1,0,7);ctx.stroke();ctx.restore();}}
@@ -1617,7 +1645,7 @@ function openSelect(){
   hide('startOv');document.getElementById('selectOv').hidden=false;
 }
 document.getElementById('selectBack').onclick=()=>{hide('selectOv');document.getElementById('startOv').hidden=false;};
-document.querySelectorAll('button.mode').forEach(btn=>btn.onclick=()=>{if(btn.dataset.mode==='puzzle'){openSelect();return;}hide('startOv');beginGame(btn.dataset.mode,1);});
+document.querySelectorAll('button.mode').forEach(btn=>btn.onclick=()=>{if(btn.dataset.mode==='puzzle'){openSelect();return;}hide('startOv');if(btn.dataset.mode==='normal'&&!MCTut.done('ponpon')){tutP();return;}beginGame(btn.dataset.mode,1);});
 document.getElementById('menuTopBtn').onclick=()=>{if(state!=='play'&&state!=='clearing')return;menuPrev=state;state='paused';dragging=false;pull=0;document.getElementById('pauseOv').hidden=false;};
 document.getElementById('resumeBtn').onclick=()=>{hide('pauseOv');state=menuPrev||'play';audioInit();fixAudio(false);};
 document.getElementById('redoBtn').onclick=()=>{hide('pauseOv');score=stageStartScore;$score.textContent=score;loadStage(stageN);};
@@ -1796,6 +1824,7 @@ document.getElementById('nextBtn').onclick=()=>{audioInit();hide('clearOv');load
 document.getElementById('retryBtn').onclick=()=>{audioInit();bgm.start();hide('overOv');score=stageStartScore;$score.textContent=score;loadStage(stageN);};
 document.getElementById('restartBtn').onclick=()=>{audioInit();bgm.start();hide('overOv');score=0;$score.textContent=0;loadStage(startStage);};
 
+{const h=[...document.querySelectorAll('#aboutOv section h3')].find(x=>x.textContent==='あそびかた');MCTut.video(h.parentNode,'ponpon','チュートリアルの ようす',()=>tutP());h.after(h.parentNode.querySelector('.mcVid'));h.parentNode.querySelector('.mcVid video').style.width='190px';}
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop);}
 applyTheme(0);resize();nextKind=0;drawNext();

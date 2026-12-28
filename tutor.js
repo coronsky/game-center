@@ -44,5 +44,7 @@ T.video=function(box,id,cap,onTry){if(typeof box==='string')box=document.querySe
  var v=f.querySelector('video');v.muted=true;v.dataset.src=BASE+'video/'+id+'.mp4';if(onTry)f.querySelector('button').onclick=function(){v.pause();onTry()};
  box.insertBefore(f,box.firstChild);var vis=function(on){if(on){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()};
  if('IntersectionObserver' in window)new IntersectionObserver(function(a){vis(a[a.length-1].isIntersecting)},{threshold:.2}).observe(f);else v.src=v.dataset.src};
+// あそびかたに「はじめての あんない」ボタンを 足す（動画のない ゲーム用）
+T.again=function(box,fn){if(typeof box==='string')box=document.querySelector(box);if(!box)return;var b=document.createElement('button');b.type='button';b.className='btn c mcAgain';b.style.cssText='width:100%;margin:4px 0 10px';b.textContent='はじめての あんないを 見る';b.onclick=fn;box.insertBefore(b,box.firstChild)};
 window.MCTut=T;
 })();

@@ -478,7 +478,7 @@ html,body,.app,.board,.cell,.boardWrap{touch-action:pan-x pan-y}</style>
 <div class="modal" id="mStage"><div class="card stg"><h2>📋 問題えらび</h2><div class="stTabs" id="stTabs"></div><div class="stGrid" id="stGrid"></div>
 <div class="acts"><button class="btn c" id="bStgSet">⚙︎ 設定</button><button class="btn g" data-close="mStage">とじる</button></div></div></div>
 <div class="toast" id="toast"></div>
-<script>(()=>{
+<script src="../tutor.js"></script><script>(()=>{
 const PK={dog:'colon',order:'first'};
 function askPick(onGo,o){ o=o||{};
   let m=$('mPick');
@@ -836,6 +836,7 @@ function loadProblem(lv,idx){
   $('info').textContent=lv+'手詰め　第'+(idx+1)+'問';
   store.set('last',{lv,idx});
   render();
+  if(lv===3&&idx===0&&!MCTut.on&&!MCTut.done('tsume')) setTimeout(()=>{ if(LV===3&&IDX===0&&!plyN&&!MCTut.on&&!document.querySelector('.modal.show')) tutA(); },120);
 }
 function playMove(m,nt){
   const s=side, to=mTo(m), cap=b[to];
@@ -921,6 +922,18 @@ $('bNew').onclick=()=>{actx();SFX.tap();loadProblem(LV,IDX)};
 $('bAgain').onclick=()=>{SFX.tap(); if(failed){ closeM('mRes'); loadProblem(LV,IDX); } else nextProblem(); };
 $('bUndo').onclick=()=>{actx();undo()};
 $('bHint').onclick=()=>{actx();hint()};
+/* はじめての 1回だけ：第1問を いっしょに 詰ませる（飛車が成る → 金を打つ） */
+function tutA(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); MCTut.mark('tsume'); loadProblem(3,0);
+  const sq=i=>'#board .sq:nth-child('+(i+1)+')', gold='#handS .hp[data-t="5"]', pro=()=>$('mPro').classList.contains('show');
+  MCTut.start([{t:'ムーンの 玉を つかまえよう',x:'<b>王手</b>（つぎに 玉を とれる手）を つづけて、どこにも にげられなく したら「詰み」で クリア！',hole:sq(8),light:true,btn:'やってみる'},
+    {t:'飛車を タップ',x:'王手できる 場所に ● が 出るよ。',hole:sq(24),ok:sq(24),tap:true,light:true,when:()=>sel&&sel.sq===24},
+    {t:'ここへ うごかそう',x:'玉の まっすぐ 下に 入って 王手！',hole:sq(26),ok:sq(26),tap:true,light:true,when:pro},
+    {t:'「成る」を えらぼう',x:'飛車が 竜に パワーアップ！ ななめ 1マスにも うごけるよ。',hole:'#prA',ok:'#prA',tap:true,when:()=>plyN>0},
+    {quiet:true,light:true,when:()=>plyN===2&&!busy},
+    {t:'持ち駒の 金を タップ',x:'ムーンが 銀で 王手を ふせいだね。こんどは <b>持ち駒</b>を つかおう。',hole:gold,ok:gold,tap:true,light:true,when:()=>sel&&sel.drop&&sel.t===5},
+    {t:'ここに 打とう',x:'ここなら 玉は にげられない。これで <b>詰み</b>！',hole:sq(16),ok:sq(16),tap:true,light:true,when:()=>over}],
+    {end:sk=>{ if(sk&&!over){ closeM('mPro'); loadProblem(3,0); } }}); }
+MCTut.again('#mHelp .acts',()=>tutA());
 buildUI(); { const l=store.get('last',{lv:3,idx:0}); loadProblem(PROBS[l.lv]?l.lv:3,PROBS[l.lv]&&PROBS[l.lv][l.idx]?l.idx:0); }
 document.body.classList.toggle('nodog',S.dogs===false);
 setTimeout(()=>{sayText(1,'詰ませるワン！');setTimeout(()=>sayText(2,'にげちゃうよ〜♪'),500)},300);

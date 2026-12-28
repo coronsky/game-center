@@ -438,7 +438,7 @@ body[data-vt=neon] .mc:not(.op)::after{background:radial-gradient(ellipse 70% 55
   <div class="acts"><button class="btn c" data-close="mRes">盤面を見る</button><button class="btn g" id="bAgain">もう一回！</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
-<script>(()=>{
+<script src="../tutor.js"></script><script>(()=>{
 const PK={dog:'colon',order:'first'};
 function askPick(onGo,o){ o=o||{};
   let m=$('mPick');
@@ -521,7 +521,7 @@ function swipe(el,cb){ let sx=0,sy=0,on=false; el.addEventListener('touchstart',
 function keys(cb){ addEventListener('keydown',e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(k){e.preventDefault();cb(k)}}); }
 function lvRow(el,names,cur,starsOf,onPick){ el.innerHTML=names.map((n,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${n}${starsOf&&starsOf(i)?'<i>'+'★'.repeat(starsOf(i))+'</i>':''}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();onPick(+b.dataset.i)}); const on=el.querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'}); }
-if(!store.get('seen')){ store.set('seen',1); setTimeout(()=>openM('mHelp'),400); }
+let hs0=!store.get('seen'); store.set('seen',1); // はじめての ランダムでは あそびかたを 出す（ステージ1は 案内つき）
 
 const LVS=[{w:9,h:9,m:10,name:'やさしい 9×9'},{w:10,h:10,m:16,name:'ふつう 10×10'},{w:10,h:10,m:22,name:'むずかしい 10×10'}];
 const NST=40;
@@ -529,13 +529,14 @@ const stageCfg=n=>{const w=Math.min(10,7+Math.floor((n-1)/8)),d=.12+(n-1)*.0035;
 const P=Object.assign({cur:0,best2:{},stage:1,stars:{}},store.get('prog',{})); if(!(P.cur>=0&&P.cur<=3)) P.cur=0; if(!P.best2) P.best2={}; if(!P.stars) P.stars={}; if(!(P.stage>=1)) P.stage=1; if(P.stage>NST) P.stage=NST;
 if(S.undo===undefined) S.undo=true;
 let MS=new Set(),L,mines,open,flag,first,over,t0,tick,flagMode=false,N=0,H=-1,wonLast=false;
+let TU=false;
 const GS={lives:0,undone:0,hints:0,streak:0,lock:false};
 const lvNames=()=>[...LVS.map(l=>l.name),'ステージ '+P.stage];
 const lvStar=k=>k<3?(P.best2[k]?1:0):((P.stars[P.stage-1]||0)?1:0);
 function updHint(){ const b=$('bHint'); if(b){ const left=3-GS.hints; b.textContent='💡ヒント'+(left>0?'('+left+')':''); b.disabled=over||left<=0; } }
 function load(i){ MS.clear(); clearInterval(tick); P.cur=i; store.set('prog',P); L=i<3?LVS[i]:stageCfg(P.stage); N=L.w*L.h; mines=new Array(N).fill(false); open=new Array(N).fill(false); flag=new Array(N).fill(false);
   first=true; over=false; t0=0; H=-1; GS.lives=S.undo?1:0; GS.undone=0; GS.hints=0; GS.streak=0; GS.lock=false; $('tm').textContent='0:00';
-  renderTop(); draw(); updHint(); setStatus('どこからでもタップしてね'); }
+  renderTop(); draw(); updHint(); setStatus('どこからでもタップしてね'); if(i===3&&P.stage===1&&!TU&&!MCTut.on&&!MCTut.done(GID)) setTimeout(()=>{ if(!document.querySelector('.modal.show')&&!MCTut.on&&first&&P.cur===3&&P.stage===1) tutA() },80); }
 const nbs=i=>{const x=i%L.w,y=(i/L.w)|0,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<L.w&&Y>=0&&Y<L.h)r.push(Y*L.w+X)}return r};
 const cnt=i=>nbs(i).filter(j=>mines[j]).length;
 // ---- logic solver (single point + subset) ----
@@ -554,7 +555,7 @@ function solvable(start){ const o=new Array(N).fill(false);
   flood(start);
   for(;;){ const {ks}=infer(o); let pr=false; for(const j of ks){ if(!o[j]){ if(mines[j]) return false; flood(j); pr=true } } if(!pr) break; }
   return o.filter(Boolean).length===N-L.m; }
-function place(safe){ const ban=new Set([safe,...nbs(safe)]); const cand=[...Array(N).keys()].filter(i=>!ban.has(i)); const tEnd=Date.now()+900; let tries=0;
+function place(safe){ if(TU){ mines.fill(false); [0,15,34,38,43,48].forEach(i=>mines[i]=true); return; } const ban=new Set([safe,...nbs(safe)]); const cand=[...Array(N).keys()].filter(i=>!ban.has(i)); const tEnd=Date.now()+900; let tries=0;
   do{ tries++; mines.fill(false); const c=cand.slice().sort(()=>Math.random()-.5); c.slice(0,L.m).forEach(i=>mines[i]=true); if(solvable(safe)) return; }while(Date.now()<tEnd&&tries<400); }
 // ---- tap handling (delegated: survives board redraws) ----
 (function(){ const bd=$('bd'); let di=-1,lt=null,sx=0,sy=0;
@@ -573,7 +574,7 @@ function draw(fresh){ const bd=$('bd'),sy=scrollY,sc=document.scrollingElement; 
     bd.appendChild(e); }
   bd.style.minHeight=''; if(sc&&sc.scrollTop!==sy) sc.scrollTop=sy;
   $('left').textContent=L.m-flag.filter(Boolean).length; }
-function toggle(i){ if(over||open[i]||GS.lock) return; actx(); flag[i]=!flag[i]; SFX.tap(); if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){} draw(); }
+function toggle(i){ if(TU&&!flagMode) return; if(over||open[i]||GS.lock) return; actx(); flag[i]=!flag[i]; SFX.tap(); if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){} draw(); }
 // ---- play ----
 function expand(i,base,fresh){ if(open[i]||flag[i]||mines[i]) return; const q=[[i,base]]; open[i]=true; fresh.set(i,base);
   while(q.length){ const [x,d]=q.shift(); if(cnt(x)===0) for(const j of nbs(x)){ if(!open[j]&&!flag[j]&&!mines[j]){open[j]=true;fresh.set(j,d+1);q.push([j,d+1])} } } }
@@ -618,11 +619,23 @@ function menuRefresh(){ document.querySelectorAll('#mMode button').forEach(b=>b.
   $('mStageBox').style.display=mm==='stage'?'':'none'; $('mRandBox').style.display=mm==='random'?'':'none'; $('mStart').textContent=(P.stage>1?'つづきから（ステージ '+P.stage+'）':'ステージ 1 からはじめる');
   $('selG').innerHTML=Array.from({length:NST},(_,i)=>`<button data-n="${i+1}" class="${i+1===P.stage?'on':''}">${i+1}<i>${P.stars[i]?'★'.repeat(P.stars[i]):''}</i></button>`).join('');
   $('selG').querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();P.stage=+b.dataset.n;closeM('mMenu');load(3)}); }
-function openMenu(){ mm=P.cur===3?'stage':'random'; rl=P.cur<3?P.cur:rl; menuRefresh(); openM('mMenu'); }
+function openMenu(){ mm=P.cur===3||hs0?'stage':'random'; rl=P.cur<3?P.cur:rl; menuRefresh(); openM('mMenu'); }
 document.querySelectorAll('#mMode button').forEach(b=>b.onclick=()=>{actx();SFX.tap();mm=b.dataset.m;menuRefresh()});
 document.querySelectorAll('#mSize button').forEach(b=>b.onclick=()=>{actx();SFX.tap();rl=+b.dataset.s;menuRefresh()});
 $('mStart').onclick=()=>{actx();SFX.tap();closeM('mMenu');load(3)};
-$('mRand').onclick=()=>{actx();SFX.tap();closeM('mMenu');load(rl)};
+$('mRand').onclick=()=>{actx();SFX.tap();closeM('mMenu');load(rl);if(hs0&&!MCTut.done(GID))openM('mHelp');hs0=false};
+/* はじめての 1回だけ：数字の見かた → 目印 → 安全なマス */
+function tutA(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); TU=true; P.stage=1; load(3); $('mOpen').onclick();
+  const c=i=>'#bd .mc[data-i="'+i+'"]', around=()=>{const a=document.querySelector(c(1)).getBoundingClientRect(),z=document.querySelector(c(17)).getBoundingClientRect();return[a.left,a.top,z.right,z.bottom]};
+  MCTut.start([{t:'さいしょの 1マスを ひらこう',x:'草むらに <b>ほねっこ（地雷）</b>が かくれているよ。ほねっこ いがいを ぜんぶ ひらいたら クリア！ さいしょの 1マスは かならず 安全。',hole:c(24),ok:c(24),tap:true,light:true,when:()=>!first},
+    {t:'数字は まわりの ほねっこの数',x:'まん中の「1」の まわり8マスで、まだ ひらいていないのは <b>1マスだけ</b>。つまり そこに ほねっこが いる！',hole:around,btn:'なるほど'},
+    {t:'目印を つけよう',x:'「目印をつける」に 切りかえるよ。',hole:'#mFlag',ok:'#mFlag',tap:true,when:()=>flagMode},
+    {t:'ここが ほねっこ！',x:'タップして あしあとを つけよう。（マスの 長おしでも つけられるよ）',hole:c(15),ok:c(15),tap:true,light:true,when:()=>flag[15]},
+    {t:'「ほる」に もどそう',x:'つぎは 安全な マスを ひらくよ。',hole:'#mOpen',ok:'#mOpen',tap:true,when:()=>!flagMode},
+    {t:'ここは 安全！',x:'右上の「1」の ほねっこは、もう 見つけた 1こ。だから この マスには <b>いない</b>と わかるね。',hole:c(22),ok:c(22),tap:true,light:true,when:()=>open[22]},
+    {t:'その ちょうし！',x:'あとは 同じように、数字を 見て「ほねっこ」と「安全」を さがしてね。こまったら ヒントも つかえるよ。',btn:'つづきを あそぶ'}],
+    {end:()=>{TU=false;MCTut.mark(GID);if(flagMode)$('mOpen').onclick()}}); }
+MCTut.again('#mHelp .acts',()=>tutA()); $('mHelp').querySelector('.acts').style.flexWrap='wrap';
 load(P.cur); openMenu();
 
 

@@ -92,7 +92,7 @@ body{font-weight:700}.mid{opacity:1!important;font-weight:800;color:#4a2f1d;font
 <div class="ov" id="pass"><div class="box"><img src="img/ic_pass.webp" alt="" style="width:92px;display:block;margin:0 auto 6px"><b>たんていに わたしてね！</b><div class="row"><button class="btn" id="pok">じゅんび OK</button></div></div></div>
 <div class="ov" id="res"><div class="box"><img id="rmed" class="mdl" alt=""><div class="rib"><span id="rt"></span></div><div style="font-size:34px;margin:6px 0" id="rs"></div><div id="rm" style="font-weight:700;margin-bottom:8px"></div><div id="ra" style="display:flex;gap:6px;justify-content:center;margin-bottom:10px"></div><div class="row"><button class="btn" id="nx">つぎへ</button><button class="btn sub" id="rt2">もういちど</button></div><div class="row" style="margin-top:6px"><button class="btn sub" id="rv">盤面を見る</button><button class="btn sub" id="rb">もどる</button></div></div></div><div id="vbar"><div class="vpl"><div id="vtx"></div><div class="row"><button class="btn" id="vb">けっかに もどる</button></div></div></div>
 </div>
-<script>
+<script src="../tutor.js"></script><script>
 const $=id=>document.getElementById(id),LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 /* ---- おと ---- */
 let snd=LS('lab_mm_snd',1),AC=null;function tone(f,t,d,ty,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.12,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.02)}catch(e){}}
@@ -173,8 +173,8 @@ function nextIdx(){const i=ST.findIndex((_,k)=>!stars[k]);return i<0?ST.length-1
 $('tGo').onclick=()=>{const go=()=>{leaveTitle();begin({...ST[0],i:0,mode:'st'})};hasProg()?ask('さいしょから はじめますか？','きろくは のこったまま、1ばんの じけんから あそぶよ',go):go()};
 $('tCon').onclick=()=>{leaveTitle();const i=nextIdx();begin({...ST[i],i,mode:'st'})};
 $('tFile').onclick=()=>openTab('st');$('tDay').onclick=()=>openTab('dy');$('tPp').onclick=()=>openTab('pp');
-const HW=[['img/how1.webp','かくれた ならびを あてよう！','丸の なかみは ひみつだよ'],['img/how2.webp','コインを ならべて','「けってい」ボタンを おそう！'],['img/how3.webp','肉球＝ものも ばしょも ぴったり','お皿＝ものだけ あっている'],['img/how4.webp','少ない 回数で あてると','★が ふえるよ！'],[null,'メモで ✕を つけて せいり','ヒントも つかえるよ（★は へるよ）']];let hw=0;
-const HWC={};HW.forEach(p=>{if(p[0]){const im=new Image();im.src=p[0];HWC[p[0]]=im}});function hwShow(){const p=HW[hw];const apply=()=>{$('hwI').style.display=p[0]?'block':'none';if(p[0])$('hwI').src=p[0];$('hwT').innerHTML='<div class="l">'+p[1].replace(/★/g,ICS)+'</div><div class="l">'+p[2].replace(/✕/g,ICX)+'</div>';$('hwDots').innerHTML=HW.map((_,k)=>'<i'+(k===hw?' class="on"':'')+'></i>').join('');$('hwP').style.visibility=hw?'visible':'hidden';$('hwN').textContent=hw<HW.length-1?'つぎへ':'とじる'};if(p[0]&&HWC[p[0]]&&HWC[p[0]].decode)HWC[p[0]].decode().then(apply,apply);else apply()}
+const HW=[['v','1ばんの じけんを 推理する ようす','下の ボタンで いっしょに できるよ'],['img/how1.webp','かくれた ならびを あてよう！','丸の なかみは ひみつだよ'],['img/how2.webp','コインを ならべて','「けってい」ボタンを おそう！'],['img/how3.webp','肉球＝ものも ばしょも ぴったり','お皿＝ものだけ あっている'],['img/how4.webp','少ない 回数で あてると','★が ふえるよ！'],[null,'メモで ✕を つけて せいり','ヒントも つかえるよ（★は へるよ）']];let hw=0;
+const HWC={};HW.forEach(p=>{if(p[0]&&p[0]!=='v'){const im=new Image();im.src=p[0];HWC[p[0]]=im}});function hwShow(){const p=HW[hw];const apply=()=>{const vd=p[0]==='v',vf=$('mHow').querySelector('.mcVid');if(vf)vf.style.display=vd?'':'none';$('hwI').style.display=p[0]&&!vd?'block':'none';if(p[0]&&!vd)$('hwI').src=p[0];$('hwT').innerHTML='<div class="l">'+p[1].replace(/★/g,ICS)+'</div><div class="l">'+p[2].replace(/✕/g,ICX)+'</div>';$('hwDots').innerHTML=HW.map((_,k)=>'<i'+(k===hw?' class="on"':'')+'></i>').join('');$('hwP').style.visibility=hw?'visible':'hidden';$('hwN').textContent=hw<HW.length-1?'つぎへ':'とじる'};if(p[0]&&HWC[p[0]]&&HWC[p[0]].decode)HWC[p[0]].decode().then(apply,apply);else apply()}
 $('tHow').onclick=()=>{hw=0;hwShow();$('mHow').style.display='flex'};$('hwP').onclick=()=>{hw=Math.max(0,hw-1);hwShow()};$('hwN').onclick=()=>{if(hw<HW.length-1){hw++;hwShow()}else $('mHow').style.display='none'};$('mHow').onclick=e=>{if(e.target===$('mHow'))$('mHow').style.display='none'};
 function stUI(){$('stSnd').innerHTML='<img class="ic" src="img/ic_'+(snd?'snd_on':'snd_off')+'.webp" alt="">おと：'+(snd?'ON':'OFF')}
 $('tSet').onclick=()=>{stUI();$('mSet').style.display='flex'};$('mSetC').onclick=()=>{$('mSet').style.display='none'};
@@ -186,10 +186,24 @@ $('hm').onclick=()=>inPlay()?ask('ホームへ もどりますか？','いまの
 $('tHm').onclick=goHome;
 $('tt').onclick=()=>inPlay()?ask('タイトルへ もどりますか？','いまの事件は とちゅうで おわります',showTitle):(menu(),showTitle());
 $('rv').onclick=()=>{const w=/かいけつ/.test($('rt').textContent),pp=$('rmed').style.display==='none';$('vtx').innerHTML=pp?'<div>'+$('rt').textContent+'</div>':w?'<div>推理せいこう！</div><div>'+G.rows.length+'かい目で 事件かいけつ！</div>':'<div>迷宮入り…</div><div>こたえを たしかめよう</div>';$('res').style.display='none';$('vbar').style.display='flex';$('play').scrollIntoView&&window.scrollTo(0,0)};$('vb').onclick=()=>{$('vbar').style.display='none';$('res').style.display='flex'};
-function fitPlay(){const w=document.querySelector('.wrap');if(!w)return;w.style.zoom=1;if($('play').style.display!=='block')return;const bz=parseFloat(document.body.style.zoom)||1,h=w.scrollHeight,av=innerHeight/bz-4;w.style.zoom=h>av?Math.max(.6,av/h):1}
+function fitPlay(){const w=document.querySelector('.wrap');if(!w)return;w.style.zoom=1;if($('play').style.display!=='block'||MCTut.on)return;const bz=parseFloat(document.body.style.zoom)||1,h=w.scrollHeight,av=innerHeight/bz-4;w.style.zoom=h>av?Math.max(.6,av/h):1}
 {const _d=draw,_b=begin;draw=function(){_d.apply(this,arguments);fitPlay()};begin=function(){_b.apply(this,arguments);fitPlay()}}
 addEventListener('resize',fitPlay);
 const _m=menu;menu=function(){_m.apply(this,arguments);document.querySelector('.wrap').style.zoom=1};
+/* ---- 1面チュートリアル：3回で 推理して 解く ---- */
+function tutM(){leaveTitle();$('mHow').style.display='none';const D=k=>SETS.dog.it.find(x=>x.id==='d'+k),sh=D('shiba'),co=D('coron'),mo=D('moon');
+ const PA='<img src="img/peg_a.webp" alt="ぴったり" style="width:24px;vertical-align:-6px">',PB='<img src="img/peg_b.webp" alt="おしい" style="width:24px;vertical-align:-6px">';
+ begin({...ST[0],i:0,mode:'st',items:[sh,co,mo],secret:[co,mo],tut:1});
+ const put=(it,k,t,x)=>({t,x,enter(){this.top=Math.max(8,$('cur').getBoundingClientRect().top-118)},hole:'#pal [data-id="'+it.id+'"]',ok:'#pal [data-id="'+it.id+'"]',tap:true,when:()=>G.sel[k]===it}),go=(n,x)=>({t:'「けってい」を おそう',x,hole:'#ok',ok:'#ok',tap:true,when:()=>G.rows.length>=n}),row='#rows .rw:last-child';
+ MCTut.start([{t:'かくれた ならびを 推理しよう！',x:'3びきの うち <b>2ひき</b>が かくれているよ。<br><b>だれが</b>、<b>左と右の どっちに</b> いるか あててね。',hole:'#cur',btn:'やってみる'},
+  put(sh,0,'まずは ためしてみよう','さいしょは カンで OK！ <b>しばいぬ</b>を タップすると 左に 入るよ。'),put(mo,1,'つぎは ムーン','<b>ムーン</b>を タップして 右に 入れよう。'),go(1,'あっているか しらべるよ。'),
+  {t:'ヒントが 出たよ！',x:PA+' <b>ぴったり</b>＝犬も 場所も あっている。それが 1こ。<br>→ 「しばいぬが 左」か「ムーンが 右」の <b>どちらか 1つ</b>が 正解！',hole:row,btn:'なるほど'},
+  put(sh,0,'「しばいぬが 左」を たしかめよう','もういちど <b>しばいぬ</b>を 左に。'),put(co,1,'右を コロンに かえてみる','<b>コロン</b>を 右に 入れよう。'),go(2,'どんな ヒントが 出るかな？'),
+  {t:'こんどは「おしい」！',x:PB+' <b>おしい</b>＝いるけど <b>場所が ちがう</b>。<br>ぴったりが ない → しばいぬは 左じゃない。だから <b>ムーンが 右</b>！<br>コロンは いるけど 右じゃない → <b>コロンが 左</b>！',hole:row,btn:'わかった！'},
+  put(co,0,'こたえを 入れよう','<b>コロン</b>が 左。'),put(mo,1,'さいごは','<b>ムーン</b>が 右！'),go(3,'これで 事件かいけつ！')],
+  {img:'../img/colon.webp',end:sk=>{MCTut.mark('mastermind');if(sk&&!over)begin({...ST[0],i:0,mode:'st'});else fitPlay()}})}
+{const _b2=begin;begin=function(c){if(c.mode==='st'&&c.i===0&&!c.tut&&!MCTut.on&&!MCTut.done('mastermind'))return tutM();return _b2.apply(this,arguments)}}
+MCTut.video('#mHow .box','mastermind',' ',()=>tutM());$('mHow').querySelector('.mcVid video').style.width='190px';$('mHow').querySelector('b').after($('mHow').querySelector('.mcVid'));
 menu();showTitle();
 </script><script src="../fit.js"></script><script src="../bgm.js" data-mount=".wrap"></script><script src="../stars.js"></script><script src="../pill.js"></script><script>MCPill('.btn, .tabs button.on')</script>
 </body></html>
