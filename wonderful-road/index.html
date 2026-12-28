@@ -462,7 +462,7 @@ const _st=document.currentScript.previousElementSibling,_css=_st.textContent;_st
  <div class="ctl"><button id="bL" class="ib" data-b="img/btn/left.webp?v=4"></button><div style="display:flex;flex-direction:row;gap:5px;align-items:flex-end;align-self:flex-end"><button id="bG" class="ib sm"></button><button id="bT" class="tbo" aria-label="ターボ"><b>3</b></button></div><button id="bR" class="ib" data-b="img/btn/right.webp?v=4"></button></div>
 </div>
 </div><div class="ov" id="res"></div>
-<script src="../tutor.js"></script><script src="../coins.js"></script><script type="text/plain" class="late">
+<script src="../tutor.js?v=2"></script><script src="../coins.js"></script><script type="text/plain" class="late">
 // もと lab/cars/common.js
 // 車ゲーム（ラボ叩き台）共通：画像・車の絵・音・画面
 const $=id=>document.getElementById(id);
@@ -709,7 +709,7 @@ function start(si,mode){if(window.MCTut&&MCTut.on)MCTut.end(true);inReset();Obje
  document.body.classList.toggle('chase',mode==='chase');$('lives').classList.remove('on');if(mode==='chase'){tboUI(3);livesUI(0);setTimeout(()=>radio(THF(si)+'が にげた！ おいかけよう！',2600,'e4'),3600)}
  buildMini();hideRes();$('menu').style.display='none';$('play').classList.add('on');size();cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop_);
  const intro=()=>{if(!end&&!daily&&mode!=='chase'&&!DEMO&&!(S.seen||{})[si]&&c.nw){G.pause=1;showRes('<h2 class="sn">'+c.n+'</h2><p style="text-align:left;line-height:1.8">'+c.nw+'</p><div class="row"><button class="btn" id="iOk">スタート！</button></div>');$('iOk').onclick=()=>{S.seen=S.seen||{};S.seen[si]=1;save();hideRes();G.pause=0;last=performance.now()}}};
- if(!DEMO&&!mode&&si===0&&!MCTut.done('drive')){tutD();return}
+ if(!DEMO&&!mode&&si===0&&!MCTut.done('drive')){const g=G;try{tutD();return}catch(e){console.error(e);if(MCTut.on)MCTut.end(true);if(G===g){g.tu=null;g.pause=0}}/* 案内が 出せない時も ゲームは 止めない */}
  if(!S.tut&&!DEMO){G.pause=1;howTo(()=>{S.tut=1;save();hideRes();G.pause=0;last=performance.now();intro()})}else intro()}
 function buildMini(){const mi=$('mini');const mc=$('mcar');const mf=mc.querySelector('.mcf');if(mf)mf.src=pk('img/face/'+(S.drv==='moon'?'moon':'coron')+'_c.webp?v=4');mc.style.transition='none';mc.style.bottom='10px';$('mdist').textContent='0m';requestAnimationFrame(()=>requestAnimationFrame(()=>mc.style.transition=''));if(G.mode==='end'){mi.style.display='none';return}mi.style.display='';const L=G.c.len,ic={tunnel:'🚇',bridge:'🌉',rest:'⛽',gap:'🌊',jam:'🐕',zone:'🚧',cargo:'📦'};let h='';
  G.cp.forEach(s=>h+='<u style="bottom:'+(s/L*100)+'%"></u>');G.O.forEach(o=>{if(ic[o.t]&&!(o.t==='zone'&&!o.hard&&0))h+='<i style="bottom:'+(o.s/L*100)+'%">'+ic[o.t]+'</i>'});(G.cv||[]).forEach(q=>h+='<i style="bottom:'+(q[0]/L*100)+'%">'+(q[3]>0?'↗':'↖')+'</i>');$('mm').innerHTML=h}
@@ -806,7 +806,7 @@ function goalStep(dt){const me=G.me;G.goalT+=dt;me.v=Math.min(me.v+420*dt,VMAX*1
  ['boost','wet','jump'].forEach(k=>{if(me[k]>0)me[k]=Math.max(0,me[k]-dt)});G.tr.forEach(t=>{t.s+=(t.v||0)*dt});
  (G.conf||[]).forEach(q=>{q.y+=q.vy*dt;q.x+=q.vx*dt;q.r+=dt*6});engine(true,me.v/VMAX*1.8);
  if(G.goalT>1.5&&G.state==='goal')end(true)}
-function loop_(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(G&&!G.pause){if(G.state==='goal')goalStep(dt);else{if(DEMO&&G.state==='run')demoAP();step(dt)}}if(G){draw();raf=requestAnimationFrame(loop_)}}
+function loop_(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(G&&!G.pause)try{if(G.state==='goal')goalStep(dt);else{if(DEMO&&G.state==='run')demoAP();step(dt)}}catch(e){console.error(e)}if(G){try{draw()}catch(e){console.error(e)}raf=requestAnimationFrame(loop_)}}
 function dex(k){if(DEMO)return;S.dex[k]=(S.dex[k]||0)+1}
 // ===== ぶつかる・リカバリー =====
 function boom(sd){const me=G.me;G.r.spin++;if(G.ch){G.ch.booms++;livesUI(G.ch.booms);if(G.ch.booms>=3){G.ch.why='boom';setTimeout(()=>{if(G&&G.me===me&&G.state==='run')end(false)},1500)}}dex('boom');me.boomT=1.3;me.sl=null;me.spin=0;me.boost=0;me.inv=3.2;G.fuel=Math.max(0,G.fuel-8*DT().dmg);G.shake=.6;G.flash=.35;
