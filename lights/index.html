@@ -463,7 +463,7 @@ let init0=[];
 /* はじめての 1回だけ：ステージ1を いっしょに 消す */
 function tutA(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); mode='stage'; stage=0; TU=true; load(); TU=false;
   const v=minSol(on).v, seq=[...v.keys()].filter(i=>v[i]), X=['おした マスと <b>上下左右</b>の ライトが いっぺんに 切りかわるよ。','<b>ついている ライトは 消えて、消えている ライトは つく</b>よ。','これで どうなるかな？'];
-  MCTut.start(seq.map((i,k)=>({t:k?(k===seq.length-1?'さいごに ここ！':'つぎは ここ！'):'ライトを ぜんぶ 消そう！ まず ここを タップ',x:k===seq.length-1?'これで <b>ぜんぶ 消えて クリア</b>！ すくない 手数で 消すと ★3つ。':X[Math.min(k,2)],hole:'#bd .lc:nth-child('+(i+1)+')',ok:'#bd .lc:nth-child('+(i+1)+')',tap:true,light:true,when:()=>mv>k})),{end:()=>MCTut.mark(GID)}); }
+  MCTut.start(seq.map((i,k)=>({t:k?(k===seq.length-1?'さいごに ここ！':'つぎは ここ！'):'ライトを ぜんぶ 消そう！ まず ここを タップ',x:k===seq.length-1?'これで <b>ぜんぶ 消えて クリア</b>！ すくない 手数で 消すと ★3つ。':X[Math.min(k,2)],hole:'#bd .lc:nth-child('+(i+1)+')',ok:'#bd .lc:nth-child('+(i+1)+')',tap:true,light:true,get top(){return Math.max(4,document.querySelector('.panel').getBoundingClientRect().top-document.querySelector('#mcT .b').offsetHeight-6)}/* 盤面に かぶせない */,when:()=>mv>k})),{end:()=>MCTut.mark(GID)}); }
 let TU=false; function autoTut(){ if(mode==='stage'&&stage===0&&!TU&&!MCTut.on&&!MCTut.done(GID)) setTimeout(()=>{ if(!document.querySelector('.modal.show')&&!MCTut.on&&stage===0&&mode==='stage'&&!mv) tutA() },80); }
 MCTut.again('#mHelp .acts',()=>tutA()); $('mHelp').querySelector('.acts').style.flexWrap='wrap';
 function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${N},1fr)`; bd.innerHTML='';
