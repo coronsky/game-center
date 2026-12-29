@@ -400,7 +400,7 @@ body[data-vt=neon] .tile.pf{background-image:url(assets/ui/neon_t4.webp);padding
   <div class="foot"><span>ベスト <b id="bestN">0</b></span><span>右上の🎨でスキン変更</span></div>
 </div>
 <div class="modal" id="mHelp"><div class="card help"><button class="xBtn" aria-label="閉じる">×</button><h2>📖 わんわんトレイン</h2>
-<p>空きマスに<b>パネルをスライド</b>（タップ or スワイプ）して、スタートからゴールまで<b>線路をつなごう</b>！列車は少し（4×4は12秒・5×5は15秒・6×6は18秒）たつと自動で出発します。</p>
+<p>空きマスに<b>パネルをスライド</b>（タップ or スワイプ）して、スタートからゴールまで<b>線路をつなごう</b>！列車は少し（4×4は12秒・5×5は15秒・6×6は18秒、ステージ10までは さらに6秒長め）たつと自動で出発します。</p>
 <p>枠の切れ目の<b>青いスタート</b>から列車が出発し、<b>赤いゴール</b>の切れ目に入ればクリア！切れ目の場所はステージごとに変わるよ。</p>
 <p><b>十字</b>は縦横どちらからも通れる交差、<b>ワープ</b>は同じ色のトンネルへ瞬間移動、<b>ジャンプ台</b>は1マス飛び越えて着地します。</p>
 <p>線路の上の<b>アイテム</b>を取ると効果が出るよ（⏱ゆっくり4秒／⌛時間ストップ3秒／🚀はやくなる4秒）。<b>★スター</b>は2個→3個…と取るほど1個ごとの点が上がり（300→500→800）、全部取るとボーナス＋評価アップ！5×5・6×6では<b>岩</b>（うごかせない）が出るよ。</p>
@@ -610,8 +610,8 @@ function genLevel(stage){
     board[empty[0]][empty[1]]=board[r][c];board[r][c]=null;last=empty;empty=[r,c];
   }};
   // くずす回数＝むずかしさ（4×4の1面だけは、説明と動画に合わせて前のまま）
-  scr(mode==='stage'&&N===4&&G.stage===1?12:Math.round(N===4?6+stage*.6:N===5?3+stage*.75:3+stage*1.1));
-  for(let k=0;k<20&&simulate(board,S0,Gl);k++)scr(6);
+  scr(mode==='stage'&&N===4&&G.stage===1?12:stage<=4?3+(stage>>1):Math.round(N===4?6+stage*.6:N===5?3+stage*.75:3+stage*1.1));
+  for(let k=0;k<20&&simulate(board,S0,Gl);k++)scr(stage<=4?2:6);
   const hint=path.map(([r,c],i)=>({r,c,e:i===0?S0.e:(dirs[i-1]+2)%4,x:i===path.length-1?Gl.x:dirs[i],skip:plan.rm.has(i)||(plan.sp[i]&&plan.sp[i].kind!=='cross')||false}));
   const hint2=Qp?Qp.pa.map(([r,c],i)=>({r,c,e:i===0?S0.e:(Qp.di[i-1]+2)%4,x:i===Qp.pa.length-1?Gl.x:Qp.di[i],skip:false})):null;
   return{board,S0,Gl,hint,home,hint2,home2};
@@ -647,7 +647,9 @@ function planGim(pa,di,S0,Gl,want,stage){
 const G={rs:0,stage:1,score:0,lives:3,board:null,snap:'',S0:null,Gl:null,state:'title',timer:0,train:null,miss:0,moves:0,fast:false,starsGot:0,starsTot:0,stageScore:0,prev:'',parts:[],puffT:0,shakeT:0,fx:[]};
 let TU=null; // 1面チュートリアル（TU.m＝いま 動かしてよい パネル）
 function fx(k,x,y,size,dur=.6){G.fx.push({k,x,y,size,t:0,dur})}
-const CT=()=>DIFF[diff];
+// 前半（ステージ1〜10・ランダムの はじめの6面）は、出発まで6秒長く、電車も2割ゆっくり
+const isEarly=()=>mode==='stage'?G.stage<=10:G.rs<6;
+const CT=()=>DIFF[diff]*(isEarly()?1.25:1);
 function say(who,text,ms=1600){
   const el=who==='colon'?$('#bubB'):$('#bubW');
   el.textContent=text;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),ms);
@@ -733,7 +735,7 @@ function begin(keep){
   if(keep===true&&G.board){const b0={};JSON.parse(G.snap).flat().forEach(p=>{if(p)b0[p.id]=p.bonus});G.board.flat().forEach(p=>{if(p&&!p.rock)p.bonus=b0[p.id]||null})}
   else G.board=JSON.parse(G.snap);
   G.hintT=0;
-  resetTrain();G.eff=null;G.goT=0;G.pax=0;G.hasKey=false;G.paxTot=G.board.flat().filter(p=>p&&p.bonus==='pax').length;G.keyTot=G.board.flat().filter(p=>p&&p.bonus==='key').length;G.fast=false;$('#bFast').classList.remove('on');G.starsGot=0;G.state='ready';G.timer=WAIT[N];hud();
+  resetTrain();G.eff=null;G.goT=0;G.pax=0;G.hasKey=false;G.paxTot=G.board.flat().filter(p=>p&&p.bonus==='pax').length;G.keyTot=G.board.flat().filter(p=>p&&p.bonus==='key').length;G.fast=false;$('#bFast').classList.remove('on');G.starsGot=0;G.state='ready';G.timer=WAIT[N]+(isEarly()?6:0);hud();
   say('colon','線路をつないで！');
 }
 function go(){if(G.state==='ready'){G.state='run';G.goT=.9;try{SFX.go()}catch(_){}say('colon','しゅっぱーつ！')}}
@@ -1209,7 +1211,7 @@ function tutW(){
   mac.forEach((m,i)=>{const n=G.moves+i+1;steps.push({t:'光っている パネルを タップ！',x:(m.k>1?m.k+'まい まとめて ':'')+'<b>「'+WD[m.d]+'」に すべるよ。</b><br>'+(TX[i===mac.length-1?3:Math.min(i,2)]),hole:box(m.c,m.r,m.c+1,m.r+1),ok:'#cv',light:true,
     enter(){this.top=Math.max(8,box(0,0,4,4)()[1]-128);TU.m=m;G.hintT=1e9;G.hintMove={r:m.r,c:m.c,d:m.d,hr:m.hr,hc:m.hc}},when:()=>G.moves>=n})});
   steps.push({t:'ぜんぶ つながった！',x:'スターを 3つとも 通る 道だよ。スターを ぜんぶ とると <b>★3つ！</b>',hole:box(-.45,0,4.45,4),light:true,btn:'つぎへ',enter(){TU.m=null}},
-    {t:'しゅっぱつ！',x:'じゅんびが できたら おしてね。<br>ふだんは 12びょう たつと かってに 出発するよ。',hole:'#bGo',ok:'#bGo',tap:true,when:()=>G.state!=='ready'},
+    {t:'しゅっぱつ！',x:'じゅんびが できたら おしてね。<br>ふだんは 18びょう たつと かってに 出発するよ。',hole:'#bGo',ok:'#bGo',tap:true,when:()=>G.state!=='ready'},
     {t:'「はやく」で スピードアップ',x:'線路が つながっていたら、おして 早送り できるよ。',hole:'#bFast',ok:'#bFast',tap:true,light:true,when:()=>G.fast||G.state!=='run'},
     {quiet:true,light:true,when:()=>G.state!=='run'},...MCTut.starSteps(()=>$('#mMsg').classList.contains('show'),['ゴールする','スターを <b>2つ</b> とって ゴール','スターを <b>ぜんぶ</b> とって ゴール'],'ヒントを つかうと ★2つまで。近道だと スターが とれないから、スターを 通る 道を つくろう！'));
   MCTut.start(steps,{end:sk=>{TU=null;G.hintT=0;MCTut.mark('wanwan');if(sk&&(G.state==='ready'||G.state==='run'))newStage()}});
