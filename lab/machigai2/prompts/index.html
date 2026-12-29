@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>本格まちがいさがし 画像プロンプト集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:13px;color:#6b4a2a;line-height:1.7;margin:0 0 10px;background:#fffaf0;border:2px dashed #e3d2b3;border-radius:12px;padding:8px 10px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}
+h3{font-size:14px;margin:18px 0 8px;color:#6b4a2a}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
+.card h2{font-size:15px;margin:0 0 6px}.at{font-size:12.5px;font-weight:700;color:#b0461e;margin:0 0 8px}
+.card img{display:block;width:100%;border-radius:8px;border:1px solid #d9c6a2;margin:0 0 8px}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px;padding:10px 0}
+</style></head><body>
+<h1>本格まちがいさがし 画像プロンプト集</h1>
+<div class="hint"><b>ぜんぶで11枚。</b>上から順に作ってください。<br>
+1. まず<b>①お庭の背景</b>を作り、画風が気に入るまで直します。<br>
+2. ②からは、<b>①でできた絵を毎回いっしょに添付</b>します。画風がそろいます。<br>
+3. できた画像はチャットに送ってください。ピンクの背景を抜く、1つずつ切り出す、色ちがいを作るのは私がやります。</div>
+<div class="prog" id="prog"></div><div id="sheets"></div>
+<script>
+const STYLE='【画風】絵本のような、やさしくてかわいい手描き風イラスト。こげ茶色の細めの輪郭線、明るくあたたかい色、ほんのり立体感のあるやわらかい塗り。写真風・3D風にはしない。';
+const SAME='【画風】添付した「お庭の背景」と同じ画風・同じ線の太さ・同じ塗り方。絵本のような手描き風で、輪郭線はこげ茶色。';
+const BGR=`【大事】
+・横長、縦横の比率は4:3。
+・犬、人、動物、小物は1つも描かない。物はあとから別の画像で重ねる。
+・添付の見本と、建物や家具の位置・大きさ・目線の高さをそろえる。見本は配置の参考で、画風はまねしない。
+・四すみまで絵で埋める。文字、ロゴ、枠は入れない。`;
+const KEYBG='【背景】完全に単色のマゼンタ #FF00FF（あとで切り抜くため）。マゼンタに近い色は絵の中に使わない。影、床、文字、番号、枠は入れない。';
+const SH=(what,list,cols,rows)=>`間違い探しゲームに置く「${what}」のイラストを、${list.length}個まとめて1枚に描いてください。
+${SAME}
+${KEYBG}
+【並べ方】横${cols}列×縦${rows}行、左上から番号の順。1マスに1個だけ、マスの中央に置く。となりと絶対にくっつかないよう、まわりを大きくあける。大きさの見た目をそろえる。
+【描き方】どれも全体が見えるように、正面から少しだけ見下ろした角度で描く。色ちがいをあとで作るので、「赤」と書いた部分は、はっきりした1色の赤 #E2604F にする。
+${list.map((t,i)=>(i+1)+'. '+t).join('\n')}`;
+const DOG=(who,look,n)=>`添付した写真の犬「${who}」を、間違い探しゲームのキャラクターとしてイラストにしてください。
+${SAME}
+${KEYBG}
+【見た目】写真の子に忠実に。${look}
+【ポーズ】正面を向いて、おすわり。しっぽは画面の右がわに見える。頭から足の先まで全身を入れる。
+【並べ方】同じ犬を横1列に4匹。まわりを大きくあけて、くっつけない。
+・4匹とも、体の形、大きさ、向き、毛の流れ、立ち位置の高さは完全に同じ。ちがうのは顔だけ。
+1. 口をとじて、ほほえむ
+2. 口をあけて、舌をペロッと出す
+3. 片目をつぶってウインク（口はとじる）
+4. 両目を大きくあけて、びっくり
+・首輪、リボン、帽子、服は何もつけない（あとで別に重ねるため）。`;
+const SETS=[
+{h:'背景 3枚'},
+{t:'① お庭の背景',im:'garden.jpg',at:'添付するもの：下の見本画像',p:`間違い探しゲームの背景「お庭」を1枚描いてください。添付した画像は配置の見本です。
+${STYLE}
+【場面】晴れた日の広いお庭。
+・左はしに、赤い実がなった木を1本。
+・右に、赤い屋根のかわいい小さな家。正面にアーチ形の木のドアと、カーテンのついた窓。ドアから右下へ小道がのびる。
+・家と木のうしろに、横いっぱいの白い木のさく。その奥になだらかな丘と青空、太陽を1つ。雲は描かない。
+・手前の下半分は、物を置くための広い芝生。何も置かず、草の模様だけにする。
+${BGR}`},
+{t:'② カフェの背景',im:'cafe.jpg',at:'添付するもの：①でできた絵＋下の見本画像',p:`間違い探しゲームの背景「カフェ」を1枚描いてください。添付は2枚です。1枚目は画風の見本（お庭）、2枚目は配置の見本です。
+${SAME}
+【場面】木のぬくもりがある、小さなカフェの店内。
+・中央の奥に、外の緑が見える大きな窓。窓の上に赤と白のしましまの日よけ。
+・窓の左と右の壁に、木の棚を1段ずつ。棚の上はからっぽ。
+・中央の手前に、赤いテーブルクロスをかけた1本足の丸テーブル。テーブルの上はからっぽで、天板がよく見える。
+・テーブルの左と右の床に、赤い平たいクッションを1つずつ。上には何ものせない。
+・壁はクリーム色で、絵や時計はかけない。天井から何もつるさない。床は明るい木の板。
+${BGR}`},
+{t:'③ 夏まつりの背景',im:'matsuri.jpg',at:'添付するもの：①でできた絵＋下の見本画像',p:`間違い探しゲームの背景「夏まつり」を1枚描いてください。添付は2枚です。1枚目は画風の見本（お庭）、2枚目は配置の見本です。
+${SAME}
+【場面】日本の夏まつりの夜。
+・左と右に、お祭りの屋台を1つずつ。屋根は赤と白のしましま。中は明るく、台の上はからっぽ。品物もかんばんも置かない。
+・中央の奥に、赤い鳥居を1つ。
+・空は星の見える紺色の夜空。花火は描かない。
+・空を横切る、ちょうちん用のひもを1本。ちょうちんはつけない。
+・手前の下半分は、物を置くための広い土の道。何も置かない。
+${BGR}`},
+{h:'ワンコ 3枚'},
+{t:'④ コロン',at:'添付するもの：①でできた絵＋コロンの写真',p:DOG('コロン','ポメラニアンとトイプードルのミックス。毛色はアプリコット。ふわふわの毛と、たれた耳。')},
+{t:'⑤ ムーン',at:'添付するもの：①でできた絵＋④でできた絵＋ムーンの写真',p:DOG('ムーン','白いビションフリーゼ。頭は、わたあめのようにまんまる。毛は真っ白で、輪郭線をとぎれさせない。')+'\n・添付したコロンの絵と、体の大きさとポーズをそろえる。'},
+{t:'⑥ ワンコのおしゃれ小物',at:'添付するもの：①でできた絵＋④でできた絵',p:SH('犬がつけるおしゃれ小物',['首輪（赤。金色の丸い鈴つき。おすわりした犬の首に正面から重ねる、ゆるい三日月形）','頭につけるリボン（赤）','頭にかぶる丸い帽子（赤。白い線が1本入る）','耳もとにつける花かざり（赤い花びら、黄色いまんなか）'],2,2)+'\n・犬は描かない。小物だけを描く。'},
+{h:'置く物 5枚'},
+{t:'⑦ お庭の物',at:'添付するもの：①でできた絵',p:SH('お庭の物',['花の植木鉢（赤い花が1輪）','3本ならんだ赤いチューリップ','ボール（赤。白い線が1本）','白い骨の形の犬用おもちゃ','ドッグフードが入った犬のお皿（お皿が赤）','じょうろ（赤。注ぎ口は右向き）','赤いきのこ（白い水玉）','取っ手つきのバケツ（赤）'],4,2)},
+{t:'⑧ お庭と空の物',at:'添付するもの：①でできた絵',p:SH('お庭と空の物',['小鳥（赤。右向きで立っている）','アヒルのおもちゃ（赤。くちばしは黄色、右向き）','りんごが入ったかご','赤い小花がさいた丸いしげみ','白いふんわりした雲','ちょうちょ（赤い羽を広げている）','ひものついた風船（赤）','和太鼓（胴が赤）'],4,2)},
+{t:'⑨ カフェの物',at:'添付するもの：①でできた絵',p:SH('カフェの物',['湯気の立つコーヒーカップ（カップが赤。取っ手は右）','ショートケーキ（クリームが赤、上にさくらんぼ）','3枚重ねのパンケーキ（バターつき、白いお皿）','丸いパン（白いお皿の上）','ティーポット（赤。注ぎ口は右）','3つ重ねた赤いマカロン','立てて並べた本4冊（左から赤、黄、白、青）','赤いジャムのびん（ふたは茶色）'],4,2)},
+{t:'⑩ かざりと、つるす物',at:'添付するもの：①でできた絵',p:SH('かざりと、つるす物',['サボテン（植木鉢が赤）','天井からつるすランプ（かさが赤。コードは上へまっすぐ）','天井からつるす観葉植物（鉢が赤。ひもは上へまっすぐ）','赤い額ぶちに入った山の絵','赤いふちの丸い壁かけ時計（数字は入れず、針だけ）','赤い肉球のマークの四角い壁かざり（地は白）','お祭りの丸いちょうちん（赤。文字は入れない）','ビニール袋に入った赤い金魚（ひもは上へまっすぐ）'],4,2)},
+{t:'⑪ 夏まつりの物',at:'添付するもの：①でできた絵',p:SH('夏まつりの物',['2本ならんだ赤いりんごあめ','棒つきのわたあめ（赤に近い、うすい朱色）','かき氷（シロップが赤。カップは水色）','白いキツネのお面（オリジナルのデザイン）','うちわ（赤。白い花の模様）','棒つきのフランクフルト'],3,2)},
+];
+const KEY='mcmjp_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const root=document.getElementById('sheets');
+function prog(){const all=SETS.filter(s=>!s.h);document.getElementById('prog').textContent='できた：'+all.filter(s=>done[s.t]).length+' / '+all.length+' 枚'}
+SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
+ const c=document.createElement('div');c.className='card'+(done[s.t]?' done':'');
+ c.innerHTML='<h2>'+s.t+'</h2><p class="at">'+s.at+'</p>'+(s.im?'<img src="'+s.im+'" alt="配置の見本">':'')+'<textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!done[s.t];ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+ root.appendChild(c)});
+prog();
+</script></body></html>
