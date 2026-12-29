@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>本格まちがいさがし パリのアンティーク 画像プロンプト集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:13px;color:#6b4a2a;line-height:1.7;margin:0 0 10px;background:#fffaf0;border:2px dashed #e3d2b3;border-radius:12px;padding:8px 10px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}
+h3{font-size:14px;margin:18px 0 8px;color:#6b4a2a}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
+.card h2{font-size:15px;margin:0 0 6px}.at{font-size:12.5px;font-weight:700;color:#b0461e;margin:0 0 8px}
+.card img{display:block;width:100%;border-radius:8px;border:1px solid #d9c6a2;margin:0 0 8px}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px;padding:10px 0}
+</style></head><body>
+<h1>本格まちがいさがし<br>パリのアンティーク 画像プロンプト集</h1>
+<div class="hint"><b>ぜんぶで10枚。</b>上から順に作ってください。<br>
+1. まず<b>①アンティークショップ</b>だけ作り、画風が気に入るまで直します。<br>
+2. ②からは、<b>①でできた絵を毎回いっしょに添付</b>します。画風がそろいます。<br>
+3. できた画像はチャットに送ってください。切り抜きと色ちがい作りは私がやります。</div>
+<div class="prog" id="prog"></div><div id="sheets"></div>
+<script>
+const LOOK='古いフランスの絵本や、アンティークのポストカードのような、上品でロマンチックな手描き水彩風イラスト。こげ茶色の細いペンの輪郭線。色は、生成り、くすんだ金、オリーブ、灰みがかった青、ワインレッド。うっすら紙の質感。写真風・3D風にはしない。間違い探しに使うので、暗くしすぎず、物の形と色のちがいがはっきり見えるようにする。';
+const STYLE='【画風】'+LOOK;
+const SAME='【画風】添付した「アンティークショップ」の絵と同じ画風・同じ線の太さ・同じ塗り方。'+LOOK;
+const BGR=`【大事】
+・横長、縦横の比率は4:3。正面から見た、まっすぐな構図。
+・犬、人、動物、小物は1つも描かない。物はあとから別の画像で重ねる。
+・「からっぽ」と書いた場所には何も置かない。
+・四すみまで絵で埋める。文字、看板の字、ロゴ、枠は入れない。`;
+const KEYBG='【背景】完全に単色のマゼンタ #FF00FF（あとで切り抜くため）。ピンクと紫は絵の中に使わない。影、床、文字、番号、枠は入れない。紙の質感は物の中だけにして、背景にはつけない。';
+const SH=(what,list,cols,rows)=>`間違い探しゲームに置く「${what}」のイラストを、${list.length}個まとめて1枚に描いてください。
+${SAME}
+${KEYBG}
+【並べ方】横${cols}列×縦${rows}行、左上から番号の順。1マスに1個だけ、マスの中央に置く。となりと絶対にくっつかないよう、まわりを大きくあける。大きさの見た目をそろえる。
+【描き方】どれも全体が見えるように、正面から少しだけ見下ろした角度で描く。輪郭線はとぎれさせない。色ちがいをあとで作るので、「赤」と書いた部分は、はっきりした1色のワインレッド #B8433C にする。
+${list.map((t,i)=>(i+1)+'. '+t).join('\n')}`;
+const DOG=(who,look)=>`添付した「${who}」のイラストを、アンティークな画風に描き直してください。
+${SAME}
+${KEYBG}
+【見た目】犬の顔つきと毛色は、添付した写真とイラストに忠実に。${look}
+【ポーズと並べ方】添付した${who}のイラストとまったく同じ。横1列に4匹、正面を向いておすわり、しっぽは画面の右がわ。まわりを大きくあけて、くっつけない。
+・4匹とも、体の形、大きさ、向き、立ち位置の高さは完全に同じ。ちがうのは顔だけ。
+1. 口をとじて、ほほえむ
+2. 口をあけて、舌をペロッと出す
+3. 片目をつぶってウインク（口はとじる）
+4. 両目を大きくあけて、びっくり
+・首輪、リボン、帽子、服は何もつけない（あとで別に重ねるため）。`;
+const SETS=[
+{h:'背景 3枚'},
+{t:'① アンティークショップ',at:'添付するもの：なし',p:`間違い探しゲームの背景「パリの小さなアンティークショップ」を1枚描いてください。
+${STYLE}
+【場面】やわらかい午後の光が入る、古い店の中。
+・中央の奥に、アーチ形の大きな窓。両わきにワインレッドのカーテン。外にパリの古い街並みがうっすら見える。
+・窓の左と右の壁に、木の飾り棚を1段ずつ。棚の上はからっぽ。
+・中央の手前に、猫脚の横長の木のテーブル。天板がよく見えて、上はからっぽ。
+・壁は、色あせたオリーブ色のダマスク柄の壁紙。絵や時計はかけない。
+・手前の床は、寄せ木（ヘリンボーン）の広い床。何も置かない。
+${BGR}`},
+{t:'② 街角のカフェテラス',at:'添付するもの：①でできた絵',p:`間違い探しゲームの背景「パリの街角のカフェテラス」を1枚描いてください。
+${SAME}
+【場面】晴れた朝の、石畳の広場。
+・右に、ワインレッドの日よけがついた古いカフェ。深い緑の木のドアと、大きな窓。
+・左に、クリーム色の石づくりのアパルトマン。窓に灰青色のよろい戸。
+・中央の奥に、小さくエッフェル塔と、淡い青空。雲は描かない。
+・左の建物の前に、アンティークな街灯を1本。
+・中央の少し奥に、白いクロスの丸いカフェテーブルを1つ。上はからっぽ。いすは描かない。
+・手前の下半分は、物を置くための広い石畳。何も置かない。
+${BGR}`},
+{t:'③ アパルトマンの部屋',at:'添付するもの：①でできた絵',p:`間違い探しゲームの背景「パリの古いアパルトマンの部屋」を1枚描いてください。
+${SAME}
+【場面】モールディングのある白い壁の、上品な居間。
+・中央の奥に、大理石の暖炉。暖炉の上の台はからっぽ。暖炉の中に小さな火。
+・左に、縦長のフランス窓とワインレッドのカーテン。
+・右に、ワインレッドの布を張ったアンティークの長いす。上はからっぽ。
+・暖炉の上の壁と、窓と暖炉の間の壁は、あとで額や鏡をかけるので何もかけない。
+・床は寄せ木で、手前に広い楕円のじゅうたん（灰青色、もようは控えめ）。上には何も置かない。
+${BGR}`},
+{h:'ワンコ 3枚'},
+{t:'④ コロン',at:'添付するもの：①でできた絵＋前に作ったコロン4匹の絵＋コロンの写真',p:DOG('コロン','ポメラニアンとトイプードルのミックス。毛色はアプリコット。ふわふわの毛と、たれた耳。')},
+{t:'⑤ ムーン',at:'添付するもの：①でできた絵＋前に作ったムーン4匹の絵＋ムーンの写真',p:DOG('ムーン','白いビションフリーゼ。頭は、わたあめのようにまんまる。毛は白く、輪郭線をとぎれさせない。')},
+{t:'⑥ ワンコのおしゃれ小物',at:'添付するもの：①でできた絵＋④でできた絵',p:SH('犬がつけるおしゃれ小物',['首輪（赤。古い金色の鈴つき。おすわりした犬の首に正面から重ねる、ゆるい三日月形）','頭につけるサテンのリボン（赤）','頭にかぶるベレー帽（赤）','耳もとにつけるバラの花かざり（赤）'],2,2)+'\n・犬は描かない。小物だけを描く。'},
+{h:'置く物 4枚'},
+{t:'⑦ アンティーク雑貨',at:'添付するもの：①でできた絵',p:SH('アンティーク雑貨',['布のかさがついた卓上ランプ（かさが赤）','古い地球儀（海が灰青色、台は木）','ラッパの大きな蓄音機（ラッパが赤。右向き）','革の旅行トランク（赤）','金色のかざりの置き時計（本体が赤。数字は入れず、針だけ）','香水びん（中の液体が赤。金色のふた）','3本のろうそくを立てた金色の燭台（ろうそくが赤）','横に積んだ古い本3冊（上から赤、生成り、オリーブ。題名は入れない）'],4,2)},
+{t:'⑧ カフェの物',at:'添付するもの：①でできた絵',p:SH('カフェの物',['ソーサーつきのカフェオレカップ（カップが赤。取っ手は右）','3つ重ねた赤いマカロン','お皿にのったクロワッサン','赤い実がのった丸いタルト','アンティークのティーポット（赤。注ぎ口は右）','ガラスのふたをかぶせたケーキスタンド（中のケーキが赤）','赤いジャムのびん（布のふたつき）','エクレア2本をのせた細長いお皿'],4,2)},
+{t:'⑨ 街角と床の物',at:'添付するもの：①でできた絵',p:SH('街角と床の物',['バラの植木鉢（赤いバラ、鉢は素焼き）','黄色いミモザを入れたホーローの水差し（水差しが赤）','フランスパンが入ったかご','アンティークのじょうろ（赤。注ぎ口は右）','木馬のおもちゃ（くらが赤。右向き）','リボンをかけた丸い帽子箱（箱が赤、リボンは生成り）','ハト（灰青色。右向き。首に赤いリボン）','赤いボール（生成りの線が1本）'],4,2)},
+{t:'⑩ かべと天井の物',at:'添付するもの：①でできた絵',p:SH('かべと天井にかざる物',['小さなシャンデリア（かさが赤。くさりは上へまっすぐ）','つりさげの鳥かご（中はからっぽ、赤いリボンつき。くさりは上へまっすぐ）','つりさげの観葉植物（鉢が赤。ひもは上へまっすぐ）','金色のふちの楕円の鏡（上に赤いリボン）','金色の額に入った赤いバラの絵','丸い壁かけ時計（ふちが赤。数字は入れず、針だけ）','赤いバラと緑の葉の丸いリース','壁にかけるひらいた扇子（赤）'],4,2)},
+];
+const KEY='mcmjp_paris';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const root=document.getElementById('sheets');
+function prog(){const all=SETS.filter(s=>!s.h);document.getElementById('prog').textContent='できた：'+all.filter(s=>done[s.t]).length+' / '+all.length+' 枚'}
+SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
+ const c=document.createElement('div');c.className='card'+(done[s.t]?' done':'');
+ c.innerHTML='<h2>'+s.t+'</h2><p class="at">'+s.at+'</p>'+(s.im?'<img src="'+s.im+'" alt="配置の見本">':'')+'<textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!done[s.t];ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+ root.appendChild(c)});
+prog();
+</script></body></html>
