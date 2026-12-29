@@ -396,15 +396,15 @@ body[data-vt=neon] .tile.pf{background-image:url(assets/ui/neon_t4.webp);padding
   <div class="panel"><div class="in" style="padding:6px"><canvas id="cv"></canvas></div></div>
   <div class="hud"><div class="box"><small id="stLbl">ステージ</small><b id="stN">1</b></div><div class="box"><small>スコア</small><b id="scN">0</b></div><div class="box"><small>ミス</small><b id="missN">0/3</b></div><div class="box" style="display:none"><b id="stars">0/0</b></div><div class="box" style="display:none"><b id="lives"></b></div></div>
   <div class="btns gbtns" style="grid-template-columns:repeat(4,1fr)"><button class="btn g" id="bGo">🚂しゅっぱつ</button><button class="btn c" id="bFast">▶▶はやく</button><button class="btn c" id="bRestart">⟳やりなおし</button><button class="btn c" id="bHelp">❓あそびかた</button></div>
-  <div class="btns gbtns" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><button class="btn c" id="bMenu">🎮メニュー</button><button class="btn c" id="bHint">💡ヒント 3</button><button class="btn c" id="bHome">🏠ホーム</button></div>
+  <div class="btns gbtns" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><button class="btn c" id="bMenu">🎮メニュー</button><button class="btn c" id="bHint">💡ヒント 5</button><button class="btn c" id="bHome">🏠ホーム</button></div>
   <div class="foot"><span>ベスト <b id="bestN">0</b></span><span>右上の🎨でスキン変更</span></div>
 </div>
 <div class="modal" id="mHelp"><div class="card help"><button class="xBtn" aria-label="閉じる">×</button><h2>📖 わんわんトレイン</h2>
-<p>空きマスに<b>パネルをスライド</b>（タップ or スワイプ）して、スタートからゴールまで<b>線路をつなごう</b>！列車は少ししたら自動で出発します。</p>
+<p>空きマスに<b>パネルをスライド</b>（タップ or スワイプ）して、スタートからゴールまで<b>線路をつなごう</b>！列車は少し（4×4は12秒・5×5は15秒・6×6は18秒）たつと自動で出発します。</p>
 <p>枠の切れ目の<b>青いスタート</b>から列車が出発し、<b>赤いゴール</b>の切れ目に入ればクリア！切れ目の場所はステージごとに変わるよ。</p>
 <p><b>十字</b>は縦横どちらからも通れる交差、<b>ワープ</b>は同じ色のトンネルへ瞬間移動、<b>ジャンプ台</b>は1マス飛び越えて着地します。</p>
 <p>線路の上の<b>アイテム</b>を取ると効果が出るよ（⏱ゆっくり4秒／⌛時間ストップ3秒／🚀はやくなる4秒）。<b>★スター</b>は2個→3個…と取るほど1個ごとの点が上がり（300→500→800）、全部取るとボーナス＋評価アップ！5×5・6×6では<b>岩</b>（うごかせない）が出るよ。</p>
-<p>ゴールが見えたら<b>▶▶はやく</b>で列車を3倍速に！線路がつながっていないと脱線するとやり直しです。</p>
+<p>ゴールが見えたら<b>▶▶はやく</b>で列車を3倍速に！線路がつながっていないと脱線！ ならべた線路はそのままで、もう一度走れます（5回でゲームオーバー）。はじめの形にもどすときは<b>⟳やりなおし</b>。</p>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
   <div class="acts"><button class="btn g" data-close="mHelp">わかった！</button></div></div></div>
 <div class="modal" id="mMenu"><div class="card result"><button class="xBtn" aria-label="閉じる">×</button><h2>わんわんトレイン</h2><div class="msg" style="font-size:15px">あそびかたをえらぼう</div>
@@ -430,7 +430,7 @@ const dpr=Math.min((window.devicePixelRatio||1)*(Math.min(innerWidth,innerHeight
 cv.width=W*dpr;cv.height=H*dpr;
 const DR=[-1,0,1,0],DC=[0,1,0,-1];           // 0上 1右 2下 3左
 const TYPES=[[0,2],[1,3],[1,2],[2,3],[0,1],[3,0]];
-const DIFF={easy:3.6,normal:2.8,hard:2.0};
+const DIFF={easy:4.6,normal:3.6,hard:2.6};
 const THEMES={
  natural:{bg2:'#f3f6e6',rock:'#a8a08c',fx:[0,1,3,5],bg:'#e6edd6',frame:'#8c6a42',slot:'#cfd9b4',tile:'#f6f1de',edge:'#cdbf99',rail:'#8b8d93',sleeper:'#b98d57',body:'#c0553a',front:'#8e3a28',roof:'#f2e4c0',puff:'255,255,255',glow:null,sign:'#b98d57',signTx:'#fff'},
  retro:{bg2:'#3b2418',rock:'#6e4d30',tiles:1,fx:[0,1,3,5],bg:'#2a1a12',frame:'#b58a2e',slot:'#1d110b',tile:'#4d3223',edge:'#7a5836',rail:'#d3b15f',sleeper:'#7d4f2a',body:'#12868a',front:'#0b5559',roof:'#e2b44d',puff:'255,230,180',glow:null,sign:'#b58a2e',signTx:'#2a1a12'},
@@ -471,7 +471,7 @@ let rank={};try{const r=JSON.parse(store.get('wanwan_rank','{}'))||{};
 function addRank(full){if(G.score<=0)return;const t=new Date(),d=t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate();
   const kk=sizeMode+'_'+mode,a=rank[kk]=rank[kk]||[];a.push({d,s:G.score,m:mode,st:mode==='stage'?G.stage:G.rs+(full?1:0),f:full?1:0});
   a.sort((x,y)=>y.s-x.s);a.length=Math.min(a.length,10);store.set('wanwan_rank',JSON.stringify(rank))}
-const MAXMISS=3,NST=30,LIMIT={4:150,5:240,6:360};
+const MAXMISS=5,MAXHINT=5,WAIT={4:12,5:15,6:18},NST=30,LIMIT={4:150,5:240,6:360};
 let gimMode='auto';
 let hi=+store.get('wanwan_hi','0')||0;
 
@@ -609,7 +609,8 @@ function genLevel(stage){
     const [r,c]=opts[rnd(opts.length)];
     board[empty[0]][empty[1]]=board[r][c];board[r][c]=null;last=empty;empty=[r,c];
   }};
-  scr(Math.min((N===4?10:6)+stage*2,40));
+  // くずす回数＝むずかしさ（4×4の1面だけは、説明と動画に合わせて前のまま）
+  scr(mode==='stage'&&N===4&&G.stage===1?12:Math.round(N===4?6+stage*.6:N===5?3+stage*.75:3+stage*1.1));
   for(let k=0;k<20&&simulate(board,S0,Gl);k++)scr(6);
   const hint=path.map(([r,c],i)=>({r,c,e:i===0?S0.e:(dirs[i-1]+2)%4,x:i===path.length-1?Gl.x:dirs[i],skip:plan.rm.has(i)||(plan.sp[i]&&plan.sp[i].kind!=='cross')||false}));
   const hint2=Qp?Qp.pa.map(([r,c],i)=>({r,c,e:i===0?S0.e:(Qp.di[i-1]+2)%4,x:i===Qp.pa.length-1?Gl.x:Qp.di[i],skip:false})):null;
@@ -663,7 +664,7 @@ function solveNext(){
   const st0=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=b[r][c];st0.push(id(q));if(q&&!q.rock&&!q.fixed&&frozen.has(r*N+c))st0[r*N+c]=-2}
   const homes=[G.home].concat(G.home2&&G.hint2?[G.home2]:[]);
   const hh=st=>{let best=1e9;for(const home of homes){let h=0;for(let i=0;i<st.length;i++){const v=st[i];if(v>=0&&home[v]!==undefined){h+=Math.abs((i/N|0)-home[v][0])+Math.abs(i%N-home[v][1])}}if(h<best)best=h}return best};
-  const routeOk=(H,st)=>{for(const h of H){if(h.skip)continue;const v=st[h.r*N+h.c],q=v>=0?byId[v]:null;if(!(q&&has(q,h.e)&&has(q,h.x)))return false}return true};
+  const routeOk=(H,st)=>{for(const h of H){if(h.skip)continue;const v=st[h.r*N+h.c],q=v>=0?byId[v]:null;if(!(q&&has(q,h.e)&&has(q,h.x)&&other(q,h.e)===h.x))return false}return true};
   const ok=st=>routeOk(G.hint,st)||(G.hint2&&routeOk(G.hint2,st));
   const key=st=>String.fromCharCode(...st.map(v=>v+3));
   const heap=[];const push=n=>{heap.push(n);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p].f<=heap[i].f)break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}};
@@ -722,15 +723,17 @@ function withSeed(seed,fn){const old=Math.random;let a=seed>>>0;
   Math.random=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
   try{return fn()}finally{Math.random=old}}
 function newStage(){
-  const L=mode==='stage'?withSeed(+sizeMode*100003+G.stage*7919+12345,()=>genLevel(effStage(G.stage))):genLevel(Math.min(NST,3+G.rs));
-  G.board=L.board;G.S0=L.S0;G.Gl=L.Gl;G.hint=L.hint;G.home=L.home;G.hint2=L.hint2;G.home2=L.home2;G.hintsLeft=3;G.hintUsed=false;G.hintT=0;G.hintMove=null;hudHint();G.snap=JSON.stringify(G.board);G.starsTot=countStars(G.board);
+  const L=mode==='stage'?withSeed(+sizeMode*100003+G.stage*7919+12345,()=>genLevel(effStage(G.stage))):genLevel(Math.min(18,2+(G.rs>>1)));
+  G.board=L.board;G.S0=L.S0;G.Gl=L.Gl;G.hint=L.hint;G.home=L.home;G.hint2=L.hint2;G.home2=L.home2;G.hintsLeft=MAXHINT;G.hintUsed=false;G.hintT=0;G.hintMove=null;hudHint();G.snap=JSON.stringify(G.board);G.starsTot=countStars(G.board);
   G.miss=0;G.moves=0;G.stageScore=G.score;begin();
   if(mode==='stage'&&sizeMode==='4'&&G.stage===1&&!TU&&!MCTut.done('wanwan'))setTimeout(()=>{if(G.state==='ready'&&!TU&&!document.querySelector('.modal.show'))tutW()},60);
 }
-function begin(){
-  G.board=JSON.parse(G.snap);
+// keep=true：脱線のあと。ならべた線路はそのまま、取ったアイテムだけ元にもどす
+function begin(keep){
+  if(keep===true&&G.board){const b0={};JSON.parse(G.snap).flat().forEach(p=>{if(p)b0[p.id]=p.bonus});G.board.flat().forEach(p=>{if(p&&!p.rock)p.bonus=b0[p.id]||null})}
+  else G.board=JSON.parse(G.snap);
   G.hintT=0;
-  resetTrain();G.eff=null;G.goT=0;G.pax=0;G.hasKey=false;G.paxTot=G.board.flat().filter(p=>p&&p.bonus==='pax').length;G.keyTot=G.board.flat().filter(p=>p&&p.bonus==='key').length;G.fast=false;$('#bFast').classList.remove('on');G.starsGot=0;G.state='ready';G.timer=6;hud();
+  resetTrain();G.eff=null;G.goT=0;G.pax=0;G.hasKey=false;G.paxTot=G.board.flat().filter(p=>p&&p.bonus==='pax').length;G.keyTot=G.board.flat().filter(p=>p&&p.bonus==='key').length;G.fast=false;$('#bFast').classList.remove('on');G.starsGot=0;G.state='ready';G.timer=WAIT[N];hud();
   say('colon','線路をつないで！');
 }
 function go(){if(G.state==='ready'){G.state='run';G.goT=.9;try{SFX.go()}catch(_){}say('colon','しゅっぱーつ！')}}
@@ -774,9 +777,9 @@ function gameOver(why){try{SFX.over()}catch(_){}
   addRank(false);
   if(G.score>hi){hi=G.score;store.set('wanwan_hi',hi)}
   G.state='over';say('moon','もういっかい！');hud();
-  overlay('ゲームオーバー','ミスが'+MAXMISS+'回になりました\nSCORE '+G.score.toLocaleString(),'コンティニュー',()=>{G.miss=0;G.hintsLeft=3;G.hintUsed=false;hudHint();begin()},'メニューに戻る',()=>openMenu(false),'ホームに戻る',()=>{location.href=$('#homeBtn').href});
+  overlay('ゲームオーバー','ミスが'+MAXMISS+'回になりました\nSCORE '+G.score.toLocaleString(),'コンティニュー',()=>{G.miss=0;G.hintsLeft=MAXHINT;G.hintUsed=false;hudHint();begin(true)},'メニューに戻る',()=>openMenu(false),'ホームに戻る',()=>{location.href=$('#homeBtn').href});
 }
-function afterDerail(){if(G.miss>=MAXMISS)gameOver('miss');else begin()}
+function afterDerail(){if(G.miss>=MAXMISS)gameOver('miss');else begin(true)}
 function clearStage(){
   addScore(1000);let bonus='';
   const all=G.starsTot>0&&G.starsGot>=G.starsTot;
@@ -1152,7 +1155,7 @@ $('#stPrev').onclick=()=>{if(G.stage>1){$('#mMsg').classList.remove('show');G.st
 $('#stNext').onclick=()=>{if(G.stage<Math.min(NST,(prog[sizeMode]||0)+1)){$('#mMsg').classList.remove('show');G.state='ready';G.score=0;G.stage++;newStage();refresh()}};
 $('#bGo').onclick=()=>{actx();go()};
 $('#bFast').onclick=()=>{actx();if(G.state==='run')try{SFX.go()}catch(_){}if(G.state==='ready')go();if(G.state==='run'||G.state==='ready'){G.fast=!G.fast;$('#bFast').classList.toggle('on',G.fast)}};
-$('#bRestart').onclick=()=>{if(['ready','run','derail'].includes(G.state)){actx();begin()}else if(G.state==='over'){G.miss=0;G.hintsLeft=3;G.hintUsed=false;hudHint();begin()}};
+$('#bRestart').onclick=()=>{if(['ready','run','derail'].includes(G.state)){actx();begin()}else if(G.state==='over'){G.miss=0;G.hintsLeft=MAXHINT;G.hintUsed=false;hudHint();begin()}};
 $('#bHint').onclick=()=>{actx();useHint()};
 $('#bHome').onclick=()=>{location.href=$('#homeBtn').href};
 function openHelp(){if(G.state==='ready'||G.state==='run'){G.prev=G.state;G.state='pause'}$('#mHelp').classList.add('show')}
@@ -1206,7 +1209,7 @@ function tutW(){
   mac.forEach((m,i)=>{const n=G.moves+i+1;steps.push({t:'光っている パネルを タップ！',x:(m.k>1?m.k+'まい まとめて ':'')+'<b>「'+WD[m.d]+'」に すべるよ。</b><br>'+(TX[i===mac.length-1?3:Math.min(i,2)]),hole:box(m.c,m.r,m.c+1,m.r+1),ok:'#cv',light:true,
     enter(){this.top=Math.max(8,box(0,0,4,4)()[1]-128);TU.m=m;G.hintT=1e9;G.hintMove={r:m.r,c:m.c,d:m.d,hr:m.hr,hc:m.hc}},when:()=>G.moves>=n})});
   steps.push({t:'ぜんぶ つながった！',x:'スターを 3つとも 通る 道だよ。スターを ぜんぶ とると <b>★3つ！</b>',hole:box(-.45,0,4.45,4),light:true,btn:'つぎへ',enter(){TU.m=null}},
-    {t:'しゅっぱつ！',x:'じゅんびが できたら おしてね。<br>ふだんは 6びょうで かってに 出発するから、いそいで つなごう！',hole:'#bGo',ok:'#bGo',tap:true,when:()=>G.state!=='ready'},
+    {t:'しゅっぱつ！',x:'じゅんびが できたら おしてね。<br>ふだんは 12びょう たつと かってに 出発するよ。',hole:'#bGo',ok:'#bGo',tap:true,when:()=>G.state!=='ready'},
     {t:'「はやく」で スピードアップ',x:'線路が つながっていたら、おして 早送り できるよ。',hole:'#bFast',ok:'#bFast',tap:true,light:true,when:()=>G.fast||G.state!=='run'},
     {quiet:true,light:true,when:()=>G.state!=='run'},...MCTut.starSteps(()=>$('#mMsg').classList.contains('show'),['ゴールする','スターを <b>2つ</b> とって ゴール','スターを <b>ぜんぶ</b> とって ゴール'],'ヒントを つかうと ★2つまで。近道だと スターが とれないから、スターを 通る 道を つくろう！'));
   MCTut.start(steps,{end:sk=>{TU=null;G.hintT=0;MCTut.mark('wanwan');if(sk&&(G.state==='ready'||G.state==='run'))newStage()}});
