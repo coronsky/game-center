@@ -31,7 +31,7 @@
 <div class="row"><button class="btn sub" id="hint">ヒント</button><button class="btn sub" id="zr" disabled>もとの大きさ</button><button class="btn" id="nw">べつの絵</button></div>
 </div>
 <div id="ov"><div class="bx"><h2>ぜんぶ見つけた！</h2><div class="st" id="oS"></div><div class="who"><img id="oI" alt=""><div class="bub" id="oB"></div></div><p id="oP"></p><div class="row"><button class="btn sub" id="oV">絵を見る</button><button class="btn" id="oN">つぎの絵へ</button></div></div></div>
-<div id="mn"><div class="bx"><b>場面</b><div class="seg" id="sc"></div><b>むずかしさ</b><div class="seg" id="lv"></div><div class="row"><button class="btn" id="mg">この絵であそぶ</button></div></div></div>
+<div id="mn"><div class="bx"><b>場面</b><div class="seg" id="sc"></div><b>むずかしさ</b><div class="seg" id="lv"></div><b>あそびかた</b><div class="seg" id="md"></div><div class="row"><button class="btn" id="mg">この絵であそぶ</button></div></div></div>
 <script src="../../sfx.js"></script>
 <script>
 {
@@ -65,6 +65,7 @@ const I={
  pan:{n:'パンケーキ',w:38,h:24,cs:[YEL,PNK,WHT],k:[3,2],d:(c,k)=>E(0,-2,18,3,WHT)+T(k,i=>E(0,-6-i*5,14,4,'#e0a95a'))+R(-4,-11-(k-1)*5,8,5,c,1)},
  tea:{n:'ポット',w:44,h:32,f:1,cs:[BLU,PNK,GRN,WHT],d:c=>L('M-12 -20q-12 0 -8 12q2 3 8 2',c===WHT?'#cbb89c':c,3)+P('M11 -10q6 -2 8 -12l4 1q-2 14 -10 17Z',c)+E(0,-12,14,12,c)+E(0,-23,8,2.5,c)+C(0,-27,2.5,ORG)},
  maca:{n:'マカロン',w:26,h:32,cs:[PNK,GRN,YEL,PUR],k:[3,2],d:(c,k)=>T(k,i=>R(-10,-9-i*10,20,4,c,2)+R(-9,-5-i*10,18,2,WHT)+R(-10,-3-i*10,20,4,c,2))},
+ bread:{n:'パン',w:40,h:26,f:1,cs:['#d9964a','#f0d29a','#8a5a3c'],d:c=>E(0,-2,19,3,WHT)+P('M-17 -4Q-20 -14 -8 -18Q4 -24 14 -17Q20 -12 16 -4Z',c)+L('M-9 -16l4 7M0 -19l4 8M9 -18l3 7','#fff6df',2.2)},
  book:{n:'本',w:34,h:30,cs:[RED,BLU,GRN],k:[4,3],d:(c,k)=>T(k,i=>R(-16+i*8,-24-(i%2)*4,8,24+(i%2)*4,[c,YEL,WHT,PUR][i],1))},
  jar:{n:'びん',w:24,h:32,cs:[ORG,PNK,GRN],d:c=>R(-10,-24,20,24,WHT,4)+R(-9,-16,18,15,c,3)+R(-8,-30,16,6,'#a8703f',2)},
  cactus:{n:'サボテン',w:28,h:36,f:1,cs:[ORG,BLU,WHT],d:c=>P('M-5 -14V-30q0 -5 5 -5t5 5V-14Z',GRN)+P('M5 -20h4v-8q3 -3 5 0v10q-1 4 -9 4Z',GRN)+P('M-10 -15H10L7 0H-7Z',c)},
@@ -97,7 +98,7 @@ function dog(w,o){const D=DOG[w],m=w==='moon';
 const DP={col:{n:'首輪の色',b:[-18,-52,36,20]},acc:{n:'あたまのかざり',b:[-20,-110,44,32]},tail:{n:'しっぽの向き',b:[-36,-36,72,26]},tng:{n:'した',b:[-9,-60,18,16]},wink:{n:'目',b:[-17,-76,16,14]}};
 // ===== 場面：bg=背景 fx=場面にくっついた部分（色だけ変わる） sl=物を置いていい場所 dg=ワンコの場所 =====
 const G=['pot','tulip','ball','bone','bowl','can','mush','bucket','bird','cat','basket','bush'];
-const TB=['cup','cake','pan','tea','maca'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan'];
+const TB=['cup','cake','pan','tea','maca','bread'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan'];
 const SC=[
 {n:'お庭',bg:()=>R(0,0,400,300,'#bfe3f2',0,NS)+C(200,28,15,'#ffe38a')+P('M-5 130Q70 80 150 122Q250 75 405 128V200H-5Z','#a9d39a',NS)
   +T(17,i=>P(`M${i*25-6} 172V132l8 -8l8 8V172Z`,WHT))+R(-5,140,410,6,WHT)+R(-5,158,410,6,WHT)+R(-5,170,410,140,'#8cc77a',0,NS)+P('M282 172h52Q340 210 400 226V262Q300 236 282 172Z','#ead9b0',NS)
@@ -127,7 +128,7 @@ const SC=[
   [30,290,['drum','ball','bowl','bucket']],[88,290,['fish','bone','cat','bucket']],[200,294,['bone','ball','cat','bowl']],[312,290,['basket','bucket','cat']],[370,288,['drum','ball','basket']]],
  dg:[[146,272],[256,272]]}
 ];
-const LV=[{n:'やさしい',k:5,z:.62},{n:'ふつう',k:7,z:.7},{n:'むずかしい',k:10,z:.77}];
+const LV=[{n:'やさしい',t:60,k:5,z:.62},{n:'ふつう',t:90,k:7,z:.7},{n:'むずかしい',t:120,k:10,z:.77}];
 // ===== 絵とまちがいを作る =====
 const TN={gone:'',color:'の色',kind:'',flip:'の向き',size:'の大きさ',num:'の数'};
 function make(si,li){const S=SC[si],used={},o=[];
@@ -155,22 +156,23 @@ function make(si,li){const S=SC[si],used={},o=[];
 // ===== 遊ぶ =====
 let sv={};try{sv=JSON.parse(localStorage.getItem('mcmj_sv')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('mcmj_sv',JSON.stringify(sv))}catch(e){}};
-let si=sv.si||0,li=sv.li||0,G0,miss,hints,t0,el,done,Z={z:1,x:0,y:0},say='';
+let si=sv.si||0,li=sv.li||0,mi=sv.mi||0,over=false,pz=0,G0,miss,hints,t0,el,done,Z={z:1,x:0,y:0},say='';
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function seg(){$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${s.n}</button>`).join('');$('lv').innerHTML=LV.map((s,i)=>`<button data-i="${i}" class="${i===li?'on':''}">${s.n}<small>${s.k}こ</small></button>`).join('');$('sel').textContent=SC[si].n+'・'+LV[li].n}
-$('sel').onclick=()=>{o0=[si,li];$('mn').style.display='flex'};$('mn').onclick=e=>{if(e.target.id==='mn'){[si,li]=o0;seg();$('mn').style.display='none'}};$('mg').onclick=()=>{$('mn').style.display='none';start()};let o0;
-function start(){G0=make(si,li);miss=hints=el=0;done=false;t0=Date.now();Z={z:1,x:0,y:0};
+function seg(){$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${s.n}</button>`).join('');$('lv').innerHTML=LV.map((s,i)=>`<button data-i="${i}" class="${i===li?'on':''}">${s.n}<small>${s.k}こ</small></button>`).join('');$('md').innerHTML=['のんびり','時間せいげん'].map((n,i)=>`<button data-i="${i}" class="${i===mi?'on':''}">${n}<small>${i?LV[li].t+'秒':'時間なし'}</small></button>`).join('');$('sel').textContent=(mi?'⏱':'')+SC[si].n+'・'+LV[li].n}
+$('sel').onclick=()=>{o0=[si,li,mi];pz=Date.now();$('mn').style.display='flex'};$('mn').onclick=e=>{if(e.target.id==='mn'){[si,li,mi]=o0;seg();t0+=Date.now()-pz;pz=0;$('mn').style.display='none'}};$('mg').onclick=()=>{$('mn').style.display='none';start()};let o0;
+$('md').onclick=e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;seg()}};
+function start(){over=false;pz=0;G0=make(si,li);miss=hints=el=0;done=false;t0=Date.now();Z={z:1,x:0,y:0};
  const g=(h,p)=>`<g class="v" stroke="#6b4a35" stroke-width="1.5" stroke-linejoin="round">${h}</g><g class="v mk"></g>`;
- $('A').innerHTML=g(G0.a);$('B').innerHTML=g(G0.b);$('ov').style.display='none';msg('ちがうところをタッチ！ 2本指で拡大');view();marks();seg();sv.si=si;sv.li=li;save()}
+ $('A').innerHTML=g(G0.a);$('B').innerHTML=g(G0.b);$('ov').style.display='none';msg('ちがうところをタッチ！ 2本指で拡大');view();marks();seg();sv.si=si;sv.li=li;sv.mi=mi;save();tick()}
 const msg=t=>$('msg').textContent=t;
 function view(){Z.z=Math.max(1,Math.min(4,Z.z));Z.x=Math.min(0,Math.max(400-400*Z.z,Z.x));Z.y=Math.min(0,Math.max(300-300*Z.z,Z.y));document.querySelectorAll('.v').forEach(g=>g.setAttribute('transform',`translate(${Z.x} ${Z.y}) scale(${Z.z})`));$('zr').disabled=Z.z===1}
-function marks(x=''){const h=G0.df.map(d=>{const[a,b,w,q]=d.b,cx=Math.max(14,Math.min(386,a+w/2)),cy=Math.max(14,Math.min(286,b+q/2)),el=(c,ex)=>`<ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="#fff" stroke-width="6" ${ex}/><ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="${c}" stroke-width="3.5" ${ex}/>`;return d.ok?el('#e23b2e',''):''}).join('')+x;
+function marks(x=''){const h=G0.df.map(d=>{const[a,b,w,q]=d.b,cx=Math.max(14,Math.min(386,a+w/2)),cy=Math.max(14,Math.min(286,b+q/2)),el=(c,ex)=>`<ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="#fff" stroke-width="6" ${ex}/><ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="${c}" stroke-width="3.5" ${ex}/>`;return d.ok?el('#e23b2e',''):over?el('#2f7fe0','stroke-dasharray="7 4"'):''}).join('')+x;
  document.querySelectorAll('.mk').forEach(g=>g.innerHTML=h);$('dots').innerHTML=G0.df.map((d,i)=>`<i class="${i<G0.df.filter(q=>q.ok).length?'on':''}"></i>`).join('');$('ms').textContent='ミス '+miss}
 function tap(x,y){if(done)return;const M=Math.max(4,9/Z.z);
  const c=G0.df.map(d=>{const[a,b,w,h]=d.b,mx=Math.max(M,(30-w)/2),my=Math.max(M,(30-h)/2);return{d,in:x>a-mx&&x<a+w+mx&&y>b-my&&y<b+h+my,q:Math.hypot((x-a-w/2)/(w+20),(y-b-h/2)/(h+20))}}).filter(e=>e.in).sort((a,b)=>(a.d.ok?1:0)-(b.d.ok?1:0)||a.q-b.q)[0];
  if(c){if(c.d.ok)return;c.d.ok=1;sfx('combo');msg('せいかい！ '+c.d.m);marks();if(G0.df.every(d=>d.ok))clear();return}
  miss++;sfx('damage');msg('そこは おなじだよ');marks(`<path d="M${x-8} ${y-8}l16 16m0 -16l-16 16" stroke="#fff" stroke-width="7"/><path d="M${x-8} ${y-8}l16 16m0 -16l-16 16" stroke="#3f6fb5" stroke-width="4"/>`);const now=G0;setTimeout(()=>{if(now===G0)marks()},700)}
-function clear(){done=true;el=(Date.now()-t0)/1000;const st=hints?1:miss<=1?3:miss<=4?2:1,k=si+'_'+li,b=sv['b'+k],nw=!b||el<b;if(nw)sv['b'+k]=el;save();const now=G0;
+function clear(){done=true;el=(Date.now()-t0)/1000;const st=hints?1:miss<=1?3:miss<=4?2:1,k=si+'_'+li+(mi?'_t':''),b=sv['b'+k],nw=!b||el<b;if(nw)sv['b'+k]=el;save();const now=G0;
  setTimeout(()=>{if(now!==G0)return;sfx('win');$('oS').innerHTML='★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i>';const c=rnd(2);$('oI').src='../../img/'+(c?'colon':'moon')+'.webp';$('oB').textContent=pick(['すごい！ するどい目だね！','ぜんぶ見つけちゃった！','わたしたちも びっくり！','つぎは どんな絵かな？']);$('oP').innerHTML=`タイム ${fmt(el)}${nw?'（ベスト！）':'／ベスト '+fmt(b)}<br>ミス ${miss}・ヒント ${hints}<br><small>★3：ヒントなし・ミス1回まで</small>`;$('ov').style.display='flex'},900)}
 // 一瞬のタッチだけ判定。すべらせると移動、2本指で拡大（2まい同時に動く）
 const pt=new Map();let mv=0,dn=0,multi=false,last=null;
@@ -185,8 +187,12 @@ const pt=new Map();let mv=0,dn=0,multi=false,last=null;
 $('sc').onclick=e=>{const b=e.target.closest('button');if(b){si=+b.dataset.i;seg()}};$('lv').onclick=e=>{const b=e.target.closest('button');if(b){li=+b.dataset.i;seg()}};
 $('nw').onclick=$('oN').onclick=start;$('oV').onclick=()=>$('ov').style.display='none';$('zr').onclick=()=>{Z={z:1,x:0,y:0};view()};
 $('hint').onclick=()=>{if(done)return;const r=G0.df.filter(d=>!d.ok);if(!r.length)return;hints++;const[a,b,w,h]=pick(r).b;Z={z:1,x:0,y:0};view();const cx=Math.max(45,Math.min(355,a+w/2+rnd(30)-15)),cy=Math.max(45,Math.min(255,b+h/2+rnd(30)-15));marks(`<circle class="pulse" cx="${cx}" cy="${cy}" r="${Math.max(48,w/2+20)}" fill="#ffe14d55" stroke="#f0b429" stroke-width="4"/>`);msg('この あたりが あやしいよ');const now=G0;setTimeout(()=>{if(now===G0)marks()},2600)};
-setInterval(()=>{if(!done&&t0)$('tm').textContent=fmt((Date.now()-t0)/1000)},250);
-window.__mj={make,get g(){return G0}};
+function tick(){if(done||!t0||pz)return;const e=(Date.now()-t0)/1000;if(!mi){$('tm').textContent=fmt(e);$('tm').style.color='';return}
+ const l=Math.max(0,LV[li].t-e);$('tm').textContent='のこり '+fmt(Math.ceil(l));$('tm').style.color=l<=10?'#d0382b':'';if(l<=0)timeUp()}
+// 時間切れ：見つけていない答えを青い点線で見せる
+function timeUp(){done=over=true;Z={z:1,x:0,y:0};view();marks();sfx('lose');msg(`タイムオーバー！ 青い点線が のこりの答え（${G0.df.filter(d=>!d.ok).length}こ）`)}
+setInterval(tick,250);
+window.__mj={make,skip:n=>{t0-=n*1000},get g(){return G0}};
 start();
 }
 </script></body></html>
