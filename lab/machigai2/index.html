@@ -89,13 +89,24 @@ const I={
 };
 for(const id in I){const d=I[id];d.cs=[...d.cs];d.d=d.d||((c,k)=>im(id+(k===1?'x_':'_')+c,-d.w/2,d.hang?0:-d.h,d.w,d.h))}
 // ワンコ。o:{col:首輪の色 acc:あたまのかざり ac:その色 face:顔 0ほほえみ 1した 2ウインク 3びっくり fl:向き}
-const DOG={colon:{n:'コロン',w:81.4,h:99.7},moon:{n:'ムーン',w:79.7,h:104.0}};
+// ps:ポーズの一覧。1行足すと、そのポーズがゲームに出る（2つ以上あれば「ポーズ」の間違いも出る）
+//  f:顔ちがいの絵のファイル名 w,h:大きさ cx:首のまんなか col:首輪の上はし hx,top:頭のまんなかと てっぺん ad:かざりを下げる量 fc:顔のだ円[x,y,横,たて]
+const DOG={colon:{n:'コロン',ps:[
+  {f:['colon0','colon1','colon2','colon3'],w:81.4,h:99.7,cx:-4,col:-41,hx:-4,top:-99.7,ad:5,fc:[-4,-57,24,21]}]},
+ moon:{n:'ムーン',ps:[
+  {f:['moon0','moon1','moon2','moon3'],w:79.7,h:104,cx:-4.5,col:-38,hx:-4.5,top:-104,ad:0,fc:[-4.5,-57,24,21]}]}};
 const ACC={rib:[-15,-13,30,21],hat:[-19,-14,38,26],flo:[14,2,17,16]};
-function dog(w,o,p){const D=DOG[w],m=w==='moon',cx=m?-4.5:-4,A=ACC[o.acc],q=o.fl?-1:1;
- // p:じわじわ用に、変わるところだけを描く
- const fc=im(w+o.face,-D.w/2,-D.h,D.w,D.h);
- return (p?'':`<ellipse cx="0" cy="-1" rx="32" ry="5" fill="#0003"/>`)+`<g transform="scale(${q} 1)">${p==='face'?`<clipPath id="fc"><ellipse cx="${cx}" cy="-57" rx="24" ry="21"/></clipPath><g clip-path="url(#fc)">${fc}</g>`:p?'':fc}${p&&p!=='col'?'':im('col_'+o.col,cx-19,m?-38:-41,38,24.6)}</g>`+(A&&(!p||p==='acc')?im(o.acc+'_'+o.ac,cx*q+(q<0&&o.acc==='flo'?-A[0]-A[2]:A[0]),-D.h+A[1]+(m?0:o.acc==='flo'?0:5),A[2],A[3]):'')}
-const DP={col:{n:'首輪の色',b:[-20,-42,40,26]},acc:{n:'あたまのかざり',b:[-30,-119,60,32]},face:{n:'ひょうじょう',b:[-19,-76,38,34]}};
+const PO=(w,o)=>DOG[w].ps[o.po];
+// p:じわじわ用に、変わるところだけを描く
+function dog(w,o,p){if(p==='pose')p='';const D=PO(w,o),A=ACC[o.acc],q=o.fl?-1:1,F=D.fc,fc=im(D.f[o.face%D.f.length],-D.w/2,-D.h,D.w,D.h);
+ return (p?'':`<ellipse cx="0" cy="-1" rx="${D.w*.39}" ry="5" fill="#0003"/>`)+`<g transform="scale(${q} 1)">${p==='face'?`<clipPath id="fc"><ellipse cx="${F[0]}" cy="${F[1]}" rx="${F[2]}" ry="${F[3]}"/></clipPath><g clip-path="url(#fc)">${fc}</g>`:p?'':fc}${p&&p!=='col'?'':im('col_'+o.col,D.cx-19,D.col,38,24.6)}</g>`+(A&&(!p||p==='acc')?im(o.acc+'_'+o.ac,D.hx*q+(q<0&&o.acc==='flo'?-A[0]-A[2]:A[0]),D.top+A[1]+(o.acc==='flo'?0:D.ad),A[2],A[3]):'')}
+const DN={col:'首輪の色',acc:'あたまのかざり',face:'ひょうじょう',pose:'ポーズ'};
+// 間違いの場所（a:もと b:変わったあと）
+function dbox(w,t,a,b){const D=PO(w,a),q=a.fl?-1:1,F=D.fc;if(t==='col')return[D.cx*q-20,D.col-1,40,26];if(t==='acc')return[D.hx*q-32,D.top-17,64,38];if(t==='face')return[F[0]*q-F[2]*.8,F[1]-F[3]*.9,F[2]*1.6,F[3]*1.62];const E=PO(w,b),W=Math.max(D.w,E.w),H=Math.max(D.h,E.h);return[-W/2-2,-H-16,W+4,H+16]}
+// ワンコの間違いを1つ作る（add:かざりは「出てくる」だけ）
+function dchg(w,o,t,add){const n={...o};if(t==='col')n.col=pick(DC.filter(c=>c!==o.col));else if(t==='acc'){n.acc=pick(['rib','hat','flo',add?'rib':null].filter(a=>a!==o.acc));if(add)n.ac=pick(AC)}
+ else if(t==='face')n.face=pick(PO(w,o).f.map((_,i)=>i).filter(i=>i!==o.face%PO(w,o).f.length));else n.po=pick(DOG[w].ps.map((_,i)=>i).filter(i=>i!==o.po));return n}
+const dkinds=(w,o)=>['col','acc',...(PO(w,o).f.length>1?['face']:[]),...(DOG[w].ps.length>1?['pose']:[])];
 // ===== 場面：bg=背景 fx=場面にくっついた部分（色だけ変わる） sl=物を置いていい場所 dg=ワンコの場所 =====
 const G=['pot','tulip','ball','bone','bowl','can','mush','bucket','bird','cat','basket','bush'];
 const TB=['cup','cake','pan','tea','maca','bread'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan','frank'],MG=['drum','ball','bowl','bucket','bone','cat','basket','pot','bird','tulip'],WL=['frame','clock','paw'],FL=['ball','bone','cat','bowl'];
@@ -124,16 +135,15 @@ const DC=[...'rbgp'],AC=[...'rbyk'];
 function base(si){const S=SC[si],used={},o=[];
  S.fx.forEach(f=>o.push({fx:f,x:f.x,y:f.y,s:1,c:pick(f.cs),k:f.k&&f.k[0]}));
  S.sl.forEach(([x,y,its,s=1])=>{if(Math.random()<.1)return;const id=its.slice().sort((a,b)=>(used[a]||0)-(used[b]||0)||Math.random()-.5)[0];used[id]=(used[id]||0)+1;const d=I[id];o.push({id,its,x,y,s,c:pick(d.cs),k:d.k&&d.k[0],fl:!!d.f&&Math.random()<.5})});
- const ds=shuf(['colon','moon']).map((w,i)=>({w,x:S.dg[i][0],y:S.dg[i][1],o:{col:pick(DC),acc:pick(['rib','hat','flo',null]),ac:pick(AC),face:pick([0,1,2,3]),fl:Math.random()<.5}}));
+ const ds=shuf(['colon','moon']).map((w,i)=>({w,x:S.dg[i][0],y:S.dg[i][1],o:{po:rnd(DOG[w].ps.length),col:pick(DC),acc:pick(['rib','hat','flo',null]),ac:pick(AC),face:pick([0,1,2,3]),fl:Math.random()<.5}}));
  return{S,o,ds}}
 const item=(e,c=e.c,k=e.k,z=e.s)=>`<g transform="translate(${e.x} ${e.y}) scale(${e.fl?-z:z} ${z})">${(e.fx||I[e.id]).d(c,k)}</g>`;
 function make(si,li){const{S,o,ds}=base(si),hp=pick(S.hw),hs=hidden(hp,pick(['colon','moon']));
  const A=o.map(e=>({...e})),B=o.map(e=>({...e})),dA=ds.map(d=>({...d,o:{...d.o}})),dB=ds.map(d=>({...d,o:{...d.o}})),df=[],cnt={},n=LV[li].k;
  const low=ts=>shuf(ts).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0))[0];
  // ワンコのまちがいは1匹につき1つまで。ワンコは消えない・増えない
- ds.forEach((d,i)=>{if(Math.random()<.75){const t=pick(['col','acc','face','face']),q=dB[i].o,b=DP[t].b;
-  if(t==='col')q.col=pick(DC.filter(c=>c!==q.col));else if(t==='acc')q.acc=pick(['rib','hat','flo',null].filter(a=>a!==q.acc));else q.face=pick([0,1,2,3].filter(a=>a!==q.face));
-  df.push({m:DOG[d.w].n+'の'+DP[t].n,b:[d.x+b[0],d.y+b[1],b[2],b[3]]})}});
+ ds.forEach((d,i)=>{if(Math.random()<.75){const t=pick([...dkinds(d.w,d.o),'face'].filter((t,i,a)=>t!=='face'||a.indexOf('face')<a.length-1)),n=dchg(d.w,d.o,t),b=dbox(d.w,t,d.o,n);dB[i].o=n;
+  df.push({m:DOG[d.w].n+'の'+DN[t],b:[d.x+b[0],d.y+b[1],b[2],b[3]]})}});
  // 場面の部分は最大3つ、のこりは置いた物から
  const fi=shuf(o.map((e,i)=>i).filter(i=>o[i].fx)).slice(0,1+rnd(2)),sl=shuf(o.map((e,i)=>i).filter(i=>!o[i].fx));
  for(const i of [...fi,...sl]){if(df.length>=n)break;const e=o[i],d=e.fx||I[e.id],ts=[];
@@ -153,9 +163,9 @@ function jDraw(ch){const{S,o,ds}=J,a=[];
  ds.forEach(d=>{const w=(q,p)=>`<g transform="translate(${d.x} ${d.y})">${dog(d.w,q,p)}</g>`;a.push({y:d.y,h:ch&&ch.e===d?`<g id="jA">${w(d.o)}</g><g id="jB">${w(ch.o,ch.t)}</g>`:w(d.o)})});
  return S.bg()+a.sort((p,q)=>p.y-q.y).map(e=>e.h).join('')}
 function jPick(){const c=[];J.o.forEach(e=>{if(e.used)return;const d=e.fx||I[e.id];if(!d.nc)c.push([e,'color']);if(d.k)c.push([e,'num']);if(!e.fx)c.push([e,'gone'],[e,'in'],[e,'size'])});
- J.ds.forEach(d=>{if(d.used)return;c.push([d,'col']);if(!d.o.acc)c.push([d,'acc']);c.push([d,'face'])});
+ J.ds.forEach(d=>{if(d.used)return;c.push([d,'col']);dkinds(d.w,d.o).forEach(t=>{if(t!=='col'&&(t!=='acc'||!d.o.acc))c.push([d,t])})});
  const ts=shuf([...new Set(c.map(q=>q[1]))]).sort((a,b)=>(J.cnt[a]||0)-(J.cnt[b]||0)),t=ts[0],e=pick(c.filter(q=>q[1]===t))[0];J.cnt[t]=(J.cnt[t]||0)+1;e.used=1;const ch={e,t};
- ch.a=ch.b='';if(e.w){const o={...e.o},b=DP[t].b;if(t==='col')o.col=pick(DC.filter(x=>x!==o.col));else if(t==='face')o.face=pick([0,1,2,3].filter(x=>x!==o.face));else{o.acc=pick(['rib','hat','flo']);o.ac=pick(AC)}ch.o=o;ch.box=[e.x+b[0],e.y+b[1],b[2],b[3]];ch.m=DOG[e.w].n+'の'+DP[t].n+(t==='acc'?'が 出てきた':'が 変わった');ch.end=()=>e.o=o;return ch}
+ ch.a=ch.b='';if(e.w){const o=dchg(e.w,e.o,t,true),b=dbox(e.w,t,e.o,o);ch.o=o;ch.box=[e.x+b[0],e.y+b[1],b[2],b[3]];ch.m=DOG[e.w].n+'の'+DN[t]+(t==='acc'?'が 出てきた':'が 変わった');ch.end=()=>e.o=o;return ch}
  const d=e.fx||I[e.id],w=d.w*e.s,h=d.h*e.s,n=d.n+(e.fx&&!d.n.endsWith('色')&&t==='color'?'の色':'');ch.box=[e.x-w/2,d.hang?e.y:e.y-h+(d.dy||0),w,h];
  ch.a=item(e);ch.b='';
  if(t==='color'){const c2=pick(d.cs.filter(x=>x!==e.c));ch.b=item(e,c2);ch.m=n+(e.fx?'':'の色')+'が 変わった';ch.end=()=>e.c=c2}
@@ -164,7 +174,7 @@ function jPick(){const c=[];J.o.forEach(e=>{if(e.used)return;const d=e.fx||I[e.i
  else if(t==='in'){ch.b=ch.a;ch.a='';ch.m=n+'が 出てきた';ch.end=()=>{}}
  else{const z=e.s*LV[li].z*.95,up=Math.random()<.5;ch.z=up?[z,e.s]:[e.s,z];ch.m=n+(up?'が 大きくなった':'が 小さくなった');ch.end=()=>e.s=ch.z[1]}
  ch.b2=ch.box;return ch}
-function jSet(p){const c=J.ch,T=$('jT'),a=$('jA'),b=$('jB');if(T)T.innerHTML=item(c.e,c.e.c,c.e.k,c.z[0]+(c.z[1]-c.z[0])*p);if(a&&c.fade&&!c.e.w)a.setAttribute('opacity',1-p);if(b)b.setAttribute('opacity',c.fade&&c.t==='num'?1:p)}
+function jSet(p){const c=J.ch,T=$('jT'),a=$('jA'),b=$('jB');if(T)T.innerHTML=item(c.e,c.e.c,c.e.k,c.z[0]+(c.z[1]-c.z[0])*p);if(a&&(c.t==='pose'||(c.fade&&!c.e.w)))a.setAttribute('opacity',1-p);if(b)b.setAttribute('opacity',c.fade&&c.t==='num'?1:p)}
 function jStart(my){J={...base(si),cnt:{},n:0,res:[],miss:0,my};$('ov').style.display='none';jRound()}
 async function jRound(){const me=J;J.st='wait';J.ch=jPick();if(!J.n)msg('絵を じゅんびしているよ…');await load(jDraw(J.ch)+J.ch.a+J.ch.b);if(J!==me||J.my!==tk)return;J.bx=J.ch.box;J.bad=0;J.st='go';J.t0=Date.now();done=false;
  $('A').innerHTML=`<g class="v" stroke="#6b4a35" stroke-width="1.5" stroke-linejoin="round">${jDraw(J.ch)}</g><g class="v mk"></g>`;jSet(0);Z={z:1,x:0,y:0};view();jDots();msg('どこか1か所が ゆっくり変わるよ。気づいたらタッチ！');cancelAnimationFrame(raf);
@@ -227,7 +237,7 @@ function tick(){if(J||done||!t0||pz)return;const e=(Date.now()-t0)/1000;if(!mi){
 // 時間切れ：見つけていない答えを青い点線で見せる
 function timeUp(){done=over=true;bar(0,false);Z={z:1,x:0,y:0};view();marks();sfx('lose');msg(`タイムオーバー！ 青い点線が のこりの答え（${G0.df.filter(d=>!d.ok).length}こ）`)}
 setInterval(tick,250);
-window.__mj={make,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
+window.__mj={make,DOG,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
 start();
 }
 </script></body></html>

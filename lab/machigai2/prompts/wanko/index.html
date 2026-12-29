@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>本格まちがいさがし ワンコの描き直しとポーズ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:13px;color:#6b4a2a;line-height:1.7;margin:0 0 10px;background:#fffaf0;border:2px dashed #e3d2b3;border-radius:12px;padding:8px 10px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}
+h3{font-size:14px;margin:18px 0 8px;color:#6b4a2a}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
+.card h2{font-size:15px;margin:0 0 6px}.at{font-size:12.5px;font-weight:700;color:#b0461e;margin:0 0 8px}
+.card img{display:block;width:100%;border-radius:8px;border:1px solid #d9c6a2;margin:0 0 8px}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px;padding:10px 0}
+.sw{display:flex;gap:8px;margin:0 0 8px}.sw button{flex:1;background:#fff;color:#6b4a2a;border:2px solid #e3d2b3;box-shadow:none}.sw button.on{background:#5c8858;color:#fff;border-color:#5c8858}</style></head><body>
+<h1>ワンコの描き直しとポーズ</h1>
+<div class="hint"><b>まず①を、似るまでやり直してください。</b>②からは①の絵がお手本になります。<br>
+写真は<b>2〜3枚</b>（正面の顔・体ぜんぶ・ななめ）あると似やすいです。前に作ったコロンの絵は添付しないでください。似ていない顔に引っぱられます。<br>
+似ないときは、同じチャットで「耳をもっと下げて」のように1か所ずつ直すのがおすすめです。<br>
+画風を下のボタンで選ぶと、プロンプトが切りかわります。</div>
+<div class="sw" id="sw"><button data-s="0">絵本ふう</button><button data-s="1">パリのアンティーク</button></div>
+<div class="prog" id="prog"></div><div id="sheets"></div>
+<script>
+const LOOKS=[['お庭の背景','絵本のような、やさしくてかわいい手描き風。こげ茶色の細めの輪郭線、明るくあたたかい色。写真風・3D風にはしない。'],['アンティークショップの背景','古いフランスの絵本や、アンティークのポストカードのような、上品な手描き水彩風。こげ茶色の細いペンの輪郭線、少し落ちついた色。写真風・3D風にはしない。']];
+const COLON=`ポメラニアンとトイプードルのミックス。
+・毛：ゆるく波うつ、ふわふわの巻き毛。体と足は、もこもこ。まっすぐ長い毛にしない。
+・耳：頭の横の低い位置から、ほおにそって下へたれる。波うつ長めの毛。羽のように横へ広げない。
+・顔：小さめで丸い。鼻先は短く、まるくふっくら。口もとの毛を口ひげのように左右へ広げない。
+・目と鼻：つぶらな黒い丸い目。鼻は大きめで黒い。
+・頭のてっぺん：ふんわりした無造作な短い毛。
+・毛色：明るいアプリコット。耳は少し濃く、口もとと胸は少しうすい。
+・シーズー、マルチーズ、ヨークシャーテリアには見えないようにする。
+・ここに書いた特徴と写真がちがうときは、写真を優先する。`;
+const MOON='白いビションフリーゼ。頭は、わたあめのようにまんまる。毛は白いふわふわの巻き毛で、輪郭線をとぎれさせない。黒い丸い目、大きめの黒い鼻。';
+const KEYBG='【背景】完全に単色のマゼンタ #FF00FF（あとで切り抜くため）。ピンクと紫は絵の中に使わない。影、床、文字、番号、枠は入れない。';
+const NO='・首輪、リボン、帽子、服は何もつけない（あとで別に重ねるため）。首もとと頭のてっぺんは、毛や足でかくさず見えるようにする。';
+const sets=st=>{const [bgn,lk]=LOOKS[st],SAME=`【画風】添付した「${bgn}」と同じ画風・同じ線の太さ・同じ塗り方。${lk}`;
+const POSE=(who,look,ps,ref)=>`添付した${ref}と同じ犬「${who}」を、ちがうポーズで描いてください。
+${SAME}
+${KEYBG}
+【見た目】顔つき、毛色、毛なみ、体の大きさは、添付した${who}の絵とまったく同じ。${look}
+【並べ方】横4列×縦2行の8匹。まわりを大きくあけて、くっつけない。
+・上の段：口をとじて、ほほえむ。
+・下の段：上の段と同じポーズ、同じ大きさ、同じ向きで、口をあけて舌をペロッと出す。ちがうのは口だけ。
+【ポーズ】どれも、顔は正面を向ける。左の列から順に、
+${ps.map((t,i)=>(i+1)+'. '+t).join('\n')}
+${NO}`;
+const PA=['ふせ。前足をそろえて前に出し、おなかを床につける','4本足で立つ。体はななめ右向き','おすわりで、首をかわいくかしげる','おすわりで、片方の前足を上げて「お手」'],PB=['右へ楽しそうに走る','前足を低くして、おしりを上げた「あそぼう！」のポーズ','後ろ足で立って「ちょうだい」。両方の前足は胸の前','横ずわりで、のんびりくつろぐ'];
+return[
+{h:'コロン 4枚'},
+{t:'① コロンを似せる（1匹だけ）',at:`添付するもの：${bgn}＋コロンの写真2〜3枚`,p:`添付した写真の犬「コロン」を、間違い探しゲームのキャラクターとしてイラストにしてください。飼い主が見て「うちの子だ」とわかるくらい、似ていることがいちばん大事です。
+${SAME}
+${KEYBG}
+【見た目】写真をよく見て、忠実に描く。${COLON}
+【ポーズ】1匹だけ。正面を向いておすわり。頭は少し大きめ。しっぽは画面の右がわに見える。頭から足の先まで全身を入れる。口をとじて、ほほえむ。
+${NO}`},
+{t:'② コロンの4つの表情',at:'添付するもの：①でできたコロン＋コロンの写真',p:`添付した「コロン」のイラストの、表情ちがいを作ってください。
+${SAME.replace('添付した「'+bgn+'」','添付したコロンの絵')}
+${KEYBG}
+【並べ方】同じ犬を横1列に4匹。まわりを大きくあけて、くっつけない。
+・4匹とも、顔つき、体の形、大きさ、向き、毛の流れ、立ち位置の高さは、添付した絵と完全に同じ。ちがうのは目と口だけ。
+1. 口をとじて、ほほえむ
+2. 口をあけて、舌をペロッと出す
+3. 片目をつぶってウインク（口はとじる）
+4. 両目を大きくあけて、びっくり
+${NO}`},
+{t:'③ コロンのポーズ その1',at:`添付するもの：①でできたコロン＋${bgn}＋コロンの写真`,p:POSE('コロン',COLON,PA,'コロンの絵')},
+{t:'④ コロンのポーズ その2',at:`添付するもの：①でできたコロン＋${bgn}＋コロンの写真`,p:POSE('コロン',COLON,PB,'コロンの絵')},
+{h:'ムーン 2枚'},
+{t:'⑤ ムーンのポーズ その1',at:`添付するもの：${st?'パリ版のムーンの絵':'前に作ったムーンの絵'}＋${bgn}＋③でできた絵`,p:POSE('ムーン',MOON,PA,'ムーンの絵')+'\n・体の大きさとポーズは、添付したコロンのポーズの絵にそろえる。'},
+{t:'⑥ ムーンのポーズ その2',at:`添付するもの：${st?'パリ版のムーンの絵':'前に作ったムーンの絵'}＋${bgn}＋④でできた絵`,p:POSE('ムーン',MOON,PB,'ムーンの絵')+'\n・体の大きさとポーズは、添付したコロンのポーズの絵にそろえる。'},
+]};
+let SETS;
+let KEY,done={},st=0;try{st=+localStorage.getItem('mcmjp_wst')||0}catch(e){}
+const root=document.getElementById('sheets');
+function prog(){const all=SETS.filter(s=>!s.h);document.getElementById('prog').textContent='できた：'+all.filter(s=>done[s.t]).length+' / '+all.length+' 枚'}
+function show(){SETS=sets(st);KEY='mcmjp_wan'+st;done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',+b.dataset.s===st));root.innerHTML='';
+SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
+ const c=document.createElement('div');c.className='card'+(done[s.t]?' done':'');
+ c.innerHTML='<h2>'+s.t+'</h2><p class="at">'+s.at+'</p>'+(s.im?'<img src="'+s.im+'" alt="配置の見本">':'')+'<textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!done[s.t];ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+ root.appendChild(c)});
+prog()}
+document.getElementById('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;st=+b.dataset.s;try{localStorage.setItem('mcmjp_wst',st)}catch(_){}show()};
+show();
+</script></body></html>
