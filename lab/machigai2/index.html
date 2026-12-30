@@ -6,6 +6,7 @@
 .seg button{flex:1;min-height:44px;border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;font:inherit;font-weight:900;font-size:14px;color:#5a3d2b;cursor:pointer;padding:2px}
 .seg button small{display:block;font-size:10px;opacity:.75}
 .seg button.on{border-color:#5c8858;background:#eef5e6;box-shadow:0 0 0 1px #5c8858}
+#mn .seg button{white-space:nowrap;font-size:13px}#sc{flex-wrap:wrap}#sc button{flex:1 1 30%}
 #pics{display:flex;flex-direction:column;gap:6px;align-items:center}
 #pics svg{display:block;width:min(100%,calc((100dvh - 214px - var(--ex,0px))*.6667));min-width:270px;aspect-ratio:4/3;border-radius:12px;border:3px solid #fff;box-shadow:0 2px 8px rgba(90,61,43,.28);touch-action:none;background:#efe3cc;overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:900;font-size:14px}
@@ -85,6 +86,38 @@ const I={
  mask:{n:'おめん',w:24.5,h:32,cs:'rbp'},
  fan:{n:'うちわ',w:26.5,h:33,cs:'rbgp'},
  frank:{n:'フランクフルト',w:27.5,h:34,cs:'r',nc:1,f:1},
+ plamp:{n:'ランプ',w:31.2,h:42,cs:'rbgp'},
+ globe:{n:'ちきゅうぎ',w:28.9,h:40,cs:'r',nc:1,f:1},
+ gramo:{n:'ちくおんき',w:37.3,h:42,cs:'rbgp',f:1},
+ trunk:{n:'トランク',w:39.7,h:30,cs:'rbgp'},
+ pclock:{n:'おき時計',w:32.9,h:37,cs:'rbgp'},
+ perf:{n:'こうすいびん',w:20.8,h:34,cs:'rbgp'},
+ candle:{n:'ろうそく立て',w:29.4,h:40,cs:'rbgp',k:[2,1]},
+ books:{n:'本',w:37.9,h:25,cs:'rbgp',f:1},
+ pcup:{n:'カフェオレ',w:33.2,h:26,cs:'rbgp',f:1},
+ pmaca:{n:'マカロン',w:21.7,h:34,cs:'rbgp'},
+ crois:{n:'クロワッサン',w:30.9,h:30,cs:'r',nc:1},
+ tart:{n:'タルト',w:32.3,h:26,cs:'rbgp'},
+ ptea:{n:'ポット',w:36.7,h:33,cs:'rbgp',f:1},
+ dome:{n:'ケーキ',w:34.3,h:38,cs:'rbgp'},
+ jam:{n:'ジャム',w:29.2,h:33,cs:'rbgp'},
+ eclair:{n:'エクレア',w:35.4,h:24,cs:'r',nc:1},
+ rosepot:{n:'バラのはち',w:39.2,h:43,cs:'rbgp'},
+ mimosa:{n:'ミモザの水さし',w:38.9,h:43,cs:'rbgp',f:1},
+ pbread:{n:'フランスパンのかご',w:33.6,h:38,cs:'r',nc:1,f:1},
+ pcan:{n:'じょうろ',w:42.8,h:33,cs:'rbgp',f:1},
+ horse:{n:'木馬',w:46.5,h:42,cs:'rbgp',f:1},
+ hbox:{n:'ぼうし箱',w:31.6,h:33,cs:'rbgp'},
+ dove:{n:'ハト',w:34.7,h:32,cs:'rbgp',f:1},
+ pball:{n:'ボール',w:26.5,h:27,cs:'rbgp'},
+ chand:{n:'シャンデリア',w:45.2,h:52,cs:'rbgp',hang:1},
+ cage:{n:'鳥かご',w:30.0,h:50,cs:'rbgp',hang:1},
+ ivy:{n:'つりさげの葉っぱ',w:37.9,h:46,cs:'rbgp',hang:1},
+ mirror:{n:'かがみ',w:30.6,h:44,cs:'rbgp'},
+ rosepic:{n:'バラの絵',w:39.0,h:36,cs:'rbgp'},
+ pwall:{n:'かべ時計',w:35.3,h:37,cs:'rbgp'},
+ wreath:{n:'バラのリース',w:40.0,h:37,cs:'rbgp'},
+ pfan:{n:'せんす',w:41.2,h:27,cs:'rbgp'},
  fire:{n:'花火',w:56,h:56,cs:['#ffd84d','#ff9dc0','#8fd0ff','#a5ee90'],k:[12,8],d:(c,k)=>`<g stroke="${c}" stroke-linecap="round" stroke-width="2.6">${T(k,i=>{const t=i/k*6.283,a=Math.cos(t),b=Math.sin(t);return `<path d="M${a*8} ${-28+b*8}L${a*16} ${-28+b*16}M${a*20} ${-28+b*20}L${a*26} ${-28+b*26}"/>`})}</g><circle cx="0" cy="-28" r="3.4" fill="${c}"/>`}
 };
 for(const id in I){const d=I[id];d.cs=[...d.cs];d.d=d.d||((c,k)=>im(id+(k===1?'x_':'_')+c,-d.w/2,d.hang?0:-d.h,d.w,d.h))}
@@ -126,6 +159,8 @@ const dkinds=(w,o)=>['col','acc',...(PO(w,o).f.length>1?['face']:[]),...(o.pl.le
 // ===== 場面：bg=背景 fx=場面にくっついた部分（色だけ変わる） sl=物を置いていい場所 dg=ワンコの場所 =====
 const G=['pot','tulip','ball','bone','bowl','can','mush','bucket','bird','cat','basket','bush'];
 const TB=['cup','cake','pan','tea','maca','bread'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan','frank'],MG=['drum','ball','bowl','bucket','bone','cat','basket','pot','bird','tulip'],WL=['frame','clock','paw'],FL=['ball','bone','cat','bowl'];
+// パリ：PS棚 PT机 PC街のテーブル PM暖炉の上 PQソファ PF床 PA街 PW壁
+const PS=['perf','pclock','books','globe','plamp','jam','candle','pmaca'],PT=['gramo','ptea','dome','pcup','crois','tart','candle','plamp','eclair'],PC=['pcup','pmaca','crois','tart','jam','eclair'],PM=['pclock','candle','perf','plamp','mimosa','books'],PQ=['books','hbox','trunk','pfan','pball'],PF=['trunk','horse','hbox','rosepot','pcan','pball','gramo','mimosa','pbread'],PA=['rosepot','mimosa','pbread','pcan','horse','hbox','dove','pball','trunk'],PW=['mirror','rosepic','pwall','wreath','pfan'];
 const bg=f=>()=>im(f,0,0,400,300);
 const SC=[
 {n:'お庭',bg:bg('garden'),fx:[{n:'やねの色',x:325.00,y:75.97,w:150.00,h:60.77,cs:[...'rbgp'],d:c=>c==='r'?'':im('roof_'+c,-75.00,-60.77,150.00,60.77)},{n:'ドアの色',x:294.61,y:133.15,w:32.32,h:57.18,cs:[...'rbgk'],d:c=>c==='r'?'':im('door_'+c,-16.16,-57.18,32.32,57.18)},{n:'カーテンの色',x:355.25,y:114.36,w:49.72,h:35.91,cs:[...'rbyg'],d:c=>c==='r'?'':im('curt_'+c,-24.86,-35.91,49.72,35.91)},{n:'木の実の数',x:52.76,y:98.90,w:25.41,h:25.41,cs:['r'],nc:1,k:[2,1],d:(c,k)=>k===1?im('fruitx',-12.71,-25.41,25.41,25.41):''}],
@@ -141,6 +176,18 @@ const SC=[
   [38,121,FS,.88],[69,121,FS,.88],[100,121,FS,.88],[302,121,FS,.88],[333,121,FS,.88],[364,121,FS,.88],
   [34,208,MG],[88,200,MG,.9],[200,196,MG,.9],[316,200,MG,.9],[368,210,MG],[30,290,MG],[84,293,MG],[199,294,MG],[318,293,MG],[372,290,MG]],
  dg:[[140,270],[260,270]],hw:[[62,50.5],[338,50.5],[30,50.5]]}
+,{n:'パリのお店',bg:bg('pshop'),fx:[{n:'左のカーテンの色',x:135.77,y:167.40,w:54.42,h:167.40,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcl_'+c,-27.21,-167.40,54.42,167.40)},{n:'右のカーテンの色',x:264.09,y:167.40,w:54.14,h:167.40,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcr_'+c,-27.07,-167.40,54.14,167.40)}],
+ sl:[[22,101.5,PS],[57,101.5,PS],[92,101.5,PS],[308,101.5,PS],[343,101.5,PS],[378,101.5,PS],[30,52,PW,.95],[82,52,PW,.95],[318,52,PW,.95],[370,52,PW,.95],[200,0,['chand','cage']],
+  [116,181,PT],[158,181,PT],[200,181,PT],[242,181,PT],[284,181,PT],[165,252,PF,.95],[235,252,PF,.95],[112,293,PF],[172,294,PF],[230,294,PF],[290,293,PF]],
+ np:['hashi','asobo'],dg:[[50,270],[350,270]],hw:[[137,167.4],[179,167.4],[221,167.4],[263,167.4]]},
+{n:'パリの街',bg:bg('pcity'),fx:[{n:'日よけの色',x:328.18,y:84.53,w:143.65,h:35.36,cs:['r',...'bgy'],d:c=>c==='r'?'':im('paw_'+c,-71.82,-35.36,143.65,35.36)},{n:'よろい戸の色',x:87.57,y:138.12,w:72.38,h:125.41,cs:['r',...'gky'],d:c=>c==='r'?'':im('psh_'+c,-36.19,-125.41,72.38,125.41)},{n:'お店の色',x:327.35,y:159.67,w:135.36,h:79.56,cs:['r',...'bky'],d:c=>c==='r'?'':im('pdr_'+c,-67.68,-79.56,135.36,79.56)}],
+ sl:[[87.6,66,['rosepot','mimosa'],.72],[87.6,137.5,['rosepot','mimosa'],.72],[352,50.5,['dove'],.8],[180,134,PC,.8],[215,134,PC,.8],
+  [26,196,PA,.85],[72,190,PA,.85],[330,190,PA,.85],[376,196,PA,.85],[30,244,PA,.95],[370,244,PA,.95],[36,293,PA],[96,294,PA],[200,294,PA],[306,294,PA],[364,293,PA]],
+ dg:[[138,264],[262,264]],hw:[[326,129.8],[362,129.8],[309,49]]},
+{n:'パリの部屋',bg:bg('proom'),fx:[{n:'カーテンの色',x:50.28,y:195.03,w:100.55,h:195.03,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcu_'+c,-50.28,-195.03,100.55,195.03)},{n:'ソファの色',x:329.28,y:198.90,w:133.70,h:77.35,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pso_'+c,-66.85,-77.35,133.70,77.35)},{n:'じゅうたんの色',x:196.96,y:287.85,w:353.04,h:88.40,cs:['r',...'gkp'],d:c=>c==='r'?'':im('prg_'+c,-176.52,-88.40,353.04,88.40)}],
+ sl:[[165,125,PM,.95],[199,125,PM,.95],[233,125,PM,.95],[119,112,PW,.95],[295,108,PW],[360,108,PW],[199,0,['chand']],[262,0,['cage']],[293,166,PQ,.9],[331,166,PQ,.9],[368,166,PQ,.9],
+  [24,236,PF],[378,240,PF],[32,293,PF],[92,294,PF],[200,294,PF],[308,294,PF],[368,293,PF]],
+ dg:[[138,264],[262,264]],hw:[[33,161.5],[60,161.5],[290,132.5]]}
 ];
 const LV=[{n:'やさしい',t:60,k:5,z:.62},{n:'ふつう',t:90,k:7,z:.7},{n:'むずかしい',t:120,k:10,z:.77}];
 // ===== 絵とまちがいを作る =====
