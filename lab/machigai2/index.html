@@ -88,25 +88,41 @@ const I={
  fire:{n:'花火',w:56,h:56,cs:['#ffd84d','#ff9dc0','#8fd0ff','#a5ee90'],k:[12,8],d:(c,k)=>`<g stroke="${c}" stroke-linecap="round" stroke-width="2.6">${T(k,i=>{const t=i/k*6.283,a=Math.cos(t),b=Math.sin(t);return `<path d="M${a*8} ${-28+b*8}L${a*16} ${-28+b*16}M${a*20} ${-28+b*20}L${a*26} ${-28+b*26}"/>`})}</g><circle cx="0" cy="-28" r="3.4" fill="${c}"/>`}
 };
 for(const id in I){const d=I[id];d.cs=[...d.cs];d.d=d.d||((c,k)=>im(id+(k===1?'x_':'_')+c,-d.w/2,d.hang?0:-d.h,d.w,d.h))}
-// ワンコ。o:{col:首輪の色 acc:あたまのかざり ac:その色 face:顔 0ほほえみ 1した 2ウインク 3びっくり fl:向き}
+// ワンコ。o:{col:首輪の色 acc:あたまのかざり ac:その色 face:顔 0口をとじる 1した pl:この場面で出てよいポーズ fl:向き}
 // ps:ポーズの一覧。1行足すと、そのポーズがゲームに出る（2つ以上あれば「ポーズ」の間違いも出る）
-//  f:顔ちがいの絵のファイル名 w,h:大きさ cx:首のまんなか col:首輪の上はし hx,top:頭のまんなかと てっぺん ad:かざりを下げる量 fc:顔のだ円[x,y,横,たて]
+//  k:ポーズの名前 f:顔ちがいの絵（0口をとじる 1した） w,h:大きさ cx,col:首のまんなかと あごの高さ hx,top:頭のまんなかと てっぺん r:頭のかたむき hd:頭のだ円（首輪の上に重ねる） fc:口もとのだ円[x,y,横,たて]
 const DOG={colon:{n:'コロン',ps:[
-  {f:['colon0','colon1','colon2','colon3'],w:81.4,h:99.7,cx:-4,col:-41,hx:-4,top:-99.7,ad:5,fc:[-4,-57,24,21]}]},
+  {k:'sit',f:['colon_sit0'],w:71.3,h:100.3,cx:-4.6,col:-53.3,hx:-4.6,top:-100.3,r:0,hd:[-4.6,-76.8,31.0,23.5],fc:[-4.6,-62.7,14.3,9.9]},
+  {k:'fuse',f:['colon_fuse0','colon_fuse1'],w:79.4,h:80.7,cx:-0.1,col:-33.6,hx:-0.1,top:-80.7,r:0,hd:[-0.1,-57.2,31.7,23.5],fc:[-0.1,-43.0,14.6,9.9]},
+  {k:'tatsu',f:['colon_tatsu0','colon_tatsu1'],w:97.3,h:95.6,cx:16.0,col:-50.1,hx:18.0,top:-95.6,r:0,hd:[18.0,-72.8,30.1,22.7],fc:[18.0,-59.2,13.9,9.5]},
+  {k:'kashi',f:['colon_kashi0','colon_kashi1'],w:73.9,h:99.2,cx:-2.2,col:-50.8,hx:4.6,top:-99.2,r:14,hd:[2.7,-75.0,29.7,24.2],fc:[-3.1,-60.5,13.6,10.2]},
+  {k:'ote',f:['colon_ote0','colon_ote1'],w:71.9,h:98.9,cx:-3.3,col:-52.8,hx:-4.0,top:-98.9,r:0,hd:[-4.0,-75.8,31.5,23.1],fc:[-4.0,-62.0,14.5,9.7]},
+  {k:'hashi',f:['colon_hashi0','colon_hashi1'],w:103.6,h:81.4,cx:15.6,col:-35.3,hx:18.0,top:-81.4,r:0,hd:[18.0,-58.4,31.0,23.1],fc:[18.0,-44.5,14.3,9.7]},
+  {k:'asobo',f:['colon_asobo0','colon_asobo1'],w:84.2,h:96.5,cx:4.5,col:-14.0,hx:4.5,top:-58.9,r:0,hd:[4.5,-36.5,30.8,22.5],fc:[4.5,-23.0,14.2,9.4]},
+  {k:'chodai',f:['colon_chodai0','colon_chodai1'],w:61.0,h:106.5,cx:0.4,col:-64.3,hx:0.4,top:-106.5,r:0,hd:[0.4,-85.4,30.1,21.1],fc:[0.4,-72.7,13.9,8.9]},
+  {k:'yoko',f:['colon_yoko0','colon_yoko1'],w:80.0,h:97.3,cx:-9.0,col:-53.2,hx:-8.6,top:-97.3,r:0,hd:[-8.6,-75.2,31.1,22.0],fc:[-8.6,-62.0,14.3,9.2]}]},
  moon:{n:'ムーン',ps:[
-  {f:['moon0','moon1','moon2','moon3'],w:79.7,h:104,cx:-4.5,col:-38,hx:-4.5,top:-104,ad:0,fc:[-4.5,-57,24,21]}]}};
-const ACC={rib:[-15,-13,30,21],hat:[-19,-14,38,26],flo:[14,2,17,16]};
+  {k:'fuse',f:['moon_fuse0','moon_fuse1'],w:70.3,h:78.5,cx:2.7,col:-21.7,hx:2.7,top:-78.5,r:0,hd:[2.7,-50.1,32.2,28.4],fc:[2.7,-33.1,14.8,11.9]},
+  {k:'tatsu',f:['moon_tatsu0','moon_tatsu1'],w:88.0,h:92.8,cx:10.7,col:-37.6,hx:12.3,top:-92.8,r:0,hd:[12.3,-65.2,31.7,27.6],fc:[12.3,-48.6,14.6,11.6]},
+  {k:'kashi',f:['moon_kashi0','moon_kashi1'],w:68.1,h:93.9,cx:-0.9,col:-37.5,hx:4.7,top:-93.9,r:14,hd:[2.8,-65.7,31.0,28.2],fc:[-4.0,-48.8,14.3,11.8]},
+  {k:'ote',f:['moon_ote0','moon_ote1'],w:65.6,h:93.9,cx:0.5,col:-39.4,hx:0.0,top:-93.9,r:0,hd:[0.0,-66.7,32.4,27.2],fc:[0.0,-50.3,14.9,11.4]},
+  {k:'hashi',f:['moon_hashi0','moon_hashi1'],w:109.0,h:88.5,cx:16.6,col:-36.7,hx:19.6,top:-88.5,r:0,hd:[19.6,-62.6,31.0,25.9],fc:[19.6,-47.1,14.3,10.9]},
+  {k:'asobo',f:['moon_asobo0','moon_asobo1'],w:87.7,h:102.4,cx:6.1,col:-14.8,hx:6.1,top:-66.4,r:0,hd:[6.1,-40.6,31.6,25.8],fc:[6.1,-25.1,14.5,10.8]},
+  {k:'chodai',f:['moon_chodai0','moon_chodai1'],w:62.9,h:112.6,cx:-0.2,col:-60.1,hx:-0.2,top:-112.6,r:0,hd:[-0.2,-86.3,31.0,26.3],fc:[-0.2,-70.6,14.3,11.0]},
+  {k:'yoko',f:['moon_yoko0','moon_yoko1'],w:82.1,h:102.4,cx:-10.0,col:-51.0,hx:-9.7,top:-102.4,r:0,hd:[-9.7,-76.7,31.1,25.7],fc:[-9.7,-61.3,14.3,10.8]}]}};
+const ACC={ribn:[-15,-13,30,22],bere:[-19,-13,38,23],rose:[11,1,22,16.5]};
 const PO=(w,o)=>DOG[w].ps[o.po];
 // p:じわじわ用に、変わるところだけを描く
-function dog(w,o,p){if(p==='pose')p='';const D=PO(w,o),A=ACC[o.acc],q=o.fl?-1:1,F=D.fc,fc=im(D.f[o.face%D.f.length],-D.w/2,-D.h,D.w,D.h);
- return (p?'':`<ellipse cx="0" cy="-1" rx="${D.w*.39}" ry="5" fill="#0003"/>`)+`<g transform="scale(${q} 1)">${p==='face'?`<clipPath id="fc"><ellipse cx="${F[0]}" cy="${F[1]}" rx="${F[2]}" ry="${F[3]}"/></clipPath><g clip-path="url(#fc)">${fc}</g>`:p?'':fc}${p&&p!=='col'?'':im('col_'+o.col,D.cx-19,D.col,38,24.6)}</g>`+(A&&(!p||p==='acc')?im(o.acc+'_'+o.ac,D.hx*q+(q<0&&o.acc==='flo'?-A[0]-A[2]:A[0]),D.top+A[1]+(o.acc==='flo'?0:D.ad),A[2],A[3]):'')}
+let uid=0;
+function dog(w,o,p){if(p==='pose')p='';const D=PO(w,o),A=ACC[o.acc],q=o.fl?-1:1,F=D.fc,h=D.hd,u='c'+(++uid),fc=im(D.f[o.face%D.f.length],-D.w/2,-D.h,D.w,D.h),cl=(E,x)=>`<clipPath id="${u}"><ellipse cx="${E[0]}" cy="${E[1]}" rx="${E[2]}" ry="${E[3]}"/></clipPath><g clip-path="url(#${u})">${x}</g>`;
+ return (p?'':`<ellipse cx="0" cy="-1" rx="${D.w*.39}" ry="5" fill="#0003" stroke="none"/>`)+`<g transform="scale(${q} 1)">${p==='face'?cl(F,fc):p?'':fc}${p&&p!=='col'?'':im('kubi_'+o.col,D.cx-22,D.col-11,44,26)+cl(h,fc)}</g>`+(A&&(!p||p==='acc')?`<g transform="translate(${D.hx*q} ${D.top}) rotate(${D.r*q})">${im(o.acc+'_'+o.ac,q<0&&o.acc==='rose'?-A[0]-A[2]:A[0],A[1]+(o.acc==='rose'?0:5),A[2],A[3])}</g>`:'')}
 const DN={col:'首輪の色',acc:'あたまのかざり',face:'ひょうじょう',pose:'ポーズ'};
 // 間違いの場所（a:もと b:変わったあと）
-function dbox(w,t,a,b){const D=PO(w,a),q=a.fl?-1:1,F=D.fc;if(t==='col')return[D.cx*q-20,D.col-1,40,26];if(t==='acc')return[D.hx*q-32,D.top-17,64,38];if(t==='face')return[F[0]*q-F[2]*.8,F[1]-F[3]*.9,F[2]*1.6,F[3]*1.62];const E=PO(w,b),W=Math.max(D.w,E.w),H=Math.max(D.h,E.h);return[-W/2-2,-H-16,W+4,H+16]}
+function dbox(w,t,a,b){const D=PO(w,a),q=a.fl?-1:1,F=D.fc;if(t==='col')return[D.cx*q-22,D.col-9,44,24];if(t==='acc')return[D.hx*q-32,D.top-17,64,38];if(t==='face')return[F[0]*q-F[2]*.8,F[1]-F[3]*.9,F[2]*1.6,F[3]*1.62];const E=PO(w,b),W=Math.max(D.w,E.w),H=Math.max(D.h,E.h);return[-W/2-2,-H-16,W+4,H+16]}
 // ワンコの間違いを1つ作る（add:かざりは「出てくる」だけ）
-function dchg(w,o,t,add){const n={...o};if(t==='col')n.col=pick(DC.filter(c=>c!==o.col));else if(t==='acc'){n.acc=pick(['rib','hat','flo',add?'rib':null].filter(a=>a!==o.acc));if(add)n.ac=pick(AC)}
- else if(t==='face')n.face=pick(PO(w,o).f.map((_,i)=>i).filter(i=>i!==o.face%PO(w,o).f.length));else n.po=pick(DOG[w].ps.map((_,i)=>i).filter(i=>i!==o.po));return n}
-const dkinds=(w,o)=>['col','acc',...(PO(w,o).f.length>1?['face']:[]),...(DOG[w].ps.length>1?['pose']:[])];
+function dchg(w,o,t,add){const n={...o};if(t==='col')n.col=pick(DC.filter(c=>c!==o.col));else if(t==='acc'){n.acc=pick(['ribn','bere','rose',add?'ribn':null].filter(a=>a!==o.acc));if(add)n.ac=pick(AC)}
+ else if(t==='face')n.face=pick(PO(w,o).f.map((_,i)=>i).filter(i=>i!==o.face%PO(w,o).f.length));else n.po=pick(o.pl.filter(i=>i!==o.po));return n}
+const dkinds=(w,o)=>['col','acc',...(PO(w,o).f.length>1?['face']:[]),...(o.pl.length>1?['pose']:[])];
 // ===== 場面：bg=背景 fx=場面にくっついた部分（色だけ変わる） sl=物を置いていい場所 dg=ワンコの場所 =====
 const G=['pot','tulip','ball','bone','bowl','can','mush','bucket','bird','cat','basket','bush'];
 const TB=['cup','cake','pan','tea','maca','bread'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan','frank'],MG=['drum','ball','bowl','bucket','bone','cat','basket','pot','bird','tulip'],WL=['frame','clock','paw'],FL=['ball','bone','cat','bowl'];
@@ -119,7 +135,7 @@ const SC=[
 {n:'カフェ',bg:bg('cafe'),fx:[{n:'日よけの色',x:200.41,y:46.41,w:204.70,h:40.33,cs:[...'rgbo'],d:c=>c==='r'?'':im('awn_'+c,-102.35,-40.33,204.70,40.33)},{n:'テーブルクロスの色',x:198.90,y:222.65,w:237.57,h:83.15,cs:[...'rbgy'],d:c=>c==='r'?'':im('cloth_'+c,-118.78,-83.15,237.57,83.15)},{n:'左のクッションの色',x:68.51,y:271.27,w:89.50,h:45.86,cs:[...'rpyb'],d:c=>c==='r'?'':im('cushl_'+c,-44.75,-45.86,89.50,45.86)},{n:'右のクッションの色',x:330.66,y:271.27,w:90.06,h:45.86,cs:[...'rgoy'],d:c=>c==='r'?'':im('cushr_'+c,-45.03,-45.86,90.06,45.86)}],
  sl:[[25,76,SH],[56,76,SH],[86,76,SH],[314,76,SH],[345,76,SH],[376,76,SH],[27,83.5,['hplant','lamp']],[373,83.5,['hplant','lamp']],
   [74,133,WL,.95],[326,133,WL,.95],[126,164,TB],[173,171,TB],[223,171,TB],[272,164,TB],[132,293,FL],[199,297,FL],[268,293,FL]],
- dg:[[68,257],[331,257]],hw:[[160,119],[240,119],[178,119]]},
+ np:['hashi','asobo'],dg:[[68,257],[331,257]],hw:[[160,119],[240,119],[178,119]]},
 {n:'夏まつり',bg:bg('matsuri'),fx:[{n:'左の屋台のやねの色',x:72.65,y:88.40,w:145.30,h:39.78,cs:[...'rgpb'],d:c=>c==='r'?'':im('awl_'+c,-72.65,-39.78,145.30,39.78)},{n:'右の屋台のやねの色',x:327.35,y:88.40,w:145.30,h:39.78,cs:[...'rbok'],d:c=>c==='r'?'':im('awr_'+c,-72.65,-39.78,145.30,39.78)},{n:'とりいの色',x:200.00,y:133.70,w:92.82,h:69.61,cs:[...'rwbg'],d:c=>c==='r'?'':im('tori_'+c,-46.41,-69.61,92.82,69.61)}],
  sl:[[52,48,['fire'],.7],[200,38,['fire'],.6],[348,48,['fire'],.7],[104,31,['lantern'],.85],[141,36,['lantern'],.85],[264,36.5,['lantern'],.85],[301,31.5,['lantern'],.85],
   [38,121,FS,.88],[69,121,FS,.88],[100,121,FS,.88],[302,121,FS,.88],[333,121,FS,.88],[364,121,FS,.88],
@@ -129,13 +145,13 @@ const SC=[
 const LV=[{n:'やさしい',t:60,k:5,z:.62},{n:'ふつう',t:90,k:7,z:.7},{n:'むずかしい',t:120,k:10,z:.77}];
 // ===== 絵とまちがいを作る =====
 // かくれワンコ：2まいとも同じ所から、頭だけちょこんとのぞく（まちがいには数えない）
-const hidden=([x,y,z=15],w)=>{const W=z*(w==='moon'?1.38:1.46);return im(w+'_head',x-W/2,y-z,W,z)};
+const hidden=([x,y,z=15],w)=>{const W=z*(w==='moon'?1.38:1.46);return im(w+'_head2',x-W/2,y-z,W,z)};
 const TN={gone:'',color:'の色',kind:'',flip:'の向き',size:'の大きさ',num:'の数'};
 const DC=[...'rbgp'],AC=[...'rbyk'];
 function base(si){const S=SC[si],used={},o=[];
  S.fx.forEach(f=>o.push({fx:f,x:f.x,y:f.y,s:1,c:pick(f.cs),k:f.k&&f.k[0]}));
  S.sl.forEach(([x,y,its,s=1])=>{if(Math.random()<.1)return;const id=its.slice().sort((a,b)=>(used[a]||0)-(used[b]||0)||Math.random()-.5)[0];used[id]=(used[id]||0)+1;const d=I[id];o.push({id,its,x,y,s,c:pick(d.cs),k:d.k&&d.k[0],fl:!!d.f&&Math.random()<.5})});
- const ds=shuf(['colon','moon']).map((w,i)=>({w,x:S.dg[i][0],y:S.dg[i][1],o:{po:rnd(DOG[w].ps.length),col:pick(DC),acc:pick(['rib','hat','flo',null]),ac:pick(AC),face:pick([0,1,2,3]),fl:Math.random()<.5}}));
+ const ds=shuf(['colon','moon']).map((w,i)=>{const pl=DOG[w].ps.map((_,i)=>i).filter(i=>!(S.np||[]).includes(DOG[w].ps[i].k));return{w,x:S.dg[i][0],y:S.dg[i][1],o:{pl,po:pick(pl),col:pick(DC),acc:pick(['ribn','bere','rose',null]),ac:pick(AC),face:rnd(2),fl:Math.random()<.5}}});
  return{S,o,ds}}
 const item=(e,c=e.c,k=e.k,z=e.s)=>`<g transform="translate(${e.x} ${e.y}) scale(${e.fl?-z:z} ${z})">${(e.fx||I[e.id]).d(c,k)}</g>`;
 function make(si,li){const{S,o,ds}=base(si),hp=pick(S.hw),hs=hidden(hp,pick(['colon','moon']));
@@ -237,7 +253,7 @@ function tick(){if(J||done||!t0||pz)return;const e=(Date.now()-t0)/1000;if(!mi){
 // 時間切れ：見つけていない答えを青い点線で見せる
 function timeUp(){done=over=true;bar(0,false);Z={z:1,x:0,y:0};view();marks();sfx('lose');msg(`タイムオーバー！ 青い点線が のこりの答え（${G0.df.filter(d=>!d.ok).length}こ）`)}
 setInterval(tick,250);
-window.__mj={make,DOG,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
+window.__mj={make,DOG,dog,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
 start();
 }
 </script></body></html>
