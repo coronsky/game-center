@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>本格まちがいさがし 登場人物とのりもの 画像プロンプト集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#4a3320;font-family:-apple-system,"Hiragino Sans",sans-serif;padding:12px 12px 60px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:6px 0}.hint{font-size:13px;color:#6b4a2a;line-height:1.7;margin:0 0 10px;background:#fffaf0;border:2px dashed #e3d2b3;border-radius:12px;padding:8px 10px}
+.prog{font-size:12px;font-weight:700;margin:0 0 8px;position:sticky;top:0;background:#f6f0e4;padding:6px 0;z-index:2}
+h3{font-size:14px;margin:18px 0 8px;color:#6b4a2a}
+.card{background:#fff;border:2px solid #e3d2b3;border-radius:14px;padding:12px;margin:0 0 12px}.card.done{opacity:.55}
+.card h2{font-size:15px;margin:0 0 6px}.at{font-size:12.5px;font-weight:700;color:#b0461e;margin:0 0 8px}
+.card img{display:block;width:100%;border-radius:8px;border:1px solid #d9c6a2;margin:0 0 8px}
+textarea{width:100%;height:150px;font-size:12px;border:1px solid #d9c6a2;border-radius:8px;padding:8px;background:#fffaf0;color:#4a3320}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:#f08a24;color:#fff;box-shadow:0 2px 0 #b8600c}button:active{transform:scale(.97)}label{font-size:13px;padding:10px 0}
+</style></head><body>
+<h1>本格まちがいさがし<br>登場人物とのりもの 画像プロンプト集</h1>
+<div class="hint"><b>ぜんぶで9枚、72種類。</b>1枚だけでもゲームに入れられます。<br>
+1. まず<b>①のワンコ</b>を作り、画風と大きさを確かめます。<br>
+2. ②からは、書いてある絵をいっしょに添付します。画風がそろいます。<br>
+3. できた画像はチャットに送ってください。切り抜き、色ちがい作り、置き場所決めは私がやります。</div>
+<div class="prog" id="prog"></div><div id="sheets"></div>
+<script>
+const LOOK='やさしくて上品な、絵本のような手描き水彩風。こげ茶色の細めの輪郭線。写真風・3D風にはしない。小さく表示しても、形と色のちがいがはっきり見えるようにする。';
+const KEYBG='【背景】完全に単色のマゼンタ #FF00FF（あとで切り抜くため）。ピンクと紫は絵の中に使わない。影、床、文字、番号、枠、ロゴは入れない。';
+const LAY=`【並べ方】横長の画像（横2：縦1）。横4列×縦2行の8マスに、左上から番号の順。1マスに1つだけ、マスの中央に置く。となりと絶対にくっつかないよう、まわりを大きくあける。頭から足の先まで全部入れて、はみ出さない。`;
+const RED='色ちがいをあとで作るので、「赤」と書いた部分は、はっきりした1色のワインレッド #B8433C にする。それ以外の場所には赤を使わない。';
+const num=l=>l.map((t,i)=>(i+1)+'. '+t).join('\n');
+const MAKE=(what,ref,rule,list)=>`間違い探しゲームに出てくる「${what}」のイラストを、8つまとめて1枚に描いてください。
+【画風】添付した${ref}と同じ画風・同じ線の太さ・同じ塗り方。${LOOK}
+${KEYBG}
+${LAY}
+【描き方】${rule}
+・${RED}
+${num(list)}`;
+const D='どの犬も全身。顔は正面を向け、体の大きさの見た目をそろえる。足の裏の高さは、上の段どうし・下の段どうしでそろえる。犬種の特徴をはっきり描き分け、コロンとムーンには似せない。人は描かない。';
+const P='どの人も1人だけ、足の先まで全身。正面か、少しだけななめ右向き。大人の身長は全員そろえ、子どもは大人の3分の2にする。頭は少し大きめの、かわいい絵本の人物。実在の人物には似せない。肌は明るいベージュで、ほおと口に赤やピンクを使わない。手に持つ物は体のそばに寄せる。';
+const V='どれも真横から見て、右向き。タイヤの下の高さをそろえる。乗っている人は描かない。実在する車の形やマークをまねせず、オリジナルのデザインにする。まどは水色で、すきとおらせない。丸みのある、かわいい形にする。';
+const W='コロンとムーンの絵',PA='「アンティークショップ」の背景とコロンの絵',GA='「お庭」の背景とコロンの絵',MA='「夏まつり」の背景とコロンの絵';
+const SETS=[
+{h:'どの場面にも出せる 3枚'},
+{t:'① お友だちワンコ その1',at:'添付するもの：前に作ったコロンの絵＋ムーンの絵',p:MAKE('お友だちの犬',W,D,['柴犬。おすわり。赤いバンダナ','ミニチュアダックスフンド（黒と茶）。立って、体は右向き。赤い首輪','コーギー。立って、体は右向き。赤い首輪','フレンチブルドッグ（クリーム色）。おすわり。赤いちょうネクタイ','ゴールデンレトリバー。ふせ。赤い首輪','パグ。おすわり。赤いベスト','チワワ（黒と茶）。立つ。赤いリボン','ダルメシアン。おすわり。赤い首輪'])},
+{t:'② お友だちワンコ その2',at:'添付するもの：①でできた絵',p:MAKE('お友だちの犬','①の犬の絵',D,['トイプードル（こげ茶）。おすわり。赤いリボン','ボーダーコリー。ふせ。赤いバンダナ','シベリアンハスキー。おすわり。赤いマフラー','ビーグル。立って、体は右向き。赤い首輪','ミニチュアシュナウザー（灰色）。おすわり。赤いちょうネクタイ','ポメラニアン（オレンジ色）。立つ。赤い首輪','シェルティ。おすわり。赤い首輪','バーニーズマウンテンドッグ。おすわり。赤い首輪'])},
+{t:'③ いろいろな動物',at:'添付するもの：①でできた絵',p:MAKE('いろいろな動物','①の犬の絵','どの動物も1匹ずつ、全身。体が横向きのものは右向き。大きさの見た目をそろえる。',['白いネコ。おすわり。赤い首輪','黒いネコ。立って、しっぽを上げる。赤い首輪','茶トラのネコ。丸くなってねる。赤い首輪','茶色いウサギ。赤いリボン','どんぐりを持ったリス。赤いマフラー','ハリネズミ。赤い小さな帽子','白いアヒル。右向き。赤いスカーフ','フクロウ。赤いちょうネクタイ'])},
+{h:'パリの場面 3枚'},
+{t:'④ パリの人（大人）',at:'添付するもの：パリの「アンティークショップ」の背景＋コロンの絵',p:MAKE('パリの街の大人',PA,P,['絵かきの男の人。赤いベレー帽、青いスモック、手にパレット','カフェの店員の男の人。黒いベスト、白いエプロン、おぼんにカップ、赤いちょうネクタイ','花売りの女の人。赤いエプロン、花がいっぱいのかご','アコーディオンをひくおじいさん。赤いアコーディオン','買い物帰りの女の人。赤いコート、フランスパンの紙ぶくろ','新聞を持った紳士。灰色の帽子とコート、赤いマフラー。新聞に文字は入れない','パン屋のおじさん。白いコック帽、赤いスカーフ、パンのかご','おしゃれなおばあさん。生成りのワンピース、赤い日がさ'])},
+{t:'⑤ パリの人（子どもと旅の人）',at:'添付するもの：④でできた絵',p:MAKE('パリの街の子どもと旅の人','④の人の絵',P,['赤い風船を持った女の子','フランスパンをかかえた男の子。赤いベレー帽','なわとびを持った女の子。赤いワンピース','赤いボールを持った男の子','カメラを首にかけた旅の男の人。赤いリュック','旅行かばんを持った旅の女の人。かばんが赤','バイオリンをひく女の子。赤いリボン','望遠鏡をのぞく男の子。赤いセーター'])},
+{t:'⑥ パリののりものと屋台',at:'添付するもの：パリの「街角のカフェテラス」の背景＋④でできた絵',p:MAKE('昔のパリののりものと屋台','パリの街角の背景と人の絵',V,['丸っこい昔の小型車（赤）','昔の配達用の小さなバン（赤）','屋根のないクラシックカー（赤）','前かごに花を入れた自転車（車体が赤）','昔のスクーター（赤）','昔ふうの小さなバス（赤）','花を売る木の手押し車（屋根の布が赤）','クレープの屋台の車（屋根の布が赤）'])},
+{h:'お庭・カフェ・夏まつり 3枚'},
+{t:'⑦ 町の人',at:'添付するもの：「お庭」の背景＋コロンの絵',p:MAKE('町の人',GA,P,['庭しごとのおじいさん。麦わら帽子、赤いエプロン、小さなスコップ','郵便屋さんの女の人。紺の制服、赤いかばん','エプロンのお母さん。赤いエプロン','本を読むお父さん。赤いセーター','カフェの店員の女の人。赤いエプロン、おぼんにケーキ','しゃぼん玉をふく女の子。赤いワンピース','虫とりあみを持った男の子。赤いぼうし','ほうきを持ったおばあさん。赤いカーディガン'])},
+{t:'⑧ 町ののりもの',at:'添付するもの：「お庭」の背景＋⑦でできた絵',p:MAKE('町ののりもの','お庭の背景と人の絵',V,['丸い小さな車（赤）','郵便の三輪バイク（赤）','アイスクリームを売る車（屋根が赤）','小さなバス（赤）','小さなトラクター（赤）','子どもの三輪車（赤）','キックボード（赤）','荷台に野菜をのせた小さなトラック（赤）'])},
+{t:'⑨ 夏まつりの人',at:'添付するもの：「夏まつり」の背景＋コロンの絵',p:MAKE('夏まつりの人',MA,P,['うちわを持った女の人。赤いゆかた','紺のゆかたの男の人。赤い帯','金魚のふくろを持った女の子。赤いゆかた','わたあめを持った男の子。赤いじんべえ','はっぴを着てたいこのばちを持つおじさん。はっぴが赤','りんごあめを持った女の子。生成りのゆかた、赤い帯','かき氷を持った男の子。紺のじんべえ、赤いぼうし','ちょうちんを持ったおばあさん。灰青色のゆかた、赤い帯'])},
+];
+const KEY='mcmjp_naka';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const root=document.getElementById('sheets');
+function prog(){const all=SETS.filter(s=>!s.h);document.getElementById('prog').textContent='できた：'+all.filter(s=>done[s.t]).length+' / '+all.length+' 枚'}
+SETS.forEach(s=>{if(s.h){const h=document.createElement('h3');h.textContent=s.h;root.appendChild(h);return}
+ const c=document.createElement('div');c.className='card'+(done[s.t]?' done':'');
+ c.innerHTML='<h2>'+s.t+'</h2><p class="at">'+s.at+'</p>'+(s.im?'<img src="'+s.im+'" alt="配置の見本">':'')+'<textarea readonly></textarea><div class="row"><button>コピー</button><label><input type="checkbox"> できた</label></div>';
+ const ta=c.querySelector('textarea');ta.value=s.p;const b=c.querySelector('button');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(s.p)}catch(e){ta.select();document.execCommand('copy')}b.textContent='コピーしました！';setTimeout(()=>b.textContent='コピー',1500)};
+ const ck=c.querySelector('input');ck.checked=!!done[s.t];ck.onchange=()=>{done[s.t]=ck.checked;c.classList.toggle('done',ck.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()};
+ root.appendChild(c)});
+prog();
+</script></body></html>
