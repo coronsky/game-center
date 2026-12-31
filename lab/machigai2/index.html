@@ -34,237 +34,21 @@ body.tm #tb{display:block}body.tm{--ex:20px}#tb.mid i{background:#f0a81a}#tb.low
 <div id="tb"><i></i></div>
 <div id="pics"><svg id="A" viewBox="0 0 400 300"></svg><svg id="B" viewBox="0 0 400 300"></svg></div>
 <div id="msg"></div>
-<div class="row"><button class="btn sub" id="hint">ヒント</button><button class="btn sub" id="zr" disabled>もとの大きさ</button><button class="btn" id="nw">べつの絵</button></div>
+<div class="row"><button class="btn sub" id="hint">ヒント</button><button class="btn sub" id="zr" disabled>もとの大きさ</button><button class="btn" id="nw">つぎの問題</button></div>
 </div>
-<div id="ov"><div class="bx"><h2 id="oT"></h2><div class="st" id="oS"></div><div class="who"><img id="oI" alt=""><div class="bub" id="oB"></div></div><p id="oP"></p><div class="row"><button class="btn sub" id="oV">絵を見る</button><button class="btn" id="oN">つぎの絵へ</button></div></div></div>
-<div id="mn"><div class="bx"><b>場面</b><div class="seg" id="sc"></div><b>むずかしさ</b><div class="seg" id="lv"></div><b>あそびかた</b><div class="seg" id="md"></div><div class="row"><button class="btn" id="mg">この絵であそぶ</button></div></div></div>
+<div id="ov"><div class="bx"><h2 id="oT"></h2><div class="st" id="oS"></div><div class="who"><img id="oI" alt=""><div class="bub" id="oB"></div></div><p id="oP"></p><div class="row"><button class="btn sub" id="oV">絵を見る</button><button class="btn" id="oN">つぎの問題へ</button></div></div></div>
+<div id="mn"><div class="bx"><b id="sch">場面</b><div class="seg" id="sc"></div><b>むずかしさ</b><div class="seg" id="lv"></div><b>あそびかた</b><div class="seg" id="md"></div><div class="row"><button class="btn" id="mg">この絵であそぶ</button></div></div></div>
 <script src="../../sfx.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),sfx=n=>{try{SFX[n]()}catch(e){}};
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-// ===== 絵の部品（img/ の絵） 原点は「下のまんなか」。つるす物だけ「上のまんなか」 =====
-// cs:色ちがい（r=もとの色） f:左右で形がちがう k:数がちがう絵がある（ファイル名にx）
+// ===== 場面：1まいの完成した絵（bg）の一部だけを、変えた絵（fx）に差しかえてまちがいを作る =====
+// no:記録用の番号（変えない・使い回さない） hw:かくれワンコの場所[x,y,大きさ]
+// fx  lb:答えの名前 cs:絵の種類（r=もとの絵） sv:形が変わる絵 mx:絵ごとに変わる広さがちがう ng:いっしょに変えられない場所
 const im=(f,x,y,w,h)=>`<image href="img/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
-const T=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const I={
- pot:{n:'はちうえ',w:25.5,h:46,cs:'rypw'},
- tulip:{n:'チューリップ',w:48.9,h:34,cs:'rypw',k:[2,1]},
- ball:{n:'ボール',w:27.6,h:28,cs:'rbyg'},
- bone:{n:'ほねっこ',w:30.4,h:24,cs:'r',nc:1},
- bowl:{n:'おさら',w:39.4,h:27,cs:'rbyg'},
- can:{n:'じょうろ',w:45.4,h:32,cs:'rbyg',f:1},
- mush:{n:'きのこ',w:31.7,h:32,cs:'rop'},
- bucket:{n:'バケツ',w:32.3,h:38,cs:'rby'},
- bird:{n:'ことり',w:36.4,h:31,cs:'rbyk',f:1},
- cat:{n:'おもちゃのアヒル',w:36.0,h:33,cs:'rykg',f:1},
- basket:{n:'かご',w:38.6,h:40,cs:'rgy'},
- bush:{n:'しげみ',w:47.0,h:42,cs:'rwy',k:[2,1]},
- cloud:{n:'くも',w:48.6,h:32,cs:'r',nc:1,f:1},
- bfly:{n:'ちょうちょ',w:30.6,h:25,cs:'rbyk'},
- balloon:{n:'ふうせん',w:27.0,h:46,cs:'rbyg',f:1},
- drum:{n:'たいこ',w:38.0,h:38,cs:'rbg'},
- cup:{n:'コップ',w:27.5,h:35,cs:'rbgy',f:1},
- cake:{n:'ケーキ',w:31.5,h:34,cs:'rkwp',f:1},
- pan:{n:'パンケーキ',w:38.8,h:33,cs:'r',nc:1,k:[2,1]},
- bread:{n:'パン',w:39.2,h:28,cs:'r',nc:1},
- tea:{n:'ポット',w:41.2,h:33,cs:'rbgw',f:1},
- maca:{n:'マカロン',w:24.2,h:38,cs:'rgyp',k:[2,1]},
- book:{n:'本',w:32.4,h:33,cs:'rgp',f:1},
- jar:{n:'びん',w:27.6,h:34,cs:'ryg'},
- cactus:{n:'サボテン',w:29.8,h:38,cs:'rbyw',f:1},
- lamp:{n:'ランプ',w:39.7,h:42,cs:'rgyb',hang:1},
- hplant:{n:'つりさげの葉っぱ',w:39.7,h:46,cs:'rbwy',hang:1},
- frame:{n:'がくぶち',w:38.1,h:29,cs:'rbg'},
- clock:{n:'とけい',w:32.0,h:33,cs:'rbgy',f:1},
- paw:{n:'肉球のかざり',w:31.0,h:31,cs:'rbgp',k:[2,1]},
- lantern:{n:'ちょうちん',w:30.6,h:40,cs:'rwyb',hang:1},
- fish:{n:'金魚のふくろ',w:27.3,h:34,cs:'ryb',f:1},
- apple:{n:'りんごあめ',w:31.5,h:32,cs:'rgy',k:[2,1]},
- cotton:{n:'わたあめ',w:27.2,h:34,cs:'rbyg'},
- ice:{n:'かき氷',w:27.5,h:32,cs:'rgyb'},
- mask:{n:'おめん',w:24.5,h:32,cs:'rbp'},
- fan:{n:'うちわ',w:26.5,h:33,cs:'rbgp'},
- frank:{n:'フランクフルト',w:27.5,h:34,cs:'r',nc:1,f:1},
- plamp:{n:'ランプ',w:31.2,h:42,cs:'rbgp'},
- globe:{n:'ちきゅうぎ',w:28.9,h:40,cs:'r',nc:1,f:1},
- gramo:{n:'ちくおんき',w:37.3,h:42,cs:'rbgp',f:1},
- trunk:{n:'トランク',w:39.7,h:30,cs:'rbgp'},
- pclock:{n:'おき時計',w:32.9,h:37,cs:'rbgp'},
- perf:{n:'こうすいびん',w:20.8,h:34,cs:'rbgp'},
- candle:{n:'ろうそく立て',w:29.4,h:40,cs:'rbgp',k:[2,1]},
- books:{n:'本',w:37.9,h:25,cs:'rbgp',f:1},
- pcup:{n:'カフェオレ',w:33.2,h:26,cs:'rbgp',f:1},
- pmaca:{n:'マカロン',w:21.7,h:34,cs:'rbgp'},
- crois:{n:'クロワッサン',w:30.9,h:30,cs:'r',nc:1},
- tart:{n:'タルト',w:32.3,h:26,cs:'rbgp'},
- ptea:{n:'ポット',w:36.7,h:33,cs:'rbgp',f:1},
- dome:{n:'ケーキ',w:34.3,h:38,cs:'rbgp'},
- jam:{n:'ジャム',w:29.2,h:33,cs:'rbgp'},
- eclair:{n:'エクレア',w:35.4,h:24,cs:'r',nc:1},
- rosepot:{n:'バラのはち',w:39.2,h:43,cs:'rbgp'},
- mimosa:{n:'ミモザの水さし',w:38.9,h:43,cs:'rbgp',f:1},
- pbread:{n:'フランスパンのかご',w:33.6,h:38,cs:'r',nc:1,f:1},
- pcan:{n:'じょうろ',w:42.8,h:33,cs:'rbgp',f:1},
- horse:{n:'木馬',w:46.5,h:42,cs:'rbgp',f:1},
- hbox:{n:'ぼうし箱',w:31.6,h:33,cs:'rbgp'},
- dove:{n:'ハト',w:34.7,h:32,cs:'rbgp',f:1},
- pball:{n:'ボール',w:26.5,h:27,cs:'rbgp'},
- chand:{n:'シャンデリア',w:45.2,h:52,cs:'rbgp',hang:1},
- cage:{n:'鳥かご',w:30.0,h:50,cs:'rbgp',hang:1},
- ivy:{n:'つりさげの葉っぱ',w:37.9,h:46,cs:'rbgp',hang:1},
- mirror:{n:'かがみ',w:30.6,h:44,cs:'rbgp'},
- rosepic:{n:'バラの絵',w:39.0,h:36,cs:'rbgp'},
- pwall:{n:'かべ時計',w:35.3,h:37,cs:'rbgp'},
- wreath:{n:'バラのリース',w:40.0,h:37,cs:'rbgp'},
- pfan:{n:'せんす',w:41.2,h:27,cs:'rbgp'},
- zdshiba:{n:'柴犬',w:30.6,h:40,cs:'rbgp',cl:'バンダナ'},
- zddachs:{n:'ダックスフンド',w:47.1,h:33,cs:'rbgp',nc:1,f:1},
- zdcorgi:{n:'コーギー',w:40.2,h:38,cs:'rbgp',nc:1,f:1},
- zdfrenchie:{n:'フレンチブルドッグ',w:25.1,h:39,cs:'rbgp',cl:'ちょうネクタイ'},
- zdgolden:{n:'ゴールデンレトリバー',w:40.8,h:38,cs:'rbgp',nc:1},
- zdpug:{n:'パグ',w:29.1,h:38,cs:'rbgp',cl:'ベスト'},
- zdchihua:{n:'チワワ',w:26.1,h:38,cs:'rbgp',nc:1,f:1},
- zddalma:{n:'ダルメシアン',w:31.4,h:42,cs:'rbgp',nc:1,f:1},
- zdpoodle:{n:'トイプードル',w:26.3,h:41,cs:'rbgp',cl:'リボン'},
- zdcollie:{n:'ボーダーコリー',w:52.4,h:34,cs:'rbgp',cl:'バンダナ',f:1},
- zdhusky:{n:'ハスキー',w:31.8,h:47,cs:'rbgp',cl:'マフラー',f:1},
- zdbeagle:{n:'ビーグル',w:43.9,h:40,cs:'rbgp',nc:1,f:1},
- zdschna:{n:'シュナウザー',w:27.8,h:42,cs:'rbgp',cl:'ちょうネクタイ'},
- zdpome:{n:'ポメラニアン',w:38.3,h:40,cs:'rbgp',nc:1,f:1},
- zdsheltie:{n:'シェルティ',w:34.3,h:44,cs:'rbgp',nc:1},
- zdberne:{n:'バーニーズ',w:36.3,h:46,cs:'rbgp',nc:1},
- zawcat:{n:'白ネコ',w:26.2,h:38,cs:'rbgp',nc:1,f:1},
- zabcat:{n:'黒ネコ',w:39.3,h:38,cs:'rbgp',nc:1,f:1},
- zancat:{n:'ねているネコ',w:40.3,h:25,cs:'rbgp',nc:1,f:1},
- zausagi:{n:'ウサギ',w:23.5,h:39,cs:'rbgp',cl:'リボン',f:1},
- zarisu:{n:'リス',w:36.2,h:36,cs:'rbgp',cl:'マフラー',f:1},
- zahari:{n:'ハリネズミ',w:37.7,h:31,cs:'rbgp',cl:'ぼうし',f:1},
- zaahiru:{n:'アヒル',w:32.6,h:36,cs:'rbgp',cl:'スカーフ',f:1},
- zafuku:{n:'フクロウ',w:26.0,h:35,cs:'rbgp',cl:'ちょうネクタイ'},
- zpekaki:{n:'絵かきさん',w:39.5,h:78,cs:'rbgp',cl:'ベレー帽',f:1},
- zpwaiter:{n:'カフェの店員さん',w:39.8,h:78,cs:'rbgp',cl:'ちょうネクタイ',f:1},
- zphana:{n:'花売りさん',w:44.3,h:78,cs:'rbgp',cl:'エプロン',f:1},
- zpacco:{n:'アコーディオンのおじいさん',w:46.0,h:77,cs:'rbgp',cl:'アコーディオン',f:1},
- zpmadam:{n:'買い物の女の人',w:34.9,h:78,cs:'rbgp',cl:'コート',f:1},
- zpshinbun:{n:'新聞の紳士',w:37.7,h:78,cs:'rbgp',cl:'マフラー',f:1},
- zppanya:{n:'パン屋さん',w:41.7,h:79,cs:'rbgp',cl:'スカーフ',f:1},
- zphigasa:{n:'日がさのおばあさん',w:49.1,h:78,cs:'rbgp',cl:'日がさ',f:1},
- zpfusen:{n:'風船の女の子',w:29.5,h:62,cs:'rbgp',cl:'風船',f:1},
- zppanko:{n:'フランスパンの男の子',w:24.8,h:58,cs:'rbgp',cl:'ベレー帽',f:1},
- zpnawa:{n:'なわとびの女の子',w:31.2,h:59,cs:'rbgp',cl:'ワンピース',f:1},
- zpbouya:{n:'ボールの男の子',w:22.8,h:57,cs:'rbgp',cl:'ボール',f:1},
- zpcamera:{n:'カメラの男の人',w:36.1,h:76,cs:'rbgp',cl:'リュック',f:1},
- zptabi:{n:'旅の女の人',w:36.7,h:76,cs:'rbgp',cl:'かばん',f:1},
- zpviolin:{n:'バイオリンの女の子',w:45.0,h:58,cs:'rbgp',cl:'リボン',f:1},
- zpboen:{n:'望遠鏡の男の子',w:33.0,h:60,cs:'rbgp',cl:'セーター',f:1},
- zvpcar:{n:'丸い車',w:70.8,h:48,cs:'rbgp',f:1},
- zvpvan:{n:'配達の車',w:78.8,h:51,cs:'rbgp',f:1},
- zvopen:{n:'オープンカー',w:85.5,h:44,cs:'rbgp',f:1},
- zvbike:{n:'自転車',w:60.3,h:47,cs:'rbgp',f:1},
- zvscoot:{n:'スクーター',w:57.8,h:44,cs:'rbgp',f:1},
- zvpbus:{n:'バス',w:89.1,h:56,cs:'rbgp',f:1},
- zvhanaya:{n:'花の屋台',w:75.9,h:62,cs:'rbgp',cl:'屋根',f:1},
- zvcrepe:{n:'クレープの車',w:84.1,h:60,cs:'rbgp',cl:'屋根',f:1},
- ztniwa:{n:'庭しごとのおじいさん',w:37.4,h:77,cs:'rbgp',cl:'エプロン',f:1},
- ztyubin:{n:'郵便屋さん',w:29.4,h:78,cs:'rbgp',cl:'かばん',f:1},
- ztmama:{n:'お母さん',w:28.9,h:76,cs:'rbgp',cl:'エプロン',f:1},
- ztpapa:{n:'本を読むお父さん',w:31.5,h:77,cs:'rbgp',cl:'セーター',f:1},
- ztkissa:{n:'カフェのお姉さん',w:37.3,h:78,cs:'rbgp',cl:'エプロン',f:1},
- ztshabon:{n:'しゃぼん玉の女の子',w:43.9,h:58,cs:'rbgp',cl:'ワンピース',f:1},
- ztmushi:{n:'虫とりの男の子',w:36.4,h:61,cs:'rbgp',cl:'服',f:1},
- zthoki:{n:'ほうきのおばあさん',w:36.2,h:77,cs:'rbgp',cl:'カーディガン',f:1},
- zvcar:{n:'車',w:67.2,h:48,cs:'rbgp',f:1},
- zvmailb:{n:'郵便バイク',w:71.4,h:46,cs:'rbgp',f:1},
- zvice:{n:'アイスの車',w:67.2,h:66,cs:'rbgp',cl:'屋根',f:1},
- zvbus:{n:'バス',w:79.0,h:52,cs:'rbgp',f:1},
- zvtract:{n:'トラクター',w:61.6,h:54,cs:'rbgp',f:1},
- zvsanrin:{n:'三輪車',w:42.5,h:38,cs:'rbgp',f:1},
- zvkick:{n:'キックボード',w:47.4,h:42,cs:'rbgp',f:1},
- zvtruck:{n:'野菜のトラック',w:78.8,h:54,cs:'rbgp',f:1},
- zmuchiwa:{n:'うちわの女の人',w:26.3,h:77,cs:'rbgp',cl:'ゆかた'},
- zmyukata:{n:'ゆかたの男の人',w:32.5,h:78,cs:'rbgp',cl:'帯'},
- zmkingyo:{n:'金魚の女の子',w:30.9,h:57,cs:'rbgp',cl:'ゆかた'},
- zmwata:{n:'わたあめの男の子',w:28.7,h:62,cs:'rbgp',cl:'じんべえ',f:1},
- zmhappi:{n:'はっぴのおじさん',w:32.8,h:77,cs:'rbgp',cl:'はっぴ'},
- zmringo:{n:'りんごあめの女の子',w:22.7,h:64,cs:'rbgp',cl:'帯'},
- zmkori:{n:'かき氷の男の子',w:23.9,h:63,cs:'rbgp',cl:'ぼうし'},
- zmchochin:{n:'ちょうちんのおばあさん',w:33.1,h:74,cs:'rbgp',cl:'帯',f:1},
- fire:{n:'花火',w:56,h:56,cs:['#ffd84d','#ff9dc0','#8fd0ff','#a5ee90'],k:[12,8],d:(c,k)=>`<g stroke="${c}" stroke-linecap="round" stroke-width="2.6">${T(k,i=>{const t=i/k*6.283,a=Math.cos(t),b=Math.sin(t);return `<path d="M${a*8} ${-28+b*8}L${a*16} ${-28+b*16}M${a*20} ${-28+b*20}L${a*26} ${-28+b*26}"/>`})}</g><circle cx="0" cy="-28" r="3.4" fill="${c}"/>`}
-};
-for(const id in I){const d=I[id];d.cs=[...d.cs];d.d=d.d||((c,k)=>im(id+(k===1?'x_':'_')+c,-d.w/2,d.hang?0:-d.h,d.w,d.h))}
-// ワンコ。o:{col:首輪の色 acc:あたまのかざり ac:その色 face:顔 0口をとじる 1した pl:この場面で出てよいポーズ fl:向き}
-// ps:ポーズの一覧。1行足すと、そのポーズがゲームに出る（2つ以上あれば「ポーズ」の間違いも出る）
-//  k:ポーズの名前 f:顔ちがいの絵（0口をとじる 1した） w,h:大きさ cx,col:首のまんなかと あごの高さ hx,top:頭のまんなかと てっぺん r:頭のかたむき hd:頭のだ円（首輪の上に重ねる） fc:口もとのだ円[x,y,横,たて]
-const DOG={colon:{n:'コロン',ps:[
-  {k:'sit',f:['colon_sit0'],w:71.3,h:100.3,cx:-4.6,col:-53.3,hx:-4.6,top:-100.3,r:0,hd:[-4.6,-76.8,31.0,23.5],fc:[-4.6,-62.7,14.3,9.9]},
-  {k:'fuse',f:['colon_fuse0','colon_fuse1'],w:79.4,h:80.7,cx:-0.1,col:-33.6,hx:-0.1,top:-80.7,r:0,hd:[-0.1,-57.2,31.7,23.5],fc:[-0.1,-43.0,14.6,9.9]},
-  {k:'tatsu',f:['colon_tatsu0','colon_tatsu1'],w:97.3,h:95.6,cx:16.0,col:-50.1,hx:18.0,top:-95.6,r:0,hd:[18.0,-72.8,30.1,22.7],fc:[18.0,-59.2,13.9,9.5]},
-  {k:'kashi',f:['colon_kashi0','colon_kashi1'],w:73.9,h:99.2,cx:-2.2,col:-50.8,hx:4.6,top:-99.2,r:14,hd:[2.7,-75.0,29.7,24.2],fc:[-3.1,-60.5,13.6,10.2]},
-  {k:'ote',f:['colon_ote0','colon_ote1'],w:71.9,h:98.9,cx:-3.3,col:-52.8,hx:-4.0,top:-98.9,r:0,hd:[-4.0,-75.8,31.5,23.1],fc:[-4.0,-62.0,14.5,9.7]},
-  {k:'hashi',f:['colon_hashi0','colon_hashi1'],w:103.6,h:81.4,cx:15.6,col:-35.3,hx:18.0,top:-81.4,r:0,hd:[18.0,-58.4,31.0,23.1],fc:[18.0,-44.5,14.3,9.7]},
-  {k:'asobo',f:['colon_asobo0','colon_asobo1'],w:84.2,h:96.5,cx:4.5,col:-14.0,hx:4.5,top:-58.9,r:0,hd:[4.5,-36.5,30.8,22.5],fc:[4.5,-23.0,14.2,9.4]},
-  {k:'chodai',f:['colon_chodai0','colon_chodai1'],w:61.0,h:106.5,cx:0.4,col:-64.3,hx:0.4,top:-106.5,r:0,hd:[0.4,-85.4,30.1,21.1],fc:[0.4,-72.7,13.9,8.9]},
-  {k:'yoko',f:['colon_yoko0','colon_yoko1'],w:80.0,h:97.3,cx:-9.0,col:-53.2,hx:-8.6,top:-97.3,r:0,hd:[-8.6,-75.2,31.1,22.0],fc:[-8.6,-62.0,14.3,9.2]}]},
- moon:{n:'ムーン',ps:[
-  {k:'fuse',f:['moon_fuse0','moon_fuse1'],w:70.3,h:78.5,cx:2.7,col:-21.7,hx:2.7,top:-78.5,r:0,hd:[2.7,-50.1,32.2,28.4],fc:[2.7,-33.1,14.8,11.9]},
-  {k:'tatsu',f:['moon_tatsu0','moon_tatsu1'],w:88.0,h:92.8,cx:10.7,col:-37.6,hx:12.3,top:-92.8,r:0,hd:[12.3,-65.2,31.7,27.6],fc:[12.3,-48.6,14.6,11.6]},
-  {k:'kashi',f:['moon_kashi0','moon_kashi1'],w:68.1,h:93.9,cx:-0.9,col:-37.5,hx:4.7,top:-93.9,r:14,hd:[2.8,-65.7,31.0,28.2],fc:[-4.0,-48.8,14.3,11.8]},
-  {k:'ote',f:['moon_ote0','moon_ote1'],w:65.6,h:93.9,cx:0.5,col:-39.4,hx:0.0,top:-93.9,r:0,hd:[0.0,-66.7,32.4,27.2],fc:[0.0,-50.3,14.9,11.4]},
-  {k:'hashi',f:['moon_hashi0','moon_hashi1'],w:109.0,h:88.5,cx:16.6,col:-36.7,hx:19.6,top:-88.5,r:0,hd:[19.6,-62.6,31.0,25.9],fc:[19.6,-47.1,14.3,10.9]},
-  {k:'asobo',f:['moon_asobo0','moon_asobo1'],w:87.7,h:102.4,cx:6.1,col:-14.8,hx:6.1,top:-66.4,r:0,hd:[6.1,-40.6,31.6,25.8],fc:[6.1,-25.1,14.5,10.8]},
-  {k:'chodai',f:['moon_chodai0','moon_chodai1'],w:62.9,h:112.6,cx:-0.2,col:-60.1,hx:-0.2,top:-112.6,r:0,hd:[-0.2,-86.3,31.0,26.3],fc:[-0.2,-70.6,14.3,11.0]},
-  {k:'yoko',f:['moon_yoko0','moon_yoko1'],w:82.1,h:102.4,cx:-10.0,col:-51.0,hx:-9.7,top:-102.4,r:0,hd:[-9.7,-76.7,31.1,25.7],fc:[-9.7,-61.3,14.3,10.8]}]}};
-const ACC={ribn:[-15,-13,30,22],bere:[-19,-13,38,23],rose:[11,1,22,16.5]};
-const PO=(w,o)=>DOG[w].ps[o.po];
-// p:じわじわ用に、変わるところだけを描く
-let uid=0;
-function dog(w,o,p){if(p==='pose')p='';const D=PO(w,o),A=ACC[o.acc],q=o.fl?-1:1,F=D.fc,h=D.hd,u='c'+(++uid),fc=im(D.f[o.face%D.f.length],-D.w/2,-D.h,D.w,D.h),cl=(E,x)=>`<clipPath id="${u}"><ellipse cx="${E[0]}" cy="${E[1]}" rx="${E[2]}" ry="${E[3]}"/></clipPath><g clip-path="url(#${u})">${x}</g>`;
- return (p?'':`<ellipse cx="0" cy="-1" rx="${D.w*.39}" ry="5" fill="#0003" stroke="none"/>`)+`<g transform="scale(${q} 1)">${p==='face'?cl(F,fc):p?'':fc}${p&&p!=='col'?'':im('kubi_'+o.col,D.cx-22,D.col-11,44,26)+cl(h,fc)}</g>`+(A&&(!p||p==='acc')?`<g transform="translate(${D.hx*q} ${D.top}) rotate(${D.r*q})">${im(o.acc+'_'+o.ac,q<0&&o.acc==='rose'?-A[0]-A[2]:A[0],A[1]+(o.acc==='rose'?0:5),A[2],A[3])}</g>`:'')}
-const DN={col:'首輪の色',acc:'あたまのかざり',face:'ひょうじょう',pose:'ポーズ'};
-// 間違いの場所（a:もと b:変わったあと）
-function dbox(w,t,a,b){const D=PO(w,a),q=a.fl?-1:1,F=D.fc;if(t==='col')return[D.cx*q-22,D.col-9,44,24];if(t==='acc')return[D.hx*q-32,D.top-17,64,38];if(t==='face')return[F[0]*q-F[2]*.8,F[1]-F[3]*.9,F[2]*1.6,F[3]*1.62];const E=PO(w,b),W=Math.max(D.w,E.w),H=Math.max(D.h,E.h);return[-W/2-2,-H-16,W+4,H+16]}
-// ワンコの間違いを1つ作る（add:かざりは「出てくる」だけ）
-function dchg(w,o,t,add){const n={...o};if(t==='col')n.col=pick(DC.filter(c=>c!==o.col));else if(t==='acc'){n.acc=pick(['ribn','bere','rose',add?'ribn':null].filter(a=>a!==o.acc));if(add)n.ac=pick(AC)}
- else if(t==='face')n.face=pick(PO(w,o).f.map((_,i)=>i).filter(i=>i!==o.face%PO(w,o).f.length));else n.po=pick(o.pl.filter(i=>i!==o.po));return n}
-const dkinds=(w,o)=>['col','acc',...(PO(w,o).f.length>1?['face']:[]),...(o.pl.length>1?['pose']:[])];
-// ===== 場面：bg=背景 fx=場面にくっついた部分（色だけ変わる） sl=物を置いていい場所 dg=ワンコの場所 =====
-const G=['pot','tulip','ball','bone','bowl','can','mush','bucket','bird','cat','basket','bush'];
-const TB=['cup','cake','pan','tea','maca','bread'],SH=['book','jar','cactus','cup','maca'],FS=['fish','apple','cotton','ice','mask','fan','frank'],MG=['drum','ball','bowl','bucket','bone','cat','basket','pot','bird','tulip'],WL=['frame','clock','paw'],FL=['ball','bone','cat','bowl'];
-// パリ：PS棚 PT机 PC街のテーブル PM暖炉の上 PQソファ PF床 PA街 PW壁
-const PS=['perf','pclock','books','globe','plamp','jam','candle','pmaca'],PT=['gramo','ptea','dome','pcup','crois','tart','candle','plamp','eclair'],PC=['pcup','pmaca','crois','tart','jam','eclair'],PM=['pclock','candle','perf','plamp','mimosa','books'],PQ=['books','hbox','trunk','pfan','pball'],PF=['trunk','horse','hbox','rosepot','pcan','pball','gramo','mimosa','pbread'],PA=['rosepot','mimosa','pbread','pcan','horse','hbox','dove','pball','trunk'],PW=['mirror','rosepic','pwall','wreath','pfan'];
-// なかま：ワンコ・動物・パリの人・町の人・夏まつりの人・のりもの
-const q=(p,l)=>l.split(' ').map(a=>p+a);
-const DGS=q('zd','shiba dachs corgi frenchie golden pug chihua dalma poodle collie husky beagle schna pome sheltie berne'),ANS=q('za','wcat bcat ncat usagi risu hari ahiru fuku'),PPS=q('zp','ekaki waiter hana acco madam shinbun panya higasa fusen panko nawa bouya camera tabi violin boen'),PIN=PPS.filter(a=>!/nawa|higasa/.test(a)),PVS=q('zv','pcar pvan open bike scoot pbus hanaya crepe'),TPS=q('zt','niwa yubin mama papa shabon mushi hoki'),TIN=q('zt','kissa mama papa hoki'),MPS=q('zm','uchiwa yukata kingyo wata happi ringo kori chochin'),TVS=q('zv','car mailb ice bus tract sanrin kick truck');
-const bg=f=>()=>im(f,0,0,400,300);
 const SC=[
-{n:'お庭',bg:bg('garden'),fx:[{n:'やねの色',x:325.00,y:75.97,w:150.00,h:60.77,cs:[...'rbgp'],d:c=>c==='r'?'':im('roof_'+c,-75.00,-60.77,150.00,60.77)},{n:'ドアの色',x:294.61,y:133.15,w:32.32,h:57.18,cs:[...'rbgk'],d:c=>c==='r'?'':im('door_'+c,-16.16,-57.18,32.32,57.18)},{n:'カーテンの色',x:355.25,y:114.36,w:49.72,h:35.91,cs:[...'rbyg'],d:c=>c==='r'?'':im('curt_'+c,-24.86,-35.91,49.72,35.91)},{n:'木の実の数',x:52.76,y:98.90,w:25.41,h:25.41,cs:['r'],nc:1,k:[2,1],d:(c,k)=>k===1?im('fruitx',-12.71,-25.41,25.41,25.41):''}],
- sl:[[226,48,['cloud']],[131,101.5,['bird'],.9],[178,97,['bfly','balloon'],.9],[226,102,['bfly','balloon'],.9],
-  [92,188,TPS],[180,183,ANS,.85],[232,190,TPS],[340,196,TVS],[29,196,DGS,.9],[30,246,G,.9],[195,240,G,.85],[374,244,DGS,.9],[27,293,ANS,.95],[80,294,G,.95],[195,294,DGS],[318,294,G,.95],[372,293,DGS,.95]],
- dz:.86,dg:[[126,264],[264,266]],hw:[[318,17.8],[350,17.8],[354,111,14]]},
-{n:'カフェ',bg:bg('cafe'),fx:[{n:'日よけの色',x:200.41,y:46.41,w:204.70,h:40.33,cs:[...'rgbo'],d:c=>c==='r'?'':im('awn_'+c,-102.35,-40.33,204.70,40.33)},{n:'テーブルクロスの色',x:198.90,y:222.65,w:237.57,h:83.15,cs:[...'rbgy'],d:c=>c==='r'?'':im('cloth_'+c,-118.78,-83.15,237.57,83.15)},{n:'左のクッションの色',x:68.51,y:271.27,w:89.50,h:45.86,cs:[...'rpyb'],d:c=>c==='r'?'':im('cushl_'+c,-44.75,-45.86,89.50,45.86)},{n:'右のクッションの色',x:330.66,y:271.27,w:90.06,h:45.86,cs:[...'rgoy'],d:c=>c==='r'?'':im('cushr_'+c,-45.03,-45.86,90.06,45.86)}],
- sl:[[25,76,SH],[56,76,SH],[86,76,SH],[314,76,SH],[345,76,SH],[376,76,SH],[27,83.5,['hplant','lamp']],[373,83.5,['hplant','lamp']],
-  [74,133,WL,.95],[326,133,WL,.95],[126,164,TB],[173,171,TB],[223,171,TB],[272,164,TB],[19,214,TIN],[381,214,TIN],[134,226,ANS,.85],[266,226,ANS,.85],[124,294,DGS,.95],[176,295,FL],[224,295,FL],[276,294,DGS,.95]],
- np:['hashi','asobo'],dz:.86,dg:[[68,257],[331,257]],hw:[[160,119],[240,119],[178,119]]},
-{n:'夏まつり',bg:bg('matsuri'),fx:[{n:'左の屋台のやねの色',x:72.65,y:88.40,w:145.30,h:39.78,cs:[...'rgpb'],d:c=>c==='r'?'':im('awl_'+c,-72.65,-39.78,145.30,39.78)},{n:'右の屋台のやねの色',x:327.35,y:88.40,w:145.30,h:39.78,cs:[...'rbok'],d:c=>c==='r'?'':im('awr_'+c,-72.65,-39.78,145.30,39.78)},{n:'とりいの色',x:200.00,y:133.70,w:92.82,h:69.61,cs:[...'rwbg'],d:c=>c==='r'?'':im('tori_'+c,-46.41,-69.61,92.82,69.61)}],
- sl:[[52,48,['fire'],.7],[200,38,['fire'],.6],[348,48,['fire'],.7],[104,31,['lantern'],.85],[141,36,['lantern'],.85],[264,36.5,['lantern'],.85],[301,31.5,['lantern'],.85],
-  [38,121,FS,.88],[69,121,FS,.88],[100,121,FS,.88],[302,121,FS,.88],[333,121,FS,.88],[364,121,FS,.88],
-  [28,204,MPS],[90,196,MPS],[165,188,MPS],[236,190,MPS],[312,196,MPS],[370,206,MPS],[34,250,DGS,.9],[199,240,ANS,.85],[368,252,DGS,.9],[28,294,MG,.95],[84,295,ANS],[199,295,DGS],[318,294,MG,.95],[372,294,MG,.95]],
- dz:.86,dg:[[132,268],[266,268]],hw:[[62,50.5],[338,50.5],[30,50.5]]}
-,{n:'パリのお店',bg:bg('pshop'),fx:[{n:'左のカーテンの色',x:135.77,y:167.40,w:54.42,h:167.40,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcl_'+c,-27.21,-167.40,54.42,167.40)},{n:'右のカーテンの色',x:264.09,y:167.40,w:54.14,h:167.40,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcr_'+c,-27.07,-167.40,54.14,167.40)}],
- sl:[[22,101.5,PS],[57,101.5,PS],[92,101.5,PS],[308,101.5,PS],[343,101.5,PS],[378,101.5,PS],[30,52,PW,.95],[82,52,PW,.95],[318,52,PW,.95],[370,52,PW,.95],[200,0,['chand','cage']],
-  [122,181,PT],[161,181,PT],[200,181,PT],[239,181,PT],[278,181,PT],[86,232,PIN],[314,232,PIN],[164,250,DGS,.9],[236,250,ANS,.9],[112,294,ANS,.95],[172,294,PF,.95],[230,294,DGS],[290,294,PF,.95]],
- np:['hashi','asobo'],dz:.86,dg:[[42,272],[358,272]],hw:[[137,167.4],[179,167.4],[221,167.4],[263,167.4]]},
-{n:'パリの街',bg:bg('pcity'),fx:[{n:'日よけの色',x:328.18,y:84.53,w:143.65,h:35.36,cs:['r',...'bgy'],d:c=>c==='r'?'':im('hiyoke_'+c,-71.82,-35.36,143.65,35.36)},{n:'よろい戸の色',x:87.57,y:138.12,w:72.38,h:125.41,cs:['r',...'gky'],d:c=>c==='r'?'':im('psh_'+c,-36.19,-125.41,72.38,125.41)},{n:'お店の色',x:327.35,y:159.67,w:135.36,h:79.56,cs:['r',...'bky'],d:c=>c==='r'?'':im('pdr_'+c,-67.68,-79.56,135.36,79.56)}],
- sl:[[87.6,66,['rosepot','mimosa'],.72],[87.6,137.5,['rosepot','mimosa'],.72],[352,50.5,['dove'],.8],[180,134,PC,.8],[215,134,PC,.8],
-  [70,180,PPS],[122,182,PPS],[262,184,PPS],[346,198,PVS],[47,226,PVS],[199,238,ANS,.85],[372,250,DGS,.95],[30,294,PA,.95],[88,295,DGS],[200,295,PA,.95],[312,295,DGS],[370,294,PA,.95]],
- dz:.86,dg:[[142,266],[260,266]],hw:[[326,129.8],[362,129.8],[309,49]]},
-{n:'パリの部屋',bg:bg('proom'),fx:[{n:'カーテンの色',x:50.28,y:195.03,w:100.55,h:195.03,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pcu_'+c,-50.28,-195.03,100.55,195.03)},{n:'ソファの色',x:329.28,y:198.90,w:133.70,h:77.35,cs:['r',...'bgp'],d:c=>c==='r'?'':im('pso_'+c,-66.85,-77.35,133.70,77.35)},{n:'じゅうたんの色',x:196.96,y:287.85,w:353.04,h:88.40,cs:['r',...'gkp'],d:c=>c==='r'?'':im('prg_'+c,-176.52,-88.40,353.04,88.40)}],
- sl:[[165,125,PM,.95],[199,125,PM,.95],[233,125,PM,.95],[119,112,PW,.95],[295,108,PW],[360,108,PW],[199,0,['chand']],[262,0,['cage']],[300,166,PQ.concat('zancat','zawcat'),.9],[338,166,PQ,.9],[370,166,PQ,.85],
-  [88,216,PIN],[262,214,PIN],[25,240,DGS,.9],[199,238,ANS,.85],[376,246,DGS,.9],[31,294,PF,.95],[90,295,ANS],[200,295,PF,.95],[312,295,DGS],[369,294,PF,.95]],
- dz:.86,dg:[[138,266],[264,266]],hw:[[33,161.5],[60,161.5],[290,132.5]]},
-// pic:1まいの完成した絵の一部だけを変える場面（fxだけで作る） sv:形が変わる絵 ng:いっしょに色を変えられない場所
-{n:'パリの朝',pic:1,bg:bg('asa'),sl:[],dg:[],hw:[[347,121,12],[302,14.5,11]],fx:[{id:'tori',n:'空のとり',lb:'とり',mx:1,sv:'bg',x:167.40,y:30.66,w:18.23,h:19.34,cs:[...'rbg'],d:c=>c==='r'?'':im('as_tori_'+c,-9.12,-19.34,18.23,19.34)},
+{no:6,n:'パリの朝',bg:'asa',hw:[[347,121,12],[302,14.5,11]],fx:[{id:'tori',n:'空のとり',lb:'とり',mx:1,sv:'bg',x:167.40,y:30.66,w:18.23,h:19.34,cs:[...'rbg'],d:c=>c==='r'?'':im('as_tori_'+c,-9.12,-19.34,18.23,19.34)},
   {id:'tori2',n:'右の空のとり',lb:'右の空',mx:1,sv:'bk',x:230.66,y:51.10,w:33.70,h:31.22,cs:[...'rbk'],d:c=>c==='r'?'':im('as_tori2_'+c,-16.85,-31.22,33.70,31.22)},
   {id:'neko',n:'まどのネコ',lb:'まどのネコ',mx:1,sv:'k',x:84.12,y:59.39,w:24.59,h:22.10,cs:[...'rk'],d:c=>c==='r'?'':im('as_neko_'+c,-12.29,-22.10,24.59,22.10)},
   {id:'yoro1',n:'2かいの よろい戸',lb:'2かいの よろい戸の色',x:87.43,y:64.92,w:70.44,h:51.38,cs:[...'rbg'],d:c=>c==='r'?'':im('as_yoro1_'+c,-35.22,-51.38,70.44,51.38)},
@@ -301,89 +85,54 @@ const SC=[
   {id:'jouro',n:'じょうろの所',lb:'じょうろの所',mx:1,sv:'k',x:344.20,y:272.10,w:45.86,h:39.23,cs:[...'rk'],d:c=>c==='r'?'':im('as_jouro_'+c,-22.93,-39.23,45.86,39.23)},
   {id:'tabana',n:'左のテーブルの上',lb:'左のテーブルの上',mx:1,sv:'k',ng:{k:'mise'},x:297.10,y:136.46,w:21.82,h:22.38,cs:[...'rk'],d:c=>c==='r'?'':im('as_tabana_'+c,-10.91,-22.38,21.82,22.38)}]}
 ];
-const LV=[{n:'やさしい',t:60,k:5,z:.62},{n:'ふつう',t:90,k:7,z:.7},{n:'むずかしい',t:120,k:10,z:.77}];
-// ===== 絵とまちがいを作る =====
+const LV=[{n:'やさしい',t:60,k:5},{n:'ふつう',t:90,k:7},{n:'むずかしい',t:120,k:10}];
 // かくれワンコ：2まいとも同じ所から、頭だけちょこんとのぞく（まちがいには数えない）
 const hidden=([x,y,z=15],w)=>{const W=z*(w==='moon'?1.38:1.46);return im(w+'_head2',x-W/2,y-z,W,z)};
-const TN={gone:'',color:'の色',kind:'',flip:'の向き',size:'の大きさ',num:'の数'};
-const DC=[...'rbgp'],AC=[...'rbyk'];
 // ngの組み合わせになっていないか（Ls:今ある絵の並び）
-const okc=(Ls,e,c)=>c==='r'||Ls.every(L=>L.every(x=>!x.fx||x.fx===e.fx||(!(x.fx.ng&&x.fx.ng[x.c]===e.fx.id)&&!(e.fx.ng&&e.fx.ng[c]===x.fx.id&&x.c!=='r'))));
+const okc=(Ls,e,c)=>c==='r'||Ls.every(L=>L.every(x=>x.fx===e.fx||(!(x.fx.ng&&x.fx.ng[x.c]===e.fx.id)&&!(e.fx.ng&&e.fx.ng[c]===x.fx.id&&x.c!=='r'))));
 // 次の絵：形が変わる絵を優先
 const nextc=(Ls,e)=>{const d=e.fx,c=d.cs.filter(c=>c!==e.c&&okc(Ls,e,c)),v=d.sv?c.filter(c=>d.sv.includes(c)):[];return v.length&&Math.random()<.85?pick(v):c.length?pick(c):null};
-function base(si){const S=SC[si],used={},o=[];
- S.fx.forEach(f=>o.push({fx:f,x:f.x,y:f.y,s:1,c:S.pic&&Math.random()<.7?'r':pick(f.cs),k:f.k&&f.k[0]}));
- if(S.pic)o.forEach(e=>{if(!okc([o],e,e.c))e.c='r'});
- S.sl.forEach(([x,y,its,s=1])=>{if(Math.random()<.1)return;const id=its.slice().sort((a,b)=>(used[a]||0)-(used[b]||0)||Math.random()-.5)[0];used[id]=(used[id]||0)+1;const d=I[id];o.push({id,its,x,y,s,c:pick(d.cs),k:d.k&&d.k[0],fl:!!d.f&&Math.random()<.5})});
- const ds=S.pic?[]:shuf(['colon','moon']).map((w,i)=>{const pl=DOG[w].ps.map((_,i)=>i).filter(i=>!(S.np||[]).includes(DOG[w].ps[i].k));return{w,z:S.dz||1,x:S.dg[i][0],y:S.dg[i][1],o:{pl,po:pick(pl),col:pick(DC),acc:pick(['ribn','bere','rose',null]),ac:pick(AC),face:rnd(2),fl:Math.random()<.5}}});
- return{S,o,ds}}
-const item=(e,c=e.c,k=e.k,z=e.s)=>`<g transform="translate(${e.x} ${e.y}) scale(${e.fl?-z:z} ${z})">${(e.fx||I[e.id]).d(c,k)}</g>`;
+function base(si){const S=SC[si],o=S.fx.map(f=>({fx:f,x:f.x,y:f.y,c:Math.random()<.7?'r':pick(f.cs)}));
+ o.forEach(e=>{if(!okc([o],e,e.c))e.c='r'});return{S,o}}
+const item=(e,c=e.c)=>`<g transform="translate(${e.x} ${e.y})">${e.fx.d(c)}</g>`,box=e=>[e.x-e.fx.w/2,e.y-e.fx.h,e.fx.w,e.fx.h],bgi=S=>im(S.bg,0,0,400,300);
 // 答えの場所どうし（と かくれワンコ）が重ならないように、重なった問題は作り直す
 const lap=(p,q,g=2)=>p[0]<q[0]+q[2]+g&&q[0]<p[0]+p[2]+g&&p[1]<q[1]+q[3]+g&&q[1]<p[1]+p[3]+g;
 function make(si,li){let m;for(let i=0;i<40;i++){const q=make1(si,li);if(!m||q.df.length>m.df.length)m=q;if(m.df.length>=LV[li].k)break}return m}
-function make1(si,li){const{S,o,ds}=base(si),hp=pick(S.hw),hs=hidden(hp,pick(['colon','moon']));
- const A=o.map(e=>({...e})),B=o.map(e=>({...e})),dA=ds.map(d=>({...d,o:{...d.o}})),dB=ds.map(d=>({...d,o:{...d.o}})),df=[],cnt={},n=LV[li].k,hr=[hp[0]-7,hp[1]-13,14,13],hit=b=>lap(b,hr,0)||df.some(f=>lap(f.b,b)),used=new Set(o.map(e=>e.id));
- const low=ts=>shuf(ts).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0))[0];
- // ワンコのまちがいは1匹につき1つまで。ワンコは消えない・増えない
- ds.forEach((d,i)=>{if(Math.random()<.75){const t=pick([...dkinds(d.w,d.o),'face'].filter((t,i,a)=>t!=='face'||a.indexOf('face')<a.length-1)),n=dchg(d.w,d.o,t),b=dbox(d.w,t,d.o,n);if(hit([d.x+b[0]*d.z,d.y+b[1]*d.z,b[2]*d.z,b[3]*d.z]))return;dB[i].o=n;
-  df.push({m:DOG[d.w].n+'の'+DN[t],b:[d.x+b[0]*d.z,d.y+b[1]*d.z,b[2]*d.z,b[3]*d.z]})}});
- // 場面の部分は最大3つ、のこりは置いた物から
- let fi=shuf(o.map((e,i)=>i).filter(i=>o[i].fx)).slice(0,S.pic?99:1+rnd(2));
- if(S.pic){const v=fi.filter(i=>o[i].fx.sv),c=fi.filter(i=>!o[i].fx.sv);fi=[];while(v.length||c.length){if(v.length)fi.push(v.pop());if(c.length)fi.push(c.pop())}}
- const sl=shuf(o.map((e,i)=>i).filter(i=>!o[i].fx));
- for(const i of [...fi,...sl]){if(df.length>=n)break;const e=o[i],d=e.fx||I[e.id],ts=[],nc=S.pic&&nextc([A,B],e);if(S.pic&&!nc)continue;
-  if(!d.nc)ts.push('color');if(d.k)ts.push('num');if(!e.fx){ts.push('gone','size');if(d.f)ts.push('flip');if(e.its.length>1)ts.push('kind')}
-  const t=low(ts),X=Math.random()<.5?A:B,q=X[i],q0={...q};cnt[t]=(cnt[t]||0)+1;let w=d.w,h=d.h,m=d.n+(t==='color'&&d.cl?'の'+d.cl:'')+TN[t];
-  if(t==='color')q.c=nc||pick(d.cs.filter(c=>c!==e.c));else if(t==='num')q.k=d.k[1];else if(t==='gone')q.no=1;else if(t==='size')q.s=e.s*LV[li].z;else if(t==='flip')q.fl=!e.fl;
-  else{{const c=e.its.filter(a=>a!==e.id),f=c.filter(a=>!used.has(a));q.id=pick(f.length?f:c);used.add(q.id)};const z=I[q.id];q.c=pick(z.cs);q.k=z.k&&z.k[0];q.fl=false;w=Math.max(w,z.w);h=Math.max(h,z.h);m=d.n+'と'+z.n}
-  if(e.fx)m=d.lb?d.lb:t==='num'?d.n:d.n+(d.n.endsWith('色')?'':'の色');
-  w*=e.s;h*=e.s;const b=[e.x-w/2,d.hang?e.y:e.y-h+(d.dy||0),w,h];if(hit(b)){X[i]=q0;cnt[t]--;continue}df.push({m,b})}
- const draw=(L,D)=>{const a=L.filter(e=>!e.no).map(e=>({y:e.fx?-1:e.y,h:item(e)}));a.push({y:-.5,h:hs});
-  D.forEach(d=>a.push({y:d.y,h:`<g transform="translate(${d.x} ${d.y}) scale(${d.z})">${dog(d.w,d.o)}</g>`}));return S.bg()+a.sort((p,q)=>p.y-q.y).map(e=>e.h).join('')};
- return{a:draw(A,dA),b:draw(B,dB),df,hid:{x:hp[0],y:hp[1]-8}}}
+function make1(si,li){const{S,o}=base(si),hp=pick(S.hw),hs=hidden(hp,pick(['colon','moon'])),A=o.map(e=>({...e})),B=o.map(e=>({...e})),df=[],n=LV[li].k,hr=[hp[0]-7,hp[1]-13,14,13];
+ // 形が変わる所と、色だけ変わる所を、かわりばんこに選ぶ
+ const all=shuf(o.map((e,i)=>i)),v=all.filter(i=>o[i].fx.sv),c=all.filter(i=>!o[i].fx.sv),q=[];while(v.length||c.length){if(v.length)q.push(v.pop());if(c.length)q.push(c.pop())}
+ for(const i of q){if(df.length>=n)break;const e=o[i],b=box(e);if(lap(b,hr,0)||df.some(f=>lap(f.b,b)))continue;const nc=nextc([A,B],e);if(!nc)continue;pick([A,B])[i].c=nc;df.push({m:e.fx.lb,b})}
+ const draw=L=>bgi(S)+L.map(e=>item(e)).join('')+hs;
+ return{a:draw(A),b:draw(B),df,hid:{x:hp[0],y:hp[1]-8}}}
 // ===== じわじわモード：1まいの絵の1か所が ゆっくり変わる =====
 const JT=[8,14,22],JN=5,JW=5;let J=null,raf=0;
-function jDraw(ch){const{S,o,ds}=J,a=[];
- o.forEach(e=>{if(ch&&ch.e===e)a.push({y:e.fx?-1:e.y,h:ch.t==='size'?`<g id="jT"></g>`:ch.t==='num'&&!e.fx?`<g id="jB">${ch.b}</g><g id="jA">${ch.a}</g>`:`<g id="jA">${ch.a}</g><g id="jB">${ch.b}</g>`});else if(!e.no)a.push({y:e.fx?-1:e.y,h:item(e)})});
- ds.forEach(d=>{const w=(q,p)=>`<g transform="translate(${d.x} ${d.y}) scale(${d.z})">${dog(d.w,q,p)}</g>`;a.push({y:d.y,h:ch&&ch.e===d?`<g id="jA">${w(d.o)}</g><g id="jB">${w(ch.o,ch.t)}</g>`:w(d.o)})});
- return S.bg()+a.sort((p,q)=>p.y-q.y).map(e=>e.h).join('')}
-function jPick(){const c=[];J.o.forEach(e=>{if(e.used||(J.S.pic&&!nextc([J.o],e)))return;const d=e.fx||I[e.id];if(!d.nc)c.push([e,'color']);if(d.k)c.push([e,'num']);if(!e.fx)c.push([e,'gone'],[e,'in'],[e,'size'])});
- J.ds.forEach(d=>{if(d.used)return;c.push([d,'col']);dkinds(d.w,d.o).forEach(t=>{if(t!=='col'&&(t!=='acc'||!d.o.acc))c.push([d,t])})});
- const ts=shuf([...new Set(c.map(q=>q[1]))]).sort((a,b)=>(J.cnt[a]||0)-(J.cnt[b]||0)),t=ts[0],e=pick(c.filter(q=>q[1]===t))[0];J.cnt[t]=(J.cnt[t]||0)+1;e.used=1;const ch={e,t};
- ch.a=ch.b='';if(e.w){const o=dchg(e.w,e.o,t,true),b=dbox(e.w,t,e.o,o);ch.o=o;ch.box=[e.x+b[0]*e.z,e.y+b[1]*e.z,b[2]*e.z,b[3]*e.z];ch.m=DOG[e.w].n+'の'+DN[t]+(t==='acc'?'が 出てきた':'が 変わった');ch.end=()=>e.o=o;return ch}
- const d=e.fx||I[e.id],w=d.w*e.s,h=d.h*e.s,n=d.lb&&t==='color'?d.lb:d.n+(e.fx&&!d.n.endsWith('色')&&t==='color'?'の色':'');ch.box=[e.x-w/2,d.hang?e.y:e.y-h+(d.dy||0),w,h];
- ch.a=item(e);ch.b='';
- if(t==='color'){const c2=J.S.pic?nextc([J.o],e):pick(d.cs.filter(x=>x!==e.c));ch.b=item(e,c2);ch.m=n+(e.fx?'':(d.cl?'の'+d.cl:'')+'の色')+'が 変わった';ch.end=()=>e.c=c2}
- else if(t==='num'){ch.b=item(e,e.c,d.k[1]);ch.fade=!e.fx;ch.m=n+(e.fx?'が へった':'の数が へった');ch.end=()=>e.k=d.k[1]}
- else if(t==='gone'){ch.fade=1;ch.m=n+'が きえた';ch.end=()=>e.no=1}
- else if(t==='in'){ch.b=ch.a;ch.a='';ch.m=n+'が 出てきた';ch.end=()=>{}}
- else{const z=e.s*LV[li].z*.95,up=Math.random()<.5;ch.z=up?[z,e.s]:[e.s,z];ch.m=n+(up?'が 大きくなった':'が 小さくなった');ch.end=()=>e.s=ch.z[1]}
- ch.b2=ch.box;return ch}
-function jSet(p){const c=J.ch,T=$('jT'),a=$('jA'),b=$('jB');if(T)T.innerHTML=item(c.e,c.e.c,c.e.k,c.z[0]+(c.z[1]-c.z[0])*p);if(a&&(c.t==='pose'||(c.t==='color'&&c.e.fx&&(!c.b.includes('<image')||c.e.fx.mx))||(c.fade&&!c.e.w)))a.setAttribute('opacity',1-p);if(b)b.setAttribute('opacity',c.fade&&c.t==='num'?1:p)}
-function jStart(my){J={...base(si),cnt:{},n:0,res:[],miss:0,my};$('ov').style.display='none';jRound()}
+const jDraw=ch=>bgi(J.S)+J.o.map(e=>ch&&ch.e===e?`<g id="jA">${ch.a}</g><g id="jB">${ch.b}</g>`:item(e)).join('');
+function jPick(){const e=pick(J.o.filter(e=>!e.used&&nextc([J.o],e))),c=nextc([J.o],e);e.used=1;return{e,box:box(e),a:item(e),b:item(e,c),fade:c==='r'||e.fx.mx,m:e.fx.lb+'が 変わった',end:()=>e.c=c}}
+function jSet(p){const a=$('jA'),b=$('jB');if(a&&J.ch.fade)a.setAttribute('opacity',1-p);if(b)b.setAttribute('opacity',p)}
+function jStart(my){J={...base(si),n:0,res:[],miss:0,my};$('ov').style.display='none';jRound()}
 async function jRound(){const me=J;J.st='wait';J.ch=jPick();if(!J.n)msg('絵を じゅんびしているよ…');await load(jDraw(J.ch)+J.ch.a+J.ch.b);if(J!==me||J.my!==tk)return;J.bx=J.ch.box;J.bad=0;J.st='go';J.t0=Date.now();done=false;
  $('A').innerHTML=`<g class="v" stroke="#6b4a35" stroke-width="1.5" stroke-linejoin="round">${jDraw(J.ch)}</g><g class="v mk"></g>`;jSet(0);Z={z:1,x:0,y:0};view();jDots();msg('どこか1か所が ゆっくり変わるよ。気づいたらタッチ！');cancelAnimationFrame(raf);
  const f=()=>{if(J!==me)return;if(!pz&&J.st==='go'){const e=(Date.now()-J.t0)/1000,D=JT[li];jSet(Math.min(1,Math.max(0,(e-1)/D)));$('tm').textContent='のこり '+fmt(Math.max(0,Math.ceil(D+1+JW-e)));bar(1-e/(D+1+JW),false);if(e>=D+1+JW)jEnd(false)}else if(J.st==='show')jSet(Math.floor((Date.now()-J.t1)/650)%2?0:1);raf=requestAnimationFrame(f)};f()}
 function jDots(){$('dots').innerHTML=Array.from({length:JN},(_,i)=>`<i class="${J.res[i]===true?'on':J.res[i]===false?'ng':''}"></i>`).join('');$('ms').textContent='ミス '+J.miss;$('tm').style.color=''}
 const ring=(b,c)=>{const cx=Math.max(14,Math.min(386,b[0]+b[2]/2)),cy=Math.max(14,Math.min(286,b[1]+b[3]/2));return['#fff',c].map((k,i)=>`<ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,b[2]/2+6)}" ry="${Math.max(15,b[3]/2+6)}" fill="none" stroke="${k}" stroke-width="${i?3.5:6}"/>`).join('')};
 function jEnd(ok){const me=J;J.st='show';J.t1=Date.now();J.res.push(ok);jDots();Z={z:1,x:0,y:0};view();document.querySelector('#A .mk').innerHTML=ring(J.bx,ok?'#e23b2e':'#2f7fe0');sfx(ok?'combo':'lose');msg((ok?'せいかい！ ':'ざんねん！ ')+J.ch.m);
- setTimeout(()=>{if(J!==me)return;J.ch.end();J.n++;if(J.n<JN)return jRound();J.st='end';done=true;jSet(1);const c=J.res.filter(q=>q).length,k='j'+si+'_'+li,b=sv[k]||0;sv[k]=Math.max(b,c);save();sfx('win');result(c===JN?3:c>=3?2:1,`${JN}かいのうち ${c}かい 気づいた！${c>b?'（ベスト！）':''}<br>ミス ${J.miss}<br><small>★3：ぜんぶ気づく　★2：3かい以上</small>`,c===JN?'ぜんぶ気づいた！':'おしまい！',c===JN)},3600)}
+ setTimeout(()=>{if(J!==me)return;J.ch.end();J.n++;if(J.n<JN)return jRound();J.st='end';done=true;jSet(1);const c=J.res.filter(q=>q).length,k='j'+SC[si].no+'_'+li,b=sv[k]||0;sv[k]=Math.max(b,c);save();sfx('win');result(c===JN?3:c>=3?2:1,`${JN}かいのうち ${c}かい 気づいた！${c>b?'（ベスト！）':''}<br>ミス ${J.miss}<br><small>★3：ぜんぶ気づく　★2：3かい以上</small>`,c===JN?'ぜんぶ気づいた！':'おしまい！',c===JN)},3600)}
 function jTap(x,y){if(J.st!=='go')return;const q=gap(J.bx,x,y);if(Date.now()-J.t0>1500){if(q<=NEAR)return jEnd(true);if(q<=NEAR+16)return msg('おしい！ すぐ ちかくだよ')}J.miss++;J.bad++;jDots();sfx('damage');if(J.bad>=3)return jEnd(false);msg(`そこじゃないみたい（あと ${3-J.bad}かい）`)}
 
 // ===== 遊ぶ =====
 let sv={};try{sv=JSON.parse(localStorage.getItem('mcmj_sv')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('mcmj_sv',JSON.stringify(sv))}catch(e){}};
-let si=sv.si||0,li=sv.li||0,mi=sv.mi||0,over=false,pz=0,G0,miss,hints,t0,el,done,Z={z:1,x:0,y:0},say='';
+let si=Math.max(0,SC.findIndex(s=>s.no===sv.si)),li=sv.li||0,mi=sv.mi||0,over=false,pz=0,G0,miss,hints,t0,el,done,Z={z:1,x:0,y:0},say='';
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function seg(){$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${s.n}</button>`).join('');$('lv').innerHTML=LV.map((s,i)=>`<button data-i="${i}" class="${i===li?'on':''}">${s.n}<small>${mi===2?JT[i]+'秒で変化':s.k+'こ'}</small></button>`).join('');$('md').innerHTML=['のんびり','時間せいげん','じわじわ'].map((n,i)=>`<button data-i="${i}" class="${i===mi?'on':''}">${n}<small>${i===2?'1まいの絵':i?LV[li].t+'秒':'時間なし'}</small></button>`).join('');$('sel').textContent=['','⏱',''][mi]+SC[si].n+'・'+LV[li].n}
+function seg(){$('sch').style.display=$('sc').style.display=SC.length>1?'':'none';$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${s.n}</button>`).join('');$('lv').innerHTML=LV.map((s,i)=>`<button data-i="${i}" class="${i===li?'on':''}">${s.n}<small>${mi===2?JT[i]+'秒で変化':s.k+'こ'}</small></button>`).join('');$('md').innerHTML=['のんびり','時間せいげん','じわじわ'].map((n,i)=>`<button data-i="${i}" class="${i===mi?'on':''}">${n}<small>${i===2?'1まいの絵':i?LV[li].t+'秒':'時間なし'}</small></button>`).join('');$('sel').textContent=['','⏱',''][mi]+SC[si].n+'・'+LV[li].n}
 $('sel').onclick=()=>{o0=[si,li,mi];pz=Date.now();$('mn').style.display='flex'};$('mn').onclick=e=>{if(e.target.id==='mn'){[si,li,mi]=o0;seg();const q=Date.now()-pz;t0+=q;if(J&&J.t0)J.t0+=q;pz=0;$('mn').style.display='none'}};$('mg').onclick=()=>{$('mn').style.display='none';start()};let o0;
 $('md').onclick=e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;seg()}};
 // 絵を先に読みこんでから見せる（とちゅうで絵がパッと出ると答えがばれるため）
 const pre=new Map();const load=h=>Promise.all([...new Set([...h.matchAll(/href="([^"]+)"/g)].map(m=>m[1]))].map(u=>{if(!pre.has(u)){const i=new Image();pre.set(u,new Promise(r=>{i.onload=()=>r();i.onerror=()=>{pre.delete(u);r()};i.src=u}));pre.get(u).im=i}return pre.get(u)}));
 let tk=0;
-async function start(){const my=++tk;over=false;done=true;pz=0;J=null;document.body.classList.toggle('jw',mi===2);document.body.classList.toggle('tm',mi>0);lt=0;$('hint').disabled=mi===2;sv.si=si;sv.li=li;sv.mi=mi;save();if(mi===2){seg();done=true;t0=0;return jStart(my)}seg();msg('絵を じゅんびしているよ…');const g1=make(si,li);t0=0;await load(g1.a+g1.b);if(my!==tk)return;G0=g1;miss=hints=el=0;done=false;t0=Date.now();Z={z:1,x:0,y:0};
+async function start(){const my=++tk;over=false;done=true;pz=0;J=null;document.body.classList.toggle('jw',mi===2);document.body.classList.toggle('tm',mi>0);lt=0;$('hint').disabled=mi===2;sv.si=SC[si].no;sv.li=li;sv.mi=mi;save();if(mi===2){seg();done=true;t0=0;return jStart(my)}seg();msg('絵を じゅんびしているよ…');const g1=make(si,li);t0=0;await load(g1.a+g1.b);if(my!==tk)return;G0=g1;miss=hints=el=0;done=false;t0=Date.now();Z={z:1,x:0,y:0};
  const g=(h,p)=>`<g class="v" stroke="#6b4a35" stroke-width="1.5" stroke-linejoin="round">${h}</g><g class="v mk"></g>`;
- $('A').innerHTML=g(G0.a);$('B').innerHTML=g(G0.b);$('ov').style.display='none';msg('ちがうところをタッチ！ かくれワンコも1匹いるよ');view();marks();seg();sv.si=si;sv.li=li;sv.mi=mi;save();tick()}
+ $('A').innerHTML=g(G0.a);$('B').innerHTML=g(G0.b);$('ov').style.display='none';msg('ちがうところをタッチ！ かくれワンコも1匹いるよ');view();marks();seg();sv.si=SC[si].no;sv.li=li;sv.mi=mi;save();tick()}
 const msg=t=>$('msg').textContent=t;
 function view(){Z.z=Math.max(1,Math.min(4,Z.z));Z.x=Math.min(0,Math.max(400-400*Z.z,Z.x));Z.y=Math.min(0,Math.max(300-300*Z.z,Z.y));document.querySelectorAll('.v').forEach(g=>g.setAttribute('transform',`translate(${Z.x} ${Z.y}) scale(${Z.z})`));$('zr').disabled=Z.z===1}
 function marks(x=''){const h=G0.df.map(d=>{const[a,b,w,q]=d.b,cx=Math.max(14,Math.min(386,a+w/2)),cy=Math.max(14,Math.min(286,b+q/2)),el=(c,ex)=>`<ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="#fff" stroke-width="6" ${ex}/><ellipse cx="${cx}" cy="${cy}" rx="${Math.max(15,w/2+5)}" ry="${Math.max(15,q/2+5)}" fill="none" stroke="${c}" stroke-width="3.5" ${ex}/>`;return d.ok?el('#e23b2e',''):over?el('#2f7fe0','stroke-dasharray="7 4"'):''}).join('')+(G0.hid.ok||over?`<circle cx="${G0.hid.x}" cy="${G0.hid.y}" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="${G0.hid.x}" cy="${G0.hid.y}" r="16" fill="none" stroke="#f0a81a" stroke-width="3.5"/>`:'')+x;
@@ -398,7 +147,7 @@ function tap(x,y){if(J)return jTap(x,y);const H=G0.hid;
  if(n.q<=(NEAR+16)*ks){msg('おしい！ すぐ ちかくだよ');return}
  if(c[0].d.ok&&c[0].q<=NEAR*ks)return;
  miss++;sfx('damage');msg('そこは おなじだよ');marks(`<path d="M${x-8} ${y-8}l16 16m0 -16l-16 16" stroke="#fff" stroke-width="7"/><path d="M${x-8} ${y-8}l16 16m0 -16l-16 16" stroke="#3f6fb5" stroke-width="4"/>`);const now=G0;setTimeout(()=>{if(now===G0)marks()},700)}
-function clear(){done=true;$('tb').className='';el=(Date.now()-t0)/1000;const st=hints?1:miss<=1?3:miss<=4?2:1,k=si+'_'+li+(mi?'_t':''),b=sv['b'+k],nw=!b||el<b;if(nw)sv['b'+k]=el;save();const now=G0;
+function clear(){done=true;$('tb').className='';el=(Date.now()-t0)/1000;const st=hints?1:miss<=1?3:miss<=4?2:1,k=SC[si].no+'_'+li+(mi?'_t':''),b=sv['b'+k],nw=!b||el<b;if(nw)sv['b'+k]=el;save();const now=G0;
  setTimeout(()=>{if(now!==G0)return;sfx('win');result(st,`タイム ${fmt(el)}${nw?'（ベスト！）':'／ベスト '+fmt(b)}<br>ミス ${miss}・ヒント ${hints}<br>${G0.hid.ok?'かくれワンコも 発見！':'かくれワンコは まだかくれてる…「絵を見る」でさがせるよ'}<br><small>★3：ヒントなし・ミス1回まで</small>`,'ぜんぶ見つけた！',true)},900)}
 function result(st,p,t,good){$('oT').textContent=t;$('oS').innerHTML='★'.repeat(st)+'<i>'+'★'.repeat(3-st)+'</i>';$('oI').src='../../img/'+(rnd(2)?'colon':'moon')+'.webp';$('oB').textContent=pick(good?['すごい！ するどい目だね！','ぜんぶ見つけちゃった！','わたしたちも びっくり！']:['おしい！ もういちど やってみよう！','じーっと見るのが コツだよ！']);$('oP').innerHTML=p;$('ov').style.display='flex'}
 // 一瞬のタッチだけ判定。すべらせると移動、2本指で拡大（2まい同時に動く）
@@ -422,7 +171,7 @@ function tick(){if(J||done||!t0||pz)return;const e=(Date.now()-t0)/1000;if(!mi){
 // 時間切れ：見つけていない答えを青い点線で見せる
 function timeUp(){done=over=true;bar(0,false);Z={z:1,x:0,y:0};view();marks();sfx('lose');msg(`タイムオーバー！ 青い点線が のこりの答え（${G0.df.filter(d=>!d.ok).length}こ）`)}
 setInterval(tick,250);
-window.__mj={make,DOG,dog,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
+window.__mj={make,SC,get J(){return J},jskip:n=>{J.t0-=n*1000},skip:n=>{t0-=n*1000},get g(){return G0}};
 start();
 }
 </script></body></html>
