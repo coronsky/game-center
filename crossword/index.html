@@ -312,15 +312,16 @@ body[data-vt=retro] .kana.full button.cv{background:linear-gradient(#f2b134,#b97
 /* ---- タイトル画面（ボタンは たて1列。--H＝画面の高さの1%） */
 html body #mMenu{padding:0!important;background:#d9a066!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:60;overflow:hidden}
 #mMenu .tt{position:absolute;inset:0;container-type:size}
-#mMenu .tt>*{--H:1vh;--W:1vw;--B:max(calc(112*var(--H)),calc(178*var(--W)));--h:min(calc(7.7*var(--H)),calc(16*var(--W)),86px)}
+#mMenu .tt>*{--H:1vh;--W:1vw;--B:max(calc(112*var(--H)),calc(178*var(--W)));--h:min(calc(8*var(--H)),calc(21*var(--W)),92px)}
 @supports(height:1cqh){#mMenu .tt>*{--H:1cqh;--W:1cqw}}
 #mMenu .bg{position:absolute;inset:0;background:url(img/title_bg.webp) center top calc(44*var(--H) - var(--B)*.5)/auto var(--B) no-repeat}
 #mMenu .lg{position:absolute;left:50%;transform:translateX(-50%);top:calc(5.2*var(--H) + env(safe-area-inset-top,0px));width:min(80vw,calc(40*var(--H)),560px);height:auto}
-.mn{position:absolute;top:calc(45.6*var(--H));left:50%;transform:translateX(-50%);width:min(84vw,calc(var(--h)*5.4));display:flex;flex-direction:column;align-items:center;gap:calc(.75*var(--H))}
-.mn button{width:100%;height:var(--h);flex:none;box-sizing:border-box;border:0 solid transparent;border-image-slice:79 30 79 205 fill;border-image-width:calc(var(--h)*.5) calc(var(--h)*.19) calc(var(--h)*.5) calc(var(--h)*1.29);background:none;padding:0 calc(var(--h)*.25) calc(var(--h)*.07) calc(var(--h)*1.32);font:inherit;color:#5a3420;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.18;touch-action:manipulation;transition:transform .08s}
+.mn{position:absolute;top:calc(45.6*var(--H));left:50%;transform:translateX(-50%);width:max-content;display:flex;flex-direction:column;align-items:center;gap:calc(.7*var(--H))}
+/* 板の絵は 元の たて横の比率（4:1）の まま 1枚で出す。のばさない */
+.mn button{height:var(--h);width:calc(var(--h)*3.975);flex:none;box-sizing:border-box;border:0;background:center/contain no-repeat;padding:0 calc(var(--h)*.16) calc(var(--h)*.07) calc(var(--h)*1.2);font:inherit;color:#5a3420;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.18;touch-action:manipulation;transition:transform .08s}
 .mn button:active{transform:scale(.97)}
-.mn b{font-size:calc(var(--h)*.36);white-space:nowrap}.mn small{font-size:calc(var(--h)*.215);font-weight:900;white-space:nowrap;display:flex;align-items:center}
-#mnDay{border-image-source:url(img/m_day.webp)}#mnGo{border-image-source:url(img/m_go.webp)}#mnLi{border-image-source:url(img/m_list.webp)}#mnZu{border-image-source:url(img/m_zukan.webp)}#mnHe{border-image-source:url(img/m_help.webp)}
+.mn b{font-size:calc(var(--h)*.36);white-space:nowrap}.mn small{font-size:calc(var(--h)*.19);letter-spacing:-.02em;font-weight:900;white-space:nowrap;display:flex;align-items:center}
+#mnDay{background-image:url(img/m_day.webp)}#mnGo{background-image:url(img/m_go.webp)}#mnLi{background-image:url(img/m_list.webp)}#mnZu{background-image:url(img/m_zukan.webp)}#mnHe{background-image:url(img/m_help.webp)}
 #mnWk{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 10px;border-radius:99px;background:rgba(255,250,240,.9);color:#5a3420}#mnWk span{--d:min(calc(3.3*var(--H)),27px);width:var(--d);height:var(--d);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--d)*.5);font-weight:900;border:2px solid #d9bd90;background:#fff}#mnWk span.now{border-color:#e8849a}#mnWk span.on{background:#e8849a;border-color:#e8849a;color:#fff}#mnWk em{white-space:nowrap;font-style:normal;font-size:min(calc(1.8*var(--H)),14px);font-weight:900;margin-left:4px}
 #mnHome{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(1.1*var(--H) + env(safe-area-inset-bottom,0px));white-space:nowrap;border:2px solid #c99a5c;background:rgba(255,250,240,.92);color:#5a3420;border-radius:99px;padding:4px 18px;font:inherit;font-weight:900;font-size:min(calc(1.9*var(--H)),15px);cursor:pointer}
 /* ---- 盤面・ボタンの画像（3スキン） */
