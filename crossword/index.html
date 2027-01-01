@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8">
+<html lang="ja"><head><meta charset="UTF-8"><script>/[?&]hajimete=/.test(location.search)&&document.write('<script src="../preview.js"><\/script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>コロン＆ムーンのクロスワード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,24 +109,7 @@ body[data-vt=neon] .pad button{background:rgba(20,8,55,.85);color:#3ff0ff;border
 .dog.c{background-image:var(--colon)}.dog.m{background-image:var(--moon)}
 .help p{font-size:14px;line-height:1.65;margin:0 0 8px}
 
-#bd{display:grid;gap:3px;margin:8px auto;width:min(80vw,300px)}
-.xc{aspect-ratio:1;border-radius:7px;background:#fffdf7;box-shadow:inset 0 0 0 2px #d9c6a8;position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(8vw,32px);cursor:pointer}
-.xc.bk{background:transparent;box-shadow:none;cursor:default}
-.xc i{position:absolute;left:3px;top:1px;font-style:normal;font-size:10px;color:#9a8068}
-.xc.word{background:#fff2c8}.xc.sel{background:#ffd36b}.xc.bad{color:#d23a2a;background:#ffe1dc}.xc.ok{color:#3d7a3c}
-.clues{margin:6px 10px 0;font-size:13px;line-height:1.5}
-.clues h4{margin:6px 0 2px;font-size:13px}
-.clues div{padding:3px 8px;border-radius:10px;cursor:pointer}.clues div.on{background:#fff2c8;font-weight:900}
-.kana{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 10px 0}
-.kana button{border:2px solid #e2cfb2;background:linear-gradient(#fffaf1,#efe2cb);border-radius:12px;padding:9px 0;font:inherit;font-weight:900;font-size:19px;color:var(--ink);box-shadow:0 2px 4px rgba(60,40,25,.2)}
-.kana button:active{transform:scale(.92)}
-body[data-vt=retro] .xc{background:#2a1208;color:#ffd36b;box-shadow:inset 0 0 0 2px #a8651e}body[data-vt=retro] .xc.bk{background:transparent;box-shadow:none}
-body[data-vt=retro] .xc.word{background:#5a2a12}body[data-vt=retro] .xc.sel{background:#a8651e;color:#fff}
-body[data-vt=neon] .xc{background:#0f0830;color:#3ff0ff;box-shadow:inset 0 0 0 1.5px #3ff0ff}body[data-vt=neon] .xc.bk{background:transparent;box-shadow:none}
-body[data-vt=neon] .xc.word{background:#24125e}body[data-vt=neon] .xc.sel{background:#6a1a78;color:#fff}
-body:is([data-vt=retro],[data-vt=neon]) .clues div.on{background:rgba(255,255,255,.15)}
-body[data-vt=retro] .kana button{background:linear-gradient(#d0452f,#8f2a1f);color:#ffe7b0;border-color:#f2b134}
-body[data-vt=neon] .kana button{background:rgba(20,8,55,.85);color:#3ff0ff;border:1.5px solid #3ff0ff}
+
 body[data-vt=retro] .pkRow button{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fbe9c8}body[data-vt=retro] .pkRow button.on{border-color:#f2b134;background:rgba(192,57,43,.45);box-shadow:0 0 10px rgba(255,154,46,.6)}
 body[data-vt=neon] .pkRow button{background:rgba(255,255,255,.06);border-color:#5a3bb0;color:#fff}body[data-vt=neon] .pkRow button.on{border-color:#ff4fd8;background:rgba(255,79,216,.25);box-shadow:0 0 12px #ff4fd8}
 
@@ -260,26 +243,78 @@ html body .app .vtBtn,html body .app .homeBtn{width:90px!important;height:30px!i
 html body[data-vt=natural] .app .vtBtn{background-image:url(../img/ui/natural_skin.webp?v=2)!important}html body[data-vt=natural] .app .homeBtn{background-image:url(../img/ui/natural_home.webp?v=2)!important}
 html body[data-vt=retro] .app .vtBtn{background-image:url(../img/ui/retro_skin.webp?v=2)!important}html body[data-vt=retro] .app .homeBtn{background-image:url(../img/ui/retro_home.webp?v=2)!important}
 html body[data-vt=neon] .app .vtBtn{background-image:url(../img/ui/neon_skin.webp?v=2)!important}html body[data-vt=neon] .app .homeBtn{background-image:url(../img/ui/neon_home.webp?v=2)!important}
+#bd{display:grid;gap:3px;margin:3px auto 4px}
+.xc{aspect-ratio:1;border-radius:7px;background:#fffdf7;box-shadow:inset 0 0 0 2px #d9c6a8;position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(7.4vw,30px);line-height:1;cursor:pointer;touch-action:manipulation}
+.xc.bk{background:rgba(90,61,43,.16);box-shadow:none;cursor:default}
+.xc i{position:absolute;left:4px;top:3px;font-style:normal;font-size:10.5px;color:#8a6f57;line-height:1}
+.xc.kw::after{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-radius:50%;background:#e8849a;box-shadow:0 0 0 1.5px #fff}
+.xc.word{background:#fff2c8}.xc.sel{background:#ffd36b}.xc.ht{color:#3a6ea8}.xc.bad{color:#d23a2a;background:#ffe1dc}.xc.ok{color:#3d7a3c}
+body .app .ttl{display:none}
+html body[data-vt] .app .header{aspect-ratio:auto!important;height:66px;background-position:60% 52%;background-size:112% auto;margin-bottom:6px!important}
+body:is([data-vt=retro],[data-vt=neon]) .app .header{background-size:cover;background-position:center 45%}
+html body .app .header .gTitle{display:block!important;position:absolute!important;left:8px!important;right:auto!important;bottom:auto!important;top:16px!important;margin:0!important;transform:none!important;font-size:15px!important;padding:4px 10px!important;letter-spacing:.02em!important;width:auto!important}
+body[data-vt=natural] .gTitle{background:rgba(255,250,240,.94);color:#7a4a2a;border:2px solid #c9a06a;font-weight:900}
+html body .app .bubble{top:8px!important;left:auto!important;right:6px!important;padding:5px 9px;font-size:12.5px}html body .app .bubble::after{display:none}
+html body[data-vt] .app .hud{margin-top:2px!important}html body .app .hud .box{padding:2px 4px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px}html body .app .hud .box b{font-size:15px}html body .app .hud .box small{font-size:11px}
+html body .app .panel{margin-top:6px;padding:5px}
+#kwBar{display:flex;align-items:center;justify-content:center;gap:4px;padding:1px 6px 3px;font-size:12.5px;font-weight:900}
+#kwBar span.l{margin-right:4px}#kwBar b{width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #e8849a;display:flex;align-items:center;justify-content:center;font-size:16px;color:#5a3d2b}
+#kwBar.ok b{background:#e8849a;color:#fff}
+#now{display:flex;align-items:stretch;gap:6px;margin:6px 8px 0}
+#now button{border:2px solid #c9a06a;background:#fffaf1;border-radius:13px;width:42px;flex:none;font:inherit;font-weight:900;font-size:16px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#nowT{flex:1;min-width:0;min-height:58px;border-radius:13px;background:#fff7dd;border:2px solid #e9c56c;padding:5px 10px;font-weight:700;font-size:15px;line-height:1.4;color:#5a3d2b;display:flex;flex-direction:column;justify-content:center}
+#nowT small{font-size:11.5px;font-weight:900;color:#8a6420}
+.kana{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 8px 0}
+.kana button{border:2px solid #e2cfb2;background:linear-gradient(#fffaf1,#efe2cb);border-radius:11px;padding:0;height:42px;font:inherit;font-weight:900;font-size:19px;color:var(--ink);box-shadow:0 2px 4px rgba(60,40,25,.2);touch-action:manipulation;cursor:pointer}
+.kana button.fn{font-size:14px}
+.kana.full{grid-template-columns:repeat(10,1fr);gap:4px}.kana.full button{height:35px;font-size:17px;border-radius:9px}.kana.full button.fn{font-size:11px;letter-spacing:-.08em;white-space:nowrap;overflow:visible;border-color:#e8849a!important;color:#b04a63!important}body:is([data-vt=retro],[data-vt=neon]) .kana.full button.fn{color:#ffd0da!important}
+.kana button:active{transform:scale(.92)}
+#clues{margin:10px 8px 0;padding:8px 10px;border-radius:16px;background:rgba(255,250,240,.9);border:2px solid #e2cfb2;font-size:13.5px;line-height:1.5}
+#clues h4{margin:4px 0 2px;font-size:13.5px}
+#clues div{padding:5px 8px;border-radius:10px;cursor:pointer}#clues div.on{background:#fff2c8;font-weight:900}#clues div.fin{opacity:.55}
+.qg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:55vh;overflow:auto;padding:2px}
+.qg button{border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;padding:7px 0;min-height:50px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.qg button small{font-size:10.5px;font-weight:700;white-space:nowrap}
+.qg button.ok{background:#eef5e6;border-color:#9dbb8a}.qg button.cur{box-shadow:0 0 0 2px #f0b429}.qg button.lk{opacity:.5;cursor:default;background:#f1e8d8}
+body:is([data-vt=retro],[data-vt=neon]) .qg button{background:rgba(255,255,255,.08);color:inherit;border-color:rgba(255,255,255,.25)}
+body:is([data-vt=retro],[data-vt=neon]) .qg button.ok{background:rgba(120,200,120,.25)}
+#resExtra .kwR{margin:4px auto 2px;padding:8px 10px;border-radius:14px;background:rgba(232,132,154,.16);font-weight:700;font-size:13.5px;line-height:1.5}#resExtra .kwR b{font-size:19px}
+body[data-vt=retro] .xc{background:#2a1208;color:#ffd36b;box-shadow:inset 0 0 0 2px #a8651e}body[data-vt=retro] .xc i{color:#e0b98a}
+body[data-vt=retro] .xc.word{background:#5a2a12}body[data-vt=retro] .xc.sel{background:#a8651e;color:#fff}
+body[data-vt=neon] .xc{background:#0f0830;color:#3ff0ff;box-shadow:inset 0 0 0 1.5px #3ff0ff}body[data-vt=neon] .xc i{color:#c9b8ff}
+body[data-vt=neon] .xc.word{background:#24125e}body[data-vt=neon] .xc.sel{background:#6a1a78;color:#fff}
+body:is([data-vt=retro],[data-vt=neon]) .xc.bk{background:rgba(0,0,0,.35);box-shadow:none}
+body:is([data-vt=retro],[data-vt=neon]) .panel .in{background:rgba(20,8,10,.45)}
+body:is([data-vt=retro],[data-vt=neon]) .xc.ht{color:#a9d2ff}body:is([data-vt=retro],[data-vt=neon]) .xc.bad{background:#7a1a1a;color:#ffd9d2}body:is([data-vt=retro],[data-vt=neon]) .xc.ok{color:#a8f0a0}
+body[data-vt=retro] #clues{background:rgba(42,18,8,.88);border-color:#a8651e}body[data-vt=neon] #clues{background:rgba(13,6,38,.88);border-color:#5a3bb0}
+body:is([data-vt=retro],[data-vt=neon]) #clues div.on{background:rgba(255,255,255,.16)}
+body[data-vt=retro] :is(.kana button,#now button){background:linear-gradient(#d0452f,#8f2a1f);color:#ffe7b0;border-color:#f2b134}
+body[data-vt=neon] :is(.kana button,#now button){background:rgba(20,8,55,.85);color:#3ff0ff;border:1.5px solid #3ff0ff}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
   <div class="ttl"><div class="s">コロン＆ムーンの</div><div class="m">クロスワード</div></div>
   <div class="header" id="header"><div class="bubble" id="bubB"></div><div class="bubble" id="bubW"></div><div class="gTitle">クロスワード</div></div>
 
-  <div class="hud"><div class="box"><small>もんだい</small><b id="stN"></b></div><div class="box"><small>のこり</small><b id="left"></b></div></div>
-  <div class="lvRow" id="lvs"></div>
-  <div class="panel"><div class="in" style="padding:4px"><div id="bd"></div><div class="clues" id="clues"></div></div></div>
+  <div class="hud"><div class="box"><small id="stC"></small><b id="stN"></b></div><div class="box"><small>のこり</small><b id="left"></b></div><div class="box"><b id="stS"></b></div></div>
+  <div class="panel"><div class="in" style="padding:4px"><div id="bd"></div><div id="kwBar"></div></div></div>
+  <div id="now"><button id="bPrev" aria-label="前のヒント">◀</button><div id="nowT"></div><button id="bNext" aria-label="次のヒント">▶</button></div>
   <div class="kana" id="kana"></div>
-
-  <div class="status" id="status"><span>🐾</span><span class="txt" id="statusTxt"></span></div>
-  <div class="btns gbtns" style="grid-template-columns:repeat(3,1fr)"><button class="btn c" id="bHelp">❓あそびかた</button><button class="btn c" id="bReset">⟳リセット</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
+  <div class="btns gbtns" style="grid-template-columns:repeat(3,1fr)"><button class="btn g" id="bList">📋問題一覧</button><button class="btn c" id="bHint">1文字ひらく</button><button class="btn c" id="bReset">⟳リセット</button></div>
+  <div id="clues"></div>
+  <div class="status" id="status" style="display:none"><span class="txt" id="statusTxt"></span></div>
+  <div class="btns gbtns" style="grid-template-columns:repeat(2,1fr)"><button class="btn c" id="bHelp">❓あそびかた</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
 </div>
-<div class="modal" id="mHelp"><div class="card help"><h2>📖 クロスワード</h2><p>ヒントを読んで、白いマスにひらがなを入れよう。たて・よこの言葉が全部そろえばクリア！</p>
+<div class="modal" id="mList"><div class="card"><h2>📋 問題一覧</h2><div class="lvRow" id="lkRow" style="margin:0 0 10px"></div><div class="qg" id="qg"></div><div class="acts"><button class="btn g" data-close="mList">とじる</button></div></div></div>
+<div class="modal" id="mHelp"><div class="card help"><h2>📖 クロスワード</h2><p>ヒントを読んで、白いマスに ひらがなを入れよう。たて・よこの言葉が全部そろえばクリア！</p>
 <p>👆 マスかヒントをタップ → 下の文字ボタンで入力。同じマスをもう一度タップすると、たて／よこが切りかわります。</p>
-<p>「けす」で1文字消せます。まちがった文字は全部うめたときに赤く表示されるよ。</p>
+<p>「が・ぱ・っ」などは、「か・は・つ」を入れてから「゛゜小」をおします（ふつうコース）。</p>
+<p>ピンクの丸のマスをならべると「あいことば」になるよ。</p>
+<p>こまったら「1文字ひらく」。選んでいるマスの答えがわかります。</p>
+<p id="hpStars"></p>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
   <div class="tg"><span>ワンコのおしゃべり</span><div class="sw" data-k="talk"></div></div>
-  <div class="acts"><button class="btn g" data-close="mHelp">わかった！</button></div></div></div>
+  <div class="acts" style="flex-wrap:wrap"><button class="btn g" data-close="mHelp">わかった！</button></div></div></div>
 
 <div style="display:none">
 
@@ -292,7 +327,7 @@ html body[data-vt=neon] .app .vtBtn{background-image:url(../img/ui/neon_skin.web
   <div class="acts"><button class="btn c" data-close="mRes">盤面を見る</button><button class="btn g" id="bAgain">もう一回！</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
-<script>(()=>{
+<script src="../tutor.js?v=2"></script><script>(()=>{
 const PK={dog:'colon',order:'first'};
 function askPick(onGo,o){ o=o||{};
   let m=$('mPick');
@@ -375,53 +410,132 @@ function swipe(el,cb){ let sx=0,sy=0,on=false; el.addEventListener('touchstart',
 function keys(cb){ addEventListener('keydown',e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(k){e.preventDefault();cb(k)}}); }
 function lvRow(el,names,cur,starsOf,onPick){ el.innerHTML=names.map((n,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${n}${starsOf&&starsOf(i)?'<i>'+'★'.repeat(starsOf(i))+'</i>':''}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{actx();SFX.tap();onPick(+b.dataset.i)}); const on=el.querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'}); }
-if(!store.get('seen')){ store.set('seen',1); setTimeout(()=>openM('mHelp'),400); }
-
-const PZ=[
- {g:['おさんぽ','や##ち','つめ##'],h:{'おさんぽ':'ワンコが大好き。外を歩くこと','つめ':'足の先のかたいところ。のびたら切るよ','おやつ':'3時に食べるおかし','ぽち':'犬によくある名前。「〇〇とタマ」'}},
- {g:['さかな','ん#つ','ぽち#'],h:{'さかな':'海や川をおよぐ生き物','さんぽ':'リードをつけて出かけよう','なつ':'セミが鳴くあつい季節','ぽち':'犬によくある名前。「〇〇とタマ」'}},
- {g:['しっぽ','ば#ん','い#ず','ぬ##'],h:{'しっぽ':'うれしいとフリフリするよ','しばいぬ':'三角の耳とくるんとしたしっぽの日本の犬','ぽんず':'かんきつの汁で作るちょうみりょう'}},
- {g:['くびわ','ま#ん','##こ'],h:{'くびわ':'首につけるわっか。名前札をつけることも','くま':'森にすむ大きな動物。はちみつが大好き','わんこ':'犬のかわいい呼び方'}},
- {g:['ほね#ぼ','し##ー','##ねる','##こ#'],h:{'ほね':'ワンコが大好きなかじるもの','ほし':'夜空でキラキラ光る','ぼーる':'なげると走って取ってくるよ','ねる':'夜はおふとんで〇〇','ねこ':'ニャーと鳴く動物'}},
-];
-const POOL='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん'.split('');
-const P=Object.assign({cur:0,done:{}},store.get('prog',{}));
-let pz,R,C,ans,inp,words,sel=-1,dir='a',done=false;
-function load(i){ P.cur=i; store.set('prog',P); pz=PZ[i]; R=pz.g.length; C=Math.max(...pz.g.map(r=>[...r].length));
-  ans=[]; for(let y=0;y<R;y++){ const ch=[...pz.g[y]]; for(let x=0;x<C;x++) ans.push(ch[x]&&ch[x]!=='#'?ch[x]:null); }
-  inp=ans.map(v=>v?'':null); words=[]; let no=0; const num={};
-  for(let k=0;k<R*C;k++){ if(!ans[k]) continue; const x=k%C,y=(k/C)|0; let started=false;
-    const sa=(x===0||!ans[k-1])&&x+1<C&&ans[k+1], sd=(y===0||!ans[k-C])&&y+1<R&&ans[k+C];
-    if(sa||sd){ no++; num[k]=no; }
-    if(sa){ const cs=[]; for(let j=k;j%C>=x&&j<(y+1)*C&&ans[j];j++) cs.push(j); words.push({d:'a',no,cs,w:cs.map(j=>ans[j]).join('')}); }
-    if(sd){ const cs=[]; for(let j=k;j<R*C&&ans[j];j+=C) cs.push(j); words.push({d:'d',no,cs,w:cs.map(j=>ans[j]).join('')}); } }
-  pz.num=num; sel=words[0].cs[0]; dir=words[0].d; done=false;
-  const chars=[...new Set(ans.filter(Boolean))]; const extra=POOL.filter(c=>!chars.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(2,11-chars.length));
-  const keys=[...chars,...extra].sort(()=>Math.random()-.5);
-  $('kana').innerHTML=keys.map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button data-c="">けす</button>';
-  $('kana').querySelectorAll('button').forEach(b=>b.onclick=()=>put(b.dataset.c));
-  $('stN').textContent=(i+1)+'/'+PZ.length; lvRow($('lvs'),PZ.map((_,k)=>'もんだい'+(k+1)),i,k=>P.done[k]?1:0,load);
-  draw(); setStatus('ヒントから言葉を入れてね'); setTimeout(()=>sayText(1,'わかるかな？'),300); }
-function curWord(){ return words.find(w=>w.d===dir&&w.cs.includes(sel))||words.find(w=>w.cs.includes(sel)); }
-function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr)`; bd.style.width=`min(${C*20}vw,${C*72}px)`; bd.innerHTML='';
-  const cw=curWord(); const full=inp.every((v,k)=>!ans[k]||v);
+// 問題：[盤（/で改行・#は黒マス）, あいことばのマス番号, ['言葉|ヒント',…（最後は あいことば）]]
+const PZ={e:[
+["かぞく#/#うさぎ/あき#ん/かんじ#",[2,5,9],["かぞく|いっしょにくらす、たいせつな人たち。ワンコもその一員","うさぎ|長い耳で、ぴょんぴょんはねる動物","あき|葉っぱが赤や黄色になる季節","かんじ|「山」「犬」「空」などの文字","あか|りんごやポストの色","ぞうきん|ゆかをふくときに使う布","くさ|原っぱに生えている、みどりのもの","ぎん|オリンピックで2位のメダルの色","くうき|目には見えないけれど、すったりはいたりするもの"]],
+["ひ#のむ/こおり#/う#もも/きもの#",[12,14,4],["のむ|水やジュースを、ごくごく","こおり|水がひえて、かたまったもの","もも|おばあさんが川でひろった、大きなくだもの","きもの|おびをしめて着る、日本の服","ひこうき|大きなつばさで空を飛び、外国へも行ける","のりもの|電車、バス、船をまとめていうと？","きのこ|しいたけ、しめじ、えのき…まとめていうと？"]],
+["#ち#ゆ/もちつき/ぐ#ば#/らーめん",[6,10,7],["もちつき|きねとうすで、ぺったん、ぺったん","らーめん|しょうゆ、みそ、とんこつ。どれが好き？","もぐら|土の中にトンネルをほる動物","ちち|おとうさんのこと","つばめ|春にやってきて、のき先に巣をつくる鳥","ゆき|冬の空からふってくる、白くてつめたいもの","つばき|冬にさく赤い花。花ごとぽとりと落ちる"]],
+["おたま#/#おなか/かるい#/こ#たこ",[7,1,6],["おたま|みそしるをすくう道具","おなか|ワンコが「なでて〜」と見せるところ","かるい|「重い」のはんたい","たこ|足が8本ある、海のいきもの","かこ|「未来」のはんたい","たおる|おふろあがりに、体をふくもの","まないた|包丁で切るとき、下にしくもの","かたな|さむらいが腰にさしているもの"]],
+["#ふろ#/ぞう#さ/#せいと/べんとう",[1,11,13],["ふろ|夜、ゆっくりつかってあたたまる","ぞう|はなが長くて、体がとても大きい動物","せいと|学校で先生に教わる人","べんとう|遠足のお昼に、ふたを開けて食べる","ふうせん|空気を入れると、ふわふわふくらむ","いと|はりのあなに通す、細いもの","さとう|コーヒーや紅茶を甘くする、白いもの","ふとん|ほして、ふかふかにしてねむる"]],
+["ち#くま/いも#ほ/さんすう/い#し#",[8,9,3],["くま|冬ごもりをする、大きな森の動物","いも|ほって、焼いて、ほくほく食べる","さんすう|たし算やひき算をする教科","ちいさい|「大きい」のはんたい","もん|学校や家の、いりぐちに立っている","すし|くるくる回ってくることもある、日本の味","まほう|じゅもんをとなえると使える、ふしぎな力","さんま|秋に塩焼きで食べる、細長い魚"]],
+["#かに#/かいがら/#だいく/ぱん#だ",[5,11,7],["かに|横に歩く、はさみを持ったいきもの","かいがら|すなはまでひろう、海からのおみやげ","だいく|木を切って、家を建てる人","ぱん|トーストやサンドイッチになるもの","かいだん|一段ずつ、のぼったりおりたり","にがい|ピーマンや薬の味","らくだ|せなかにこぶがある、さばくの動物","いくら|おすしでぷちぷち。サケのたまご"]],
+["はな#し/#まぐろ/こえ#あ/し#きり",[14,1,8],["はな|チューリップやひまわり。ワンコのは湿っている","まぐろ|トロがとれる、大きな海の魚","こえ|話したり、歌ったりするときに出るもの","きり|山の朝、あたりを白くつつむ","こし|おじいさんが「よっこらしょ」とのばすところ","なまえ|コロン、ムーン、ポチ。みんなにあるもの","しろあり|家の柱を食べてしまう、こまった虫","きなこ|おもちにまぶす、大豆のこな"]],
+["な#の#/すなはま/#みらい/ふだ#ご",[6,0,9],["すなはま|海べに広がる、足あとがつくところ","みらい|これから先のこと。タイムマシンで行きたい？","ふだ|名前や番号を書いてつける、小さな板","なす|焼いても、つけものでもおいしい紫の野菜","なみだ|かなしいときも、うれしいときも目から出る","のはら|草や花がいっぱいの、広いところ","まいご|おうちの人とはぐれてしまった子","はなみ|さくらの下で、おべんとう"]],
+["#う#た/かみさま/ぎ#かね/#さなぎ",[1,14,8],["かみさま|神社にいて、お願いごとを聞いてくれる","かね|大みそかの夜に、ゴーンと鳴る","さなぎ|ちょうになる前に、じっとしているすがた","かぎ|ドアを開けたり、しめたりする小さなもの","うみ|水がしょっぱくて、とても広い","さかな|ひれで水の中を泳ぐいきもの","たまねぎ|切ると目がしみる。ワンコには食べさせないでね","うなぎ|土用の丑の日に食べる、にょろにょろ"]],
+["まふらー/#たい#/ゆ#おて/めろん#",[12,6,13],["まふらー|寒い日に、首にくるくる","たい|お祝いの席に尾頭つきで出る、赤い魚","おて|「おすわり」の次はこれ。前足をぽん","めろん|あみあみもようの、ごうかなくだもの","ゆめ|ねているときに見る、ふしぎなお話","ふた|なべやびんの上にのせるもの","らいおん|たてがみがりっぱな、動物の王さま","めいろ|行き止まりだ！ 出口はどこ？"]],
+["むすび#/#いんこ/はえ#こ/はいいろ",[8,6,7],["むすび|「お〇〇〇」といえば、のりをまいたごはん","いんこ|おしゃべりがとくいな小鳥","はえ|ブーンと飛んで、手をすりあわせる虫","はいいろ|くもり空やネズミの色。白と黒をまぜた色","はは|おかあさんのこと","すいえい|プールで泳ぐスポーツ","びん|ジャムや牛乳が入る、ガラスの入れもの","こころ|うれしい、かなしいと感じるところ","はんこ|朱肉をつけて、ぽんっ"]],
+["かつお#/ま#ばら/ぼうけん/こめ#ぷ",[0,13,7],["かつお|たたきにするとおいしい魚。けずって「〇〇〇節」","ばら|とげのある、赤い花たばの定番","ぼうけん|たからの地図を持って、いざ出発！","こめ|たく前のごはん","かまぼこ|おせちにも入る、紅白でぷりぷりのもの","うめ|さくらより先にさく花。実はすっぱい","おばけ|ひゅ〜どろどろ〜。夜に出るかも","らんぷ|アラジンがこすったら、魔神が出てきた","かめら|はい、チーズ！"]],
+["#ゆかた/つ#たけ/くし#う/しろくま",[13,11,2],["ゆかた|夏祭りや花火の日に着るきもの","たけ|パンダがもぐもぐ。かぐや姫もここから","くし|かみの毛や、ワンコの毛をとかす道具","しろくま|北極にすむ、まっ白で大きな動物","つくし|春の野原に顔を出す、スギナの仲間","しろ|雪やムーンの毛の色","かた|首とうでの間。たたいてあげると喜ばれる","たけうま|2本の棒に乗って歩く、昔ながらの遊び","ろうか|学校で「走っちゃだめ」といわれるところ"]],
+["さんかく/む#みつ/さかなや/#くり#",[6,9,1],["さんかく|おにぎりのよくある形。角が3つ","みつ|ハチがあつめる、あまいもの","さかなや|まぐろやあじを売っているお店","くり|いがいがの中に入っている、秋の味","さむさ|冬になると、ぶるっと感じるもの","かく|えんぴつで字を、筆で絵を","かみなり|ゴロゴロ、ピカッ！ 苦手なワンコも多い","くつや|足に合う一足を見つけてくれるお店","みかん|こたつの上に置いてある、冬のくだもの"]],
+["#さめ#/けんだま/し#かい/きば#く",[10,13,5],["さめ|するどい歯を持つ、海のハンター","けんだま|「もしかめ」で遊ぶ、玉と皿のおもちゃ","かい|あさりやほたてなど、からを持つ海のもの","きば|オオカミやライオンの、するどい歯","けしき|山の上からながめると、すてき！","さん|1、2の次の数","めだか|童謡で学校に通っている、小さな魚","まいく|カラオケで手に持つもの","かばん|お出かけのとき、荷物を入れて持つ"]],
+["つき#て/えんぴつ/#ぎ#ぼ/りょこう",[14,15,4,5],["つき|夜空にうかび、形が変わって見える","えんぴつ|けずって使う、字を書く道具","りょこう|遠くの町へ、とまりがけでお出かけ","つえ|おじいさんや魔法使いが手に持つ棒","きんぎょ|お祭りですくう、赤い小さな魚","てつぼう|逆上がりをするところ","こうえん|ブランコやすべりだいがある、おさんぽの目的地"]],
+["#が#し/せっけん/#こんぶ/ようかん",[6,5,9,10],["せっけん|手を洗うとあわあわになるもの","こんぶ|だしをとったり、おにぎりに入れたりする海そう","ようかん|あんこをかためた、四角い和菓子","がっこう|先生や友だちに会えて、勉強もする場所","けんか|なかなおりする前にしてしまうこと","しんぶん|毎朝ポストにとどく、ニュースがいっぱいの紙","けっこん|指輪をこうかんして「おめでとう！」"]],
+["やくそく/さ#とし/いた#ゃ/#ねずみ",[4,7,15],["やくそく|ゆびきりげんまんでするもの","とし|お正月に「あける」もの。〇〇こしそばの〇〇","いた|かまぼこの下にも、ついている","ねずみ|チーズが好き？ ネコに追いかけられる動物","やさい|にんじん、キャベツ、ピーマンなど","たね|土にうめて水をやると、芽が出る","そと|「おには〇〇、ふくはうち」","くしゃみ|はっくしょん！","さしみ|しょうゆで食べる、生のお魚"]],
+["#むしば/ふね#っ/ゆ#した/#みる#",[10,14,2],["むしば|はみがきをサボると、いたくなる","ふね|海や川を進むのりもの","した|「上」のはんたい","みる|目ですること","ふゆ|雪がふる、いちばん寒い季節","むね|どきどきすると、手をあてるところ","しる|「みそ〇〇」。おわんに入ったスープ","ばった|草むらでぴょーんととぶ、緑の虫","しるし|地図にぐりぐり。「ここだよ」の目じるし"]]],
+n:[
+["お#ふ#り/くりすます/り#まめ#/もじ#まる/の#うき#",[5,19,8],["くりすます|ツリーとケーキとプレゼントの日","まめ|ジャックが植えたら、雲の上までのびた","もじ|「あ」も「A」も「字」も、みんなこれ","まる|円の形。テストでもらうとうれしい","うき|つりで、ぴくっとしずんだら引き上げる","おくりもの|リボンをかけて、あの人へ。プレゼントのこと","ふすま|和室にある、紙をはった引き戸","まめまき|「おには外！」と大声でする、2月の行事","りす|ほっぺにどんぐりをつめこむ、しっぽの大きな動物","くるま|まどから顔を出したがるワンコもいる、4輪の乗りもの"]],
+["#にんじゃ/くじ#ゃ#/つ#あんこ/しいたけ#/た#まんが",[1,2,6,23],["にんじゃ|手裏剣を投げ、水の上も歩く？","くじ|「大吉」が出るかな？ 引いてみよう","あんこ|たい焼きのおなかに、ぎっしり","しいたけ|かさに十字の切りこみを入れて、なべに","まんが|コマとふきだしで読むお話","くつした|はいても、なぜか片方だけなくなるもの","にじ|雨あがりの空にかかる、7色の橋","あたま|ぼうしをかぶるところ。なでてほしいな","じゃんけん|グーはチョキに勝つ","にんじん|雪だるまの鼻にもなる、オレンジ色の野菜"]],
+["いか#おと/#おすわり/な#きん#/やおや#か/#やきいも",[4,10,1,0],["いか|足は10本。スミをはいて、するめにもなる","おと|すずが鳴ると、ワンコの耳がぴくっとするのは？","おすわり|おしりをぺたん。ワンコが最初におぼえる芸","きん|桃太郎ではなく「〇〇太郎」はクマとすもう","やおや|「へい、大根安いよ！」野菜のお店","やきいも|落ち葉のたき火で、ほっくほく","なや|農家で、道具やわらをしまっておく小屋","かお|福笑いで作るもの","おや|カルガモの列の、いちばん前を歩くのは？","すきやき|牛肉をあまからく。とき卵につけて","おわん|一寸法師が乗って川を下った船","とり|空を飛び、たまごをうむ。「〇〇年」もある","かも|池にぷかぷか。ネギをしょってくる？","となかい|鼻を光らせ、サンタのそりを引く"]],
+["おさら#ね/#く#はこ/ひらがな#/かん#びわ/りぼん#た",[6,19,12,24],["おさら|かっぱの頭にも、のっている","はこ|うらしまたろうがもらったのは「玉手〇〇」","ひらがな|このクロスワードに入れている文字","かん|ジュースやツナが入っている、金属の入れもの","びわ|初夏に実るオレンジ色の果物。同じ名前の楽器も","りぼん|プレゼントやかみの毛に、ちょうちょ結び","ひかり|この世でいちばん速いもの。新幹線の名前にも","さくらんぼ|ふたごみたいにくっついた、赤い実","はなび|ドーン！と夏の夜空にさく","ねこ|こたつで丸くなる、ワンコのライバル？","わた|ぬいぐるみの中の、ふわふわ","くわがた|大きなあごではさむ、カブトムシのライバル"]],
+["むしめがね/#そ#ま#/か#りんご/せなか#は/きく#えん",[23,13,6,21],["むしめがね|アリを大きく見られる、探偵の道具","りんご|白雪姫が食べてしまった。ニュートンも見ていた","せなか|自分では見えない、体のうしろがわ","きく|お皿にたんぽぽ？ 刺身にそえてある黄色い花","えん|お店ではらうお金の単位","かせき|恐竜の骨が、石になって見つかった","しそ|梅干しを赤くするのも、刺身のそばの緑の葉も","なく|玉ねぎを切ったり、感動したりすると…","りか|磁石やアサガオで、実験や観察をする教科","がまん|おやつの前の「まて！」はこれがだいじ","ごはん|「いただきます！」ワンコが飛んでくる時間","えんそく|おやつは300円まで？"]],
+["#おい#ぼ/ほうちょう/し#ょ#し/#もうふ#/まち#えき",[5,6,24],["おい|兄弟姉妹のむすこのこと","ほうちょう|トントントン。料理人の大事な刃物","もうふ|ワンコがふみふみする、ふわふわの寝具","まち|店や家が集まり、人でにぎわうところ","えき|電車がとまるところ。忠犬ハチ公は渋谷の〇〇で待っていた","ほし|ながれたら、願いごとを3回","おう|トランプのキングを日本語でいうと「〇〇さま」","もち|焼くとぷくーっ。お雑煮にも入る","いちょう|秋に黄色くなる、おうぎ形の葉。実はぎんなん","ふえ|おまわりさんも審判も、ピーッ！","ぼうし|日ざしの強い日に、頭にちょこん","ほうき|魔女がまたがって飛ぶ、おそうじ道具"]],
+["#ひみつ#/けなみ#か/いま#こい/さつまいも/つり#ぬの",[7,6,2],["ひみつ|「だれにも言わないでね」とささやくこと","けなみ|ブラッシングすると、つやつやになるもの","いま|「過去」でも「未来」でもない、この時","こい|口をぱくぱく、池の人気者。5月は空にも泳ぐ","さつまいも|石焼きにして「い〜しや〜きいも〜」","つり|えさをつけて、じっと待つ水辺の楽しみ","ぬの|ぬうと服やふくろになる","けいさつ|110番で来てくれる","ひなまつり|おだいりさまとおひなさまをかざる日","みみ|柴犬はぴん、ビーグルはたらん","こいぬ|生まれてまもない、よちよちのワンコ","かいもの|レジに行くまでが楽しい、お店ですること","みなみ|「北」のはんたい"]],
+["かきごおり/ぶ#まど#/とぶ#るす/む#と#も/しょうぼう",[3,10,22,17],["かきごおり|いちごにメロン、キーンとくる夏の味","まど|開けると風が入る、ガラスのところ","とぶ|鳥がつばさを広げてすること","るす|だれも家にいないこと。ワンコが番をしてくれる","しょうぼう|119番で、赤い車がかけつける","かぶとむし|夏の森の王さま。角でたたかう","ごま|「開け、〇〇！」でとびらが開いた","とう|高くそびえる建物。五重の〇〇、エッフェル〇〇","おどる|音楽に合わせて体を動かす","すもう|はっけよい、のこった！","おとうと|年下の男のきょうだい"]],
+["し#いずみ/しつけ#じ/まゆ#しか/い#におい/#おしり#",[18,10,6,23],["いずみ|地面から水がこんこんとわき出るところ","しつけ|「まて」や「トイレ」を、子犬のうちに教えること","まゆ|かいこが糸をはいて作る、白いおうち","しか|奈良公園で、せんべいを待っている","におい|ワンコがくんくんと確かめるもの","おしり|ワンコどうしのあいさつは、ここをくんくん","ししまい|お正月、頭をかまれると元気にすごせるという","つゆ|雨がつづく6月ごろのこと。あじさいの季節","いけ|こいが泳ぎ、カメがひなたぼっこ","にし|太陽がしずむ方角","しおり|本に「ここまで読んだ」とはさむもの","みじかい|ダックスフンドの足は、どんな長さ？","おまつり|ちょうちん、屋台、たいこの音"]],
+["#ちょう#/なか#すぎ/からい#ん/よ#えいが/しわ#わ#",[20,2,3,19],["ちょう|さなぎから出て、花から花へひらひら","なか|「外」のはんたい。どら焼きなら、あんこがある所","すぎ|まっすぐのびる木。春は花粉でハックション","からい|カレーやわさびを食べて、ひーっ！","えいが|ポップコーンを食べながら、大きな画面で","しわ|アイロンでのばすもの。パグの顔の魅力でもある","なかよし|コロンとムーンは、いつもこれ","ちから|「〇〇〇もち」は重いものもひょいっ","いえ|三びきのこぶたは、わらと木とレンガで作った","うす|さるかに合戦で、屋根からどすん！","いわ|天の〇〇戸に、神さまがかくれた","ぎんが|『〇〇〇鉄道の夜』は宮沢賢治のお話","しょうが|すりおろすと体ぽかぽか。「がり」の正体"]],
+["#こすもす/たたみ#べ/なつ#はり/ば#いかだ/たぬき#い",[13,10,20,15],["こすもす|「秋桜」と書く、ピンクや白の花","たたみ|和室にしいてある、い草のいい香り","なつ|せみ、すいか、花火といえば","はり|ハリネズミのせなかにも、さいほう箱にもある","いかだ|丸太をならべてしばった、かんたんな船","たぬき|葉っぱを頭にのせて、ドロンと化ける？","たなばた|ささに願いごとをつるす夜","こたつ|入ると出られなくなる、冬のテーブル","すみ|ネコが落ちつく、部屋のはしっこ","いき|寒い朝は白く見える","はか|お盆やお彼岸に、手を合わせに行くところ","すべりだい|階段をのぼって、しゅーっ！","はなたば|ありがとうの気持ちをこめて、両手いっぱいに"]],
+["ほ#か#こ/おとしだま/#け#しま/こいし#わ/と#おかし",[4,8,9],["おとしだま|お正月に子どもがもらう、うれしいふくろ","しま|まわりがぐるりと海。沖縄も佐渡もこれ","こいし|川原で水切りをするときに投げる","おかし|ハロウィンでもらえる、あまいもの","ほお|笑うとあがる、顔の両わき","こと|お正月によく流れる、弦が13本の和楽器","とけい|長い針と短い針が、毎日おいかけっこ","かし|ドングリがなる、かたい木。漢字は「樫」","しお|すいかにかけると甘く感じる、ふしぎなもの","だし|かつおぶしやこんぶからとる、うまみ","こままわし|ひもをまいて、えいっ！とするお正月の遊び","こだま|「ヤッホー！」と返ってくる声"]],
+["#あさひ#/こま#まと/あいす#ん/ら#いなか/#ちかみち",[2,19,23,21],["あさひ|早起きすると見られる、のぼったばかりの太陽","こま|将棋で「歩」や「王」と書いてあるもの","まと|矢やダーツでねらうところ","あいす|バニラにチョコ。とける前に食べて！","いなか|「夏休みは〇〇〇のおばあちゃんの家へ」","ちかみち|いつもの道より早く着く、ひみつのルート","こあら|ユーカリの葉が大好きな、木の上の動物","あまい|さとうやはちみつの味","すいか|目かくしをして、棒でパカッ！","ひま|することがなくて、ワンコもごろごろ","なみ|サーファーが待っている、海のうねり","とんかち|「かなづち」ともいう、くぎを打つ道具","さかみち|行きはのぼり、帰りはくだり"]],
+["ちえ#に#/く#わんこ/わかさぎ#/#がびょう/かみ#う#",[9,23,12,13],["ちえ|「三人よれば文殊の〇〇」","わんこ|岩手名物「〇〇〇そば」。コロンとムーンもこれ！","わかさぎ|凍った湖にあなをあけてつる、小さな魚","がびょう|ポスターをかべにとめる、小さなピン","かみ|ヤギさんが、手紙なのに食べちゃったのは何でできてる？","ちくわ|おでんにいる、あなのあいた魚の練りもの","かがみ|「この世でいちばん美しいのは？」と聞かれた","わさび|おすしで、つーんと鼻にくる。長野の名物","にんぎょう|きせかえたり、ひな壇にかざったり","こうさぎ|白くて耳の長い動物の、赤ちゃん"]],
+["れつ#きし/いるい#ゅ/ぞ#しかく/うま#えだ/こ#まるい",[12,22,15,16],["れつ|人気のお店の前にできる、ならんだ人たち","きし|よろいを着て、馬に乗り、お姫さまを守る","いるい|シャツもズボンもセーターも、まとめて何？","しかく|おりがみや、とうふの形","うま|にんじんが好きな、競走のスター","えだ|投げるとワンコが取ってくる、木の一部","まるい|ボールも地球も、どんな形？","れいぞうこ|夜中にそっと開けてしまう、台所の冷たい箱","つる|機おりで恩返しをした鳥","いし|「〇〇の上にも三年」","かえる|雨の日に、ケロケロ大合唱","しゅくだい|「もうやった？」と聞かれると、どきっとする","しまうま|白黒もようの、草原のランナー"]],
+["#うしろ#/そで#ばす/うどん#ず/こけ#よむ/#いす#し",[18,3,21],["うしろ|「だるまさんがころんだ」で、オニがふりむく方向","そで|シャツの、うでを通すところ。「半〇〇」「長〇〇」","ばす|「つぎ、とまります」のボタンを押したい！","うどん|讃岐が有名。白くて太いめん","こけ|しめった石にふかふか生える、小さな緑","よむ|本や空気を、どうする？","いす|音楽が止まったら、取りあう遊びも","そうこ|荷物をたくさんしまっておく建物","うでどけい|手首でチクタク","ろば|『ブレーメンの音楽隊』のリーダーは、この動物","すずむし|秋の夜に「リーン、リーン」","よろい|武士が戦いのときに身につける"]],
+["ものがたり/もり#かき/い#お#し/ろうそく#/#たいいく",[21,1,14,10],["ものがたり|「むかしむかし、あるところに…」で始まるもの","もり|赤ずきんが、オオカミに会ったところ","かき|サルがカニに投げた、秋のオレンジ色の実","ろうそく|ケーキに立てて、ふーっ！","たいいく|とび箱やマット運動をする教科","ももいろ|ピンクを日本語でいうと？","のり|紙をはるのも、おにぎりに巻くのも、同じ読み","うた|メロディにのせて、みんなで声を合わせる","おそい|ウサギとカメなら、カメの足は？","たか|初夢で見たい、「一富士、二〇〇、三なすび」","くい|「出る〇〇は打たれる」","りきし|まわしをしめて、土俵に上がる人","たのしい|コロンとムーンと遊ぶ時間は、いつも？"]],
+["まき#はと/#いのしし/いろり#ょ/ろ#まさか/はがき#ん",[19,17,22,12],["まき|だんろやキャンプで燃やす、わった木","はと|公園でポッポー。平和のしるし","いのしし|「〇〇〇〇年」は、十二支のいちばん最後","いろり|昔話の家のまん中で、なべがぐつぐつ","まさか|「えっ、そんなことが！」思いもしないこと","はがき|切手がいらないこともある、1枚の便り","いろは|「〇〇〇にほへと」昔のかな文字の歌","きいろ|バナナとひよこと、たんぽぽの色","のりまき|節分に丸かじりするのは、太いこれ","はし|一休さんは「まん中」を通って渡った","としょかん|静かに本を読んで、借りられるところ","かまきり|カマをかまえて、えものを待つ虫"]],
+["かけっこ#/#ん#とげ/と#きりん/うたう#か/ふらいぱん",[16,22,20,17],["かけっこ|「よーい、ドン！」で始まる","とげ|サボテンにさわると、チクリ","きりん|首の長さなら、だれにも負けない","うたう|カラオケやおふろで、つい…","ふらいぱん|目玉焼きを、ジュー！","とうふ|「きぬ」と「もめん」、どっちが好き？","けん|勇者がぬく、伝説の武器","たら|なべに入れる白身の魚。漢字は「魚」へんに「雪」","きうい|皮は毛むくじゃら、中は緑。同じ名前の鳥もいる","ことり|朝、まどの外でチュンチュン","げんかん|「ただいま！」ワンコがしっぽをふって待つところ","たいふう|夏から秋にやってくる、目のある大あらし"]],
+["ながい#ぷ/つ#なだれ/やもり#ぜ/す#ずかん/みこし#と",[8,2,21,19],["ながい|ゾウのはなや、キリンの首は？","なだれ|雪山で、どどーっとくずれ落ちるもの","やもり|夜のまどにぺたり。「家を守る」といわれる","ずかん|恐竜も花も魚も、写真や絵でずらり","みこし|「わっしょい！」とかつぐもの","なつやすみ|宿題と自由研究がついてくる、長いお楽しみ","いなりずし|キツネの大好物？ 甘いあぶらあげに包まれている","ぷれぜんと|サンタさんがふくろから出してくれる","だいこん|おでんでも、ぶりとでもおいしい白い野菜"]]]};
+const CN={e:'はじめて',n:'ふつう'}, KS=['e','n'];
+const GOJU=['あかさたなはまやらわ','いきしちにひみ.りを','うくすつぬふむゆるん','えけせてねへめ゛れー','おこそとのほもよろ×'];
+const GR=['かが','きぎ','くぐ','けげ','こご','さざ','しじ','すず','せぜ','そぞ','ただ','ちぢ','つっづ','てで','とど','はばぱ','ひびぴ','ふぶぷ','へべぺ','ほぼぽ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
+const grp=c=>GR.find(g=>g.includes(c))||c;
+const STARS=['クリアする','<b>1文字ひらく</b>を つかわない','はじめて ぜんぶ うめたとき <b>まちがいなし</b>'], SNOTE='★2つ目と3つ目は、どちらか片方だけでも もらえるよ。';
+const P=Object.assign({k:'e',cur:{e:0,n:0},st:{},sv:{}},store.get('prog2',{})); const save=()=>store.set('prog2',P);
+const id=()=>P.k+P.cur[P.k];
+let H={},kw,kwW,R,C,ans,inp,hin,miss,words,num,sel=-1,dir='a',last=-1,done=false,rst=0;
+const unlocked=(k,i)=>i===0||!!P.st[k+(i-1)]||!!P.st[k+i];
+function load(k,i,fresh){ P.k=k; P.cur[k]=i; if(fresh) delete P.sv[k+i]; save();
+  const q=PZ[k][i], g=q[0].split('/').map(r=>[...r]); kw=q[1]; H={}; q[2].forEach(t=>{const a=t.split('|');H[a[0]]=a[1]});
+  R=g.length; C=g[0].length; ans=g.flat().map(c=>c==='#'?null:c); kwW=kw.map(c=>ans[c]).join('');
+  const sv=P.sv[k+i]||{}; inp=ans.map((v,j)=>v?(sv.i&&sv.i[j])||'':null); hin=sv.h||[]; miss=sv.m||0; words=[]; num={}; let no=0;
+  for(let p=0;p<R*C;p++){ if(!ans[p]) continue; const x=p%C,y=(p/C)|0;
+    const sa=(x===0||!ans[p-1])&&x+1<C&&ans[p+1], sd=(y===0||!ans[p-C])&&y+1<R&&ans[p+C];
+    if(sa||sd) num[p]=++no;
+    if(sa){ const cs=[]; for(let j=p;j<(y+1)*C&&ans[j];j++) cs.push(j); words.push({d:'a',no,cs,w:cs.map(j=>ans[j]).join('')}); }
+    if(sd){ const cs=[]; for(let j=p;j<R*C&&ans[j];j+=C) cs.push(j); words.push({d:'d',no,cs,w:cs.map(j=>ans[j]).join('')}); } }
+  words.sort((a,b)=>a.d===b.d?a.no-b.no:a.d<b.d?-1:1);
+  const f=words.find(w=>w.cs.some(c=>!inp[c]))||words[0]; dir=f.d; sel=f.cs.find(c=>!inp[c])??f.cs[0]; last=-1; done=false; rst=0;
+  pad(); draw(); scrollTo(0,0); if(!MCTut.on) setTimeout(()=>sayText(1,'わかるかな？'),300); }
+function pad(){ const el=$('kana'); el.classList.toggle('full',P.k!=='e'); let h='';
+  if(P.k==='e'){ const own=[...new Set(ans.filter(Boolean))], pool=[...new Set(PZ.e.flatMap(q=>[...q[0].replace(/[#\/]/g,'')]))].filter(c=>!own.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(0,17-own.length));
+    h=[...own,...pool].sort((a,b)=>a.localeCompare(b,'ja')).map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button class="fn" data-f="del">けす</button>'; }
+  else h=GOJU.map(r=>[...r].map(c=>c==='.'?'<span></span>':c==='゛'?'<button class="fn cv" data-f="cv">゛゜小</button>':c==='×'?'<button class="fn" data-f="del">けす</button>':`<button data-c="${c}">${c}</button>`).join('')).join('');
+  el.innerHTML=h; }
+$('kana').onclick=e=>{ const b=e.target.closest('button'); if(!b||done) return; actx(); b.dataset.c?put(b.dataset.c):b.dataset.f==='cv'?conv():del(); };
+const curWord=()=>words.find(w=>w.d===dir&&w.cs.includes(sel))||words.find(w=>w.cs.includes(sel));
+const fixed=c=>hin.includes(c), filled=()=>inp.every((v,k)=>!ans[k]||v);
+const clueT=w=>H[w.w];
+function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr)`; bd.style.width=`min(${C<5?58:62}vw,${C<5?31:32}vh,${C*64}px)`; bd.innerHTML='';
+  const cw=curWord(), full=filled();
   for(let k=0;k<R*C;k++){ const e=document.createElement('div'); if(!ans[k]){e.className='xc bk';bd.appendChild(e);continue}
-    let cl='xc'; if(cw&&cw.cs.includes(k)) cl+=' word'; if(k===sel) cl+=' sel'; if(full&&inp[k]&&inp[k]!==ans[k]) cl+=' bad'; if(done) cl+=' ok';
-    e.className=cl; e.innerHTML=(pz.num[k]?`<i>${pz.num[k]}</i>`:'')+(inp[k]||''); e.onclick=()=>tap(k); bd.appendChild(e); }
-  const cl=d=>words.filter(w=>w.d===d).map(w=>`<div class="${w===cw?'on':''}" data-i="${words.indexOf(w)}">${w.no}. ${pz.h[w.w]||''}（${w.w.length}文字）</div>`).join('');
+    let cl='xc'; if(!done&&cw.cs.includes(k)) cl+=' word'; if(!done&&k===sel) cl+=' sel'; if(kw.includes(k)) cl+=' kw'; if(fixed(k)) cl+=' ht'; if(!done&&full&&inp[k]!==ans[k]) cl+=' bad'; if(done) cl+=' ok';
+    e.className=cl; e.dataset.k=k; e.innerHTML=(num[k]?`<i>${num[k]}</i>`:'')+inp[k]; e.onclick=()=>tap(k); bd.appendChild(e); }
+  $('kwBar').className=done?'ok':''; $('kwBar').innerHTML='<span class="l">あいことば</span>'+kw.map(c=>`<b>${inp[c]}</b>`).join('');
+  $('nowT').innerHTML=`<small>${cw.d==='a'?'よこ':'たて'} ${cw.no}（${cw.w.length}文字）</small><span>${clueT(cw)}</span>`;
+  const cl=d=>words.map((w,i)=>w.d!==d?'':`<div class="${w===cw&&!done?'on':''} ${w.cs.every(c=>inp[c])?'fin':''}" data-i="${i}">${w.no}. ${clueT(w)}（${w.w.length}文字）</div>`).join('');
   $('clues').innerHTML=`<h4>➡️ よこのヒント</h4>${cl('a')}<h4>⬇️ たてのヒント</h4>${cl('d')}`;
-  $('clues').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{const w=words[+e.dataset.i];dir=w.d;sel=w.cs.find(j=>!inp[j])??w.cs[0];SFX.tap();draw()});
-  $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length; }
-function tap(k){ actx(); SFX.tap(); if(k===sel){ const o=words.find(w=>w.d!==dir&&w.cs.includes(k)); if(o) dir=o.d; } else { sel=k; if(!words.find(w=>w.d===dir&&w.cs.includes(k))) dir=dir==='a'?'d':'a'; } draw(); }
-function put(c){ if(done||sel<0) return; actx(); const w=curWord(); inp[sel]=c;
-  if(c){ SFX.put(); const i=w.cs.indexOf(sel); if(i<w.cs.length-1) sel=w.cs[i+1]; } else SFX.tap();
-  draw(); if(inp.every((v,k)=>!ans[k]||v===ans[k])) win(); else if(inp.every((v,k)=>!ans[k]||v)) { SFX.ng(); setStatus('赤い文字をなおしてね'); } }
-function win(){ done=true; P.done[P.cur]=1; store.set('prog',P); report('clear',{stars:3}); SFX.win(); confetti(['📝','🐾','✨']); sayText(2,'ぜんぶわかった♪',true); setStatus('クリア！'); draw();
-  lvRow($('lvs'),PZ.map((_,k)=>'もんだい'+(k+1)),P.cur,k=>P.done[k]?1:0,load);
-  showResult({winner:0,title:'🎉 もんだい'+(P.cur+1)+' クリア！',score:words.length+'語',msg:'よくできました！'}); }
-$('bReset').onclick=()=>{actx();SFX.tap();load(P.cur)};
-$('bAgain').textContent='つぎのもんだい'; $('bAgain').onclick=()=>{closeM('mRes');load((P.cur+1)%PZ.length)};
-load(P.cur);
+  $('stC').textContent=CN[P.k]; $('stN').textContent=(P.cur[P.k]+1)+'/'+PZ[P.k].length; $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length+'マス';
+  const s=1+(hin.length?0:1)+(miss?0:1); $('stS').textContent='★'.repeat(s)+'☆'.repeat(3-s); }
+$('clues').onclick=e=>{ const d=e.target.closest('[data-i]'); if(!d||done) return; actx();SFX.tap(); goWord(words[+d.dataset.i]); $('bd').getBoundingClientRect().top<0&&scrollTo({top:0,behavior:'smooth'}); };
+function goWord(w){ dir=w.d; sel=w.cs.find(j=>!inp[j])??w.cs[0]; last=-1; draw(); }
+function step(n){ if(done) return; actx();SFX.tap(); const L=words.length; let i=words.indexOf(curWord()); const any=words.some(w=>w.cs.some(c=>!inp[c]));
+  do i=(i+n+L)%L; while(any&&words[i].cs.every(c=>inp[c])); goWord(words[i]); }
+$('bPrev').onclick=()=>step(-1); $('bNext').onclick=()=>step(1);
+function tap(k){ if(done) return; actx(); SFX.tap(); last=-1; if(k===sel){ const o=words.find(w=>w.d!==curWord().d&&w.cs.includes(k)); if(o) dir=o.d; } else { sel=k; const w=curWord(); dir=w.d; } draw(); }
+function keep(){ P.sv[id()]={i:inp.map(v=>v||''),h:hin,m:miss}; save(); }
+function put(c){ const was=filled(); if(fixed(sel)){ toast('ひらいた文字は かえられないよ'); return; }
+  const w=curWord(); dir=w.d; inp[sel]=c; last=sel; SFX.put(); const i=w.cs.indexOf(sel); const nx=w.cs.slice(i+1).find(j=>!inp[j])??w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx;
+  after(was); }
+function conv(){ const k=last>=0?last:sel; const c=inp[k]; if(!c||fixed(k)){ toast('先に文字を入れてね'); return; } const g=grp(c); if(g.length<2){ toast('「'+c+'」は かわらないよ'); return; }
+  const o=[...g]; inp[k]=o[(o.indexOf(c)+1)%o.length]; last=k; SFX.tap(); after(false); }
+function del(){ SFX.tap(); if(last>=0&&!fixed(last)){ sel=last; inp[sel]=''; last=-1; } else if(inp[sel]&&!fixed(sel)) inp[sel]=''; else { const w=curWord(),i=w.cs.indexOf(sel); for(let j=i-1;j>=0;j--) if(!fixed(w.cs[j])){ sel=w.cs[j]; inp[sel]=''; break; } } keep(); draw(); }
+function after(was){ if(filled()){ const bad=ans.map((v,k)=>v&&inp[k]!==v?k:-1).filter(k=>k>=0); if(!bad.length) return win();
+    // さいごの文字が「か→が」のように、まだ変かんの とちゅうなら まちがいに しない
+    if(bad.length===1&&bad[0]===last&&grp(inp[last]).includes(ans[last])){ keep(); draw(); toast('おしい！「゛゜小」で なおしてみて'); return; }
+    if(!was){ if(!miss){ miss=1; SFX.ng(); } toast('赤い文字を なおしてね'); } }
+  keep(); draw(); }
+$('bHint').onclick=()=>{ if(done) return; actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
+  sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); };
+$('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()-rst>3000){ rst=Date.now(); toast('もう一度おすと さいしょから'); return; } load(P.k,P.cur[P.k],true); };
+function win(){ done=true; const s=1+(hin.length?0:1)+(miss?0:1); const i=id(); P.st[i]=Math.max(P.st[i]||0,s); delete P.sv[i]; save(); report('clear',{lv:P.k==='e'?1:2,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
+  showResult({winner:0,title:CN[P.k]+' '+(P.cur[P.k]+1)+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${H[kwW]}</div>`}); }
+function nextQ(){ const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(P.k==='e'?'n':'e'); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
+$('bAgain').textContent='つぎの問題'; $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
+function listM(k){ lvRow($('lkRow'),KS.map(c=>CN[c]),KS.indexOf(k),null,j=>listM(KS[j]));
+  $('qg').innerHTML=PZ[k].map((_,i)=>{ const u=unlocked(k,i),s=P.st[k+i]; return `<button data-i="${i}" class="${s?'ok':''} ${u?'':'lk'} ${k===P.k&&i===P.cur[k]?'cur':''}">${i+1}<small>${!u?'🔒':s?'★'.repeat(s)+'☆'.repeat(3-s):P.sv[k+i]?'とちゅう':'　'}</small></button>`; }).join('');
+  $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; actx(); if(!unlocked(k,i)){toast('前の問題をクリアすると あくよ');return} SFX.tap(); closeM('mList'); load(k,i); if(k==='n'&&!store.get('kb')){ store.set('kb',1); toast('「が・っ」は「か・つ」のあとに「゛゜小」'); } }); }
+$('bList').onclick=()=>{actx();SFX.tap();listM(P.k);openM('mList')};
+function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); MCTut.mark(GID); load('e',0,true); const key=c=>`#kana [data-c="${c}"]`;
+  const inS=(c,k,t,x)=>({t,x,hole:key(c),ok:key(c),tap:true,light:true,when:()=>inp[k]===c});
+  MCTut.start([{t:'ヒントから 言葉を あてよう',x:'黄色い マスに 入る 言葉の ヒントだよ。3文字で「いっしょに くらす 人たち」…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
+    inS('か',0,'「か」を おそう','黄色の こい マスに 文字が 入るよ。'),inS('ぞ',1,'つぎは「ぞ」','じどうで となりの マスに うごくよ。'),inS('く',2,'さいごは「く」',''),
+    {t:'たてと よこは つながっているよ',x:'「ぞ」は、たての 言葉の 1文字目にも なっているね。この マスを タップしてみよう。',hole:'#bd [data-k="1"]',ok:'#bd [data-k="1"]',tap:true,light:true,when:()=>sel===1},
+    {t:'もう一度 タップ',x:'おなじ マスを 2回 タップすると、<b>よこ</b>と <b>たて</b>が いれかわるよ。',hole:'#bd [data-k="1"]',ok:'#bd [data-k="1"]',tap:true,light:true,when:()=>curWord().d==='d'},
+    {t:'ピンクの 丸は「あいことば」',x:'丸の ついた マスの 文字を ならべると、かくれた 言葉が 出てくるよ。',hole:'#kwBar',btn:'わかった'},
+    {t:'★を 3つ とるには？',x:MCTut.stars(STARS,SNOTE),btn:'つづきを あそぶ'}],{end:()=>draw()}); }
+$('hpStars').innerHTML='<b>★の もらいかた</b>'+MCTut.stars(STARS,SNOTE);
+MCTut.again('#mHelp .acts',tut);
+if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0}; }
+load(P.k,P.cur[P.k]); if(!MCTut.done(GID)) setTimeout(tut,350);
+
 
 
 ;(function(){var h=document.getElementById('header');['homeBtn','vtBtn'].forEach(function(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(e){e.stopPropagation()})}})})();
