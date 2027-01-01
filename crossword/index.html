@@ -309,11 +309,45 @@ body[data-vt=retro] .kana.full button.cv{background:linear-gradient(#f2b134,#b97
 .kana.full button.cv[data-f=dk]{display:flex;align-items:center;justify-content:center;overflow:hidden!important}.kana.full button.cv[data-f=dk] span{flex:none;width:15px;height:20px;font-size:34px;line-height:34px;overflow:visible;transform:translate(3px,4px)}
 .taB{display:none!important}body.ta .taB{display:grid!important}body.ta .noTa{display:none!important}
 #stBox{cursor:pointer}#left.hot{color:#d23a2a!important}
-.mn{display:grid;gap:8px}.mn button{border:2px solid #d9bd90;background:linear-gradient(#fffdf7,#f6ead4);border-radius:16px;padding:9px 12px;min-height:58px;font:inherit;color:#5a3d2b;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 0 #d9bd90;touch-action:manipulation}
-.mn button:active{transform:translateY(2px);box-shadow:none}.mn b{font-size:17px}.mn small{font-size:12.5px;font-weight:700;opacity:.85}
-.mn .day{background:linear-gradient(#ffeef2,#f9d3dc);border-color:#e8849a;box-shadow:0 3px 0 #e8849a}.mn .day.fin{opacity:.8}.mn .go{background:linear-gradient(#eef6e6,#d6e6c6);border-color:#8fae7a;box-shadow:0 3px 0 #8fae7a}
-#mnWk{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 6px;flex-wrap:wrap}#mnWk span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px solid rgba(160,120,80,.45)}#mnWk span.now{border-color:#e8849a}#mnWk span.on{background:#e8849a;border-color:#e8849a;color:#fff}#mnWk em{font-style:normal;font-size:12.5px;font-weight:700;margin-left:4px}#mnWk em b{font-size:15px}
 #resExtra .dayR{font-weight:900;font-size:14px;margin:4px 0 6px}#resExtra .dayR b{font-size:18px;color:#c9607a}#bRetry{margin-top:8px;width:100%}
+/* ---- タイトル画面 */
+html body #mMenu{padding:0!important;background:#dca56c url(img/title_bg.webp) center/cover no-repeat!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:60;overflow:hidden}
+#mMenu .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+#mMenu .lg{position:absolute;top:calc(max(50px,7.5vh) + env(safe-area-inset-top,0px));width:min(88vw,42vh,520px);height:auto}
+.mn{position:absolute;top:53.5%;left:50%;transform:translateX(-50%);width:min(92vw,56vh,520px);display:grid;grid-template-columns:1fr 1fr;gap:min(1vh,8px) 8px;justify-items:center}
+.mn button{width:100%;aspect-ratio:905/225;border:0;padding:0 5% 1.5% 30%;background:center/100% 100% no-repeat;font:inherit;color:#5a3420;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;touch-action:manipulation;transition:transform .08s}
+.mn button:active{transform:scale(.96)}.mn .w1{grid-column:1/-1;width:76%;padding-left:27%}
+.mn b{font-size:min(3.55vw,2.15vh,20px);white-space:nowrap}.mn .w1 b{font-size:min(5.2vw,3.1vh,29px)}.mn small{font-size:min(3.2vw,1.9vh,17px);font-weight:900;white-space:nowrap;display:flex;align-items:center}
+#mnDay{background-image:url(img/m_day.webp)}#mnGo{background-image:url(img/m_go.webp)}#mnLi{background-image:url(img/m_list.webp)}#mnTA{background-image:url(img/m_ta.webp)}#mnZu{background-image:url(img/m_zukan.webp)}#mnHe{background-image:url(img/m_help.webp)}
+#mnWk{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 10px;border-radius:99px;background:rgba(255,250,240,.88);color:#5a3420}#mnWk span{width:min(6vw,3.2vh,27px);height:min(6vw,3.2vh,27px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(3vw,1.6vh,13px);font-weight:900;border:2px solid #d9bd90;background:#fff}#mnWk span.now{border-color:#e8849a}#mnWk span.on{background:#e8849a;border-color:#e8849a;color:#fff}#mnWk em{font-style:normal;font-size:min(3.2vw,1.8vh,14px);font-weight:900;margin-left:4px}
+#mnHome{position:absolute;bottom:calc(min(1.4vh,12px) + env(safe-area-inset-bottom,0px));border:2px solid #c99a5c;background:rgba(255,250,240,.92);color:#5a3420;border-radius:99px;padding:5px 18px;font:inherit;font-weight:900;font-size:min(3.3vw,1.9vh,15px);cursor:pointer}
+/* ---- 盤面・ボタンの画像（3スキン） */
+html body[data-vt] .app .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:4px}html body[data-vt] .app .panel::before,html body[data-vt] .app .panel::after{display:none!important}html body[data-vt] .app .panel .in{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible}
+html body #bd{box-sizing:border-box;padding:0;aspect-ratio:1;align-content:center;gap:2px!important;margin:0 auto}
+html body .app .xc{box-shadow:none!important;border-radius:0}.xc.word,.xc.sel{z-index:1}
+#kwBar{width:max-content;max-width:96%;margin:4px auto 0;padding:0 6px!important;gap:5px}html body #kwBar b{box-shadow:none;border-radius:50%;width:30px;height:30px}
+html body .app .kana button,html body #now button{border-radius:0;box-shadow:none}
+html body #now{margin-top:5px;align-items:center}html body #now button{width:44px;height:44px;font-size:0;border:0!important}#bPrev{transform:scaleX(-1)}#now button:active{opacity:.7}
+html body #nowT{border-radius:0;min-height:60px;padding:0 4px;align-self:stretch}
+html body .app .kana button,html body .app .kana button.fn{border-width:7px!important;border-style:solid!important;border-color:transparent!important}html body .app .kana.full button{border-width:6px!important;height:36px}
+html body[data-vt=natural] #bd{background:url(img/n_frame.webp) center/100% 100% no-repeat;border:0;padding:5.6%}
+html body[data-vt=natural] .app .xc{background:url(img/n_c.webp) center/100% 100% no-repeat;color:#4a2e1c}html body[data-vt=natural] .app .xc i{color:#8a6237}html body[data-vt=natural] .app .xc.bk{background-image:url(img/n_bk.webp)}html body[data-vt=natural] .app .xc.word{background-image:url(img/n_word.webp)}html body[data-vt=natural] .app .xc.sel{background-image:url(img/n_sel.webp)}html body[data-vt=natural] .app .xc.ht{color:#2f5f8f}html body[data-vt=natural] .app .xc.bad{background-image:url(img/n_bad.webp);color:#c02a2a}html body[data-vt=natural] .app .xc.ok{background-image:url(img/n_ok.webp);color:#235a86}
+html body[data-vt=natural] #kwBar{border:7px solid transparent;border-image:url(img/n_bar.webp) 40 fill/9px;color:#5a3420}html body[data-vt=natural] #kwBar b{background:url(img/n_hole.webp) center/100% 100% no-repeat;color:#4a2e1c}html body[data-vt=natural] #kwBar.ok b{color:#c9405f}
+html body[data-vt=natural] #nowT{background:none;border:11px solid transparent;border-image:url(img/n_hint.webp) 28 fill/12px;color:#4a2e1c}html body[data-vt=natural] #nowT small{color:#8a6237}
+html body[data-vt=natural] #now button{background:url(img/n_arrow.webp) center/100% 100% no-repeat}
+html body[data-vt=natural] .app .kana button{background:none;border-image:url(img/n_key.webp) 26 fill/8px!important;color:#5a3420}html body[data-vt=natural] .app .kana button.fn{border-image-source:url(img/n_sp.webp)!important;color:#9c2f4b!important;background:none!important}html body[data-vt=natural] .app .kana button:active{border-image-source:url(img/n_down.webp)!important}
+html body[data-vt=retro] #bd{background:url(img/r_frame.webp) center/100% 100% no-repeat;border:0;padding:5.6%}
+html body[data-vt=retro] .app .xc{background:url(img/r_c.webp) center/100% 100% no-repeat;color:#3a1408}html body[data-vt=retro] .app .xc i{color:#8a5a1e}html body[data-vt=retro] .app .xc.bk{background-image:url(img/r_bk.webp)}html body[data-vt=retro] .app .xc.word{background-image:url(img/r_word.webp)}html body[data-vt=retro] .app .xc.sel{background-image:url(img/r_sel.webp)}html body[data-vt=retro] .app .xc.ht{color:#7a2a8a}html body[data-vt=retro] .app .xc.bad{background-image:url(img/r_bad.webp);color:#fff}html body[data-vt=retro] .app .xc.ok{background-image:url(img/r_ok.webp);color:#6a2c08}
+html body[data-vt=retro] #kwBar{border:7px solid transparent;border-image:url(img/r_bar.webp) 40 fill/9px;color:#ffe7b0}html body[data-vt=retro] #kwBar b{background:url(img/r_hole.webp) center/100% 100% no-repeat;color:#3a1408}html body[data-vt=retro] #kwBar.ok b{color:#c9405f}
+html body[data-vt=retro] #nowT{background:none;border:11px solid transparent;border-image:url(img/r_hint.webp) 28 fill/12px;color:#3a1408}html body[data-vt=retro] #nowT small{color:#8a5a1e}
+html body[data-vt=retro] #now button{background:url(img/r_arrow.webp) center/100% 100% no-repeat}
+html body[data-vt=retro] .app .kana button{background:none;border-image:url(img/r_key.webp) 26 fill/8px!important;color:#ffe7b0}html body[data-vt=retro] .app .kana button.fn{border-image-source:url(img/r_sp.webp)!important;color:#4a1a06!important;background:none!important}html body[data-vt=retro] .app .kana button:active{border-image-source:url(img/r_down.webp)!important}
+html body[data-vt=neon] #bd{background:url(img/x_frame.webp) center/100% 100% no-repeat;border:0;padding:5.6%}
+html body[data-vt=neon] .app .xc{background:url(img/x_c.webp) center/100% 100% no-repeat;color:#8ff6ff}html body[data-vt=neon] .app .xc i{color:#8fb8ff}html body[data-vt=neon] .app .xc.bk{background-image:url(img/x_bk.webp)}html body[data-vt=neon] .app .xc.word{background-image:url(img/x_word.webp)}html body[data-vt=neon] .app .xc.sel{background-image:url(img/x_sel.webp)}html body[data-vt=neon] .app .xc.ht{color:#b9c8ff}html body[data-vt=neon] .app .xc.bad{background-image:url(img/x_bad.webp);color:#ffd9d9}html body[data-vt=neon] .app .xc.ok{background-image:url(img/x_ok.webp);color:#ffe07a}
+html body[data-vt=neon] #kwBar{border:7px solid transparent;border-image:url(img/x_bar.webp) 40 fill/9px;color:#8ff6ff}html body[data-vt=neon] #kwBar b{background:url(img/x_hole.webp) center/100% 100% no-repeat;color:#d9fbff}html body[data-vt=neon] #kwBar.ok b{color:#ffe07a}
+html body[data-vt=neon] #nowT{background:none;border:11px solid transparent;border-image:url(img/x_hint.webp) 28 fill/12px;color:#d9fbff}html body[data-vt=neon] #nowT small{color:#ff9be8}
+html body[data-vt=neon] #now button{background:url(img/x_arrow.webp) center/100% 100% no-repeat}
+html body[data-vt=neon] .app .kana button{background:none;border-image:url(img/x_key.webp) 26 fill/8px!important;color:#8ff6ff}html body[data-vt=neon] .app .kana button.fn{border-image-source:url(img/x_sp.webp)!important;color:#fff!important;background:none!important}html body[data-vt=neon] .app .kana button:active{border-image-source:url(img/x_down.webp)!important}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
@@ -330,7 +364,7 @@ body[data-vt=retro] .kana.full button.cv{background:linear-gradient(#f2b134,#b97
   <div class="status" id="status" style="display:none"><span class="txt" id="statusTxt"></span></div>
   <div class="btns gbtns noTa" style="grid-template-columns:repeat(2,1fr)"><button class="btn g" id="bMenu">メニュー</button><button class="btn c" id="bHelp">❓あそびかた</button><button class="btn c" id="bZukan">ことば図鑑</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
 </div>
-<div class="modal" id="mMenu"><div class="card"><h2>クロスワード</h2><div class="mn"><button id="mnDay" class="day"></button><div id="mnWk"></div><button id="mnGo" class="go"></button><button id="mnLi"></button><button id="mnTA"></button></div></div></div>
+<div class="modal" id="mMenu"><div class="tt"><img class="lg" src="img/logo.webp" alt="コロン＆ムーンのクロスワード" width="860" height="294"><div class="mn"><button id="mnDay" class="w1"></button><div id="mnWk"></div><button id="mnGo" class="w1"></button><button id="mnLi"><b>問題をえらぶ</b></button><button id="mnTA"><b>タイムトライアル</b></button><button id="mnZu"><b>ことば図鑑</b></button><button id="mnHe"><b>あそびかた</b></button></div><button id="mnHome">ゲームセンターへもどる</button></div></div>
 <div class="modal" id="mTA"><div class="card help"><h2>タイムトライアル</h2><p><b>3分間</b>で、小さい問題（4×4）を 何問とけるかな？</p><p>とけたら すぐ 次の問題が 出ます。時間が 来たら、さいごの問題は 正しくうまった 言葉だけ 数えます。</p><p>むずかしい時は「とばす」。10秒 へります。「1文字ひらく」は 使えません。</p><p id="taB" style="font-weight:900;text-align:center"></p><div class="acts"><button class="btn c" data-close="mTA">やめる</button><button class="btn g" id="bTaGo">スタート</button></div></div></div>
 <div class="modal" id="mList"><div class="card"><h2>📋 問題一覧</h2><div class="lvRow" id="lkRow" style="margin:0 0 10px"></div><div class="qg" id="qg"></div><div class="acts"><button class="btn c" id="bZukan2">ことば図鑑</button><button class="btn g" data-close="mList">とじる</button></div></div></div>
 <div class="modal" id="mZukan"><div class="card"><h2>ことば図鑑</h2><div id="zkN"></div><div class="zkB"><i id="zkBar"></i></div><div id="zkT"></div><div id="zkL"></div><div class="acts"><button class="btn g" data-close="mZukan">とじる</button></div></div></div>
@@ -571,7 +605,7 @@ function load(k,i,fresh,m){ stopAdv(); m=m||''; if(m!=='ta') stopTA(); cu={k,i,m
     if(sd){ const cs=[]; for(let j=p;j<R*C&&ans[j];j+=C) cs.push(j); words.push({d:'d',no,cs,w:cs.map(j=>ans[j]).join('')}); } }
   words.sort((a,b)=>a.d===b.d?a.no-b.no:a.d<b.d?-1:1);
   const f=words.find(w=>w.cs.some(c=>!inp[c]))||words[0]; dir=f.d; sel=f.cs.find(c=>!inp[c])??f.cs[0]; last=-1; done=false; rst=0;
-  document.body.classList.toggle('big',C>5); pad(); draw(); scrollTo(0,0); if(!MCTut.on&&m!=='ta') setTimeout(()=>sayText(1,'わかるかな？'),300); }
+  document.body.classList.toggle('big',C>4); pad(); draw(); scrollTo(0,0); if(!MCTut.on&&m!=='ta') setTimeout(()=>sayText(1,'わかるかな？'),300); }
 function pad(){ const el=$('kana'); el.classList.toggle('full',cu.k!=='e'); let h='';
   if(cu.k==='e'){ const own=[...new Set(ans.filter(Boolean))], pool=[...new Set(PZ.e.flatMap(q=>[...q[0].replace(/[#\/]/g,'')]))].filter(c=>!own.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(0,17-own.length));
     h=[...own,...pool].sort((a,b)=>a.localeCompare(b,'ja')).map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button class="fn" data-f="del">けす</button>'; }
@@ -581,7 +615,7 @@ $('kana').onclick=e=>{ const b=e.target.closest('button'); if(!b||done) return; 
 const curWord=()=>words.find(w=>w.d===dir&&w.cs.includes(sel))||words.find(w=>w.cs.includes(sel));
 const fixed=c=>hin.includes(c), filled=()=>inp.every((v,k)=>!ans[k]||v);
 const clueT=w=>H[w.w];
-function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr)`; const W=`min(${C<5?58:C<6?62:C<7?74:84}vw,${C<5?31:C<6?32:C<7?40:40}vh,${C*64}px)`; bd.style.width=W; bd.style.setProperty('--f',`calc(${W}/${C}*.56)`); bd.innerHTML='';
+function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr)`; const W=`min(${C<5?64:C<6?72:C<7?84:93}vw,${C<5?34:C<6?39:C<7?42:41.5}vh,${C*70}px)`; bd.style.width=W; bd.style.setProperty('--f',`calc(${W}/${C}*.5)`); bd.innerHTML='';
   const cw=curWord(), full=filled();
   for(let k=0;k<R*C;k++){ const e=document.createElement('div'); if(!ans[k]){e.className='xc bk';bd.appendChild(e);continue}
     let cl='xc'; if(!done&&cw.cs.includes(k)) cl+=' word'; if(!done&&k===sel) cl+=' sel'; if(kw.includes(k)) cl+=' kw'; if(fixed(k)) cl+=' ht'; if(!done&&full&&inp[k]!==ans[k]) cl+=' bad'; if(done) cl+=' ok';
@@ -662,13 +696,16 @@ $('bStop').onclick=()=>{ actx();SFX.tap(); stopTA(); load(P.k,P.cur[P.k]); menu(
 $('bTaGo').onclick=()=>{ actx();SFX.tap(); closeM('mTA'); startTA(); };
 // ---- メニュー
 function menu(){ const n=dayNo(), d=DY(), [k]=dayPick(n), w=(n+3)%7, st=streak(), ok=d.log[n];
-  $('mnDay').innerHTML=`<b>きょうの1問</b><small>${WD[w]}曜日は「${CN[k]}」${ok?'・クリアずみ '+'★'.repeat(ok)+'☆'.repeat(3-ok):`・クリアで +${nextBonus()}コイン`}</small>`; $('mnDay').classList.toggle('fin',!!ok);
+  const first=!TEST&&!MCTut.done(GID);
+  $('mnDay').innerHTML=`<b>きょうの1問</b><small>${ok?'クリアずみ '+'★'.repeat(ok)+'☆'.repeat(3-ok):`${WD[w]}曜「${CN[k]}」 +${nextBonus()}コイン`}</small>`; $('mnDay').classList.toggle('fin',!!ok);
   $('mnWk').innerHTML=[...WD].map((c,i)=>{ const x=n-w+i, v=d.log[x]; return `<span class="${v?'on':''} ${i===w?'now':''}">${c}</span>`; }).join('')+`<em>${st?`<b>${st}日</b> れんぞく`:'まいにち 1問'}</em>`;
-  $('mnGo').innerHTML=`<b>つづきから</b><small>${CN[P.k]} ${P.cur[P.k]+1}問目</small>`;
-  $('mnTA').innerHTML=`<b>タイムトライアル</b><small>${P.ta?`じこベスト ${P.ta.n}問・${P.ta.w}語`:'3分間で 何問とける？'}</small>`;
-  $('mnLi').innerHTML='<b>問題をえらぶ</b><small>4コース・全100問</small>'; openM('mMenu'); }
+  $('mnGo').innerHTML=first?'<b>はじめる</b><small>あそびかたを 案内するよ</small>':`<b>つづきから</b><small>${CN[P.k]} ${P.cur[P.k]+1}問目</small>`;
+  openM('mMenu'); }
 const mn=(i,f)=>$(i).onclick=()=>{ actx();SFX.tap(); closeM('mMenu'); f(); };
-mn('mnDay',()=>{ if(cu.m!=='day') startDay(); }); mn('mnGo',()=>{ if(cu.m) load(P.k,P.cur[P.k]); }); mn('mnTA',()=>{ $('taB').textContent=P.ta?`じこベスト ${P.ta.n}問・${P.ta.w}語`:''; openM('mTA'); }); mn('mnLi',()=>{ listM(P.k); openM('mList'); });
+mn('mnDay',()=>{ if(cu.m!=='day') startDay(); }); mn('mnGo',()=>{ if(!TEST&&!MCTut.done(GID)) return tut(); if(cu.m) load(P.k,P.cur[P.k]); }); mn('mnTA',()=>{ $('taB').textContent=P.ta?`じこベスト ${P.ta.n}問・${P.ta.w}語`:''; openM('mTA'); }); mn('mnLi',()=>{ listM(P.k); openM('mList'); });
+mn('mnZu',()=>{ zukan(zk); openM('mZukan'); }); mn('mnHe',()=>{ syncHelp(); openM('mHelp'); }); $('mnHome').onclick=()=>{ location.href=$('homeBtn').href; };
+// タイトルから ひらいた画面を とじたら タイトルに もどる
+let fromT=false; ['mnLi','mnTA','mnZu','mnHe'].forEach(i=>$(i).addEventListener('click',()=>{ fromT=true; })); document.addEventListener('click',e=>{ const b=e.target.closest('[data-close]'); if(b&&fromT){ fromT=false; if(['mList','mTA','mZukan','mHelp'].includes(b.dataset.close)) setTimeout(menu,0); } else if(e.target.closest('#qg button:not(.lk),#bTaGo')) fromT=false; });
 $('bMenu').onclick=()=>{ actx();SFX.tap(); menu(); }; $('stBox').onclick=()=>{ if(cu.m==='ta') return; actx();SFX.tap(); menu(); };
 function listM(k){ lvRow($('lkRow'),KS.map(c=>CN[c]),KS.indexOf(k),null,j=>listM(KS[j]));
   $('qg').innerHTML=PZ[k].map((_,i)=>{ const u=unlocked(k,i),s=P.st[k+i]; return `<button data-i="${i}" class="${s?'ok':''} ${u?'':'lk'} ${!cu.m&&k===P.k&&i===P.cur[k]?'cur':''}">${i+1}<small>${!u?'🔒':s?'★'.repeat(s)+'☆'.repeat(3-s):P.sv[k+i]?'とちゅう':'　'}</small></button>`; }).join('');
@@ -704,7 +741,9 @@ function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.
 $('hpStars').innerHTML='<b>★の もらいかた</b>'+MCTut.stars(STARS,SNOTE);
 MCTut.again('#mHelp .acts',tut);
 if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0,h:0,t:0}; }
-load(P.k,P.cur[P.k]); if(!TEST) MCTut.done(GID)?menu():setTimeout(tut,350);
+load(P.k,P.cur[P.k]); if(!TEST) menu();
+// 色の画像を 先に よんでおく（はじめて 入力した時の ちらつき防止）
+const pre=()=>{ const v={retro:'r',neon:'x'}[document.body.dataset.vt]||'n'; ['c','word','sel','bk','bad','ok','key','down','sp','arrow','hint','bar','hole'].forEach(n=>{ new Image().src=`img/${v}_${n}.webp`; }); }; pre(); new MutationObserver(pre).observe(document.body,{attributes:true,attributeFilter:['data-vt']});
 
 
 
