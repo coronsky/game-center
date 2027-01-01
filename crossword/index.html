@@ -307,21 +307,31 @@ html body.test .app .header{height:0;min-height:0;margin:0!important;overflow:hi
 body[data-vt=retro] .kana.full button.cv{background:linear-gradient(#f2b134,#b9791b);color:#3a1606!important}body[data-vt=neon] .kana.full button.cv{background:#6a1a78;color:#fff!important}
 .kana.full{grid-template-columns:repeat(10,minmax(0,1fr))}
 .kana.full button.cv[data-f=dk]{display:flex;align-items:center;justify-content:center;overflow:hidden!important}.kana.full button.cv[data-f=dk] span{flex:none;width:15px;height:20px;font-size:34px;line-height:34px;overflow:visible;transform:translate(3px,4px)}
+.taB{display:none!important}body.ta .taB{display:grid!important}body.ta .noTa{display:none!important}
+#stBox{cursor:pointer}#left.hot{color:#d23a2a!important}
+.mn{display:grid;gap:8px}.mn button{border:2px solid #d9bd90;background:linear-gradient(#fffdf7,#f6ead4);border-radius:16px;padding:9px 12px;min-height:58px;font:inherit;color:#5a3d2b;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 0 #d9bd90;touch-action:manipulation}
+.mn button:active{transform:translateY(2px);box-shadow:none}.mn b{font-size:17px}.mn small{font-size:12.5px;font-weight:700;opacity:.85}
+.mn .day{background:linear-gradient(#ffeef2,#f9d3dc);border-color:#e8849a;box-shadow:0 3px 0 #e8849a}.mn .day.fin{opacity:.8}.mn .go{background:linear-gradient(#eef6e6,#d6e6c6);border-color:#8fae7a;box-shadow:0 3px 0 #8fae7a}
+#mnWk{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 6px;flex-wrap:wrap}#mnWk span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px solid rgba(160,120,80,.45)}#mnWk span.now{border-color:#e8849a}#mnWk span.on{background:#e8849a;border-color:#e8849a;color:#fff}#mnWk em{font-style:normal;font-size:12.5px;font-weight:700;margin-left:4px}#mnWk em b{font-size:15px}
+#resExtra .dayR{font-weight:900;font-size:14px;margin:4px 0 6px}#resExtra .dayR b{font-size:18px;color:#c9607a}#bRetry{margin-top:8px;width:100%}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
   <div class="ttl"><div class="s">コロン＆ムーンの</div><div class="m">クロスワード</div></div>
   <div class="header" id="header"><div class="bubble" id="bubB"></div><div class="bubble" id="bubW"></div><div class="gTitle">クロスワード</div></div>
 
-  <div class="hud"><div class="box"><small id="stC"></small><b id="stN"></b></div><div class="box"><small>のこり</small><b id="left"></b></div><div class="box"><b id="stS"></b></div></div>
+  <div class="hud"><div class="box" id="stBox"><small id="stC"></small><b id="stN"></b></div><div class="box"><small>のこり</small><b id="left"></b></div><div class="box"><b id="stS"></b></div></div>
   <div class="panel"><div class="in" style="padding:4px"><div id="bd"></div><div id="kwBar"></div></div></div>
   <div id="now"><button id="bPrev" aria-label="前のヒント">◀</button><div id="nowT"></div><button id="bNext" aria-label="次のヒント">▶</button></div>
   <div class="kana" id="kana"></div>
-  <div class="btns gbtns" style="grid-template-columns:repeat(3,1fr)"><button class="btn g" id="bList">📋問題一覧</button><button class="btn c" id="bHint">1文字ひらく</button><button class="btn c" id="bReset">⟳リセット</button></div>
+  <div class="btns gbtns taB" style="grid-template-columns:repeat(2,1fr)"><button class="btn c" id="bSkip">とばす（−10秒）</button><button class="btn c" id="bStop">やめる</button></div>
+  <div class="btns gbtns noTa" style="grid-template-columns:repeat(3,1fr)"><button class="btn g" id="bList">📋問題一覧</button><button class="btn c" id="bHint">1文字ひらく</button><button class="btn c" id="bReset">⟳リセット</button></div>
   <div id="clues"></div>
   <div class="status" id="status" style="display:none"><span class="txt" id="statusTxt"></span></div>
-  <div class="btns gbtns" style="grid-template-columns:repeat(3,1fr)"><button class="btn c" id="bHelp">❓あそびかた</button><button class="btn c" id="bZukan">ことば図鑑</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
+  <div class="btns gbtns noTa" style="grid-template-columns:repeat(2,1fr)"><button class="btn g" id="bMenu">メニュー</button><button class="btn c" id="bHelp">❓あそびかた</button><button class="btn c" id="bZukan">ことば図鑑</button><button class="btn g" id="bHome">🏠ホームへ戻る</button></div>
 </div>
+<div class="modal" id="mMenu"><div class="card"><h2>クロスワード</h2><div class="mn"><button id="mnDay" class="day"></button><div id="mnWk"></div><button id="mnGo" class="go"></button><button id="mnLi"></button><button id="mnTA"></button></div></div></div>
+<div class="modal" id="mTA"><div class="card help"><h2>タイムトライアル</h2><p><b>3分間</b>で、小さい問題（4×4）を 何問とけるかな？</p><p>とけたら すぐ 次の問題が 出ます。時間が 来たら、さいごの問題は 正しくうまった 言葉だけ 数えます。</p><p>むずかしい時は「とばす」。10秒 へります。「1文字ひらく」は 使えません。</p><p id="taB" style="font-weight:900;text-align:center"></p><div class="acts"><button class="btn c" data-close="mTA">やめる</button><button class="btn g" id="bTaGo">スタート</button></div></div></div>
 <div class="modal" id="mList"><div class="card"><h2>📋 問題一覧</h2><div class="lvRow" id="lkRow" style="margin:0 0 10px"></div><div class="qg" id="qg"></div><div class="acts"><button class="btn c" id="bZukan2">ことば図鑑</button><button class="btn g" data-close="mList">とじる</button></div></div></div>
 <div class="modal" id="mZukan"><div class="card"><h2>ことば図鑑</h2><div id="zkN"></div><div class="zkB"><i id="zkBar"></i></div><div id="zkT"></div><div id="zkL"></div><div class="acts"><button class="btn g" data-close="mZukan">とじる</button></div></div></div>
 <div class="modal" id="mHelp"><div class="card help"><h2>📖 クロスワード</h2><p>ヒントを読んで、白いマスに ひらがなを入れよう。たて・よこの言葉が全部そろえばクリア！</p>
@@ -330,6 +340,8 @@ body[data-vt=retro] .kana.full button.cv{background:linear-gradient(#f2b134,#b97
 <p>ピンクの丸のマスをならべると「あいことば」になるよ。</p>
 <p>こまったら「1文字ひらく」。選んでいるマスの答えがわかります。</p>
 <p>クリアした問題の言葉は「ことば図鑑」にたまります。あいことばには豆知識つき！</p>
+<p><b>きょうの1問</b>：毎日1問、曜日で むずかしさが かわります。続けて クリアすると、もらえるコインが ふえます（7日で さいだい30）。</p>
+<p><b>タイムトライアル</b>：3分間で 何問とけるか ちょうせん。「メニュー」から あそべます。</p>
 <p id="hpStars"></p>
   <div class="tg"><span>効果音</span><div class="sw" data-k="sound"></div></div>
   <div class="tg"><span>ワンコのおしゃべり</span><div class="sw" data-k="talk"></div></div>
@@ -544,13 +556,14 @@ const STARS=['クリアする','<b>1文字ひらく</b>を つかわない','は
 // テスト用（?test=1）：全問ひらいた状態。記録は別に保存し、コインは入らない
 const TEST=/[?&]test=1/.test(location.search), PK2=TEST?'prog2test':'prog2'; let showA=false;
 const P=Object.assign({k:'e',cur:{e:0,n:0},st:{},sv:{}},store.get(PK2,{})); KS.forEach(k=>{if(!(P.cur[k]>=0)) P.cur[k]=0}); const save=()=>store.set(PK2,P);
-const id=()=>P.k+P.cur[P.k];
+P.dw=P.dw||{}; // きょうの1問・タイムトライアルで といた問題（図鑑用。コースの★や 鍵には えいきょうしない）
+let cu={k:'e',i:0,m:''}; const id=()=>cu.m||cu.k+cu.i, seen=x=>TEST||P.st[x]||P.dw[x];
 let H={},kw,kwW,R,C,ans,inp,hin,miss,words,num,sel=-1,dir='a',last=-1,done=false,rst=0;
 const unlocked=(k,i)=>TEST||i===0||!!P.st[k+(i-1)]||!!P.st[k+i];
-function load(k,i,fresh){ stopAdv(); P.k=k; P.cur[k]=i; if(fresh) delete P.sv[k+i]; save();
+function load(k,i,fresh,m){ stopAdv(); m=m||''; if(m!=='ta') stopTA(); cu={k,i,m,dn:dayNo()}; document.body.classList.toggle('ta',m==='ta'); if(!m){ P.k=k; P.cur[k]=i; } if(fresh||(m==='day'&&P.sv.day&&P.sv.day.d!==cu.dn)) delete P.sv[id()]; save();
   const q=PZ[k][i], g=q[0].split('/').map(r=>[...r]); kw=q[1]; H={}; q[2].forEach(t=>{const a=t.split('|');H[a[0]]=a[1]});
   R=g.length; C=g[0].length; ans=g.flat().map(c=>c==='#'?null:c); kwW=kw.map(c=>ans[c]).join('');
-  const sv=P.sv[k+i]||{}; inp=ans.map((v,j)=>v?(sv.i&&sv.i[j])||'':null); hin=sv.h||[]; miss=sv.m||0; words=[]; num={}; let no=0;
+  const sv=m==='ta'?{}:P.sv[id()]||{}; inp=ans.map((v,j)=>v?(sv.i&&sv.i[j])||'':null); hin=sv.h||[]; miss=sv.m||0; words=[]; num={}; let no=0;
   for(let p=0;p<R*C;p++){ if(!ans[p]) continue; const x=p%C,y=(p/C)|0;
     const sa=(x===0||!ans[p-1])&&x+1<C&&ans[p+1], sd=(y===0||!ans[p-C])&&y+1<R&&ans[p+C];
     if(sa||sd) num[p]=++no;
@@ -558,9 +571,9 @@ function load(k,i,fresh){ stopAdv(); P.k=k; P.cur[k]=i; if(fresh) delete P.sv[k+
     if(sd){ const cs=[]; for(let j=p;j<R*C&&ans[j];j+=C) cs.push(j); words.push({d:'d',no,cs,w:cs.map(j=>ans[j]).join('')}); } }
   words.sort((a,b)=>a.d===b.d?a.no-b.no:a.d<b.d?-1:1);
   const f=words.find(w=>w.cs.some(c=>!inp[c]))||words[0]; dir=f.d; sel=f.cs.find(c=>!inp[c])??f.cs[0]; last=-1; done=false; rst=0;
-  document.body.classList.toggle('big',C>5); pad(); draw(); scrollTo(0,0); if(!MCTut.on) setTimeout(()=>sayText(1,'わかるかな？'),300); }
-function pad(){ const el=$('kana'); el.classList.toggle('full',P.k!=='e'); let h='';
-  if(P.k==='e'){ const own=[...new Set(ans.filter(Boolean))], pool=[...new Set(PZ.e.flatMap(q=>[...q[0].replace(/[#\/]/g,'')]))].filter(c=>!own.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(0,17-own.length));
+  document.body.classList.toggle('big',C>5); pad(); draw(); scrollTo(0,0); if(!MCTut.on&&m!=='ta') setTimeout(()=>sayText(1,'わかるかな？'),300); }
+function pad(){ const el=$('kana'); el.classList.toggle('full',cu.k!=='e'); let h='';
+  if(cu.k==='e'){ const own=[...new Set(ans.filter(Boolean))], pool=[...new Set(PZ.e.flatMap(q=>[...q[0].replace(/[#\/]/g,'')]))].filter(c=>!own.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(0,17-own.length));
     h=[...own,...pool].sort((a,b)=>a.localeCompare(b,'ja')).map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button class="fn" data-f="del">けす</button>'; }
   else h=GOJU.map(r=>[...r].map(c=>c==='.'?'<span></span>':c==='゛'?'<button class="fn cv" data-f="dk" aria-label="濁点・半濁点"><span>゛</span><span>゜</span></button>':c==='小'?'<button class="fn cv" data-f="sm" aria-label="小さい文字">小</button>':c==='×'?'<button class="fn" data-f="del">けす</button>':`<button data-c="${c}">${c}</button>`).join('')).join('');
   el.innerHTML=h; }
@@ -577,7 +590,8 @@ function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr
   $('nowT').innerHTML=`<small>${cw.d==='a'?'よこ':'たて'} ${cw.no}（${cw.w.length}文字）</small><span>${clueT(cw)}</span>`;
   const cl=d=>words.map((w,i)=>w.d!==d?'':`<div class="${w===cw&&!done?'on':''} ${w.cs.every(c=>inp[c])?'fin':''}" data-i="${i}">${w.no}. ${clueT(w)}（${w.w.length}文字）${showA?`<b class="an">${w.w}</b>`:''}</div>`).join('');
   $('clues').innerHTML=`<h4>➡️ よこのヒント</h4>${cl('a')}<h4>⬇️ たてのヒント</h4>${cl('d')}`;
-  $('stC').textContent=CN[P.k]; $('stN').textContent=(P.cur[P.k]+1)+'/'+PZ[P.k].length; $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length+'マス';
+  if(cu.m==='ta'){ $('stC').textContent='いま'; $('stN').textContent=(TA.n+1)+'問目'; $('stS').textContent=TA.w+'語'; drawTime(); return; }
+  $('stC').textContent=cu.m==='day'?'きょうの1問':CN[cu.k]; $('stN').textContent=cu.m==='day'?'':(cu.i+1)+'/'+PZ[cu.k].length; $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length+'マス';
   const s=1+(hin.length?0:1)+(miss?0:1); $('stS').textContent='★'.repeat(s)+'☆'.repeat(3-s); }
 $('clues').onclick=e=>{ const d=e.target.closest('[data-i]'); if(!d||done) return; actx();SFX.tap(); goWord(words[+d.dataset.i]); $('bd').getBoundingClientRect().top<0&&scrollTo({top:0,behavior:'smooth'}); };
 function goWord(w){ stopAdv(); dir=w.d; sel=w.cs.find(j=>!inp[j])??w.cs[0]; last=-1; draw(); }
@@ -585,14 +599,14 @@ function step(n){ if(done) return; actx();SFX.tap(); const L=words.length; let i
   do i=(i+n+L)%L; while(any&&words[i].cs.every(c=>inp[c])); goWord(words[i]); }
 $('bPrev').onclick=()=>step(-1); $('bNext').onclick=()=>step(1);
 function tap(k){ if(done) return; stopAdv(); actx(); SFX.tap(); last=-1; if(k===sel){ const o=words.find(w=>w.d!==curWord().d&&w.cs.includes(k)); if(o) dir=o.d; } else { sel=k; const w=curWord(); dir=w.d; } draw(); }
-function keep(){ P.sv[id()]={i:inp.map(v=>v||''),h:hin,m:miss}; save(); }
+function keep(){ if(cu.m==='ta') return; P.sv[id()]={i:inp.map(v=>v||''),h:hin,m:miss,d:cu.dn}; save(); }
 function put(c){ flushAdv(); const was=filled(); if(fixed(sel)){ toast('ひらいた文字は かえられないよ'); return; }
   const w=curWord(), had=inp[sel]; dir=w.d; inp[sel]=c; last=sel; SFX.put(); const i=w.cs.indexOf(sel);
   // 入れなおしの時は となりへ。あいているマスが なくなったら 少し待って 次の言葉へ（゛゜・小を おす時間）
   const nx=had?w.cs.slice(i+1).find(j=>!fixed(j)):w.cs.slice(i+1).find(j=>!inp[j])??w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx;
   after(was); if(!had&&nx==null) goNext(w); }
 let adv=null; function stopAdv(){ if(adv){ clearTimeout(adv.t); adv=null; } }
-function goNext(w){ stopAdv(); if(done||MCTut.on||filled()) return; adv={w,t:setTimeout(()=>{ flushAdv(); },P.k==='e'?450:grp(inp[last]||'').length>1?1000:450)}; }
+function goNext(w){ stopAdv(); if(done||MCTut.on||filled()) return; adv={w,t:setTimeout(()=>{ flushAdv(); },cu.k==='e'?450:grp(inp[last]||'').length>1?1000:450)}; }
 function flushAdv(){ if(!adv) return; const w=adv.w; stopAdv(); if(done||filled()) return; const L=words.length; let i=words.indexOf(w); do i=(i+1)%L; while(words[i].cs.every(c=>inp[c])); const k=last; goWord(words[i]); last=k; }
 const DK=GR.filter(g=>'かきくけこさしすせそたちてとはひふへほ'.includes(g[0])).concat('つづ'), SM=['つっ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
 function conv(t){ const k=last>=0?last:sel; const c=inp[k]; if(!c||fixed(k)){ toast('先に文字を入れてね'); return; }
@@ -605,30 +619,72 @@ function after(was){ if(filled()){ const bad=ans.map((v,k)=>v&&inp[k]!==v?k:-1).
     if(bad.length===1&&bad[0]===last&&grp(inp[last]).includes(ans[last])){ keep(); draw(); toast('おしい！「゛゜」か「小」で なおしてみて'); return; }
     if(!was){ if(!miss){ miss=1; SFX.ng(); } toast('赤い文字を なおしてね'); } }
   keep(); draw(); }
-$('bHint').onclick=()=>{ if(done) return; stopAdv(); actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
+$('bHint').onclick=()=>{ if(done||cu.m==='ta') return; stopAdv(); actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
   sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); if(nx==null) goNext(w); };
 $('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()-rst>3000){ rst=Date.now(); toast('もう一度おすと さいしょから'); return; }
   // ヒント・まちがいの記録と ひらいた文字は のこす（答えを見てから ★3を とれないように）
-  const u=!done&&(hin.length||miss); if(u){ P.sv[id()]={i:ans.map((v,k)=>fixed(k)?v:''),h:hin,m:miss}; save(); load(P.k,P.cur[P.k]); toast('ヒントと まちがいの記録は のこるよ'); } else load(P.k,P.cur[P.k],true); };
-function win(){ done=true; const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1); const i=id(); P.st[i]=Math.max(P.st[i]||0,s); delete P.sv[i]; save(); if(!TEST) report('clear',{lv:KS.indexOf(P.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
-  showResult({winner:0,title:CN[P.k]+' '+(P.cur[P.k]+1)+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')}); }
-function nextQ(){ const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
-$('bAgain').textContent='つぎの問題'; $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
+  const u=!done&&(hin.length||miss); if(u){ P.sv[id()]={i:ans.map((v,k)=>fixed(k)?v:''),h:hin,m:miss,d:cu.dn}; save(); load(cu.k,cu.i,false,cu.m); toast('ヒントと まちがいの記録は のこるよ'); } else load(cu.k,cu.i,true,cu.m); };
+function win(){ done=true; stopAdv(); if(cu.m==='ta') return winTA(); const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1), day=cu.m==='day'; let ex='';
+  delete P.sv[id()]; if(day){ P.dw[cu.k+cu.i]=1; ex=winDay(s); } else P.st[id()]=Math.max(P.st[id()]||0,s);
+  save(); if(!TEST) report('clear',{lv:KS.indexOf(cu.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
+  $('bAgain').textContent=day?'コースの問題へ':'つぎの問題';
+  showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
+  const b=$('bRetry'); if(b) b.onclick=()=>{ actx();SFX.tap(); closeM('mRes'); load(cu.k,cu.i,true,cu.m); }; }
+function nextQ(){ if(cu.m==='ta') return startTA(); if(cu.m==='day') return load(P.k,P.cur[P.k]); const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
+$('bAgain').onclick=()=>{closeM('mRes');nextQ()};
+// ---- きょうの1問：曜日で むずかしさが かわる。日付から 決まるので みんな同じ問題
+function dayNo(){ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); }
+const WD='月火水木金土日', BONUS=[10,12,15,18,20,25,30];
+function dayPick(n){ const w=(n+3)%7, k=Math.floor((n+3)/7); return w===0?['e',k*7%20]:w<4?['n',(k*3+w-1)*11%30]:w<6?['h',(k*2+w-4)*7%30]:['t',k*3%20]; }
+const DY=()=>P.day=P.day||{last:0,n:0,best:0,log:{}};
+const streak=()=>{ const d=DY(); return d.last>=dayNo()-1?d.n:0; };
+const nextBonus=()=>BONUS[Math.min(streak()+1,7)-1];
+function winDay(s){ const d=DY(), n=cu.dn; if(d.last>=n){ if(d.log[n]!=null) d.log[n]=Math.max(d.log[n],s); return ''; }
+  d.n=d.last===n-1?d.n+1:1; d.last=n; d.best=Math.max(d.best,d.n); d.log[n]=s; for(const x in d.log) if(x<n-20) delete d.log[x];
+  const b=BONUS[Math.min(d.n,7)-1]; if(!TEST) try{ window.MC&&MC.addCoins(b) }catch(e){}
+  return `<div class="dayR"><b>${d.n}日</b> れんぞく！ ${TEST?'':`ボーナス <b>+${b}</b>コイン`}</div>`; }
+function startDay(){ const [k,i]=dayPick(dayNo()); load(k,i,false,'day'); }
+// ---- タイムトライアル：3分間。はじめてコース（4×4）から つぎつぎ 出る
+const TAS=180, TA={n:0,w:0,left:0,t:null,q:[]};
+function stopTA(){ if(TA.t){ clearInterval(TA.t); TA.t=null; } }
+function drawTime(){ const t=Math.max(0,Math.ceil(TA.left/1000)); $('left').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); $('left').classList.toggle('hot',t<=20); }
+const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function nextTA(){ if(!TA.q.length) TA.q=shuf(PZ.e.map((_,i)=>i)); load('e',TA.q.pop(),true,'ta'); }
+function startTA(){ stopTA(); Object.assign(TA,{n:0,w:0,left:TAS*1000,q:[]}); nextTA(); let p=Date.now();
+  // 画面を はなれている間と、説明などを ひらいている間は 時間を とめる
+  TA.t=setInterval(()=>{ const n=Date.now(), dt=n-p; p=n; if(document.hidden||document.querySelector('.modal.show')) return; TA.left-=Math.min(dt,1000); drawTime(); if(TA.left<=0) endTA(); },200); }
+function winTA(){ TA.n++; TA.w+=words.length; P.dw[cu.k+cu.i]=1; save(); SFX.win(); draw(); toast(TA.n+'問 クリア！'); const me=cu; setTimeout(()=>{ if(cu===me&&TA.t) nextTA(); },700); }
+function endTA(){ stopTA(); stopAdv(); if(!done) TA.w+=words.filter(w=>w.cs.every(c=>inp[c]===ans[c])).length; done=true; const b=P.ta||{n:0,w:0}, rec=TA.w>b.w; if(rec) P.ta={n:TA.n,w:TA.w}; save();
+  const s=Math.min(3,TA.n); if(!TEST) report(s?'clear':'play',{lv:1,stars:s}); s?SFX.win():SFX.ng(); draw(); $('bAgain').textContent='もう一度 ちょうせん';
+  showResult({winner:0,title:s?'3分間 クリア！':'タイムアップ！',score:TA.n+'問・'+TA.w+'語',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="dayR">${rec?'<b>じこベスト こうしん！</b>':`じこベスト <b>${b.n}問・${b.w}語</b>`}</div>`,delay:300}); }
+$('bSkip').onclick=()=>{ if(done||cu.m!=='ta') return; actx();SFX.tap(); TA.left-=10000; if(TA.left<=0) return endTA(); nextTA(); };
+$('bStop').onclick=()=>{ actx();SFX.tap(); stopTA(); load(P.k,P.cur[P.k]); menu(); };
+$('bTaGo').onclick=()=>{ actx();SFX.tap(); closeM('mTA'); startTA(); };
+// ---- メニュー
+function menu(){ const n=dayNo(), d=DY(), [k]=dayPick(n), w=(n+3)%7, st=streak(), ok=d.log[n];
+  $('mnDay').innerHTML=`<b>きょうの1問</b><small>${WD[w]}曜日は「${CN[k]}」${ok?'・クリアずみ '+'★'.repeat(ok)+'☆'.repeat(3-ok):`・クリアで +${nextBonus()}コイン`}</small>`; $('mnDay').classList.toggle('fin',!!ok);
+  $('mnWk').innerHTML=[...WD].map((c,i)=>{ const x=n-w+i, v=d.log[x]; return `<span class="${v?'on':''} ${i===w?'now':''}">${c}</span>`; }).join('')+`<em>${st?`<b>${st}日</b> れんぞく`:'まいにち 1問'}</em>`;
+  $('mnGo').innerHTML=`<b>つづきから</b><small>${CN[P.k]} ${P.cur[P.k]+1}問目</small>`;
+  $('mnTA').innerHTML=`<b>タイムトライアル</b><small>${P.ta?`じこベスト ${P.ta.n}問・${P.ta.w}語`:'3分間で 何問とける？'}</small>`;
+  $('mnLi').innerHTML='<b>問題をえらぶ</b><small>4コース・全100問</small>'; openM('mMenu'); }
+const mn=(i,f)=>$(i).onclick=()=>{ actx();SFX.tap(); closeM('mMenu'); f(); };
+mn('mnDay',()=>{ if(cu.m!=='day') startDay(); }); mn('mnGo',()=>{ if(cu.m) load(P.k,P.cur[P.k]); }); mn('mnTA',()=>{ $('taB').textContent=P.ta?`じこベスト ${P.ta.n}問・${P.ta.w}語`:''; openM('mTA'); }); mn('mnLi',()=>{ listM(P.k); openM('mList'); });
+$('bMenu').onclick=()=>{ actx();SFX.tap(); menu(); }; $('stBox').onclick=()=>{ if(cu.m==='ta') return; actx();SFX.tap(); menu(); };
 function listM(k){ lvRow($('lkRow'),KS.map(c=>CN[c]),KS.indexOf(k),null,j=>listM(KS[j]));
-  $('qg').innerHTML=PZ[k].map((_,i)=>{ const u=unlocked(k,i),s=P.st[k+i]; return `<button data-i="${i}" class="${s?'ok':''} ${u?'':'lk'} ${k===P.k&&i===P.cur[k]?'cur':''}">${i+1}<small>${!u?'🔒':s?'★'.repeat(s)+'☆'.repeat(3-s):P.sv[k+i]?'とちゅう':'　'}</small></button>`; }).join('');
+  $('qg').innerHTML=PZ[k].map((_,i)=>{ const u=unlocked(k,i),s=P.st[k+i]; return `<button data-i="${i}" class="${s?'ok':''} ${u?'':'lk'} ${!cu.m&&k===P.k&&i===P.cur[k]?'cur':''}">${i+1}<small>${!u?'🔒':s?'★'.repeat(s)+'☆'.repeat(3-s):P.sv[k+i]?'とちゅう':'　'}</small></button>`; }).join('');
   $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; actx(); if(!unlocked(k,i)){toast('前の問題をクリアすると あくよ');return} SFX.tap(); closeM('mList'); load(k,i); if(k!=='e'&&!store.get('kb')){ store.set('kb',1); toast('「が」は「か」のあと「゛゜」、「っ」は「つ」のあと「小」'); } }); }
 $('bList').onclick=()=>{actx();SFX.tap();listM(P.k);openM('mList')};
 // ことば図鑑：クリアした問題の 言葉（あいことばも）が たまる。記録は ★の記録（P.st）から 数えるので 別に 保存しない
 const KWS=new Map(), ALLW=new Map(); // 言葉 → {ヒント, 出てくる問題}
 KS.forEach(k=>PZ[k].forEach((q,i)=>{ const g=[...q[0].replace(/\//g,'')]; KWS.set(q[1].map(c=>g[c]).join(''),k+i);
   q[2].forEach(t=>{ const [w,h]=t.split('|'); if(!ALLW.has(w)) ALLW.set(w,[]); ALLW.get(w).push([k+i,h]); }); }));
-function got(){ const s=new Set(); ALLW.forEach((a,w)=>{ if(TEST||a.some(x=>P.st[x[0]])) s.add(w); }); return s; }
+function got(){ const s=new Set(); ALLW.forEach((a,w)=>{ if(a.some(x=>seen(x[0]))) s.add(w); }); return s; }
 const ROWS=['あいうえおぁぃぅぇぉ','かきくけこがぎぐげご','さしすせそざじずぜぞ','たちつてとだぢづでどっ','なにぬねの','はひふへほばびぶべぼぱぴぷぺぽ','まみむめも','やゆよゃゅょ','らりるれろ','わをん'];
 let zk='kw';
 function zukan(k){ zk=k; const G=got(), all=[...ALLW.keys()]; $('zkN').innerHTML=`あつめた言葉 <b>${G.size}</b> / ${all.length}`; $('zkBar').style.width=Math.max(G.size?2:0,G.size/all.length*100)+'%';
   const tabs=[['kw','あいことば'],...ROWS.map((r,i)=>[i,r[0]])]; $('zkT').innerHTML=tabs.map(t=>`<button data-z="${t[0]}" class="${String(t[0])===String(k)?'on':''}">${t[1]}</button>`).join('');
-  const L=k==='kw'?[...KWS.keys()].filter(w=>TEST||P.st[KWS.get(w)]):all.filter(w=>G.has(w)&&ROWS[k].includes(w[0])).sort((a,b)=>a.localeCompare(b,'ja')), T=k==='kw'?KWS.size:all.filter(w=>ROWS[k].includes(w[0])).length;
-  $('zkL').innerHTML=L.map(w=>`<div><b>${w}</b><span>${k==='kw'?MAME[w]:[...new Set(ALLW.get(w).filter(x=>TEST||P.st[x[0]]).map(x=>x[1]))].join('<br>')}</span></div>`).join('')+(L.length<T?`<p>まだ 見つけていない言葉が あと ${T-L.length}語</p>`:'<p>ぜんぶ 見つけたよ！</p>'); $('zkL').scrollTop=0; }
+  const L=k==='kw'?[...KWS.keys()].filter(w=>seen(KWS.get(w))):all.filter(w=>G.has(w)&&ROWS[k].includes(w[0])).sort((a,b)=>a.localeCompare(b,'ja')), T=k==='kw'?KWS.size:all.filter(w=>ROWS[k].includes(w[0])).length;
+  $('zkL').innerHTML=L.map(w=>`<div><b>${w}</b><span>${k==='kw'?MAME[w]:[...new Set(ALLW.get(w).filter(x=>seen(x[0])).map(x=>x[1]))].join('<br>')}</span></div>`).join('')+(L.length<T?`<p>まだ 見つけていない言葉が あと ${T-L.length}語</p>`:'<p>ぜんぶ 見つけたよ！</p>'); $('zkL').scrollTop=0; }
 $('zkT').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; actx();SFX.tap(); zukan(b.dataset.z==='kw'?'kw':+b.dataset.z); };
 ['bZukan','bZukan2'].forEach(i=>$(i).onclick=()=>{ actx();SFX.tap(); closeM('mList'); zukan(zk); openM('mZukan'); });
 if(TEST){ document.body.classList.add('test'); const b=document.createElement('div'); b.id='tBar';
@@ -648,7 +704,7 @@ function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.
 $('hpStars').innerHTML='<b>★の もらいかた</b>'+MCTut.stars(STARS,SNOTE);
 MCTut.again('#mHelp .acts',tut);
 if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0,h:0,t:0}; }
-load(P.k,P.cur[P.k]); if(!TEST&&!MCTut.done(GID)) setTimeout(tut,350);
+load(P.k,P.cur[P.k]); if(!TEST) MCTut.done(GID)?menu():setTimeout(tut,350);
 
 
 
