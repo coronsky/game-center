@@ -4,8 +4,8 @@
 body{overflow-x:hidden}#tray{position:relative;margin:0 auto;border-radius:14px;background:repeating-linear-gradient(0deg,#e9c893 0 22px,#e3bf86 22px 44px);border:8px solid #a9743f;box-shadow:inset 0 0 0 2px #7d5127,inset 0 3px 10px rgba(90,50,10,.4),0 4px 0 #7d5127;padding:7px;touch-action:none;box-sizing:content-box}
 #area{position:relative;margin:0 auto}
 #grid{position:absolute;border-radius:12px;background:rgba(255,250,235,.5);transition:width .22s,height .22s,left .22s,bottom .22s}#grid.clip{overflow:hidden}
-.ck{position:absolute;left:0;bottom:0;padding:2px;will-change:transform}.ck.an{transition:transform .2s ease-out}.tl{width:100%;height:100%;border-radius:22%;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.14),0 2px 3px rgba(80,45,10,.35);background:var(--c)}.tl svg,.tl .wi{position:absolute;inset:4%;width:92%;height:92%;display:block;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(60,30,10,.35))}
-.k0{--c:#34557f}.k1{--c:#fff3ee}.k2{--c:#f3dfa6}.k3{--c:#8f6bb0}.k4{--c:#a9d6e6}.k5{--c:conic-gradient(#ff8a80,#ffd86b,#8fdc8a,#7cc6f0,#c79bf0,#ff8a80)}
+.ck{position:absolute;left:0;bottom:0;padding:2px;will-change:transform}.ck.an{transition:transform .2s ease-out}.tl{width:100%;height:100%;border-radius:22%;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.14),0 2px 3px rgba(80,45,10,.35);background:var(--c)}.tl svg{position:absolute;inset:4%;width:92%;height:92%;display:block;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(60,30,10,.35))}
+.k0{--c:#34557f}.k1{--c:#fff3ee}.k2{--c:#f3dfa6}.k3{--c:#8f6bb0}.k4{--c:#a9d6e6}
 .ck.zz .tl svg{transform:translateY(7%) scale(.9)}.sl{display:none}.ck.zz .sl{display:block;position:absolute;left:14%;top:-7%;width:72%;height:62%;object-fit:contain;z-index:2;filter:drop-shadow(0 2px 2px rgba(60,30,10,.5))}.ck.zz .tl:after{content:"Zz";position:absolute;right:-1px;top:-4px;background:#fff;color:#4a5f9a;border:2px solid #7d8fc4;border-radius:10px;font-size:min(14px,2.4vh);font-weight:900;padding:0 4px;line-height:1.3;z-index:3}
 .ck.wk .tl{animation:wk .5s}@keyframes wk{30%{transform:scale(1.2) rotate(-8deg)}60%{transform:scale(1.1) rotate(8deg)}}.ck.no .tl{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .ck.dr{z-index:2}.ck.dr .tl{box-shadow:0 0 0 3px #fff,0 3px 6px rgba(40,50,10,.4)}
@@ -31,10 +31,10 @@ body{overflow-x:hidden}#tray{position:relative;margin:0 auto;border-radius:14px;
 <div class="msg" id="m" style="margin-top:8px"></div>
 </div><div id="ov"><div class="bx" id="bx"></div></div>
 <script src="../../sfx.js"></script><script>
-const $=i=>document.getElementById(i),KEY='mcwg_v1',W=5,MAX=7,wait=t=>new Promise(r=>setTimeout(r,t));
+const $=i=>document.getElementById(i),KEY='mcwg_v1',MAX=7,wait=t=>new Promise(r=>setTimeout(r,t));
 let P={st:{},best:0};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},S=(n,...a)=>{try{SFX[n]&&SFX[n](...a)}catch(e){}};
-// 和菓子（仮の絵）：0たい焼き 1桜もち 2草もち 3三色だんご 4どら焼き 5コロン・ムーンの まんじゅう=なんでも
+// 和菓子（仮の絵）：0たい焼き 1桜もち 2草もち 3三色だんご 4どら焼き
 const NM=['たい焼き','桜もち','草もち','三色だんご','どら焼き'],IM=k=>'../../mastermind/img/'+k+'.webp',GUEST=['shiba','husky','lab','pug','dalmatian','corgi','beagle','pom','collie','yorkie'];['coron','moon',...GUEST].forEach(b=>new Image().src=IM(b));['colon','moon'].forEach(b=>new Image().src='../hyokkori/img/'+b+'_z.webp');
 const ART=[
  '<g stroke="#a65f14" stroke-width="4" stroke-linejoin="round" fill="#f0ab3d"><path d="M72 50L95 27Q89 50 95 74Z"/><path d="M5 52Q20 20 50 22Q74 26 82 50Q74 76 50 79Q20 80 5 52Z"/><path d="M38 23Q50 8 64 26Z"/></g><g fill="none" stroke="#a65f14" stroke-width="3.5" stroke-linecap="round"><path d="M34 32Q44 51 34 70"/><path d="M47 40q7 5 0 11M47 55q7 5 0 11M60 47q7 5 0 11M59 33q7 4 1 9"/><path d="M82 42L90 37M82 58L90 64"/></g><circle cx="22" cy="45" r="4.5" fill="#5a2f08"/><path d="M8 57q7 4 11 1" fill="none" stroke="#a65f14" stroke-width="3.5" stroke-linecap="round"/><path d="M22 34Q34 26 46 27" fill="none" stroke="#ffdf9a" stroke-width="4" stroke-linecap="round"/>',
@@ -42,15 +42,15 @@ const ART=[
  '<circle cx="50" cy="51" r="41" fill="#4f8f3a" stroke="#2c5b1e" stroke-width="4"/><path d="M20 40Q28 20 48 17" fill="none" stroke="#9ed07f" stroke-width="5" stroke-linecap="round"/><g fill="#2f6420"><circle cx="27" cy="58" r="2.6"/><circle cx="35" cy="76" r="2.6"/><circle cx="72" cy="73" r="2.6"/><circle cx="78" cy="48" r="2.6"/><circle cx="66" cy="25" r="2.6"/></g><circle cx="50" cy="52" r="19" fill="#5b2a33" stroke="#3a151d" stroke-width="3"/><path d="M40 47q5-7 12-6" fill="none" stroke="#a3616d" stroke-width="4" stroke-linecap="round"/>',
  '<path d="M10 90L90 10" stroke="#e9c27d" stroke-width="7" stroke-linecap="round"/><g stroke-width="3.5"><circle cx="71" cy="29" r="19" fill="#ff9fbd" stroke="#cf5f88"/><circle cx="50" cy="50" r="19" fill="#fffdf4" stroke="#bfae8c"/><circle cx="29" cy="71" r="19" fill="#9bd06a" stroke="#578f32"/></g><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M61 25q2-6 8-7M19 67q2-6 8-7"/></g>',
  '<path d="M8 54Q8 88 50 88Q92 88 92 54Z" fill="#8a4a1d" stroke="#562a0c" stroke-width="4"/><path d="M5 50H95V60Q72 68 50 62Q28 68 5 60Z" fill="#43161c"/><path d="M6 53Q6 14 50 14Q94 14 94 53Q50 62 6 53Z" fill="#a85c24" stroke="#562a0c" stroke-width="4" stroke-linejoin="round"/><path d="M19 38Q28 23 48 22" fill="none" stroke="#e0a468" stroke-width="5" stroke-linecap="round"/>'];
-const art=(k,d)=>k===W?`<div class="tl k5"><img class="wi" src="${IM(d||'coron')}" alt="" draggable="false"></div>`:`<div class="tl k${k}"><svg viewBox="0 0 100 100">${ART[k]}</svg><img class="sl" src="../hyokkori/img/${d==='moon'?'moon':'colon'}_z.webp" alt="" draggable="false"></div>`,mini=(k,z)=>`<div class="ck ${z?'zz':''}">${art(k)}</div>`;
+const art=(k,d)=>`<div class="tl k${k}"><svg viewBox="0 0 100 100">${ART[k]}</svg><img class="sl" src="../hyokkori/img/${d==='moon'?'moon':'colon'}_z.webp" alt="" draggable="false"></div>`,mini=(k,z)=>`<div class="ck ${z?'zz':''}">${art(k)}</div>`;
 // じっくりの面（g=ならび、d=最短手数、s=お手本[0よこ/1たて, なん列目, 右・下へ いくつ]）。最短手数は プログラムで たしかめずみ
 const ST=[ // gの a〜e は「ねてる子」（a=たい焼き…の 上で ワンコが いねむり）
 {d:1,g:'012/012/120',s:[[0,2,1]]},{d:1,g:'001/112/220',s:[[1,2,1]]},{d:2,g:'211/002/012',s:[[1,1,2],[0,0,2]]},{d:3,g:'1210/0122/0201',s:[[0,0,2],[1,1,2],[1,3,1]]},
-{d:3,g:'2102/1015/1200',s:[[0,1,3],[0,1,2],[1,1,1]]},{d:3,g:'0121/a020/1200',s:[[1,3,1],[0,2,1],[0,1,1]]},{d:4,g:'032a/1101/1231',s:[[0,1,1],[1,0,2],[0,2,3],[0,0,1]]},
-{d:5,g:'1231/b330/2202/0310',s:[[0,0,1],[0,3,1],[1,2,2],[1,2,2],[1,3,1]]},{d:5,g:'d231/0132/1053/0211',s:[[0,1,1],[0,2,2],[1,1,2],[1,3,3],[1,2,2]]},{d:6,g:'2321/32e1/c303/2045',s:[[0,0,2],[1,1,3],[1,3,1],[0,0,1],[1,3,1],[0,0,2]]}];
+{d:3,g:'2220/0221/2110',s:[[0,1,1],[1,0,1],[0,1,2]]},{d:3,g:'0121/a020/1200',s:[[1,3,1],[0,2,1],[0,1,1]]},{d:4,g:'032a/1101/1231',s:[[0,1,1],[1,0,2],[0,2,3],[0,0,1]]},
+{d:5,g:'1231/b330/2202/0310',s:[[0,0,1],[0,3,1],[1,2,2],[1,2,2],[1,3,1]]},{d:5,g:'0213/0011/3a23/0321',s:[[0,0,1],[1,0,1],[1,3,3],[0,1,1],[1,2,1]]},{d:6,g:'0223/4423/041c/431b',s:[[1,2,1],[0,1,2],[1,0,1],[1,1,2],[0,0,2],[1,0,2]]}];
 const m3=q=>q.d+(q.d>3?1:0),m2=q=>q.d+3,mL=q=>q.d*2+3;
 let mode='j',cur=0,G=[],sz=60,busy=false,drag=null,moves=0,hist=[],gen=0,demo=false;
-let hold=0,score=0,cnt=0,tl=0,next=null,wg=0,run=false,pause=false,over=false,lastT=0;
+let hold=0,score=0,cnt=0,tl=0,next=null,run=false,pause=false,over=false,lastT=0;
 const R=()=>G.length,C=()=>G.length?G[0].length:0;
 const num=c=>c>='a'?[c.charCodeAt(0)-97,1]:[+c,0]; // 文字→[和菓子, いねむり]
 function mk(v){const[k,z]=Array.isArray(v)?v:[v,0];const e=document.createElement('div');e.className='ck'+(z?' zz':'');const d=Math.random()<.5?'coron':'moon';e.innerHTML=art(k,d);e.style.width=e.style.height=sz+'px';$('grid').appendChild(e);return{k,d,e,z:z?3:0}}
@@ -62,7 +62,7 @@ function lay(an){const g=$('grid'),r=R(),c=C();g.style.width=c*sz+'px';g.style.h
 function setG(a){const g=$('grid');g.style.transition='none';g.style.visibility='';g.innerHTML='';g.classList.remove('clip');$('fx').classList.remove('go');$('fx').textContent='';G=a.map(l=>l.map(k=>mk(k)));lay();void g.offsetWidth;g.style.transition=''}
 const kinds=()=>G.map(l=>l.map(p=>p.k)),snap=()=>G.map(l=>l.map(p=>[p.k,p.z?1:0]));
 function wake(p){if(!p.z)return;p.z=0;p.e.classList.remove('zz');p.e.classList.add('wk');setTimeout(()=>p.e.classList.remove('wk'),550)}
-function full(){const ok=l=>{if(l.length<2)return false;const s=new Set(l.map(p=>p.k).filter(k=>k!==W));return s.size<2};const rs=[],cs=[];G.forEach((l,i)=>ok(l)&&rs.push(i));for(let j=0;j<C();j++)ok(G.map(l=>l[j]))&&cs.push(j);return{rs,cs}}
+function full(){const ok=l=>{if(l.length<2)return false;return new Set(l.map(p=>p.k)).size<2};const rs=[],cs=[];G.forEach((l,i)=>ok(l)&&rs.push(i));for(let j=0;j<C();j++)ok(G.map(l=>l[j]))&&cs.push(j);return{rs,cs}}
 function shift(t,k,s){if(!t){const l=G[k],n=l.length;G[k]=l.map((_,i)=>l[(i-s+n)%n])}else{const n=R(),l=G.map(r=>r[k]);G.forEach((r,i)=>r[k]=l[(i-s+n)%n])}}
 function fx(t){const f=$('fx');f.textContent=t;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 async function resolve(my){let chain=0;for(;;){const{rs,cs}=full();if(!rs.length&&!cs.length)break;chain++;const gone=[];G.forEach((l,i)=>l.forEach((p,j)=>{if(rs.includes(i)||cs.includes(j))gone.push(p)}));
@@ -70,10 +70,10 @@ async function resolve(my){let chain=0;for(;;){const{rs,cs}=full();if(!rs.length
   const go=(e,x,y)=>{void e.offsetWidth;e.style.transition='transform .5s cubic-bezier(.5,-.25,.9,.6) .1s,opacity .15s linear .45s';at(e,x,y);e.style.opacity=0};
   rs.forEach(i=>go(bon(-4,(rr-1-i)*sz-3,cc*sz+8,sz+6),far,(rr-1-i)*sz-3));cs.forEach(j=>go(bon(j*sz-3,-4,sz+6,rr*sz+8),j*sz-3,sz*8));
   G.forEach((l,i)=>l.forEach((p,j)=>{const a=rs.includes(i),b=cs.includes(j);if(!a&&!b){if(rs.includes(i-1)||rs.includes(i+1)||cs.includes(j-1)||cs.includes(j+1))wake(p);return}const e=p.e;e.classList.remove('an','zz');e.classList.add('go');a?go(e,j*sz+far,(rr-1-i)*sz):go(e,j*sz,(rr-1-i)*sz+sz*8)}));setTimeout(()=>bons.forEach(b=>b.remove()),700);S('combo',Math.min(8,chain+rs.length+cs.length-1));const ln=rs.length+cs.length;if(chain>1)fx(chain+'れんさ！');else if(ln>1)fx(ln+'列 いっしょ！');else fx('おとどけ！');
-  if(mode==='d'){score+=gone.length*10*ln*chain;cnt+=gone.length;wg+=gone.length;info();order(rs,cs)}
+  if(mode==='d'){score+=gone.length*10*ln*chain;cnt+=gone.length;info();order(rs,cs)}
   await wait(mode==='d'?400:520);if(my!==gen)return;setTimeout(()=>gone.forEach(p=>p.e.remove()),350);G=G.filter((_,i)=>!rs.includes(i)).map(l=>l.filter((_,j)=>!cs.includes(j)));if(!C())G=[];lay(true);await wait(210);if(my!==gen)return}}
 async function did(){const my=gen;busy=true;await resolve(my);if(my!==gen)return;
- if(mode==='j'){info();if(!R())return win();const a=kinds().flat();if(!demo){const one=!a.includes(W)&&[0,1,2,3,4].some(k=>a.filter(x=>x===k).length===1);if(moves>=mL(ST[cur]))return lose();say(R()===1||C()===1||one?'そろえられない 和菓子が あるみたい。「1手もどす」を ためしてね':'')}}
+ if(mode==='j'){info();if(!R())return win();const a=kinds().flat();if(!demo){const one=[0,1,2,3,4].some(k=>a.filter(x=>x===k).length===1);if(moves>=mL(ST[cur]))return lose();say(R()===1||C()===1||one?'そろえられない 和菓子が あるみたい。「1手もどす」を ためしてね':'')}}
  else if(!R()){score+=500;S('unlock');fx('ぜんぶ 売り切れ！ +500');info();await wait(700);if(my!==gen)return;setG(start());tl=iv()}
  busy=false}
 // ---- 列を 指で すべらせる
@@ -90,7 +90,7 @@ async function drop(cancel){const d=drag;drag=null;if(!d||d.t<0)return;const s=c
  if(s){if(mode==='j'){hist.push(snap());moves++}shift(d.t,d.k,s);S('put')}lay(true);if(s)await did();else busy=false}
 // ---- じっくり
 function stage(i){cur=i;mode='j';document.body.dataset.m='j';gen++;busy=demo=false;drag=null;moves=0;hist=[];run=false;document.body.classList.remove('warn');size();setG(ST[i].g.split('/').map(l=>[...l].map(num)));info();tabs();
- say(['よこの列を 指で すべらせて、たてに 同じ和菓子を そろえよう','こんどは たての列を すべらせよう','よこでも たてでも、1列 ぜんぶ 同じなら お盆で おとどけ！','なくなると まわりが つまって、列が みじかくなるよ','コロンと ムーンの まんじゅうは、どの和菓子にも なれるよ','いねむりワンコの いる列は うごかせない。となりの列を とどけると おきるよ'][i]||'少ない手で ぜんぶ とどけよう')}
+ say(['よこの列を 指で すべらせて、たてに 同じ和菓子を そろえよう','こんどは たての列を すべらせよう','よこでも たてでも、1列 ぜんぶ 同じなら お盆で おとどけ！','なくなると まわりが つまって、列が みじかくなるよ','いちどに 何列も とどけると きもちいいよ','いねむりワンコの いる列は うごかせない。となりの列を とどけると おきるよ'][i]||'少ない手で ぜんぶ とどけよう')}
 const say=t=>{$('m').textContent=t||'ぜんぶの 和菓子を とどけよう'};
 function info(){if(mode==='j'){const q=ST[cur];$('mv').textContent=moves;$('m3').textContent=m3(q)+'手まで';$('ml').textContent=mL(q)-moves}else{$('sc').textContent=score;$('cn').textContent=cnt;$('lv').textContent=level();$('bs').textContent=P.best}}
 function tabs(){$('tJ').className=mode==='j'?'on':'';$('tD').className=mode==='d'?'on':'';$('sts').innerHTML=ST.map((_,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${i+1}<small>${'★'.repeat(P.st[i]||0)}</small></button>`).join('')}
@@ -104,20 +104,20 @@ async function model(){stage(cur);demo=true;const my=gen;say('お手本を 見�
 // ---- どんどん：時間が たつと 上か 右に 1列 ふえる（みじかいほうに たす）。7×7が いっぱいで つぎが 焼けたら おしまい
 const level=()=>1+Math.floor(cnt/24),mn=()=>Math.min(R(),C()),iv=()=>Math.max(4,10-(level()-1)*.6)*(mn()<3?.2:mn()<4?.5:1),cols=()=>level()<3?4:5;
 function start(){for(;;){const a=Array.from({length:5},()=>Array.from({length:5},()=>Math.floor(Math.random()*cols())));const ok=l=>new Set(l).size>1;if(a.every(ok)&&[0,1,2,3,4].every(j=>ok(a.map(l=>l[j]))))return a}}
-function bake(){const a=[],pool=kinds().flat().filter(k=>k!==W);for(let i=0;i<MAX;i++){let k;do{k=pool.length&&Math.random()<.5?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*cols())}while(i===1&&k===a[0]);a.push(k)}if(wg>=18){wg-=18;a[2+Math.floor(Math.random()*2)]=W}else if(level()>=3&&mn()>=4&&Math.random()<.35){const i=Math.floor(Math.random()*3);a[i]=[a[i],1]}next=a;showN()}
+function bake(){const a=[],pool=kinds().flat();for(let i=0;i<MAX;i++){let k;do{k=pool.length&&Math.random()<.5?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*cols())}while(i===1&&k===a[0]);a.push(k)}if(level()>=3&&mn()>=4&&Math.random()<.35){const i=Math.floor(Math.random()*3);a[i]=[a[i],1]}next=a;showN()}
 // ご注文：たのまれた和菓子を そろえると +300と ひとやすみ
 let req=null;function ask(){let k;do{k=Math.floor(Math.random()*cols())}while(req&&k===req.k);req={k,g:GUEST[Math.floor(Math.random()*GUEST.length)],n:level()>2&&Math.random()<.5?2:1};showR()}
 function showR(){$('ri').innerHTML=`<img src="${IM(req.g)}" alt="" style="width:36px;display:block">`;$('rt').innerHTML=`「${NM[req.k]}を ${req.n}列 ください！」`;$('rk').innerHTML=mini(req.k)}
 function order(rs,cs){if(!req)return;const L=[...rs.map(i=>G[i]),...cs.map(j=>G.map(l=>l[j]))],h=L.filter(l=>l.some(p=>p.k===req.k)).length;if(!h)return;req.n-=h;if(req.n>0)return showR();score+=300;tl+=4;hold=4;S('unlock');setTimeout(()=>fx('まいどあり！ +300'),380);const q=$('rq');q.classList.remove('ok');void q.offsetWidth;q.classList.add('ok');ask();info()}
 function showN(){if(!next)return;const top=R()<=C();$('nd').innerHTML=top?'つぎ<br>上から':'つぎ<br>右から';$('nl').innerHTML=next.slice(0,Math.max(2,top?C():R())).map(k=>Array.isArray(k)?mini(k[0],1):mini(k)).join('');document.body.classList.toggle('warn',mode==='d'&&run&&R()>=MAX-1&&C()>=MAX-1)}
-function endless(){mode='d';document.body.dataset.m='d';gen++;busy=demo=false;drag=null;score=cnt=wg=0;over=pause=false;run=true;size();setG(start());tl=iv()+3;hold=0;req=null;bake();ask();info();tabs();$('ps').textContent='一時停止';say('同じ和菓子を 1列に そろえて どんどん とどけよう！')}
+function endless(){mode='d';document.body.dataset.m='d';gen++;busy=demo=false;drag=null;score=cnt=0;over=pause=false;run=true;size();setG(start());tl=iv()+3;hold=0;req=null;bake();ask();info();tabs();$('ps').textContent='一時停止';say('同じ和菓子を 1列に そろえて どんどん とどけよう！')}
 async function add(){if(busy)return;const my=gen,r=R(),c=C();if(r>=MAX&&c>=MAX)return end();busy=true;if(r<=c){const l=next.slice(0,c).map(mk);G.unshift(l);l.forEach(p=>p.e.classList.add('nw'))}else G.forEach((l,i)=>{const p=mk(next[i]);p.e.classList.add('nw');l.push(p)});
  G.forEach(l=>l.forEach(p=>{if(p.z&&--p.z===0){p.z=1;wake(p)}}));lay(true);S('notify');hold=0;tl=iv();bake();await wait(260);if(my!==gen)return;await did();showN()}
 function end(){run=false;over=true;const nb=score>P.best;if(nb){P.best=score;save()}info();document.body.classList.remove('warn');S('lose');ov(`${dog()}<h2>おみせが いっぱい！</h2><p class="c">スコア <b style="font-size:24px">${score}</b><br>とどけた 和菓子 ${cnt}こ${nb?'<br>🎉 ベスト こうしん！':''}</p><div class="row"><button class="btn sub" data-a="j">じっくりへ</button><button class="btn" data-a="d">もう一度</button></div>`)}
 function tick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;if(mode==='d'&&run&&!pause&&!$('ov').classList.contains('show')){if(!busy||drag){tl-=dt;tl=Math.min(tl,iv()+3+hold)}const f=Math.max(0,tl/iv());$('tm').firstChild.style.width=Math.min(100,f*100)+'%';$('tm').classList.toggle('hot',f<.25);if(tl<=0){if(drag){if(tl<-1.2)drop(true)}else if(!busy)add()}}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 function setP(v){if(mode!=='d'||!run)return;if(drag)drop(true);pause=v;$('ps').textContent=v?'つづける':'一時停止';$('grid').style.visibility=v?'hidden':'';say(v?'おやすみ中':'どんどん とどけよう！')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setP(true)});
-function help(){ov(`<h2>あそびかた</h2><p>和菓子の<b>列を 指で すべらせて</b>、よこか たての 1列を ぜんぶ 同じに すると、<b>お盆で おとどけ！</b></p><div class="lg"><i>${mini(W)}</i><span><b>ワンコまんじゅう</b>：どの和菓子にも なれるよ</span><i>${mini(4,1)}</i><span><b>いねむりワンコ</b>：いる列は うごかせない。となりの列を とどけると おきるよ</span></div><p><b>じっくり</b>：決まった手で ぜんぶ とどけよう。<br><b>どんどん</b>：つぎつぎ できる和菓子を とどけよう。ご注文に こたえると ボーナス！</p><button class="btn" data-a="x">わかった！</button>`)}
+function help(){ov(`<h2>あそびかた</h2><p>和菓子の<b>列を 指で すべらせて</b>、よこか たての 1列を ぜんぶ 同じに すると、<b>お盆で おとどけ！</b></p><div class="lg"><i>${mini(4,1)}</i><span><b>いねむりワンコ</b>：いる列は うごかせない。となりの列を とどけると おきるよ</span></div><p><b>じっくり</b>：決まった手で ぜんぶ とどけよう。<br><b>どんどん</b>：つぎつぎ できる和菓子を とどけよう。ご注文に こたえると ボーナス！</p><button class="btn" data-a="x">わかった！</button>`)}
 $('ov').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;S('tap');cl();({re:()=>stage(cur),nx:()=>stage(cur+1),d:endless,j:()=>stage(cur),un:undo,x:()=>{}})[a]()};
 $('tJ').onclick=()=>{S('tap');setP(false);stage(cur)};$('tD').onclick=()=>{S('tap');endless()};$('sts').onclick=e=>{const b=e.target.closest('button');if(b){S('tap');stage(+b.dataset.i)}};
 $('un').onclick=undo;$('re').onclick=()=>{S('tap');stage(cur)};$('an').onclick=()=>{S('tap');model()};$('rs').onclick=()=>{S('tap');$('grid').style.visibility='';endless()};$('ps').onclick=()=>{S('tap');setP(!pause)};$('rush').onclick=()=>{if(run&&!pause&&!busy&&!drag)tl=0};$('hp').onclick=help;
