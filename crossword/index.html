@@ -358,6 +358,8 @@ html body[data-vt=neon] #now button{background:url(img/x_arrow.webp) center/100%
 html body[data-vt=neon] .app .kana button{background:none;border-image:url(img/x_key.webp) 26 fill/8px!important;color:#8ff6ff}html body[data-vt=neon] .app .kana button.fn{border-image-source:url(img/x_sp.webp)!important;color:#fff!important;background:none!important}html body[data-vt=neon] .app .kana button:active{border-image-source:url(img/x_down.webp)!important}
 #mHelp .tb{display:grid;gap:8px;margin:0 0 12px}#mHelp .tb .btn{width:100%}
 html body[data-vt=natural] #clues div.on{background:#d3eabb}
+
+.whyS{font-size:14px;font-weight:700;margin:2px 0 8px}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
@@ -593,7 +595,8 @@ const CN={e:'はじめて',n:'ふつう',h:'むずかしい',t:'たつじん'}, 
 const GOJU=['あかさたなはまやらわ','いきしちにひみ゛りを','うくすつぬふむゆるん','えけせてねへめ小れー','おこそとのほもよろ×'];
 const GR=['かが','きぎ','くぐ','けげ','こご','さざ','しじ','すず','せぜ','そぞ','ただ','ちぢ','つっづ','てで','とど','はばぱ','ひびぴ','ふぶぷ','へべぺ','ほぼぽ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
 const grp=c=>GR.find(g=>g.includes(c))||c;
-const STARS=['クリアする','<b>1文字ひらく</b>を つかわない','はじめて ぜんぶ うめたとき <b>まちがいなし</b>'], SNOTE='★2つ目と3つ目は、どちらか片方だけでも もらえるよ。とちゅうで リセットしても、ヒントと まちがいの記録は のこるよ。';
+const STARS=['クリアする（<b>1文字ひらく</b>は 何回でも OK）','<b>1文字ひらく</b>は <b>1回まで</b>','<b>1文字ひらく</b>を つかわず、<br>はじめて ぜんぶ うめたとき <b>まちがいなし</b>'], SNOTE='リセットしても、つかった回数と まちがいの記録は のこるよ。';
+const starN=()=>hin.length>1?1:hin.length||miss?2:3; // ★3＝ヒントなし・まちがいなし ／ ★2＝ヒント1回まで ／ ★1＝クリア
 // テスト用（?test=1）：全問ひらいた状態。記録は別に保存し、コインは入らない
 const TEST=/[?&]test=1/.test(location.search), PK2=TEST?'prog2test':'prog2'; let showA=false;
 const P=Object.assign({k:'e',cur:{e:0,n:0},st:{},sv:{}},store.get(PK2,{})); KS.forEach(k=>{if(!(P.cur[k]>=0)) P.cur[k]=0}); const save=()=>store.set(PK2,P);
@@ -633,7 +636,7 @@ function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr
   const cl=d=>words.map((w,i)=>w.d!==d?'':`<div class="${w===cw&&!done?'on':''} ${w.cs.every(c=>inp[c])?'fin':''}" data-i="${i}">${w.no}. ${clueT(w)}（${w.w.length}文字）${showA?`<b class="an">${w.w}</b>`:''}</div>`).join('');
   $('clues').innerHTML=`<h4>➡️ よこのヒント</h4>${cl('a')}<h4>⬇️ たてのヒント</h4>${cl('d')}`;
   $('stC').textContent=cu.m==='day'?'きょうの1問':CN[cu.k]; $('stN').textContent=cu.m==='day'?'':(cu.i+1)+'/'+PZ[cu.k].length; $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length+'マス';
-  const s=1+(hin.length?0:1)+(miss?0:1); $('stS').textContent='★'.repeat(s)+'☆'.repeat(3-s); }
+  const s=starN(); $('stS').textContent='★'.repeat(s)+'☆'.repeat(3-s); }
 $('clues').onclick=e=>{ const d=e.target.closest('[data-i]'); if(!d||done) return; actx();SFX.tap(); goWord(words[+d.dataset.i]); $('bd').getBoundingClientRect().top<0&&scrollTo({top:0,behavior:'smooth'}); };
 function goWord(w){ stopAdv(); dir=w.d; sel=w.cs.find(j=>!inp[j])??w.cs[0]; last=-1; draw(); }
 function step(n){ if(done) return; actx();SFX.tap(); const L=words.length; let i=words.indexOf(curWord()); const any=words.some(w=>w.cs.some(c=>!inp[c]));
@@ -659,18 +662,18 @@ function del(){ stopAdv(); SFX.tap(); if(last>=0&&!fixed(last)){ sel=last; inp[s
 function after(was){ if(filled()){ const bad=ans.map((v,k)=>v&&inp[k]!==v?k:-1).filter(k=>k>=0); if(!bad.length) return win();
     // さいごの文字が「か→が」のように、まだ変かんの とちゅうなら まちがいに しない
     if(bad.length===1&&bad[0]===last&&grp(inp[last]).includes(ans[last])){ keep(); draw(); toast('おしい！「゛゜」か「小」で なおしてみて'); return; }
-    if(!was){ if(!miss){ miss=1; SFX.ng(); } toast('赤い文字を なおしてね'); } }
+    if(!was){ if(!miss){ miss=1; SFX.ng(); } toast('赤い文字を なおしてね'+(hin.length<2?'（いま ★2）':'')); } }
   keep(); draw(); }
 $('bHint').onclick=()=>{ if(done) return; stopAdv(); actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
-  sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); if(nx==null) goNext(w); };
+  sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); if(nx==null) goNext(w); if(!done&&hin.length<3&&!(filled()&&inp.some((v,j)=>ans[j]&&v!==ans[j]))) toast(hin.length===1?'1回目：いま ★2（2回目で ★1）':'2回目：いま ★1（もう へらないよ）'); };
 $('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()-rst>3000){ rst=Date.now(); toast('もう一度おすと さいしょから'); return; }
   // ヒント・まちがいの記録と ひらいた文字は のこす（答えを見てから ★3を とれないように）
   const u=!done&&(hin.length||miss); if(u){ P.sv[id()]={i:ans.map((v,k)=>fixed(k)?v:''),h:hin,m:miss,d:cu.dn}; save(); load(cu.k,cu.i,false,cu.m); toast('ヒントと まちがいの記録は のこるよ'); } else load(cu.k,cu.i,true,cu.m); };
-function win(){ done=true; stopAdv(); const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1), day=cu.m==='day'; let ex='';
+function win(){ done=true; stopAdv(); const n0=got().size; const s=starN(), day=cu.m==='day'; let ex='';
   delete P.sv[id()]; if(day){ P.dw[cu.k+cu.i]=1; ex=winDay(s); } else P.st[id()]=Math.max(P.st[id()]||0,s);
   save(); if(!TEST) report('clear',{lv:KS.indexOf(cu.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
   $('bAgain').textContent=tutBack?'もとの問題へ':day?'コースの問題へ':'つぎの問題';
-  showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
+  showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="whyS">${s===3?'ひらかずに・まちがいなし！':s===2?(hin.length?'「1文字ひらく」を 1回 つかったよ':'まちがいが あったので ★2'):`「1文字ひらく」を ${hin.length}回 つかったよ`}</div>`+ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
   const b=$('bRetry'); if(b) b.onclick=()=>{ actx();SFX.tap(); closeM('mRes'); load(cu.k,cu.i,true,cu.m); }; }
 function nextQ(){ if(tutBack){ const b=tutBack; tutBack=null; return load(b.k,b.i); } if(cu.m==='day') return load(P.k,P.cur[P.k]); const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
 $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
@@ -745,7 +748,7 @@ function tut(){ shut(); fromT=false; const again=MCTut.done(GID)&&(Object.keys(P
     {t:'1文字目は もう わかっているね',x:'「原っぱに 生えている、みどりのもの」。「く」から はじまる 2文字…<b>くさ</b>！',hole:'#nowT',btn:'入れてみる',enter:()=>{ tutA=true; }},
     on('さ',6,'「さ」を おそう','言葉が うまると、つぎからは 自動で 次の ヒントへ すすむよ。'),
     {t:'ピンクの 丸は「あいことば」',x:'丸の ついた マスの 文字が ここに ならぶよ。ぜんぶ とくと、かくれた 言葉が 出てくる！',hole:'#kwBar',btn:'わかった'},
-    {t:'こまったら「1文字ひらく」',x:'えらんでいる マスの こたえが わかるよ。使うと ★が 1つ へるので、いまは 使わずに いこう。',hole:'#bHint',btn:'わかった'},
+    {t:'こまったら「1文字ひらく」',x:'えらんでいる マスの こたえが わかるよ。1回 使うと ★2、2回からは ★1に なるので、いまは 使わずに いこう。',hole:'#bHint',btn:'わかった'},
     self('ここからは 自分で！','ぎん',[7,11]),self('いいちょうし！','あか',[8,12]),self('さいごの 1文字！','かんじ',[14]),
     ...MCTut.starSteps(()=>$('mRes').classList.contains('show'),STARS,SNOTE)],
     {end:sk=>{ tutL=tutA=false; if(sk&&!done&&tutBack){ const b=tutBack; tutBack=null; load(b.k,b.i); } else if(!done) goWord(curWord()); }}); }
