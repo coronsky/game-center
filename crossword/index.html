@@ -613,7 +613,7 @@ const CN={e:'はじめて',n:'ふつう',h:'むずかしい',t:'たつじん'}, 
 const GOJU=['あかさたなはまやらわ','いきしちにひみ゛りを','うくすつぬふむゆるん','えけせてねへめ小れー','おこそとのほもよろ×'];
 const GR=['かが','きぎ','くぐ','けげ','こご','さざ','しじ','すず','せぜ','そぞ','ただ','ちぢ','つっづ','てで','とど','はばぱ','ひびぴ','ふぶぷ','へべぺ','ほぼぽ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
 const grp=c=>GR.find(g=>g.includes(c))||c;
-const STARS=['クリアする（<b>1文字ひらく</b>は 何回でも OK）','<b>1文字ひらく</b>は <b>1回まで</b>','<b>1文字ひらく</b>を <b>つかわない</b>'], SNOTE='文字を まちがえても ★は へらないよ。リセットしても、つかった回数は のこるよ。';
+const STARS=['クリアする（<b>1文字ひらく</b>は 何回でも OK）','<b>1文字ひらく</b>は <b>1回まで</b>','<b>1文字ひらく</b>を <b>つかわない</b>'], SNOTE='文字を まちがえても ★は へらないよ。1文字ひらくを つかってから リセットすると、★2から やりなおし。';
 const starN=()=>Math.max(1,3-hin.length); // 「1文字ひらく」の回数だけで きまる：0回＝★3 ／ 1回＝★2 ／ 2回から＝★1
 // テスト用（?test=1）：全問ひらいた状態。記録は別に保存し、コインは入らない
 const TEST=/[?&]test=1/.test(location.search), PK2=TEST?'prog2test':'prog2'; let showA=false;
@@ -685,13 +685,13 @@ function after(was){ if(filled()){ const bad=ans.map((v,k)=>v&&inp[k]!==v?k:-1).
 $('bHint').onclick=()=>{ if(done) return; stopAdv(); actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
   sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); if(nx==null) goNext(w); if(!done&&hin.length<3&&!(filled()&&inp.some((v,j)=>ans[j]&&v!==ans[j]))) toast(hin.length===1?'1回目：いま ★2（2回目で ★1）':'2回目：いま ★1（もう へらないよ）'); };
 $('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()-rst>3000){ rst=Date.now(); toast('もう一度おすと さいしょから'); return; }
-  // 「1文字ひらく」の回数と ひらいた文字は のこす（答えを見てから ★3を とれないように）
-  const u=!done&&hin.length; if(u){ P.sv[id()]={i:ans.map((v,k)=>fixed(k)?v:''),h:hin,d:cu.dn}; save(); load(cu.k,cu.i,false,cu.m); toast('ひらいた文字は のこるよ'); } else load(cu.k,cu.i,true,cu.m); };
+  rst=0; // 文字は（ひらいた文字も）ぜんぶ 消す。「1文字ひらく」を つかっていたら ★2から（h:[-1]＝1回つかった あつかい）
+  if(!done&&hin.length){ P.sv[id()]={i:ans.map(()=>''),h:[-1],d:cu.dn}; save(); load(cu.k,cu.i,false,cu.m); toast('ぜんぶ 消したよ。★2から スタート'); } else load(cu.k,cu.i,true,cu.m); };
 function win(){ done=true; stopAdv(); const n0=got().size; const s=starN(), day=cu.m==='day'; let ex='';
   delete P.sv[id()]; if(day){ P.dw[cu.k+cu.i]=1; ex=winDay(s); } else P.st[id()]=Math.max(P.st[id()]||0,s);
   save(); if(!TEST) report('clear',{lv:KS.indexOf(cu.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
   $('bAgain').textContent=tutBack?'もとの問題へ':day?'コースの問題へ':'つぎの問題';
-  showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="whyS">${s===3?'「1文字ひらく」を つかわずに クリア！':s===2?'「1文字ひらく」を 1回 つかったよ':`「1文字ひらく」を ${hin.length}回 つかったよ`}</div>`+ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
+  showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="whyS">${s===3?'「1文字ひらく」を つかわずに クリア！':s===2?(hin[0]<0?'ひらいてから リセットしたので ★2':'「1文字ひらく」を 1回 つかったよ'):`「1文字ひらく」を ${hin.length}回 つかったよ`}</div>`+ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
   const b=$('bRetry'); if(b) b.onclick=()=>{ actx();SFX.tap(); closeM('mRes'); load(cu.k,cu.i,true,cu.m); }; }
 function nextQ(){ if(tutBack){ const b=tutBack; tutBack=null; return load(b.k,b.i); } if(cu.m==='day') return load(P.k,P.cur[P.k]); const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
 $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
