@@ -299,6 +299,10 @@ body.big .xc i{font-size:9px;left:3px;top:2px}body.big .xc.kw::after{width:7px;h
 #zkT{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}#zkT button{border:2px solid #e2cfb2;background:#fffaf1;border-radius:11px;min-height:38px;padding:0;font:inherit;font-weight:900;font-size:15px;color:#5a3d2b;cursor:pointer}#zkT button:first-child{grid-column:span 2;font-size:13px}#zkT button.on{background:#e8849a;border-color:#c9607a;color:#fff}
 #zkL{height:42vh;overflow:auto;-webkit-overflow-scrolling:touch}#zkL div{padding:7px 4px;border-bottom:1px dashed rgba(150,110,70,.5)}#zkL b{display:block;font-size:16px}#zkL span{display:block;font-size:13.5px;line-height:1.5}#zkL p{font-size:13px;text-align:center;opacity:.8;margin:12px 0}
 body:is([data-vt=retro],[data-vt=neon]) #zkT button:not(.on){background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.3)}
+html body.test .app .header{height:0;min-height:0;margin:0!important;overflow:hidden}
+#tBar{display:grid;grid-template-columns:1fr 1.5fr 1.7fr 1fr;gap:5px;margin:2px 8px 4px}#tBar small{grid-column:1/-1;text-align:center;font-size:11.5px;font-weight:900}
+#tBar button{min-height:38px;border:2px solid #5b87b5;background:#eaf3fc;color:#24486e;border-radius:11px;padding:0;font:inherit;font-weight:900;font-size:13px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#clues .an{display:inline-block;margin-left:6px;padding:0 7px;border-radius:8px;background:#e8849a;color:#fff}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
@@ -533,10 +537,12 @@ const GOJU=['あかさたなはまやらわ','いきしちにひみ.りを','う
 const GR=['かが','きぎ','くぐ','けげ','こご','さざ','しじ','すず','せぜ','そぞ','ただ','ちぢ','つっづ','てで','とど','はばぱ','ひびぴ','ふぶぷ','へべぺ','ほぼぽ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
 const grp=c=>GR.find(g=>g.includes(c))||c;
 const STARS=['クリアする','<b>1文字ひらく</b>を つかわない','はじめて ぜんぶ うめたとき <b>まちがいなし</b>'], SNOTE='★2つ目と3つ目は、どちらか片方だけでも もらえるよ。';
-const P=Object.assign({k:'e',cur:{e:0,n:0},st:{},sv:{}},store.get('prog2',{})); KS.forEach(k=>{if(!(P.cur[k]>=0)) P.cur[k]=0}); const save=()=>store.set('prog2',P);
+// テスト用（?test=1）：全問ひらいた状態。記録は別に保存し、コインは入らない
+const TEST=/[?&]test=1/.test(location.search), PK2=TEST?'prog2test':'prog2'; let showA=false;
+const P=Object.assign({k:'e',cur:{e:0,n:0},st:{},sv:{}},store.get(PK2,{})); KS.forEach(k=>{if(!(P.cur[k]>=0)) P.cur[k]=0}); const save=()=>store.set(PK2,P);
 const id=()=>P.k+P.cur[P.k];
 let H={},kw,kwW,R,C,ans,inp,hin,miss,words,num,sel=-1,dir='a',last=-1,done=false,rst=0;
-const unlocked=(k,i)=>i===0||!!P.st[k+(i-1)]||!!P.st[k+i];
+const unlocked=(k,i)=>TEST||i===0||!!P.st[k+(i-1)]||!!P.st[k+i];
 function load(k,i,fresh){ P.k=k; P.cur[k]=i; if(fresh) delete P.sv[k+i]; save();
   const q=PZ[k][i], g=q[0].split('/').map(r=>[...r]); kw=q[1]; H={}; q[2].forEach(t=>{const a=t.split('|');H[a[0]]=a[1]});
   R=g.length; C=g[0].length; ans=g.flat().map(c=>c==='#'?null:c); kwW=kw.map(c=>ans[c]).join('');
@@ -565,7 +571,7 @@ function draw(){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${C},1fr
     e.className=cl; e.dataset.k=k; e.innerHTML=(num[k]?`<i>${num[k]}</i>`:'')+inp[k]; e.onclick=()=>tap(k); bd.appendChild(e); }
   $('kwBar').className=done?'ok':''; $('kwBar').innerHTML='<span class="l">あいことば</span>'+kw.map(c=>`<b>${inp[c]}</b>`).join('');
   $('nowT').innerHTML=`<small>${cw.d==='a'?'よこ':'たて'} ${cw.no}（${cw.w.length}文字）</small><span>${clueT(cw)}</span>`;
-  const cl=d=>words.map((w,i)=>w.d!==d?'':`<div class="${w===cw&&!done?'on':''} ${w.cs.every(c=>inp[c])?'fin':''}" data-i="${i}">${w.no}. ${clueT(w)}（${w.w.length}文字）</div>`).join('');
+  const cl=d=>words.map((w,i)=>w.d!==d?'':`<div class="${w===cw&&!done?'on':''} ${w.cs.every(c=>inp[c])?'fin':''}" data-i="${i}">${w.no}. ${clueT(w)}（${w.w.length}文字）${showA?`<b class="an">${w.w}</b>`:''}</div>`).join('');
   $('clues').innerHTML=`<h4>➡️ よこのヒント</h4>${cl('a')}<h4>⬇️ たてのヒント</h4>${cl('d')}`;
   $('stC').textContent=CN[P.k]; $('stN').textContent=(P.cur[P.k]+1)+'/'+PZ[P.k].length; $('left').textContent=inp.filter((v,k)=>ans[k]&&!v).length+'マス';
   const s=1+(hin.length?0:1)+(miss?0:1); $('stS').textContent='★'.repeat(s)+'☆'.repeat(3-s); }
@@ -590,7 +596,7 @@ function after(was){ if(filled()){ const bad=ans.map((v,k)=>v&&inp[k]!==v?k:-1).
 $('bHint').onclick=()=>{ if(done) return; actx(); let k=sel; if(inp[k]===ans[k]||fixed(k)) k=curWord().cs.find(j=>inp[j]!==ans[j])??ans.findIndex((v,j)=>v&&inp[j]!==v); const was=filled();
   sel=k; inp[k]=ans[k]; hin.push(k); last=-1; SFX.put(); const w=curWord(); const nx=w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx; after(was); };
 $('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()-rst>3000){ rst=Date.now(); toast('もう一度おすと さいしょから'); return; } load(P.k,P.cur[P.k],true); };
-function win(){ done=true; const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1); const i=id(); P.st[i]=Math.max(P.st[i]||0,s); delete P.sv[i]; save(); report('clear',{lv:KS.indexOf(P.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
+function win(){ done=true; const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1); const i=id(); P.st[i]=Math.max(P.st[i]||0,s); delete P.sv[i]; save(); if(!TEST) report('clear',{lv:KS.indexOf(P.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
   showResult({winner:0,title:CN[P.k]+' '+(P.cur[P.k]+1)+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')}); }
 function nextQ(){ const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
 $('bAgain').textContent='つぎの問題'; $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
@@ -602,15 +608,21 @@ $('bList').onclick=()=>{actx();SFX.tap();listM(P.k);openM('mList')};
 const KWS=new Map(), ALLW=new Map(); // 言葉 → {ヒント, 出てくる問題}
 KS.forEach(k=>PZ[k].forEach((q,i)=>{ const g=[...q[0].replace(/\//g,'')]; KWS.set(q[1].map(c=>g[c]).join(''),k+i);
   q[2].forEach(t=>{ const [w,h]=t.split('|'); if(!ALLW.has(w)) ALLW.set(w,[]); ALLW.get(w).push([k+i,h]); }); }));
-function got(){ const s=new Set(); ALLW.forEach((a,w)=>{ if(a.some(x=>P.st[x[0]])) s.add(w); }); return s; }
+function got(){ const s=new Set(); ALLW.forEach((a,w)=>{ if(TEST||a.some(x=>P.st[x[0]])) s.add(w); }); return s; }
 const ROWS=['あいうえおぁぃぅぇぉ','かきくけこがぎぐげご','さしすせそざじずぜぞ','たちつてとだぢづでどっ','なにぬねの','はひふへほばびぶべぼぱぴぷぺぽ','まみむめも','やゆよゃゅょ','らりるれろ','わをん'];
 let zk='kw';
 function zukan(k){ zk=k; const G=got(), all=[...ALLW.keys()]; $('zkN').innerHTML=`あつめた言葉 <b>${G.size}</b> / ${all.length}`; $('zkBar').style.width=Math.max(G.size?2:0,G.size/all.length*100)+'%';
   const tabs=[['kw','あいことば'],...ROWS.map((r,i)=>[i,r[0]])]; $('zkT').innerHTML=tabs.map(t=>`<button data-z="${t[0]}" class="${String(t[0])===String(k)?'on':''}">${t[1]}</button>`).join('');
-  const L=k==='kw'?[...KWS.keys()].filter(w=>P.st[KWS.get(w)]):all.filter(w=>G.has(w)&&ROWS[k].includes(w[0])).sort((a,b)=>a.localeCompare(b,'ja')), T=k==='kw'?KWS.size:all.filter(w=>ROWS[k].includes(w[0])).length;
-  $('zkL').innerHTML=L.map(w=>`<div><b>${w}</b><span>${k==='kw'?MAME[w]:[...new Set(ALLW.get(w).filter(x=>P.st[x[0]]).map(x=>x[1]))].join('<br>')}</span></div>`).join('')+(L.length<T?`<p>まだ 見つけていない言葉が あと ${T-L.length}語</p>`:'<p>ぜんぶ 見つけたよ！</p>'); $('zkL').scrollTop=0; }
+  const L=k==='kw'?[...KWS.keys()].filter(w=>TEST||P.st[KWS.get(w)]):all.filter(w=>G.has(w)&&ROWS[k].includes(w[0])).sort((a,b)=>a.localeCompare(b,'ja')), T=k==='kw'?KWS.size:all.filter(w=>ROWS[k].includes(w[0])).length;
+  $('zkL').innerHTML=L.map(w=>`<div><b>${w}</b><span>${k==='kw'?MAME[w]:[...new Set(ALLW.get(w).filter(x=>TEST||P.st[x[0]]).map(x=>x[1]))].join('<br>')}</span></div>`).join('')+(L.length<T?`<p>まだ 見つけていない言葉が あと ${T-L.length}語</p>`:'<p>ぜんぶ 見つけたよ！</p>'); $('zkL').scrollTop=0; }
 $('zkT').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; actx();SFX.tap(); zukan(b.dataset.z==='kw'?'kw':+b.dataset.z); };
 ['bZukan','bZukan2'].forEach(i=>$(i).onclick=()=>{ actx();SFX.tap(); closeM('mList'); zukan(zk); openM('mZukan'); });
+if(TEST){ document.body.classList.add('test'); const b=document.createElement('div'); b.id='tBar';
+  b.innerHTML='<small>テスト用：全100問えらべます（記録は別・コインなし）</small><button data-t="p">◀ 前</button><button data-t="a">答えを見る</button><button data-t="f">答えを入れる</button><button data-t="n">次 ▶</button>';
+  document.querySelector('.app .hud').before(b);
+  const mv=n=>{ let k=KS.indexOf(P.k), i=P.cur[P.k]+n; if(i<0){ k=(k+KS.length-1)%KS.length; i=PZ[KS[k]].length-1; } else if(i>=PZ[P.k].length){ k=(k+1)%KS.length; i=0; } load(KS[k],i); };
+  b.onclick=e=>{ const t=e.target.closest('button'); if(!t) return; actx(); SFX.tap(); const a=t.dataset.t;
+    if(a==='p') mv(-1); else if(a==='n') mv(1); else if(a==='f'){ if(!done){ inp=ans.slice(); win(); } } else { showA=!showA; t.textContent=showA?'答えをかくす':'答えを見る'; draw(); if(showA) toast('下の ヒント一覧に 答えを出したよ'); } }; }
 function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); MCTut.mark(GID); load('e',0,true); const key=c=>`#kana [data-c="${c}"]`;
   const inS=(c,k,t,x)=>({t,x,hole:key(c),ok:key(c),tap:true,light:true,when:()=>inp[k]===c});
   MCTut.start([{t:'ヒントから 言葉を あてよう',x:'黄色い マスに 入る 言葉の ヒントだよ。3文字で「いっしょに くらす 人たち」…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
@@ -622,7 +634,7 @@ function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.
 $('hpStars').innerHTML='<b>★の もらいかた</b>'+MCTut.stars(STARS,SNOTE);
 MCTut.again('#mHelp .acts',tut);
 if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0,h:0,t:0}; }
-load(P.k,P.cur[P.k]); if(!MCTut.done(GID)) setTimeout(tut,350);
+load(P.k,P.cur[P.k]); if(!TEST&&!MCTut.done(GID)) setTimeout(tut,350);
 
 
 
