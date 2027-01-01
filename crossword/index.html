@@ -348,6 +348,7 @@ html body[data-vt=neon] #nowT{background:none;border:11px solid transparent;bord
 html body[data-vt=neon] #now button{background:url(img/x_arrow.webp) center/100% 100% no-repeat}
 html body[data-vt=neon] .app .kana button{background:none;border-image:url(img/x_key.webp) 26 fill/8px!important;color:#8ff6ff}html body[data-vt=neon] .app .kana button.fn{border-image-source:url(img/x_sp.webp)!important;color:#fff!important;background:none!important}html body[data-vt=neon] .app .kana button:active{border-image-source:url(img/x_down.webp)!important}
 #mnHe{grid-column:1/-1;width:calc(50% - 4px)!important;padding:0 2.5% .75% 15%!important}
+#mHelp .tb{display:grid;gap:8px;margin:0 0 12px}#mHelp .tb .btn{width:100%}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
@@ -366,7 +367,7 @@ html body[data-vt=neon] .app .kana button{background:none;border-image:url(img/x
 <div class="modal" id="mMenu"><div class="tt"><img class="lg" src="img/logo.webp" alt="コロン＆ムーンのクロスワード" width="860" height="294"><div class="mn"><button id="mnDay" class="w1"></button><div id="mnWk"></div><button id="mnGo" class="w1"></button><button id="mnLi"><b>問題をえらぶ</b></button><button id="mnZu"><b>ことば図鑑</b></button><button id="mnHe"><b>あそびかた</b></button></div><button id="mnHome">ゲームセンターへもどる</button></div></div>
 <div class="modal" id="mList"><div class="card"><h2>📋 問題一覧</h2><div class="lvRow" id="lkRow" style="margin:0 0 10px"></div><div class="qg" id="qg"></div><div class="acts"><button class="btn c" id="bZukan2">ことば図鑑</button><button class="btn g" data-close="mList">とじる</button></div></div></div>
 <div class="modal" id="mZukan"><div class="card"><h2>ことば図鑑</h2><div id="zkN"></div><div class="zkB"><i id="zkBar"></i></div><div id="zkT"></div><div id="zkL"></div><div class="acts"><button class="btn g" data-close="mZukan">とじる</button></div></div></div>
-<div class="modal" id="mHelp"><div class="card help"><h2>📖 クロスワード</h2><p>ヒントを読んで、白いマスに ひらがなを入れよう。たて・よこの言葉が全部そろえばクリア！</p>
+<div class="modal" id="mHelp"><div class="card help"><h2>📖 クロスワード</h2><div class="tb"><button class="btn g" id="bTut">チュートリアルを やってみる</button><button class="btn c" id="bTutK">「が・っ」の 入れかたを れんしゅう</button></div><p>ヒントを読んで、白いマスに ひらがなを入れよう。たて・よこの言葉が全部そろえばクリア！</p>
 <p>👆 マスかヒントをタップ → 下の文字ボタンで入力。1つの言葉がうまると、次の言葉へ進みます。同じマスをもう一度タップすると、たて／よこが切りかわります。</p>
 <p>「が・ぱ・っ」などは、「か・は・つ」を入れてから「゛゜」か「小」をおします（「ふつう」から上のコース）。</p>
 <p>ピンクの丸のマスをならべると「あいことば」になるよ。</p>
@@ -602,7 +603,8 @@ function load(k,i,fresh,m){ stopAdv(); m=m||''; cu={k,i,m,dn:dayNo()}; if(!m){ P
     if(sd){ const cs=[]; for(let j=p;j<R*C&&ans[j];j+=C) cs.push(j); words.push({d:'d',no,cs,w:cs.map(j=>ans[j]).join('')}); } }
   words.sort((a,b)=>a.d===b.d?a.no-b.no:a.d<b.d?-1:1);
   const f=words.find(w=>w.cs.some(c=>!inp[c]))||words[0]; dir=f.d; sel=f.cs.find(c=>!inp[c])??f.cs[0]; last=-1; done=false; rst=0;
-  document.body.classList.toggle('big',C>4); pad(); draw(); scrollTo(0,0); if(!MCTut.on) setTimeout(()=>sayText(1,'わかるかな？'),300); }
+  document.body.classList.toggle('big',C>4); pad(); draw(); scrollTo(0,0); if(!MCTut.on) setTimeout(()=>sayText(1,'わかるかな？'),300);
+  if(k!=='e'&&!TEST&&!MCTut.on&&!store.get('kb2')){ const me=cu; setTimeout(()=>{ if(cu===me&&!MCTut.on&&!document.querySelector('.modal.show')) tutKeys(); },500); } }
 function pad(){ const el=$('kana'); el.classList.toggle('full',cu.k!=='e'); let h='';
   if(cu.k==='e'){ const own=[...new Set(ans.filter(Boolean))], pool=[...new Set(PZ.e.flatMap(q=>[...q[0].replace(/[#\/]/g,'')]))].filter(c=>!own.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.max(0,17-own.length));
     h=[...own,...pool].sort((a,b)=>a.localeCompare(b,'ja')).map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button class="fn" data-f="del">けす</button>'; }
@@ -630,13 +632,14 @@ function step(n){ if(done) return; actx();SFX.tap(); const L=words.length; let i
 $('bPrev').onclick=()=>step(-1); $('bNext').onclick=()=>step(1);
 function tap(k){ if(done) return; stopAdv(); actx(); SFX.tap(); last=-1; if(k===sel){ const o=words.find(w=>w.d!==curWord().d&&w.cs.includes(k)); if(o) dir=o.d; } else { sel=k; const w=curWord(); dir=w.d; } draw(); }
 function keep(){ P.sv[id()]={i:inp.map(v=>v||''),h:hin,m:miss,d:cu.dn}; save(); }
-function put(c){ flushAdv(); const was=filled(); if(fixed(sel)){ toast('ひらいた文字は かえられないよ'); return; }
+function put(c){ flushAdv(); if(tutL&&c!==ans[sel]){ SFX.ng(); toast('ちがうみたい。ヒントを もう一度 読んでね'); return; } const was=filled(); if(fixed(sel)){ toast('ひらいた文字は かえられないよ'); return; }
   const w=curWord(), had=inp[sel]; dir=w.d; inp[sel]=c; last=sel; SFX.put(); const i=w.cs.indexOf(sel);
   // 入れなおしの時は となりへ。あいているマスが なくなったら 少し待って 次の言葉へ（゛゜・小を おす時間）
   const nx=had?w.cs.slice(i+1).find(j=>!fixed(j)):w.cs.slice(i+1).find(j=>!inp[j])??w.cs.find(j=>!inp[j]); if(nx!=null) sel=nx;
   after(was); if(!had&&nx==null) goNext(w); }
+let tutL=false, tutA=false, tutBack=null; // 案内中：まちがえた文字を 止める／自動で次の言葉へ／もどる先
 let adv=null; function stopAdv(){ if(adv){ clearTimeout(adv.t); adv=null; } }
-function goNext(w){ stopAdv(); if(done||MCTut.on||filled()) return; adv={w,t:setTimeout(()=>{ flushAdv(); },cu.k==='e'?450:grp(inp[last]||'').length>1?1000:450)}; }
+function goNext(w){ stopAdv(); if(done||(MCTut.on&&!tutA)||filled()) return; adv={w,t:setTimeout(()=>{ flushAdv(); },cu.k==='e'?450:grp(inp[last]||'').length>1?1000:450)}; }
 function flushAdv(){ if(!adv) return; const w=adv.w; stopAdv(); if(done||filled()) return; const L=words.length; let i=words.indexOf(w); do i=(i+1)%L; while(words[i].cs.every(c=>inp[c])); const k=last; goWord(words[i]); last=k; }
 const DK=GR.filter(g=>'かきくけこさしすせそたちてとはひふへほ'.includes(g[0])).concat('つづ'), SM=['つっ','やゃ','ゆゅ','よょ','あぁ','いぃ','うぅ','えぇ','おぉ'];
 function conv(t){ const k=last>=0?last:sel; const c=inp[k]; if(!c||fixed(k)){ toast('先に文字を入れてね'); return; }
@@ -657,10 +660,10 @@ $('bReset').onclick=()=>{ actx();SFX.tap(); if(!done&&inp.some(v=>v)&&Date.now()
 function win(){ done=true; stopAdv(); const n0=got().size; const s=1+(hin.length?0:1)+(miss?0:1), day=cu.m==='day'; let ex='';
   delete P.sv[id()]; if(day){ P.dw[cu.k+cu.i]=1; ex=winDay(s); } else P.st[id()]=Math.max(P.st[id()]||0,s);
   save(); if(!TEST) report('clear',{lv:KS.indexOf(cu.k)+1,stars:s}); SFX.win(); confetti(['📝','🐾','✨']); draw();
-  $('bAgain').textContent=day?'コースの問題へ':'つぎの問題';
+  $('bAgain').textContent=tutBack?'もとの問題へ':day?'コースの問題へ':'つぎの問題';
   showResult({winner:0,title:(day?'きょうの1問':CN[cu.k]+' '+(cu.i+1))+' クリア！',score:'',msg:'★'.repeat(s)+'☆'.repeat(3-s),extra:ex+`<div class="kwR">あいことばは<br><b>「${kwW}」</b><br>${MAME[kwW]||H[kwW]}</div>`+(got().size>n0?`<div class="newW">ことば図鑑に ${got().size-n0}語 ふえたよ</div>`:'')+(s<3?'<button class="btn c" id="bRetry">もう一度 ★3をめざす</button>':'')});
   const b=$('bRetry'); if(b) b.onclick=()=>{ actx();SFX.tap(); closeM('mRes'); load(cu.k,cu.i,true,cu.m); }; }
-function nextQ(){ if(cu.m==='day') return load(P.k,P.cur[P.k]); const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
+function nextQ(){ if(tutBack){ const b=tutBack; tutBack=null; return load(b.k,b.i); } if(cu.m==='day') return load(P.k,P.cur[P.k]); const n=P.cur[P.k]+1; if(n<PZ[P.k].length) load(P.k,n); else { listM(KS[(KS.indexOf(P.k)+1)%KS.length]); openM('mList'); toast(CN[P.k]+'コースを ぜんぶクリア！'); } }
 $('bAgain').onclick=()=>{closeM('mRes');nextQ()};
 // ---- きょうの1問：曜日で むずかしさが かわる。日付から 決まるので みんな同じ問題
 function dayNo(){ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); }
@@ -689,7 +692,7 @@ let fromT=false; ['mnLi','mnZu','mnHe'].forEach(i=>$(i).addEventListener('click'
 $('bMenu').onclick=()=>{ actx();SFX.tap(); menu(); }; $('stBox').onclick=()=>{ actx();SFX.tap(); menu(); };
 function listM(k){ lvRow($('lkRow'),KS.map(c=>CN[c]),KS.indexOf(k),null,j=>listM(KS[j]));
   $('qg').innerHTML=PZ[k].map((_,i)=>{ const u=unlocked(k,i),s=P.st[k+i]; return `<button data-i="${i}" class="${s?'ok':''} ${u?'':'lk'} ${!cu.m&&k===P.k&&i===P.cur[k]?'cur':''}">${i+1}<small>${!u?'🔒':s?'★'.repeat(s)+'☆'.repeat(3-s):P.sv[k+i]?'とちゅう':'　'}</small></button>`; }).join('');
-  $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; actx(); if(!unlocked(k,i)){toast('前の問題をクリアすると あくよ');return} SFX.tap(); closeM('mList'); load(k,i); if(k!=='e'&&!store.get('kb')){ store.set('kb',1); toast('「が」は「か」のあと「゛゜」、「っ」は「つ」のあと「小」'); } }); }
+  $('qg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; actx(); if(!unlocked(k,i)){toast('前の問題をクリアすると あくよ');return} SFX.tap(); closeM('mList'); load(k,i); }); }
 $('bList').onclick=()=>{actx();SFX.tap();listM(P.k);openM('mList')};
 // ことば図鑑：クリアした問題の 言葉（あいことばも）が たまる。記録は ★の記録（P.st）から 数えるので 別に 保存しない
 const KWS=new Map(), ALLW=new Map(); // 言葉 → {ヒント, 出てくる問題}
@@ -710,16 +713,43 @@ if(TEST){ document.body.classList.add('test'); const b=document.createElement('d
   const mv=n=>{ let k=KS.indexOf(P.k), i=P.cur[P.k]+n; if(i<0){ k=(k+KS.length-1)%KS.length; i=PZ[KS[k]].length-1; } else if(i>=PZ[P.k].length){ k=(k+1)%KS.length; i=0; } load(KS[k],i); };
   b.onclick=e=>{ const t=e.target.closest('button'); if(!t) return; actx(); SFX.tap(); const a=t.dataset.t;
     if(a==='p') mv(-1); else if(a==='n') mv(1); else if(a==='f'){ if(!done){ inp=ans.slice(); win(); } } else { showA=!showA; t.textContent=showA?'答えをかくす':'答えを見る'; draw(); if(showA) toast('下の ヒント一覧に 答えを出したよ'); } }; }
-function tut(){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); MCTut.mark(GID); load('e',0,true); const key=c=>`#kana [data-c="${c}"]`;
-  const inS=(c,k,t,x)=>({t,x,hole:key(c),ok:key(c),tap:true,light:true,when:()=>inp[k]===c});
-  MCTut.start([{t:'ヒントから 言葉を あてよう',x:'黄色い マスに 入る 言葉の ヒントだよ。3文字で「いっしょに くらす 人たち」…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
-    inS('か',0,'「か」を おそう','黄色の こい マスに 文字が 入るよ。'),inS('ぞ',1,'つぎは「ぞ」','じどうで となりの マスに うごくよ。'),inS('く',2,'さいごは「く」',''),
-    {t:'たてと よこは つながっているよ',x:'「ぞ」は、たての 言葉の 1文字目にも なっているね。この マスを タップしてみよう。',hole:'#bd [data-k="1"]',ok:'#bd [data-k="1"]',tap:true,light:true,when:()=>sel===1},
-    {t:'もう一度 タップ',x:'おなじ マスを 2回 タップすると、<b>よこ</b>と <b>たて</b>が いれかわるよ。',hole:'#bd [data-k="1"]',ok:'#bd [data-k="1"]',tap:true,light:true,when:()=>curWord().d==='d'},
-    {t:'ピンクの 丸は「あいことば」',x:'丸の ついた マスの 文字を ならべると、かくれた 言葉が 出てくるよ。',hole:'#kwBar',btn:'わかった'},
-    {t:'★を 3つ とるには？',x:MCTut.stars(STARS,SNOTE),btn:'つづきを あそぶ'}],{end:()=>draw()}); }
+// ---- チュートリアル：1問目を 1つずつ 実際に おしながら さいごまで とく
+const KEY=c=>`#kana [data-c="${c}"]`, press=(c,t,x,when)=>({t,x,hole:KEY(c),ok:KEY(c),tap:true,light:true,when});
+const shut=()=>document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+function tut(){ shut(); fromT=false; const again=MCTut.done(GID)&&(Object.keys(P.st).length>0||P.k!=='e'||P.cur.e>0); tutBack=again?{k:P.k,i:P.cur[P.k]}:null; MCTut.mark(GID); load('e',0,true); tutL=true; tutA=false;
+  const on=(c,k,t,x)=>press(c,t,x||'',()=>inp[k]===c);
+  const cell='#bd [data-k="1"]';
+  // 自分で 考える 言葉：ちがう文字は 入らないので、ヒントを 読んで えらべばよい
+  const self=(t,w,cs)=>({t,x:()=>`「${H[w]}」<br>（${w.length}文字。まちがえても だいじょうぶ）`,hole:'#kana',ok:'#kana [data-c]',light:true,when:()=>cs.every(k=>inp[k]===ans[k])});
+  MCTut.start([
+    {t:'クロスワードへ ようこそ！',x:'1問目を いっしょに といてみよう。1つずつ おしていけば だいじょうぶ！',btn:'はじめる'},
+    {t:'まず ヒントを 読もう',x:'いま 黄色の 3マスの ヒントだよ。「いっしょに くらす 人たち」で 3文字…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
+    on('か',0,'「か」を おそう','こい黄色の マスに 入るよ。'),on('ぞ',1,'つぎは「ぞ」','となりの マスに 自動で うごいたね。'),on('く',2,'さいごは「く」'),
+    {t:'たてと よこは つながっているよ',x:'「ぞ」から 下に のびる 言葉も あるよ。この マスを タップ！',hole:cell,ok:cell,tap:true,light:true,when:()=>sel===1},
+    {t:'もう一度 タップ',x:'おなじ マスを もう一度 タップすると、<b>よこ</b>から <b>たて</b>に かわるよ。',hole:cell,ok:cell,tap:true,light:true,when:()=>curWord().d==='d'},
+    {t:'たての ヒントに かわったね',x:'「ゆかを ふくときに 使う布」で、「ぞ」から はじまる 4文字…こたえは <b>ぞうきん</b>！',hole:'#nowT',btn:'入れてみる',enter:()=>goWord(curWord())},
+    on('う',5,'「う」を おそう'),on('き',9,'つぎは「き」'),on('ん',13,'さいごは「ん」'),
+    {t:'つぎの ヒントへ',x:'<b>▶</b>を おすと、まだ うまっていない 言葉に うつるよ。',hole:'#bNext',ok:'#bNext',tap:true,light:true,when:()=>sel===6},
+    {t:'1文字目は もう わかっているね',x:'「原っぱに 生えている、みどりのもの」。「く」から はじまる 2文字…<b>くさ</b>！',hole:'#nowT',btn:'入れてみる',enter:()=>{ tutA=true; }},
+    on('さ',6,'「さ」を おそう','言葉が うまると、つぎからは 自動で 次の ヒントへ すすむよ。'),
+    {t:'ピンクの 丸は「あいことば」',x:'丸の ついた マスの 文字が ここに ならぶよ。ぜんぶ とくと、かくれた 言葉が 出てくる！',hole:'#kwBar',btn:'わかった'},
+    {t:'こまったら「1文字ひらく」',x:'えらんでいる マスの こたえが わかるよ。使うと ★が 1つ へるので、いまは 使わずに いこう。',hole:'#bHint',btn:'わかった'},
+    self('ここからは 自分で！','ぎん',[7,11]),self('いいちょうし！','あか',[8,12]),self('さいごの 1文字！','かんじ',[14]),
+    ...MCTut.starSteps(()=>$('mRes').classList.contains('show'),STARS,SNOTE)],
+    {end:sk=>{ tutL=tutA=false; if(sk&&!done&&tutBack){ const b=tutBack; tutBack=null; load(b.k,b.i); } else if(!done) goWord(curWord()); }}); }
+// 五十音ボタンの れんしゅう（「ふつう」から上の コースを はじめて ひらいた時に 1回）
+function tutKeys(force){ const w=words.find(w=>w.cs.filter(c=>!inp[c]).length>1); store.set('kb2',1); if(!w||(!force&&Object.keys(P.st).some(x=>x[0]!=='e'))) return; goWord(w);
+  const kk=[], add=()=>{ if(last>=0&&!kk.includes(last)) kk.push(last); return true; }, f=(n,t,x,when)=>({t,x,hole:`#kana [data-f=${n}]`,ok:`#kana [data-f=${n}]`,tap:true,light:true,when});
+  const is=c=>()=>last>=0&&inp[last]===c&&add();
+  MCTut.start([{t:'ここからは 五十音ボタン！',x:'「が」や「っ」の 入れかたを、1回だけ れんしゅう しよう。',hole:'#kana',btn:'やってみる'},
+    press('か','「が」を 入れるには、まず「か」','',is('か')),f('dk','つぎに「゛゜」','もう一度 おすと、もとに もどるよ。「は」は「ば」→「ぱ」と かわるよ。',is('が')),
+    press('つ','小さい「っ」は、まず「つ」','',is('つ')),f('sm','つぎに「小」','「ゃ・ゅ・ょ」も おなじだよ。',is('っ')),
+    f('del','「けす」で 1文字ずつ けせるよ','れんしゅうの 文字を 2つとも けしてみよう。',()=>kk.every(c=>!inp[c])),
+    {t:'じゅんび できたね！',x:'それでは、ヒントを 読んで といてみよう。',btn:'はじめる'}],
+    {end:()=>{ kk.forEach(c=>{ if(!fixed(c)) inp[c]=''; }); keep(); goWord(w); if(tutBack){ const b=tutBack; tutBack=null; load(b.k,b.i); } }}); }
 $('hpStars').innerHTML='<b>★の もらいかた</b>'+MCTut.stars(STARS,SNOTE);
-MCTut.video('#mHelp .card','crossword','はじめての もんだいの ようす',()=>{ fromT=false; tut(); });
+$('bTut').onclick=()=>{ actx();SFX.tap(); tut(); };
+$('bTutK').onclick=()=>{ actx();SFX.tap(); shut(); fromT=false; store.set('kb2',1); if(cu.k==='e'){ tutBack={k:P.k,i:P.cur[P.k]}; load('n',P.cur.n); } tutKeys(true); };
 if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0,h:0,t:0}; }
 load(P.k,P.cur[P.k]); if(!TEST) menu();
 // 色の画像を 先に よんでおく（はじめて 入力した時の ちらつき防止）
