@@ -330,7 +330,7 @@ html body #now{margin-top:5px;align-items:center}html body #now button{width:44p
 html body #nowT{border-radius:0;min-height:60px;padding:0 4px;align-self:stretch}
 html body .app .kana button,html body .app .kana button.fn{border-width:7px!important;border-style:solid!important;border-color:transparent!important}html body .app .kana.full button{border-width:6px!important;height:36px}
 html body[data-vt=natural] #bd{background:url(img/n_frame.webp) center/100% 100% no-repeat;border:0;padding:5.6%}
-html body[data-vt=natural] .app .xc{background:url(img/n_c.webp) center/100% 100% no-repeat;color:#4a2e1c}html body[data-vt=natural] .app .xc i{color:#8a6237}html body[data-vt=natural] .app .xc.bk{background-image:url(img/n_bk.webp)}html body[data-vt=natural] .app .xc.word{background-image:url(img/n_word.webp)}html body[data-vt=natural] .app .xc.sel{background-image:url(img/n_sel.webp)}html body[data-vt=natural] .app .xc.ht{color:#2f5f8f}html body[data-vt=natural] .app .xc.bad{background-image:url(img/n_bad.webp);color:#c02a2a}html body[data-vt=natural] .app .xc.ok{background-image:url(img/n_ok.webp);color:#235a86}
+html body[data-vt=natural] .app .xc{background:url(img/n_c.webp) center/100% 100% no-repeat;color:#4a2e1c}html body[data-vt=natural] .app .xc i{color:#8a6237}html body[data-vt=natural] .app .xc.bk{background-image:url(img/n_bk.webp)}html body[data-vt=natural] .app .xc.word{background-image:url(img/n_word2.webp)}html body[data-vt=natural] .app .xc.sel{background-image:url(img/n_sel2.webp)}html body[data-vt=natural] .app .xc.ht{color:#2f5f8f}html body[data-vt=natural] .app .xc.bad{background-image:url(img/n_bad.webp);color:#c02a2a}html body[data-vt=natural] .app .xc.ok{background-image:url(img/n_ok.webp);color:#235a86}
 html body[data-vt=natural] #kwBar{border:7px solid transparent;border-image:url(img/n_bar.webp) 40 fill/9px;color:#5a3420}html body[data-vt=natural] #kwBar b{background:url(img/n_hole.webp) center/100% 100% no-repeat;color:#4a2e1c}html body[data-vt=natural] #kwBar.ok b{color:#c9405f}
 html body[data-vt=natural] #nowT{background:none;border:11px solid transparent;border-image:url(img/n_hint.webp) 28 fill/12px;color:#4a2e1c}html body[data-vt=natural] #nowT small{color:#8a6237}
 html body[data-vt=natural] #now button{background:url(img/n_arrow.webp) center/100% 100% no-repeat}
@@ -349,6 +349,7 @@ html body[data-vt=neon] #now button{background:url(img/x_arrow.webp) center/100%
 html body[data-vt=neon] .app .kana button{background:none;border-image:url(img/x_key.webp) 26 fill/8px!important;color:#8ff6ff}html body[data-vt=neon] .app .kana button.fn{border-image-source:url(img/x_sp.webp)!important;color:#fff!important;background:none!important}html body[data-vt=neon] .app .kana button:active{border-image-source:url(img/x_down.webp)!important}
 #mnHe{grid-column:1/-1;width:calc(50% - 4px)!important;padding:0 2.5% .75% 15%!important}
 #mHelp .tb{display:grid;gap:8px;margin:0 0 12px}#mHelp .tb .btn{width:100%}
+html body[data-vt=natural] #clues div.on{background:#d3eabb}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3"><link rel="icon" type="image/png" href="../icons/favicon-48.png?v=3"><meta name="theme-color" content="#56705A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ゲームセンター"><script src="../coins.js"></script><style id="noHome">html body .app #homeBtn,html body .app .homeBtn{display:none!important}</style><script src="../sfx.js"></script></head>
 <body data-vt="natural"><div class="app">
 <div id="bgLayer"></div><button class="vtBtn" id="vtBtn">🎨 スキン</button><a class="homeBtn" id="homeBtn" href="../">🏠 ホーム</a>
@@ -723,8 +724,8 @@ function tut(){ shut(); fromT=false; const again=MCTut.done(GID)&&(Object.keys(P
   const self=(t,w,cs)=>({t,x:()=>`「${H[w]}」<br>（${w.length}文字。まちがえても だいじょうぶ）`,hole:'#kana',ok:'#kana [data-c]',light:true,when:()=>cs.every(k=>inp[k]===ans[k])});
   MCTut.start([
     {t:'クロスワードへ ようこそ！',x:'1問目を いっしょに といてみよう。1つずつ おしていけば だいじょうぶ！',btn:'はじめる'},
-    {t:'まず ヒントを 読もう',x:'いま 黄色の 3マスの ヒントだよ。「いっしょに くらす 人たち」で 3文字…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
-    on('か',0,'「か」を おそう','こい黄色の マスに 入るよ。'),on('ぞ',1,'つぎは「ぞ」','となりの マスに 自動で うごいたね。'),on('く',2,'さいごは「く」'),
+    {t:'まず ヒントを 読もう',x:'いま 色の ついた 3マスの ヒントだよ。「いっしょに くらす 人たち」で 3文字…こたえは <b>かぞく</b>！',hole:'#nowT',btn:'入れてみる'},
+    on('か',0,'「か」を おそう','いちばん こい色の マスに 入るよ。'),on('ぞ',1,'つぎは「ぞ」','となりの マスに 自動で うごいたね。'),on('く',2,'さいごは「く」'),
     {t:'たてと よこは つながっているよ',x:'「ぞ」から 下に のびる 言葉も あるよ。この マスを タップ！',hole:cell,ok:cell,tap:true,light:true,when:()=>sel===1},
     {t:'もう一度 タップ',x:'おなじ マスを もう一度 タップすると、<b>よこ</b>から <b>たて</b>に かわるよ。',hole:cell,ok:cell,tap:true,light:true,when:()=>curWord().d==='d'},
     {t:'たての ヒントに かわったね',x:'「ゆかを ふくときに 使う布」で、「ぞ」から はじまる 4文字…こたえは <b>ぞうきん</b>！',hole:'#nowT',btn:'入れてみる',enter:()=>goWord(curWord())},
@@ -753,7 +754,7 @@ $('bTutK').onclick=()=>{ actx();SFX.tap(); shut(); fromT=false; store.set('kb2',
 if(!PZ[P.k]||!PZ[P.k][P.cur[P.k]]||!unlocked(P.k,P.cur[P.k])){ P.k='e'; P.cur={e:0,n:0,h:0,t:0}; }
 load(P.k,P.cur[P.k]); if(!TEST) menu();
 // 色の画像を 先に よんでおく（はじめて 入力した時の ちらつき防止）
-const pre=()=>{ const v={retro:'r',neon:'x'}[document.body.dataset.vt]||'n'; ['c','word','sel','bk','bad','ok','key','down','sp','arrow','hint','bar','hole'].forEach(n=>{ new Image().src=`img/${v}_${n}.webp`; }); }; pre(); new MutationObserver(pre).observe(document.body,{attributes:true,attributeFilter:['data-vt']});
+const pre=()=>{ const v={retro:'r',neon:'x'}[document.body.dataset.vt]||'n'; ['c','word','sel','bk','bad','ok','key','down','sp','arrow','hint','bar','hole'].forEach(n=>{ new Image().src=`img/${v}_${n}${v==='n'&&(n==='word'||n==='sel')?2:''}.webp`; }); }; pre(); new MutationObserver(pre).observe(document.body,{attributes:true,attributeFilter:['data-vt']});
 
 
 
