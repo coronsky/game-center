@@ -2,6 +2,9 @@
 .tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button,.sts button{flex:1;border:2px solid #e2cfb2;background:#fffaf1;border-radius:12px;padding:8px 2px;font:inherit;font-weight:900;font-size:15px;color:#5a3d2b;cursor:pointer}.tabs button.on,.sts button.on{background:#56705a;border-color:#3f5643;color:#fff}
 .sts{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:8px}.sts button{padding:4px 0;font-size:14px;border-radius:9px;line-height:1.1}.sts small{display:block;font-size:8px;color:#d9961a;height:9px;letter-spacing:-1px}.sts .on small{color:#ffe08a}
 body{overflow-x:hidden}.crs{display:flex;gap:5px;margin-bottom:6px}.crs button{flex:1;border:2px solid #e2cfb2;background:#fffaf1;border-radius:99px;padding:3px 0;font:inherit;font-weight:900;font-size:12px;color:#7a5638;cursor:pointer}.crs button.on{background:#f0b429;border-color:#d9961a;color:#fff}.dfs{display:grid;gap:8px;margin:10px 0}.dfs .btn{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}.dfs small{display:block;font-size:11px;font-weight:700;opacity:.9}.dfs i{font-style:normal;font-size:12px;white-space:nowrap}
+#dy{display:none;background:#fffaf1;border:2px solid #e2cfb2;border-radius:12px;padding:7px 10px;margin-bottom:8px;font-size:13px;font-weight:900;text-align:center;line-height:1.5}#dy b{color:#c2410c;font-size:16px}body.day #dy{display:block}body.day .crs,body.day .sts{display:none!important}.row.oJ{gap:6px;flex-wrap:nowrap}.row.oJ .btn{font-size:13px;padding:10px 9px;white-space:nowrap}#an img{height:1.1em;vertical-align:-2px}
+.hb{position:absolute;left:0;bottom:0;z-index:3;border:4px solid #ff7a1a;border-radius:14px;box-sizing:border-box;pointer-events:none;box-shadow:0 0 10px 2px rgba(255,140,40,.8);animation:hb .6s ease-in-out infinite alternate}@keyframes hb{to{opacity:.55}}.hb i{position:absolute;left:50%;top:50%;font-style:normal;font-weight:900;font-size:24px;color:#fff;background:#ff7a1a;border-radius:99px;padding:2px 12px;transform:translate(-50%,-50%);white-space:nowrap}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:56vh;overflow:auto;margin:8px 0 12px}.gb button{border:2px solid #e2cfb2;background:#fff;border-radius:14px;padding:5px 2px;font:inherit;font-size:11px;font-weight:900;color:#5a3d2b}.gb img{width:54px;display:block;margin:0 auto}.gb .q img{filter:brightness(0) opacity(.25)}.gb em{font-style:normal;color:#e0527c;letter-spacing:1px;display:block}
 #tray{position:relative;margin:0 auto;border-radius:14px;background:repeating-linear-gradient(0deg,#e9c893 0 22px,#e3bf86 22px 44px);border:8px solid #a9743f;box-shadow:inset 0 0 0 2px #7d5127,inset 0 3px 10px rgba(90,50,10,.4),0 4px 0 #7d5127;padding:7px;touch-action:none;box-sizing:content-box}
 #area{position:relative;margin:0 auto}
 #grid{position:absolute;border-radius:12px;background:rgba(255,250,235,.5);transition:width .22s,height .22s,left .22s,bottom .22s}#grid.clip{overflow:hidden}
@@ -24,24 +27,26 @@ body[data-m=d] .row{margin-top:22px}.ck.want .tl{box-shadow:0 0 0 2.5px #ff5f8a,
 #ov{position:fixed;inset:0;background:rgba(40,25,15,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}#ov.show{display:flex}#ov .bx{background:#fffaf1;border:3px solid #e2cfb2;border-radius:22px;padding:18px;max-width:340px;width:100%;text-align:center}#ov h2{margin:0 0 6px;font-size:21px}#ov p{font-size:14px;line-height:1.7;margin:6px 0 12px;text-align:left}#ov p.c{text-align:center}#ov .s3{font-size:34px;color:#f0a818;letter-spacing:4px}#ov img.d{width:96px}
 .top{gap:6px}.top a{flex:none}.top h1{font-size:min(16px,4vw);white-space:nowrap}.top .tag,#hp{white-space:nowrap}#hp{padding:7px 8px!important}body[data-m=j] .oD,body[data-m=d] .oJ{display:none!important}.row .btn{font-size:14px;padding:10px 12px}
 .lg{display:grid;grid-template-columns:46px 1fr;gap:6px 8px;align-items:center;text-align:left;font-size:13px;margin:8px 0}.lg i{font-style:normal}.lg .ck{position:static;width:46px;height:46px}</style></head><body data-m="j"><div class="wrap"><div class="top"><a href="../">ラボ</a><h1>ワンコの和菓子やさん </h1><span class="tag">叩き台</span><button class="btn sub" id="hp" style="padding:7px 10px;font-size:12px">あそびかた</button></div>
-<div class="tabs"><button id="tJ">じっくり 30面</button><button id="tD">どんどん</button></div>
-<div class="crs oJ" id="crs"></div><div class="sts oJ" id="sts"></div>
+<div class="tabs"><button id="tJ">じっくり</button><button id="tY">きょう</button><button id="tD">どんどん</button></div>
+<div id="dy"></div><div class="crs oJ" id="crs"></div><div class="sts oJ" id="sts"></div>
 <div class="info oJ"><div>つかった手<b id="mv">0</b></div><div>★3は<b id="m3"></b></div><div>のこりの手<b id="ml"></b></div></div>
 <div class="info oD"><div>スコア<b id="sc">0</b></div><div>とどけた<b id="cn">0</b></div><div>はやさ<b id="lv">1</b></div><div>ベスト<b id="bs">0</b></div></div>
 <div id="nx" class="oD"><span id="nd"></span><div class="l" id="nl"></div><button class="btn sub" id="rush">すぐ 作る</button></div>
 <div id="rq" class="oD"><div id="ri"></div><div class="bb"><div id="rk"></div><span id="rt"></span><em id="rb">+300</em></div></div>
 <div id="tm" class="oD"><i></i></div>
 <div id="tray"><div id="area"><div id="grid"></div></div><div id="al"></div><div id="fx"></div></div>
-<div class="row oJ"><button class="btn" id="un">1手もどす</button><button class="btn" id="re">さいしょから</button><button class="btn sub" id="an">お手本</button></div>
+<div class="row oJ"><button class="btn" id="un">1手もどす</button><button class="btn" id="re">さいしょから</button><button class="btn sub" id="hi">ヒント</button><button class="btn sub" id="an"></button></div>
 <div class="row oD"><button class="btn" id="ps">一時停止</button><button class="btn" id="rs">さいしょから</button></div>
 <div class="msg" id="m" style="margin-top:8px"></div>
 </div><div id="ov"><div class="bx" id="bx"></div></div>
-<script src="../../sfx.js"></script><script>
+<script src="../../sfx.js"></script><script src="../../coins.js"></script><script>
 const $=i=>document.getElementById(i),KEY='mcwg_v1',MAX=7,wait=t=>new Promise(r=>setTimeout(r,t));
 let P={st:{},best:0};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+P.u=P.u||{};P.own=P.own||{};P.gu=P.gu||{};P.dy=P.dy||{last:0,n:0,best:0,st:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},S=(n,...a)=>{try{SFX[n]&&SFX[n](...a)}catch(e){}};
 // 和菓子（仮の絵）：0たい焼き 1桜もち 2草もち 3三色だんご 4どら焼き
-const NM=['たい焼き','桜もち','草もち','三色だんご','どら焼き'],IM=k=>'../../mastermind/img/'+k+'.webp',GUEST=['shiba','husky','lab','pug','dalmatian','corgi','beagle','pom','collie','yorkie'];['coron','moon',...GUEST].forEach(b=>new Image().src=IM(b));['colon','moon'].forEach(b=>new Image().src='../hyokkori/img/'+b+'_z.webp');
+const NM=['たい焼き','桜もち','草もち','三色だんご','どら焼き'],IM=k=>'../../mastermind/img/'+k+'.webp',GU={ // 常連さん：名前・すきな和菓子・なかよし1/3/5の ひとこと
+shiba:['しばいぬ',0,'たい焼きは しっぽから 派です','おさんぽの とちゅうに よりました','ここの 店番、かわってあげようか？'],husky:['ハスキー',4,'おなか ぺこぺこ！','寒い日は あったかい どら焼き！','もう 10こ たべちゃった…ないしょね'],lab:['ラブラドール',0,'いいにおいが したから きたよ','おすすめは ぜんぶ でしょ？','きょうも あえて うれしい！'],pug:['パグ',1,'ふがふが…ください','桜もちの はっぱも たべます','ふがっ！（だいすき！）'],dalmatian:['ダルメシアン',3,'まるいものが すきなの','三色だんご、もようが おそろい','ともだちにも すすめておいたよ'],corgi:['コーギー',2,'カウンターが 高いです','おしりが おもちって 言われます','もう うちの 台所だね'],beagle:['ビーグル',0,'はなが ここだって！','かくしても わかっちゃうよ','においで きょうの メニュー 当てるね'],pom:['ポメラニアン',1,'ふわふわ どうし だね','桜もち、色が かわいい！','とくべつに なでても いいよ'],collie:['コリー',2,'れつは きちんと ならびます','ならべかた、じょうず ですね','店長、よい はたらきです'],yorkie:['ヨーキー',3,'小さいのを ください','リボンと おなじ色の おだんご！','うちの子に ならない？'],dachs:['ダックス',3,'ながーい おだんご ある？','くしの ながさに したしみを 感じます','せいくらべ しよ！ よこで ね'],schnauzer:['シュナウザー',4,'うむ、ひとつ もらおう','おひげに あんこが ついたかね','この味、100てん じゃ'],chow:['チャウチャウ',2,'もちもち くださーい','ほっぺも もちもち です','いっしょに おひるね する？'],shihtzu:['シーズー',1,'おちゃも ください','ここが いちばん おちつくわ','いつもの、で つうじるかしら']},GUEST=Object.keys(GU);['coron','moon',...GUEST].forEach(b=>new Image().src=IM(b));['colon','moon'].forEach(b=>new Image().src='../hyokkori/img/'+b+'_z.webp');
 const ART=[
  '<g stroke="#a65f14" stroke-width="4" stroke-linejoin="round" fill="#f0ab3d"><path d="M72 50L95 27Q89 50 95 74Z"/><path d="M5 52Q20 20 50 22Q74 26 82 50Q74 76 50 79Q20 80 5 52Z"/><path d="M38 23Q50 8 64 26Z"/></g><g fill="none" stroke="#a65f14" stroke-width="3.5" stroke-linecap="round"><path d="M34 32Q44 51 34 70"/><path d="M47 40q7 5 0 11M47 55q7 5 0 11M60 47q7 5 0 11M59 33q7 4 1 9"/><path d="M82 42L90 37M82 58L90 64"/></g><circle cx="22" cy="45" r="4.5" fill="#5a2f08"/><path d="M8 57q7 4 11 1" fill="none" stroke="#a65f14" stroke-width="3.5" stroke-linecap="round"/><path d="M22 34Q34 26 46 27" fill="none" stroke="#ffdf9a" stroke-width="4" stroke-linecap="round"/>',
  '<ellipse cx="50" cy="47" rx="43" ry="33" fill="#f79ab5" stroke="#d2608a" stroke-width="4"/><g fill="#ffd3e0"><circle cx="30" cy="34" r="3.5"/><circle cx="46" cy="25" r="3.5"/><circle cx="62" cy="32" r="3.5"/><circle cx="76" cy="42" r="3.5"/><circle cx="20" cy="47" r="3.5"/></g><path d="M7 52Q24 42 50 46Q76 42 93 52Q88 86 50 90Q12 86 7 52Z" fill="#6f9a4a" stroke="#43662a" stroke-width="4" stroke-linejoin="round"/><path d="M50 48V87M50 60L26 54M50 60L74 54M50 74L29 70M50 74L71 70" fill="none" stroke="#a9c983" stroke-width="3" stroke-linecap="round"/>',
@@ -74,14 +79,91 @@ const ST=[ // gの a〜e は「ねてる子」（a=たい焼き…の 上で ワ
 {d:7,g:'b42a/a00d/4201/0132',s:[[0,3,2],[1,2,2],[0,2,1],[1,1,1],[0,2,1],[1,1,2],[1,2,1]]},
 {d:7,g:'ab1b1/20232/14222/340b0',s:[[0,1,2],[1,4,1],[0,1,2],[1,4,2],[0,2,1],[0,3,2],[1,0,1]]},
 {d:8,g:'2114/33d0/43ca/440d',s:[[1,0,1],[0,0,3],[1,0,1],[1,1,1],[1,0,1],[0,0,1],[1,0,1],[1,1,2]]}];
-const m3=q=>q.d+(q.d>3?1:0),m2=q=>q.d+3,mL=q=>{const i=ST.indexOf(q);return i<10?q.d*2+3:q.d+(i<20?7:5)};
+// きょうの和菓子：日づけで 1問 きまる（みんな 同じ）
+const DAY=[
+{d:5,g:'0100/0143/e312/2b11',s:[[0,0,1],[0,1,2],[1,2,3],[0,2,2],[1,2,2]]},
+{d:5,g:'0211/3223/0a11/3231',s:[[1,0,1],[0,1,1],[0,3,2],[1,0,3],[0,2,2]]},
+{d:4,g:'1003/2303/c003/2021',s:[[0,1,3],[0,1,1],[1,0,3],[0,3,2]]},
+{d:6,g:'4311/2422/3002/4e0a',s:[[0,0,1],[1,0,3],[0,2,1],[0,1,2],[1,0,2],[0,1,2]]},
+{d:5,g:'1321/c331/3221/2010',s:[[0,0,2],[1,1,1],[1,2,1],[1,3,2],[0,1,1]]},
+{d:5,g:'1a4b4/33322/02104',s:[[1,2,1],[0,1,2],[1,2,1],[0,1,3],[1,1,2]]},
+{d:4,g:'3b13/0201/1020',s:[[0,1,2],[1,0,1],[1,2,1],[0,0,1]]},
+{d:4,g:'30230/2212a/33132',s:[[0,0,3],[1,2,2],[0,2,1],[0,2,1]]},
+{d:5,g:'42044/3e023/1241b',s:[[0,0,3],[1,2,2],[0,0,1],[0,0,1],[0,1,3]]},
+{d:5,g:'1b333/2a014/31432',s:[[1,2,2],[1,4,2],[0,2,2],[1,3,2],[0,1,1]]},
+{d:5,g:'1233/430e/04b4/2344',s:[[0,0,1],[1,0,2],[1,1,2],[0,0,2],[0,2,1]]},
+{d:5,g:'3300/b214/c124/1132',s:[[0,0,1],[1,1,1],[1,3,3],[0,1,1],[1,0,2]]},
+{d:5,g:'3230/3b11/3210/2231',s:[[0,0,1],[1,2,3],[0,0,1],[0,2,2],[1,3,1]]},
+{d:4,g:'0300/1233/3c01/0100',s:[[1,0,2],[0,1,2],[1,2,1],[0,2,2]]},
+{d:4,g:'c231/3100/1312/0203',s:[[1,1,1],[1,3,2],[0,2,1],[1,2,1]]},
+{d:4,g:'20012/3c030/20122',s:[[0,0,1],[0,2,1],[1,2,2],[0,1,1]]},
+{d:4,g:'31202/33133/230b3',s:[[0,0,1],[0,0,1],[1,0,1],[0,1,1]]},
+{d:5,g:'3d4a/1300/2331/2434',s:[[0,1,1],[1,0,2],[0,2,3],[1,2,3],[0,2,3]]},
+{d:4,g:'0303/2303/0031/b023',s:[[0,0,1],[0,1,3],[0,2,1],[1,2,2]]},
+{d:4,g:'3112/3c30/0322',s:[[1,2,2],[0,0,1],[1,0,1],[1,3,2]]},
+{d:6,g:'20bc1/22433/4c040',s:[[1,0,2],[0,1,2],[1,4,2],[0,1,2],[0,2,1],[0,2,1]]},
+{d:4,g:'2030/b200/2032/3331',s:[[0,0,2],[1,2,2],[0,3,1],[1,1,1]]},
+{d:5,g:'24420/03d0e/43411',s:[[0,0,2],[1,1,1],[0,0,1],[0,2,1],[0,2,2]]},
+{d:4,g:'0c300/31302/21010',s:[[0,1,1],[1,2,1],[0,1,1],[0,2,1]]},
+{d:6,g:'20111/d2e42/31b20',s:[[0,0,2],[1,1,2],[1,3,1],[0,0,1],[0,1,1],[1,0,2]]},
+{d:6,g:'033c0/14233/1a2d4',s:[[0,1,3],[1,2,2],[0,1,1],[1,1,1],[0,2,1],[0,0,1]]},
+{d:6,g:'1401/00e3/a121/3244',s:[[0,0,1],[1,1,2],[0,3,3],[1,1,1],[0,0,1],[0,2,1]]},
+{d:5,g:'14334/030d3/13c23',s:[[0,0,3],[0,2,2],[1,0,1],[1,1,2],[0,0,2]]},
+{d:6,g:'11301/ce422/0c322',s:[[0,0,1],[1,2,1],[0,0,2],[1,2,1],[0,0,4],[1,1,2]]},
+{d:5,g:'1102/0100/c323/3111',s:[[0,0,1],[0,1,2],[0,3,2],[1,2,3],[0,1,2]]},
+{d:6,g:'243d/02e0/4434/1123',s:[[0,2,2],[0,3,1],[1,0,1],[0,3,1],[1,1,1],[0,1,3]]},
+{d:4,g:'22300/3301b/31130',s:[[0,0,1],[1,1,2],[0,0,4],[1,1,2]]},
+{d:6,g:'e03a/2321/1200/3042',s:[[0,1,1],[0,2,1],[0,3,2],[1,2,3],[0,1,1],[1,1,2]]},
+{d:6,g:'2212/1044/3bd0/3034',s:[[0,1,1],[1,0,2],[0,0,2],[0,1,2],[1,0,2],[1,2,1]]},
+{d:6,g:'1a04/2332/42e1/3101',s:[[0,1,2],[1,0,3],[0,1,1],[0,3,1],[1,3,1],[1,1,1]]},
+{d:5,g:'0131/c132/0034/c401',s:[[0,0,1],[1,3,1],[0,2,3],[1,1,3],[0,1,2]]},
+{d:5,g:'30121/011b4/d4220',s:[[1,2,1],[0,0,3],[0,1,3],[1,2,1],[0,0,1]]},
+{d:4,g:'2202/2130/31c1',s:[[0,0,1],[1,0,2],[1,3,1],[0,0,2]]},
+{d:5,g:'12c3/412a/1024/1443',s:[[0,3,1],[1,0,1],[1,1,3],[0,3,1],[0,1,1]]},
+{d:5,g:'0014/a11b/2032/1431',s:[[0,2,3],[1,1,3],[0,3,3],[1,0,2],[0,2,1]]},
+{d:5,g:'0112/2012/3321/032c',s:[[0,0,1],[0,2,2],[1,0,2],[1,1,3],[0,1,1]]},
+{d:5,g:'0b23/3320/3213/1013',s:[[0,1,1],[0,2,1],[1,3,2],[0,3,3],[1,0,3]]},
+{d:5,g:'10d33/14224/4300a',s:[[0,1,1],[1,0,1],[0,1,2],[1,1,1],[0,1,1]]},
+{d:6,g:'3021/3021/d44d/4142',s:[[0,0,1],[0,1,2],[1,1,2],[1,2,1],[0,0,1],[0,2,1]]},
+{d:5,g:'1231/2221/010c/3200',s:[[0,0,2],[0,1,2],[0,3,2],[1,1,1],[0,0,2]]},
+{d:5,g:'0c13/1001/2221/2323',s:[[0,1,1],[0,2,3],[1,2,3],[0,2,1],[1,3,2]]},
+{d:4,g:'2123/1a01/0210/2300',s:[[1,0,3],[0,3,2],[1,3,3],[1,2,2]]},
+{d:5,g:'023b/2330/0120/1003',s:[[0,1,1],[0,3,3],[1,0,3],[1,1,3],[0,1,2]]},
+{d:4,g:'2201/2212/3013/0b10',s:[[1,0,3],[1,2,2],[1,3,3],[0,0,2]]},
+{d:4,g:'00133/01021/2303b',s:[[0,0,1],[1,1,1],[1,2,1],[0,0,2]]},
+{d:5,g:'4144/0a01/43c4/3243',s:[[0,0,2],[1,3,1],[0,3,1],[1,3,1],[0,0,2]]},
+{d:4,g:'0103/2102/0003/a021',s:[[0,1,1],[1,2,2],[0,1,1],[1,0,2]]},
+{d:5,g:'000b/0223/3301/3012',s:[[0,1,1],[0,3,1],[1,0,2],[0,1,1],[0,0,1]]},
+{d:4,g:'3131/1102/2a21',s:[[0,0,1],[0,1,3],[1,0,1],[0,0,2]]},
+{d:5,g:'1013/2e32/2101/3e00',s:[[0,2,2],[1,0,2],[1,2,2],[1,2,2],[1,3,1]]},
+{d:4,g:'3c33/1320/0112/0102',s:[[0,1,3],[0,2,2],[1,2,3],[0,3,2]]},
+{d:5,g:'2b00/0013/402a/4322',s:[[0,1,3],[1,0,2],[1,2,2],[0,3,3],[0,2,2]]},
+{d:4,g:'11031/2b203/10321',s:[[0,0,1],[1,0,2],[0,2,2],[0,1,1]]},
+{d:4,g:'1c30/1132/0302',s:[[0,1,2],[0,2,2],[1,0,1],[1,1,1]]},
+{d:6,g:'d4220/21043/c01c4',s:[[0,1,3],[1,1,2],[1,3,2],[0,1,2],[0,2,1],[1,0,2]]},
+{d:5,g:'1321/441a/4203/002e',s:[[1,0,2],[0,0,2],[1,1,2],[1,2,3],[1,2,1]]},
+{d:4,g:'3010/02b2/3302',s:[[1,0,1],[0,2,3],[1,0,1],[1,2,1]]},
+{d:4,g:'2132/2001/031d',s:[[0,0,1],[0,1,3],[0,2,2],[1,2,2]]},
+{d:6,g:'2e0c1/4d142/32023',s:[[0,2,4],[1,0,1],[1,4,1],[0,2,1],[0,1,2],[0,1,1]]},
+{d:5,g:'4341/4224/3301/ed00',s:[[0,2,1],[1,2,3],[1,3,2],[0,1,3],[0,0,2]]},
+{d:4,g:'30c1/2311/0310',s:[[0,1,3],[0,2,3],[0,1,2],[1,0,2]]},
+{d:5,g:'0133/202d/1201/1032',s:[[0,0,1],[0,2,3],[0,3,1],[1,0,2],[0,2,2]]},
+{d:4,g:'3121c/23300/23121',s:[[1,1,2],[1,3,2],[0,1,4],[0,2,2]]},
+{d:6,g:'0313/1131/2204/0ce0',s:[[0,0,1],[0,1,1],[1,3,1],[1,0,2],[0,0,1],[0,2,2]]},
+{d:4,g:'a102/2301/0231',s:[[0,1,3],[0,2,2],[0,1,2],[0,0,1]]},
+{d:4,g:'1d22/0131/0132',s:[[0,1,3],[0,2,1],[1,0,1],[0,2,2]]},
+{d:5,g:'03b3/1032/2201/1023',s:[[0,1,1],[0,3,2],[1,0,2],[0,2,3],[0,1,1]]},
+{d:5,g:'10121/de041/24234',s:[[0,0,1],[0,2,2],[1,2,1],[1,4,2],[0,0,2]]},
+{d:4,g:'2303/b222/0333/2312',s:[[0,2,1],[0,3,2],[1,1,2],[1,0,1]]}];
+const dno=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};let dn=0;const Q=()=>cur<0?DAY[dn%DAY.length]:ST[cur];
+const m3=q=>q.d+(q.d>3?1:0),m2=q=>q.d+3,mL=q=>{const i=ST.indexOf(q);return i>=0&&i<10?q.d*2+3:q.d+(i<20?7:5)};
 let mode='j',cur=0,G=[],sz=60,busy=false,drag=null,moves=0,hist=[],gen=0,demo=false;
 let hold=0,score=0,cnt=0,tl=0,next=null,run=false,pause=false,over=false,lastT=0;
 const R=()=>G.length,C=()=>G.length?G[0].length:0;
 const num=c=>c>='a'?[c.charCodeAt(0)-97,1]:[+c,0]; // 文字→[和菓子, いねむり]
 function mk(v){const[k,z]=Array.isArray(v)?v:[v,0];const e=document.createElement('div');e.className='ck'+(z?' zz':'');const d=Math.random()<.5?'coron':'moon';e.innerHTML=art(k,d);e.style.width=e.style.height=sz+'px';$('grid').appendChild(e);return{k,d,e,z:z?3:0}}
 const at=(e,x,y)=>{e.style.transform=`translate(${x}px,${-y}px)`}; // y=下からの 高さ
-function size(){const w=Math.min(460,$('tray').parentNode.clientWidth)-50,c=mode==='d'?MAX:ST[cur].g.split('/')[0].length,r=mode==='d'?MAX:ST[cur].g.split('/').length;
+function size(){const w=Math.min(460,$('tray').parentNode.clientWidth)-50,c=mode==='d'?MAX:Q().g.split('/')[0].length,r=mode==='d'?MAX:Q().g.split('/').length;
  const hh=Math.max(250,innerHeight-(mode==='d'?422:430));sz=Math.floor(Math.min(w/c,hh/r,mode==='d'?64:84));$('area').style.width=c*sz+'px';$('area').style.height=r*sz+'px';$('tray').style.width=c*sz+'px'}
 function lay(an){const g=$('grid'),r=R(),c=C();g.style.width=c*sz+'px';g.style.height=r*sz+'px';g.style.bottom=mode==='d'?0:(parseInt($('area').style.height)-r*sz)/2+'px';g.style.left=mode==='d'?0:(parseInt($('area').style.width)-c*sz)/2+'px';
  G.forEach((l,i)=>l.forEach((p,j)=>{p.e.classList.toggle('an',!!an);p.e.style.width=p.e.style.height=sz+'px';at(p.e,j*sz,(r-1-i)*sz)}))}
@@ -99,7 +181,7 @@ async function resolve(my){let chain=0;for(;;){const{rs,cs}=full();if(!rs.length
   if(mode==='d'){score+=Math.round(gone.length*10*ln*chain*DF[df].x);cnt+=gone.length;info();order(rs,cs)}
   await wait(mode==='d'?400:520);if(my!==gen)return;setTimeout(()=>gone.forEach(p=>p.e.remove()),350);G=G.filter((_,i)=>!rs.includes(i)).map(l=>l.filter((_,j)=>!cs.includes(j)));if(!C())G=[];lay(true);await wait(210);if(my!==gen)return}}
 async function did(){const my=gen;busy=true;await resolve(my);if(my!==gen)return;
- if(mode==='j'){info();if(!R())return win();const a=kinds().flat();if(!demo){const one=[0,1,2,3,4].some(k=>a.filter(x=>x===k).length===1);if(moves>=mL(ST[cur]))return lose();say(R()===1||C()===1||one?'そろえられない 和菓子が あるみたい。「1手もどす」を ためしてね':'')}}
+ if(mode==='j'){info();if(!R())return win();const a=kinds().flat();if(!demo){const one=[0,1,2,3,4].some(k=>a.filter(x=>x===k).length===1);if(moves>=mL(Q()))return lose();say(R()===1||C()===1||one?'そろえられない 和菓子が あるみたい。「1手もどす」を ためしてね':'')}}
  else if(!R()){score+=500;S('unlock');fx('ぜんぶ 売り切れ！ +500');info();await wait(700);if(my!==gen)return;setG(start());tl=iv()}
  if(mode==='d')showN();busy=false}
 // ---- 列を 指で すべらせる
@@ -113,45 +195,63 @@ function slide(d,o){d.o=o;d.l.forEach((p,i)=>{const q=((i*sz+o)%d.L+d.L)%d.L;put
 async function drop(cancel){const d=drag;drag=null;if(!d||d.t<0)return;const s=cancel?0:((Math.round(d.o/sz)%d.n)+d.n)%d.n,my=gen;busy=true;const to=[];
  d.l.forEach((p,i)=>{const q=((i*sz+d.o)%d.L+d.L)%d.L,z=((i+s)%d.n)*sz;let a=q,b=q-d.L;if(Math.abs(q-z)>d.L/2){a=q-d.L;b=q;if(Math.abs(a-z)>d.L/2){a=q;b=q-d.L}}put(d,p.e,a);put(d,d.g[i],b);to.push([p.e,d.g[i],z,b<a?z-d.L:z+d.L])});
  void tray.offsetWidth;to.forEach(([e,g,z,y])=>{e.classList.add('an');g.classList.add('an');put(d,e,z);put(d,g,y)});await wait(150);if(my!==gen)return;$('grid').classList.remove('clip');d.g.forEach(g=>g.remove());d.l.forEach(p=>p.e.classList.remove('dr'));
- if(s){if(mode==='j'){hist.push(snap());moves++}shift(d.t,d.k,s);S('put')}lay(true);if(s)await did();else busy=false}
+ if(s){unhint();if(mode==='j'){hist.push(snap());moves++}shift(d.t,d.k,s);S('put')}lay(true);if(s)await did();else busy=false}
 // ---- じっくり
-function stage(i){cur=i;mode='j';document.body.dataset.m='j';gen++;busy=demo=false;drag=null;moves=0;hist=[];run=false;document.body.classList.remove('warn');$('al').className='';size();setG(ST[i].g.split('/').map(l=>[...l].map(num)));info();tabs();
- say(['よこの列を 指で すべらせて、たてに 同じ和菓子を そろえよう','こんどは たての列を すべらせよう','よこでも たてでも、1列 ぜんぶ 同じなら お盆で おとどけ！','なくなると まわりが つまって、列が みじかくなるよ','いちどに 何列も とどけると きもちいいよ','いねむりワンコの いる列は うごかせない。となりの列を とどけると おきるよ'][i]||'少ない手で ぜんぶ とどけよう')}
+function stage(i){cur=i;if(i<0)dn=dno();document.body.classList.toggle('day',i<0);mode='j';document.body.dataset.m='j';gen++;busy=demo=false;drag=null;moves=0;hist=[];run=false;document.body.classList.remove('warn');$('al').className='';size();setG(Q().g.split('/').map(l=>[...l].map(num)));info();tabs();
+ say(['よこの列を 指で すべらせて、たてに 同じ和菓子を そろえよう','こんどは たての列を すべらせよう','よこでも たてでも、1列 ぜんぶ 同じなら お盆で おとどけ！','なくなると まわりが つまって、列が みじかくなるよ','いちどに 何列も とどけると きもちいいよ','いねむりワンコの いる列は うごかせない。となりの列を とどけると おきるよ'][i]||(i<0?'きょうの 1問！ みんな 同じ問題だよ':0)||'少ない手で ぜんぶ とどけよう')}
 const say=t=>{$('m').textContent=t||'ぜんぶの 和菓子を とどけよう'};
-function info(){if(mode==='j'){const q=ST[cur];$('mv').textContent=moves;$('m3').textContent=m3(q)+'手まで';$('ml').textContent=mL(q)-moves}else{$('sc').textContent=score;$('cn').textContent=cnt;$('lv').textContent=level();$('bs').textContent=P.b[df]}}
-function tabs(){$('tJ').className=mode==='j'?'on':'';$('tD').className=mode==='d'?'on':'';const k=Math.floor(cur/10);$('crs').innerHTML=['はじめて','ふつう','むずかしい'].map((n,i)=>{const t=ST.slice(i*10,i*10+10).reduce((a,_,j)=>a+(P.st[i*10+j]||0),0);return`<button data-c="${i}" class="${i===k?'on':''}">${n} ★${t}/30</button>`}).join('');$('sts').innerHTML=ST.slice(k*10,k*10+10).map((_,j)=>[_,k*10+j]).map(([_,i])=>`<button data-i="${i}" class="${i===cur?'on':''}">${i+1}<small>${'★'.repeat(P.st[i]||0)}</small></button>`).join('')}
+function info(){if(mode==='j'){const q=Q();$('mv').textContent=moves;{const c=capS();$('m3').previousSibling.textContent=c<3?'いまは':'★3は';$('m3').textContent=c<3?'★'+c+'まで':m3(q)+'手まで'}$('an').innerHTML='お手本 '+(P.own[key()]?'':`${CI}${COST}`);$('ml').textContent=mL(q)-moves}else{$('sc').textContent=score;$('cn').textContent=cnt;$('lv').textContent=level();$('bs').textContent=P.b[df]}}
+// ヒント＝★2まで／お手本＝★1まで（クリアすると もとに もどる）。お手本は 1面 30コイン、1度 かうと ずっと 見られる
+const COST=30,CI='<img src="../../img/coin_paw.webp" alt="コイン" style="height:1.15em;vertical-align:-3px">',key=()=>cur<0?'d'+dn:''+cur,use=()=>P.u[key()]||{},capS=()=>use().m?1:use().h?2:3;
+const gp=()=>{try{return JSON.parse(localStorage.getItem('mcgc_p')||'{}')||{}}catch(e){return{}}},coins=()=>gp().coins||0;
+function pay(n){const p=gp();if((p.coins||0)<n)return false;p.coins-=n;p.spent=(p.spent||0)+n;try{localStorage.setItem('mcgc_p',JSON.stringify(p));return true}catch(e){return false}} // spent＝つかった合計（ランクは さがらない）
+const no2='<button class="btn" data-a="x" style="background:#b9a58c;box-shadow:0 3px 0 #94826b">やめる</button>';
+function askHint(){if(busy||demo||drag)return;if(use().h)return hint();ov(`${dog()}<h2>ヒントを つかう？</h2><p class="c">さいしょに うごかす列を 1つだけ 教えるよ。<br>盤は さいしょに もどるよ。<br><b>★は 2つまで</b>に なるよ。</p><div class="row">${no2}<button class="btn" data-a="hy">つかう</button></div>`)}
+function hint(){P.u[key()]={...use(),h:1};save();stage(cur);const[t,k,s]=Q().s[0],n=t?R():C(),b=s>n/2,c=b?n-s:s,e=document.createElement('div');e.className='hb';e.style.width=(t?sz:C()*sz)+'px';e.style.height=(t?R()*sz:sz)+'px';at(e,t?k*sz:0,t?0:(R()-1-k)*sz);e.innerHTML=`<i>${t?(b?'⬆':'⬇'):(b?'⬅':'➡')}${c}</i>`;$('grid').appendChild(e);S('hint');say(`${t?'左':'上'}から ${k+1}ばんめの 列を、${t?(b?'上':'下'):(b?'左':'右')}へ ${c}つ うごかそう`)}
+const unhint=()=>document.querySelectorAll('.hb').forEach(e=>e.remove());
+function askModel(){if(busy||demo||drag)return;if(P.own[key()]&&use().m)return model();const o=P.own[key()],c=coins();ov(`${dog()}<h2>お手本を 見る？</h2><p class="c">さいごまでの うごかしかたを 見せるよ。<br><b>★は 1つまで</b>に なるよ。<br>${o?'この面は もう コインなしで 見られるよ':`${CI} ${COST}コイン（もっている ${c}）`}</p>${!o&&c<COST?`<p class="c"><b style="color:#c2410c">コインが ${COST-c}まい たりないよ</b><br>面を クリアすると もらえるよ</p>`:''}<div class="row">${no2}${o||c>=COST?'<button class="btn" data-a="my">見る</button>':''}</div>`)}
+function buyModel(){const k=key();if(!P.own[k]){if(!pay(COST))return askModel();P.own[k]=1;S('coin')}P.u[k]={...use(),m:1};save();model()}
+function tabs(){const y=mode==='j'&&cur<0;$('tY').className=y?'on':'';$('tJ').className=mode==='j'&&!y?'on':'';if(y){const d=P.dy,t=new Date(),ok=d.last>=dn;$('tD').className='';$('dy').innerHTML=`${t.getMonth()+1}月${t.getDate()}日の 和菓子　${ok?'<b>'+'★'.repeat(d.st)+'</b> とどけた！':''}<br>れんぞく <b>${d.last>=dn-1?d.n:0}</b>日・${ok?'つぎは また あした':`クリアで ${CI}${BON[Math.min(d.last===dn-1?d.n:0,6)]}`}`;return}$('tD').className=mode==='d'?'on':'';const k=Math.floor(cur/10);$('crs').innerHTML=['はじめて','ふつう','むずかしい'].map((n,i)=>{const t=ST.slice(i*10,i*10+10).reduce((a,_,j)=>a+(P.st[i*10+j]||0),0);return`<button data-c="${i}" class="${i===k?'on':''}">${n} ★${t}/30</button>`}).join('');$('sts').innerHTML=ST.slice(k*10,k*10+10).map((_,j)=>[_,k*10+j]).map(([_,i])=>`<button data-i="${i}" class="${i===cur?'on':''}">${i+1}<small>${'★'.repeat(P.st[i]||0)}</small></button>`).join('')}
 function dog(){return`<img class="d" src="../../img/${Math.random()<.5?'colon':'moon'}.webp" alt="">`}
 function ov(h){$('bx').innerHTML=h;$('ov').classList.add('show')}const cl=()=>$('ov').classList.remove('show');
+const BON=[10,10,15,15,20,20,30];
 function win(){if(demo){demo=false;say('お手本は ここまで。つぎは じぶんで やってみよう');const my=gen;wait(1200).then(()=>my===gen&&stage(cur));return}
- const q=ST[cur],s=moves<=m3(q)?3:moves<=m2(q)?2:1;P.st[cur]=Math.max(P.st[cur]||0,s);save();tabs();S('win');ov(`${dog()}<h2>${cur+1}面 クリア！</h2><div class="s3">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p class="c">${moves}手で ぜんぶ とどけたよ${s<3?`<br>★3は ${m3(q)}手まで`:''}</p><div class="row"><button class="btn sub" data-a="re">もう一度</button>${cur<ST.length-1?'<button class="btn" data-a="nx">つぎの面</button>':'<button class="btn" data-a="p">どんどんへ</button>'}</div>`)}
+ const q=Q(),cp=capS(),s=Math.min(cp,moves<=m3(q)?3:moves<=m2(q)?2:1);let ex='';delete P.u[key()];
+ if(cur<0){const d=P.dy;if(d.last<dn){d.n=d.last===dn-1?d.n+1:1;d.last=dn;d.st=s;d.best=Math.max(d.best,d.n);const b=BON[Math.min(d.n,7)-1];save();try{MC.addCoins(b)}catch(e){}ex=`<p class="c"><b>${d.n}日 れんぞく！</b> ${CI} +${b}</p>`}else if(d.last===dn)d.st=Math.max(d.st,s)}
+ else{const o=P.st[cur]||0;P.st[cur]=Math.max(o,s);if(s>o)try{MC.report('wagashi','clear',{stars:s})}catch(e){}} // コインは ★が ふえた ときだけ
+ save();tabs();info();S('win');ov(`${dog()}<h2>${cur<0?'きょうの和菓子':cur+1+'面'} クリア！</h2><div class="s3">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p class="c">${moves}手で ぜんぶ とどけたよ${cp<3?`<br>${cp===1?'お手本を 見た':'ヒントを つかった'}ので ★${cp}まで<br>もう一度 じぶんで とけば ★3に できるよ`:s<3?`<br>★3は ${m3(q)}手まで`:''}</p>${ex}<div class="row"><button class="btn sub" data-a="re">もう一度</button>${cur<0?'<button class="btn" data-a="g">じっくりへ</button>':cur<ST.length-1?'<button class="btn" data-a="nx">つぎの面</button>':'<button class="btn" data-a="p">どんどんへ</button>'}</div>`)}
 function lose(){S('lose');ov(`${dog()}<h2>手が なくなっちゃった</h2><p class="c">おしい！ もう一度 やってみよう</p><div class="row"><button class="btn sub" data-a="un">1手もどす</button><button class="btn" data-a="re">さいしょから</button></div>`)}
 function undo(){if(demo||!hist.length||(busy&&!$('ov').classList.contains('show')))return;gen++;busy=false;drag=null;const h=hist.pop();moves--;setG(h);info();say();S('undo')}
-async function model(){stage(cur);demo=true;const my=gen;say('お手本を 見てね');await wait(700);for(const[t,k,s]of ST[cur].s){if(my!==gen)return;busy=true;const n=t?R():C(),v=s>n/2?s-n:s,d={r:t?0:k,c:t?k:0};grab(d,t);for(let f=1;f<=14;f++){slide(d,v*sz*f/14);await wait(26);if(my!==gen)return}await wait(120);if(my!==gen)return;drag=d;await drop();if(my!==gen)return;await wait(450)}}
+async function model(){stage(cur);demo=true;const my=gen;say('お手本を 見てね');await wait(700);for(const[t,k,s]of Q().s){if(my!==gen)return;busy=true;const n=t?R():C(),v=s>n/2?s-n:s,d={r:t?0:k,c:t?k:0};grab(d,t);for(let f=1;f<=14;f++){slide(d,v*sz*f/14);await wait(26);if(my!==gen)return}await wait(120);if(my!==gen)return;drag=d;await drop();if(my!==gen)return;await wait(450)}}
 // ---- どんどん：時間が たつと 上か 右に 1列 ふえる（みじかいほうに たす）。7×7が いっぱいで つぎが 焼けたら おしまい
 const DF=[{n:'ふつう',t:10,m:4,x:1,z:.35,s:'まずは ここから'},{n:'むずかしい',t:8,m:3,x:1.5,z:.45,s:'はじめから 5種類・スコア1.5倍'},{n:'たつじん',t:6.5,m:2.4,x:2,z:.55,s:'とても はやい・スコア2倍'}];let df=0;P.b=P.b||[P.best||0,0,0];
 const level=()=>1+Math.floor(cnt/24),mn=()=>Math.min(R(),C()),iv=()=>Math.max(DF[df].m,DF[df].t-(level()-1)*.55)*(mn()<3?.2:mn()<4?.5:1),cols=()=>df||level()>2?5:4;
 function start(){for(;;){const a=Array.from({length:5},()=>Array.from({length:5},()=>Math.floor(Math.random()*cols())));const ok=l=>new Set(l).size>1;if(a.every(ok)&&[0,1,2,3,4].every(j=>ok(a.map(l=>l[j]))))return a}}
 function bake(){const a=[],pool=kinds().flat();for(let i=0;i<MAX;i++){let k;do{k=pool.length&&Math.random()<.5?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*cols())}while(i===1&&k===a[0]);a.push(k)}if((df||level()>=3)&&mn()>=4&&Math.random()<DF[df].z){const i=Math.floor(Math.random()*3);a[i]=[a[i],1]}next=a;showN()}
 // ご注文：たのまれた和菓子を そろえると +300と ひとやすみ
-let req=null,lastK=-1;function ask(){let k;do{k=Math.floor(Math.random()*cols())}while(k===lastK);lastK=k;req={k,g:GUEST[Math.floor(Math.random()*GUEST.length)],n:(df||level()>2)&&Math.random()<.3+df*.2?2:1};showR()}
+let req=null,lastK=-1;
+const HL=[1,3,6,10,15],hl=g=>HL.filter(x=>(P.gu[g]||0)>=x).length,line=g=>GU[g][hl(g)>=5?4:hl(g)>=3?3:2];
+function book(g){if(g){const n=P.gu[g]||0,h=hl(g);return ov(`<img src="${IM(g)}" alt="" style="width:110px"><h2>${GU[g][0]}</h2><p class="c" style="color:#e0527c;font-size:20px">${'♥'.repeat(h)}${'♡'.repeat(5-h)}</p><p class="c">「${line(g)}」</p><p class="c">おねだり ${n}回${h<5?`（あと ${HL[h]-n}回で ♥${h+1}）`:'・だいの なかよし！'}<br>すきな和菓子：<b>${h>1?NM[GU[g][1]]:'♥2で わかるよ'}</b></p><button class="btn" data-a="bk">もどる</button>`)}
+ const m=GUEST.filter(x=>P.gu[x]).length;ov(`<h2>常連さん帳</h2><p class="c">${m} / ${GUEST.length}ひき${m?'':'<br>「どんどん」で おねだりを かなえると、ここに のるよ'}</p><div class="gb">${GUEST.map(x=>P.gu[x]?`<button data-g="${x}"><img src="${IM(x)}" alt="">${GU[x][0]}<em>${'♥'.repeat(hl(x))}</em></button>`:`<button class="q" disabled><img src="${IM(x)}" alt="">？？？<em>&nbsp;</em></button>`).join('')}</div><button class="btn" data-a="p">もどる</button>`)}
+function ask(){const g=GUEST[Math.floor(Math.random()*GUEST.length)];let k;do{k=Math.random()<.4&&GU[g][1]<cols()&&GU[g][1]!==lastK?GU[g][1]:Math.floor(Math.random()*cols())}while(k===lastK);lastK=k;req={k,g,n:(df||level()>2)&&Math.random()<.3+df*.2?2:1};showR()}
 function showR(){$('rq').classList.remove('ok');$('ri').innerHTML=`<img src="${IM(req.g)}" alt="">`;$('rk').innerHTML=mini(req.k);$('rt').innerHTML=`${NM[req.k]} <b>${req.n}列</b><small>そろえて ちょうだい！</small>`;mark()}
 // おねだり中の 和菓子を 盤の上でも 光らせる
 function mark(){G.forEach(l=>l.forEach(p=>p.e.classList.toggle('want',mode==='d'&&!!req&&p.k===req.k)))}
 function alarm(){const m=mode==='d'&&run&&G.length?[R(),C()]:[0,0],f=m[0]>=MAX&&m[1]>=MAX,w=m[0]>=MAX-1&&m[1]>=MAX-1,a=$('al'),c=f?'b':w?'a':'';if(a.className!==c){a.className=c;a.textContent=f?'あと1回で あふれるよ！':w?'もうすぐ いっぱい！':'';if(f){S('damage');fx('いそいで 1列！')}}document.body.classList.toggle('warn',w)}
-function order(rs,cs){if(!req)return;const L=[...rs.map(i=>G[i]),...cs.map(j=>G.map(l=>l[j]))],h=L.filter(l=>l.some(p=>p.k===req.k)).length;if(!h)return;req.n-=h;if(req.n>0)return showR();score+=300;tl+=4;hold=4;S('unlock');setTimeout(()=>fx('まいどあり！ +300'),380);$('rq').classList.add('ok');$('rt').innerHTML='ありがとう！<small>おいしく いただきます</small>';req=null;mark();info();const my=gen;setTimeout(()=>{if(my!==gen||!run)return;ask();const q=$('rq');q.classList.remove('in');void q.offsetWidth;q.classList.add('in');S('notify')},1500)}
+function order(rs,cs){if(!req)return;const L=[...rs.map(i=>G[i]),...cs.map(j=>G.map(l=>l[j]))],h=L.filter(l=>l.some(p=>p.k===req.k)).length;if(!h)return;req.n-=h;if(req.n>0)return showR();score+=300;tl+=4;hold=4;S('unlock');setTimeout(()=>fx('まいどあり！ +300'),380);$('rq').classList.add('ok');{const g=req.g,o=hl(g);P.gu[g]=(P.gu[g]||0)+1;save();const u=hl(g)>o;$('rt').innerHTML=`${u?(o?'なかよし <b>♥'+hl(g)+'</b>':'<b>はじめまして！</b>'):'ありがとう！'}<small>${line(g)}</small>`}req=null;mark();info();const my=gen;setTimeout(()=>{if(my!==gen||!run)return;ask();const q=$('rq');q.classList.remove('in');void q.offsetWidth;q.classList.add('in');S('notify')},2100)}
 function showN(){if(!next)return;const top=R()<=C();$('nd').innerHTML=top?'つぎ<br>上から':'つぎ<br>右から';$('nl').innerHTML=next.slice(0,Math.max(2,top?C():R())).map(k=>Array.isArray(k)?mini(k[0],1):mini(k)).join('');alarm();mark()}
-function pick(){ov(`<h2>どんどん</h2><p class="c">難しさを えらんでね</p><div class="dfs">${DF.map((d,i)=>`<button class="btn ${i?'sub':''}" data-d="${i}"><span>${d.n}<small>${d.s}</small></span><i>ベスト ${P.b[i]}</i></button>`).join('')}</div><button class="btn" data-a="x" style="background:#b9a58c;box-shadow:0 3px 0 #94826b">とじる</button>`)}
-function endless(){mode='d';document.body.dataset.m='d';gen++;busy=demo=false;drag=null;score=cnt=0;over=pause=false;run=true;size();setG(start());tl=iv()+3;hold=0;req=null;bake();ask();info();tabs();$('ps').textContent='一時停止';say('同じ和菓子を 1列に そろえて どんどん とどけよう！')}
+function pick(){ov(`<h2>どんどん</h2><p class="c">難しさを えらんでね</p><div class="dfs">${DF.map((d,i)=>`<button class="btn ${i?'sub':''}" data-d="${i}"><span>${d.n}<small>${d.s}</small></span><i>ベスト ${P.b[i]}</i></button>`).join('')}</div><div class="row"><button class="btn sub" data-a="bk">常連さん帳</button><button class="btn" data-a="x" style="background:#b9a58c;box-shadow:0 3px 0 #94826b">とじる</button></div>`)}
+function endless(){mode='d';document.body.dataset.m='d';document.body.classList.remove('day');gen++;busy=demo=false;drag=null;score=cnt=0;over=pause=false;run=true;size();setG(start());tl=iv()+3;hold=0;req=null;bake();ask();info();tabs();$('ps').textContent='一時停止';say('同じ和菓子を 1列に そろえて どんどん とどけよう！')}
 async function add(){if(busy)return;const my=gen,r=R(),c=C();if(r>=MAX&&c>=MAX)return end();busy=true;if(r<=c){const l=next.slice(0,c).map(mk);G.unshift(l);l.forEach(p=>p.e.classList.add('nw'))}else G.forEach((l,i)=>{const p=mk(next[i]);p.e.classList.add('nw');l.push(p)});
  G.forEach(l=>l.forEach(p=>{if(p.z&&--p.z===0){p.z=1;wake(p)}}));lay(true);S('notify');hold=0;tl=iv();bake();await wait(260);if(my!==gen)return;await did();showN()}
-function end(){run=false;over=true;const nb=score>P.b[df];if(nb){P.b[df]=score;save()}info();alarm();S('lose');ov(`${dog()}<h2>おみせが いっぱい！</h2><p class="c">${DF[df].n}<br>スコア <b style="font-size:24px">${score}</b><br>とどけた 和菓子 ${cnt}こ${nb?'<br>🎉 ベスト こうしん！':''}</p><div class="row"><button class="btn sub" data-a="p">難しさを えらぶ</button><button class="btn" data-a="d">もう一度</button></div>`)}
+function end(){run=false;over=true;const nb=score>P.b[df];if(nb){P.b[df]=score;save()}info();alarm();try{MC.report('wagashi','play')}catch(e){}S('lose');ov(`${dog()}<h2>おみせが いっぱい！</h2><p class="c">${DF[df].n}<br>スコア <b style="font-size:24px">${score}</b><br>とどけた 和菓子 ${cnt}こ${nb?'<br>🎉 ベスト こうしん！':''}</p><div class="row"><button class="btn sub" data-a="p">難しさを えらぶ</button><button class="btn" data-a="d">もう一度</button></div>`)}
 function tick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;if(mode==='d'&&run&&!pause&&!$('ov').classList.contains('show')){if(!busy||drag){tl-=dt;tl=Math.min(tl,iv()+3+hold)}const f=Math.max(0,tl/iv());$('tm').firstChild.style.width=Math.min(100,f*100)+'%';$('tm').classList.toggle('hot',f<.25);if(tl<=0){if(drag){if(tl<-1.2)drop(true)}else if(!busy)add()}}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 function setP(v){if(mode!=='d'||!run)return;if(drag)drop(true);pause=v;$('ps').textContent=v?'つづける':'一時停止';$('grid').style.visibility=v?'hidden':'';say(v?'おやすみ中':'どんどん とどけよう！')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setP(true)});
-function help(){ov(`<h2>あそびかた</h2><p>和菓子の<b>列を 指で すべらせて</b>、よこか たての 1列を ぜんぶ 同じに すると、<b>お盆で おとどけ！</b></p><div class="lg"><i>${mini(4,1)}</i><span><b>いねむりワンコ</b>：いる列は うごかせない。となりの列を とどけると おきるよ</span></div><p><b>じっくり</b>：決まった手で ぜんぶ とどけよう。<br><b>どんどん</b>：つぎつぎ できる和菓子を とどけよう。ワンコの おねだり（<b style="color:#d2436a">ピンクに 光る和菓子</b>）を 1列 そろえると +300と 時間のボーナス！<br>7×7が いっぱいの まま つぎが できたら おしまい。</p><button class="btn" data-a="x">わかった！</button>`)}
-$('ov').onclick=e=>{const db=e.target.closest('[data-d]');if(db){S('tap');cl();df=+db.dataset.d;return endless()}const a=e.target.dataset&&e.target.dataset.a;if(!a)return;S('tap');cl();({re:()=>stage(cur),nx:()=>stage(cur+1),p:pick,d:endless,j:()=>stage(cur),un:undo,x:()=>{}})[a]()};
-$('tJ').onclick=()=>{S('tap');setP(false);stage(cur)};$('tD').onclick=()=>{S('tap');setP(true);pick()};$('crs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S('tap');const c=+b.dataset.c*10;let i=0;while(i<9&&P.st[c+i])i++;stage(c+i)};$('sts').onclick=e=>{const b=e.target.closest('button');if(b){S('tap');stage(+b.dataset.i)}};
-$('un').onclick=undo;$('re').onclick=()=>{S('tap');stage(cur)};$('an').onclick=()=>{S('tap');model()};$('rs').onclick=()=>{S('tap');$('grid').style.visibility='';endless()};$('ps').onclick=()=>{S('tap');setP(!pause)};$('rush').onclick=()=>{if(run&&!pause&&!busy&&!drag)tl=0};$('hp').onclick=help;
+function help(){ov(`<h2>あそびかた</h2><p>和菓子の<b>列を 指で すべらせて</b>、よこか たての 1列を ぜんぶ 同じに すると、<b>お盆で おとどけ！</b></p><div class="lg"><i>${mini(4,1)}</i><span><b>いねむりワンコ</b>：いる列は うごかせない。となりの列を とどけると おきるよ</span></div><p><b>じっくり</b>：決まった手で ぜんぶ とどけよう。<br>こまったら <b>ヒント</b>（さいしょの 1手・★2まで）か <b>お手本</b>（コイン・★1まで）。<br><b>きょう</b>：1日 1問。つづけると コインが ふえるよ。<br><b>どんどん</b>：つぎつぎ できる和菓子を とどけよう。ワンコの おねだり（<b style="color:#d2436a">ピンクに 光る和菓子</b>）を 1列 そろえると +300と 時間のボーナス！<br>7×7が いっぱいの まま つぎが できたら おしまい。</p><button class="btn" data-a="x">わかった！</button>`)}
+$('ov').onclick=e=>{const db=e.target.closest('[data-d]');if(db){S('tap');cl();df=+db.dataset.d;return endless()}const gb=e.target.closest('[data-g]');if(gb){S('tap');return book(gb.dataset.g)}const a=e.target.dataset&&e.target.dataset.a;if(!a)return;S('tap');cl();({re:()=>stage(cur),nx:()=>stage(cur+1),p:pick,d:endless,j:()=>stage(cur),un:undo,x:()=>{},hy:hint,my:buyModel,bk:()=>book(),g:()=>stage(first())})[a]()};
+$('tJ').onclick=()=>{S('tap');setP(false);stage(cur<0?first():cur)};$('tD').onclick=()=>{S('tap');setP(true);pick()};$('crs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S('tap');const c=+b.dataset.c*10;let i=0;while(i<9&&P.st[c+i])i++;stage(c+i)};$('sts').onclick=e=>{const b=e.target.closest('button');if(b){S('tap');stage(+b.dataset.i)}};
+$('un').onclick=undo;$('re').onclick=()=>{S('tap');stage(cur)};$('an').onclick=()=>{S('tap');askModel()};$('hi').onclick=()=>{S('tap');askHint()};$('tY').onclick=()=>{S('tap');setP(false);stage(-1)};$('rs').onclick=()=>{S('tap');$('grid').style.visibility='';endless()};$('ps').onclick=()=>{S('tap');setP(!pause)};$('rush').onclick=()=>{if(run&&!pause&&!busy&&!drag)tl=0};$('hp').onclick=help;
 addEventListener('resize',()=>{if(drag)return;size();lay();});
-stage(Math.max(0,ST.findIndex((_,i)=>!P.st[i])));if(!Object.keys(P.st).length)help();
+const first=()=>Math.max(0,ST.findIndex((_,i)=>!P.st[i]));stage(first());if(!Object.keys(P.st).length)help();
 </script></body></html>
