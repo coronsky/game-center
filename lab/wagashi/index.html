@@ -53,7 +53,7 @@ body[data-vt=natural] .app .vtBtn{background-image:url(../../img/ui/natural_skin
 @keyframes tudx{0%{transform:translateX(-42px);opacity:0}15%{opacity:1}70%,85%{transform:translateX(42px);opacity:1}100%{transform:translateX(42px);opacity:0}}@keyframes tudy{0%{transform:translateY(-42px);opacity:0}15%{opacity:1}70%,85%{transform:translateY(42px);opacity:1}100%{transform:translateY(42px);opacity:0}}html[data-tud='0'] #mcT .f{animation:tudx 1.6s ease-in-out infinite}html[data-tud='1'] #mcT .f{animation:tudy 1.6s ease-in-out infinite}#ov{z-index:90;padding:14px 20px}#ov .bx{max-height:calc(100vh/var(--mcz,1) - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch}html.tmenu #ov .bx{max-height:calc(100vh - 28px)}#ov .bx{background:none;border:solid transparent;border-width:20px;border-image:var(--pn) 30 34 fill/17px 20px;border-radius:0;padding:4px;color:var(--ct)}#ov .row .btn{font-size:14px}.nt{z-index:95}
 .gb button,.swl>div{background:#fffdf7;color:#5a3d2b}.swl .q .sw,.swl .q img{filter:brightness(0) opacity(.28)}.swl .q .tl{background:none!important}.nt{color:#5a3d2b}.dfs .btn.sub small{opacity:.95}
 /* ---- タイトル画面（スキンを 変えても 同じ） */
-#mMenu{display:none;position:fixed;inset:0;z-index:60;overflow:hidden;background:#efd0a2}#mMenu.show{display:block}#mMenu:before{content:"";position:absolute;inset:-30px;background:url(img/title_bg.webp) center top/cover;filter:blur(14px)}
+#mMenu{display:none;position:fixed;inset:0;z-index:60;overflow:hidden;background:#efd0a2}#mMenu.show{display:block}.wkb{position:absolute;top:0;left:calc(50% - 5px);height:var(--I);width:calc(var(--I)*.562799);transform:translateX(-50%);pointer-events:none}#wk{position:absolute;left:6.3762%;top:22.7273%;width:89.2667%;height:28.8278%;opacity:0;pointer-events:auto;-webkit-tap-highlight-color:transparent}#wk.on{opacity:1}#mMenu:before{content:"";position:absolute;inset:-30px;background:url(img/title_bg.webp) center top/cover;filter:blur(14px)}
 #mMenu .tt{--H:1vh;--W:min(1vw,.74vh);--I:max(calc(100*var(--H)),calc(177.7*var(--W)));position:absolute;left:50%;top:0;bottom:0;width:calc(100*var(--W));transform:translateX(-50%);background:url(img/title_bg.webp) calc(50% - 5px) 0/auto var(--I) no-repeat;overflow:hidden}
 .lgb{--t:66px;--g:calc(.236*var(--I) - var(--t) - 2px);position:absolute;left:0;right:0;top:var(--t);height:var(--g);display:flex;align-items:center;justify-content:center}.lgb .tlg{display:block;margin:0;position:relative;flex:none;width:min(calc(92*var(--W)),calc(var(--g)*2.95));aspect-ratio:3}
 .tlg i{position:absolute;background-image:url(img/logo.webp);background-repeat:no-repeat;animation:fuwa 2.6s ease-in-out infinite;will-change:transform}@keyframes fuwa{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6%) rotate(.8deg)}}.tlg .p0{animation-duration:3.4s}.tlg .p7{animation:dng 1.8s ease-in-out infinite;transform-origin:30% 90%}@keyframes dng{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(10deg)}}
@@ -78,7 +78,7 @@ html.tmenu body #mcBgm #bgMain{background-image:url(../../img/bg/natural_main.we
 <div class="row oJ"><button class="btn" id="un">1手もどす</button><button class="btn" id="re">さいしょから</button><button class="btn sub" id="hi">ヒント</button><button class="btn sub" id="an"></button></div>
 <div class="row oD"><button class="btn" id="ps">一時停止</button><button class="btn" id="rs">さいしょから</button></div>
 <div class="msg oJ" id="m"></div>
-<div id="mMenu"><div class="tt"><div class="lgb"><div class="tlg" role="img" aria-label="コロン＆ムーンの和菓子やさん"><i class="p0"></i><i class="p7"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i></div></div><div class="mn"><button id="mn0"><b>じっくり</b><small id="ms0"></small></button><button id="mn1" class="d"><b>きょうの和菓子</b><small id="ms1"></small></button><button id="mn2"><b>どんどん</b><small id="ms2"></small></button><button id="mn3" class="d"><b>お品書き帳</b><small id="ms3"></small></button><button id="mn4" class="d"><b>常連さん帳</b><small id="ms4"></small></button></div></div></div>
+<div id="mMenu"><div class="tt"><div class="wkb"><canvas id="wk" aria-hidden="true"></canvas></div><div class="lgb"><div class="tlg" role="img" aria-label="コロン＆ムーンの和菓子やさん"><i class="p0"></i><i class="p7"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i></div></div><div class="mn"><button id="mn0"><b>じっくり</b><small id="ms0"></small></button><button id="mn1" class="d"><b>きょうの和菓子</b><small id="ms1"></small></button><button id="mn2"><b>どんどん</b><small id="ms2"></small></button><button id="mn3" class="d"><b>お品書き帳</b><small id="ms3"></small></button><button id="mn4" class="d"><b>常連さん帳</b><small id="ms4"></small></button></div></div></div>
 <button id="mnHome" aria-label="ホームへもどる"></button><button id="mnHelp">あそびかた</button>
 </div><div id="ov"><div class="bx" id="bx"></div></div>
 <script src="../../sfx.js"></script><script src="../../coins.js"></script><script src="../../tutor.js?v=2"></script><script>
@@ -331,6 +331,40 @@ function tutD(){if(MCTut.done('wagashi_d'))return;pause=true;MCTut.start([
  {t:'つぎつぎ できるよ',x:'ゲージが なくなると、ここに 見えている 和菓子が <b>上か 右</b>に ふえるよ。',hole:'#nx',light:true,btn:'つぎへ'},
  {t:'ワンコの おねだり',x:'<b>ピンクに 光る和菓子</b>を 1列 そろえると、＋300と 時間の ボーナス！',hole:'#rq',light:true,btn:'つぎへ'},
  {t:'あふれないように！',x:'7×7が いっぱいの まま つぎが できたら おしまい。どんどん とどけよう！',hole:'#tray',light:true,btn:'スタート！'}],{end(){MCTut.mark('wagashi_d');pause=false}})}
+// ---- タイトルの コロンと ムーンが 動く（絵を 曲げて 動かす。動かせない スマホでは もとの 絵の まま）
+(()=>{const cv=$('wk'),X=60,Y=380,W=840,H=482;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}',
+FS=`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec4 m[2];uniform vec4 e[2];
+vec2 dog(vec2 p,vec2 c,vec2 r,vec2 mo,float eo,vec4 m,float ear){float w=1.-smoothstep(.8,1.2,length((p-c)/r));vec2 pv=vec2(c.x,742.);float s=sin(-m.x),k=cos(m.x);vec2 d=p-pv;vec2 q=pv+vec2(d.x*k-d.y*s,d.x*s+d.y*k);q.y-=m.y;p=mix(p,q,w);
+if(eo>0.){vec2 a=(p-vec2(c.x-eo,600.))/vec2(52.,90.),b=(p-vec2(c.x+eo,600.))/vec2(52.,90.);float h=clamp((p.y-530.)/110.,0.,1.);p.x+=ear*h*(exp(-dot(b,b)*1.6)-exp(-dot(a,a)*1.6));}
+vec2 g=(p-mo-vec2(0.,10.))/vec2(46.,38.);float y=p.y-(mo.y-22.);if(y>0.)p.y-=y*(1.-1./(1.+m.z))*exp(-dot(g,g));return p;}
+vec3 eye(vec3 c,vec2 p,vec2 o,vec4 e){vec2 d=p-o;float r=length(d);if(r>34.||e.x+e.y<.01)return c;vec2 u=vec2((p.x-210.)/540.,(p.y-552.)/168.);vec3 n=texture2D(B,u).rgb,h=texture2D(B,u+vec2(0.,.5)).rgb;
+float l=mix(-26.,30.,e.x)+d.x*d.x*-.012;float k=1.-smoothstep(-2.,2.,d.y-l);c=mix(c,n,k);return mix(c,h,e.y);}
+void main(){vec2 o=vec2(60.,380.)+v*vec2(840.,482.),p=o;
+p=o.x<478.?dog(o,vec2(290.,592.),vec2(196.,172.),vec2(301.,706.),150.,m[0],e[0].z):dog(o,vec2(666.,578.),vec2(196.,186.),vec2(652.,700.),0.,m[1],0.);
+vec3 c=texture2D(A,p/vec2(941.,1672.)).rgb;c=eye(c,p,vec2(249.,598.),e[0]);c=eye(c,p,vec2(354.,600.),e[0]);c=eye(c,p,vec2(598.,588.),e[1]);c=eye(c,p,vec2(703.,586.),e[1]);
+vec2 f=min(o-vec2(60.,380.),vec2(900.,862.)-o);float a=smoothstep(0.,10.,min(f.x,f.y));gl_FragColor=vec4(c*a,a);}`;
+let gl,um,ue,ready=false,raf=0,last=0;
+const D=[0,1].map(i=>({r:0,rt:0,nr:900+i*1300,bl:-1,nb:1200+i*900,hp:0,hu:0,ph:i*2,ear:0,tg:0}));
+function init(){gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return false;const pr=gl.createProgram();for(const[t,x]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(h));return false}gl.attachShader(pr,h)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ IM.forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);gl.uniform1i(gl.getUniformLocation(pr,'AB'[i]),i)});
+ um=gl.getUniformLocation(pr,'m');ue=gl.getUniformLocation(pr,'e');return true}
+const ease=(a,b,d,t)=>a+(b-a)*(1-Math.exp(-d/t));
+function frame(t){raf=0;if(!$('mMenu').classList.contains('show')||document.hidden||!ready)return;raf=requestAnimationFrame(frame);if(t-last<30)return;const dt=Math.min(t-last,60);last=t;
+ const w=Math.min(W,Math.round(cv.clientWidth*Math.min(3,devicePixelRatio||1)));if(!w)return;if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W);gl.viewport(0,0,cv.width,cv.height)}
+ const m=[],e=[];D.forEach((d,i)=>{if((d.nr-=dt)<0){d.nr=1800+Math.random()*2600;d.rt=Math.random()<.35?0:(Math.random()<.5?-1:1)*(.02+Math.random()*.04);if(Math.random()<.18&&t>d.hu)d.hu=t+1300}
+  const h=t<d.hu;d.r=ease(d.r,d.rt,dt,260);d.hp=ease(d.hp,h?1:0,dt,55);
+  if((d.nb-=dt)<0&&d.bl<0&&!h){d.bl=0;d.nb=Math.random()<.2?260:1800+Math.random()*3000}let b=0;if(d.bl>=0){d.bl+=dt;b=d.bl<80?d.bl/80:d.bl<130?1:1-(d.bl-130)/110;if(d.bl>240){d.bl=-1;b=0}}
+  const s=t/1000+d.ph,pant=Math.sin(s*(h?13:8.2)),tg=(h?.16:.04)+pant*(h?.09:.07);d.tg=ease(d.tg,tg,dt,40);d.ear=ease(d.ear,h?Math.sin(s*13)*7:Math.sin(s*1.7)*2+d.r*60,dt,60);
+  m.push(d.r,Math.sin(s*1.9)*1.6-(h?Math.abs(Math.sin(s*6.5))*7:0),d.tg,0);e.push(Math.max(0,Math.min(1,b))*(1-d.hp),d.hp,d.ear,0)});
+ gl.uniform4fv(um,m);gl.uniform4fv(ue,e);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.classList.add('on')}
+const go=()=>{if(ready&&!raf&&$('mMenu').classList.contains('show')&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(frame)}};
+const IM=['img/title_bg.webp','img/title_eyes.webp'].map(u=>{const i=new Image();i.src=u;return i});
+const load=()=>Promise.all(IM.map(i=>i.complete&&i.naturalWidth?1:new Promise((a,b)=>{i.onload=a;i.onerror=b}))).then(()=>{ready=init();go()}).catch(()=>{});load();
+cv.addEventListener('webglcontextlost',x=>{x.preventDefault();ready=false;cv.classList.remove('on')});cv.addEventListener('webglcontextrestored',load);
+document.addEventListener('visibilitychange',go);new MutationObserver(go).observe($('mMenu'),{attributes:true,attributeFilter:['class']});
+cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),d=D[(ev.clientX-r.left)/r.width<.5?0:1];d.hu=performance.now()+1700;d.rt=(d.rt>0?-1:1)*.06;d.nr=1700;S('tap')});window.WK=D})();
 // ---- スキン
 const VT=['natural','retro','neon'];function vt(v){document.body.dataset.vt=VT.includes(v)?v:'natural'}try{vt(localStorage.getItem('mc_vt'))}catch(e){}
 $('vtBtn').onclick=()=>{S('tap');const v=VT[(VT.indexOf(document.body.dataset.vt)+1)%3];vt(v);try{localStorage.setItem('mc_vt',v)}catch(e){}};
