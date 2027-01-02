@@ -335,17 +335,18 @@ function tutD(){if(MCTut.done('wagashi_d'))return;pause=true;MCTut.start([
 (()=>{const cv=$('wk'),X=60,Y=380,W=840,H=482;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}',
 FS=`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec4 m[2];uniform vec4 e[2];
-vec2 dog(vec2 p,vec2 c,vec2 r,vec2 mo,float eo,vec4 m,float ear){float w=1.-smoothstep(.8,1.2,length((p-c)/r));vec2 pv=vec2(c.x,742.);float s=sin(-m.x),k=cos(m.x);vec2 d=p-pv;vec2 q=pv+vec2(d.x*k-d.y*s,d.x*s+d.y*k);q.y-=m.y;p=mix(p,q,w);
+vec2 P0;vec2 dog(vec2 p,vec2 c,vec2 r,vec2 mo,float eo,vec4 m,float ear){float w=1.-smoothstep(.8,1.2,length((p-c)/r));vec2 pv=vec2(c.x,742.);float s=sin(-m.x),k=cos(m.x);vec2 d=p-pv;vec2 q=pv+vec2(d.x*k-d.y*s,d.x*s+d.y*k);q.y-=m.y;p=mix(p,q,w);
 if(eo>0.){vec2 a=(p-vec2(c.x-eo,600.))/vec2(52.,90.),b=(p-vec2(c.x+eo,600.))/vec2(52.,90.);float h=clamp((p.y-530.)/110.,0.,1.);p.x+=ear*h*(exp(-dot(b,b)*1.6)-exp(-dot(a,a)*1.6));}
-vec2 g=(p-mo-vec2(0.,10.))/vec2(46.,38.);float y=p.y-(mo.y-22.);if(y>0.)p.y-=y*(1.-1./(1.+m.z))*exp(-dot(g,g));return p;}
-vec3 eye(vec3 c,vec2 p,vec2 o,vec4 e){vec2 d=p-o;float r=length(d);if(r>34.||e.x+e.y<.01)return c;vec2 u=vec2((p.x-210.)/540.,(p.y-552.)/168.);vec3 n=texture2D(B,u).rgb,h=texture2D(B,u+vec2(0.,.5)).rgb;
-float l=mix(-26.,30.,e.x)+d.x*d.x*-.012;float k=1.-smoothstep(-2.,2.,d.y-l);c=mix(c,n,k);return mix(c,h,e.y);}
+P0=p;vec2 g=(p-mo-vec2(0.,10.))/vec2(46.,38.);float y=p.y-(mo.y-22.);if(y>0.)p.y-=y*(1.-1./(1.+m.z))*exp(-dot(g,g));return p;}
+vec3 row(vec2 p,float n){return texture2D(B,vec2((p.x-60.)/840.,(p.y-530.+260.*n)/780.)).rgb;}
 void main(){vec2 o=vec2(60.,380.)+v*vec2(840.,482.),p=o;
 p=o.x<478.?dog(o,vec2(290.,592.),vec2(196.,172.),vec2(301.,706.),150.,m[0],e[0].z):dog(o,vec2(666.,578.),vec2(196.,186.),vec2(652.,700.),0.,m[1],0.);
-vec3 c=texture2D(A,p/vec2(941.,1672.)).rgb;c=eye(c,p,vec2(249.,598.),e[0]);c=eye(c,p,vec2(354.,600.),e[0]);c=eye(c,p,vec2(598.,588.),e[1]);c=eye(c,p,vec2(703.,586.),e[1]);
+vec3 c=texture2D(A,p/vec2(941.,1672.)).rgb;bool L=o.x<478.;vec4 q=L?e[0]:e[1];float sh=L?m[0].w:m[1].w;vec2 b0=P0;
+if(b0.y>532.&&b0.y<788.){if(q.x>.01&&b0.y<650.){vec2 a=L?vec2(301.5,599.):vec2(650.5,587.);float d=abs(b0.x-a.x)-52.5,l=mix(-26.,42.,q.x)-d*d*.01;c=mix(c,row(b0,0.),(1.-smoothstep(-3.,3.,b0.y-a.y-l))*smoothstep(0.,.1,q.x));}
+if(sh>.01&&b0.y>=640.)c=mix(c,row(b0,2.),sh);if(q.y>.01&&p.y<788.)c=mix(c,row(p,1.),q.y);}
 vec2 f=min(o-vec2(60.,380.),vec2(900.,862.)-o);float a=smoothstep(0.,10.,min(f.x,f.y));gl_FragColor=vec4(c*a,a);}`;
 let gl,um,ue,ready=false,raf=0,last=0;
-const D=[0,1].map(i=>({r:0,rt:0,nr:900+i*1300,bl:-1,nb:1200+i*900,hp:0,hu:0,ph:i*2,ear:0,tg:0}));
+const D=[0,1].map(i=>({r:0,rt:0,nr:900+i*1300,bl:-1,nb:1200+i*900,hp:0,hu:0,ph:i*2,ear:0,tg:0,sh:0,so:i,ns:1500+i*2600}));
 function init(){gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return false;const pr=gl.createProgram();for(const[t,x]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(h));return false}gl.attachShader(pr,h)}
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  IM.forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);gl.uniform1i(gl.getUniformLocation(pr,'AB'[i]),i)});
@@ -356,11 +357,11 @@ function frame(t){raf=0;if(!$('mMenu').classList.contains('show')||document.hidd
  const m=[],e=[];D.forEach((d,i)=>{if((d.nr-=dt)<0){d.nr=1800+Math.random()*2600;d.rt=Math.random()<.35?0:(Math.random()<.5?-1:1)*(.02+Math.random()*.04);if(Math.random()<.18&&t>d.hu)d.hu=t+1300}
   const h=t<d.hu;d.r=ease(d.r,d.rt,dt,260);d.hp=ease(d.hp,h?1:0,dt,55);
   if((d.nb-=dt)<0&&d.bl<0&&!h){d.bl=0;d.nb=Math.random()<.2?260:1800+Math.random()*3000}let b=0;if(d.bl>=0){d.bl+=dt;b=d.bl<80?d.bl/80:d.bl<130?1:1-(d.bl-130)/110;if(d.bl>240){d.bl=-1;b=0}}
-  const s=t/1000+d.ph,pant=Math.sin(s*(h?13:8.2)),tg=(h?.16:.04)+pant*(h?.09:.07);d.tg=ease(d.tg,tg,dt,40);d.ear=ease(d.ear,h?Math.sin(s*13)*7:Math.sin(s*1.7)*2+d.r*60,dt,60);
-  m.push(d.r,Math.sin(s*1.9)*1.6-(h?Math.abs(Math.sin(s*6.5))*7:0),d.tg,0);e.push(Math.max(0,Math.min(1,b))*(1-d.hp),d.hp,d.ear,0)});
+  if((d.ns-=dt)<0){d.so=d.so?0:1;d.ns=d.so?1600+Math.random()*2200:4000+Math.random()*4500}d.sh=ease(d.sh,d.so&&!h?1:0,dt,75);const s=t/1000+d.ph,pant=Math.sin(s*(h?13:8.2)),tg=h?.02+pant*.05:(.04+pant*.07)*(1-d.sh)-.5*d.sh;d.tg=ease(d.tg,tg,dt,40);d.ear=ease(d.ear,h?Math.sin(s*13)*7:Math.sin(s*1.7)*2+d.r*60,dt,60);
+  m.push(d.r,Math.sin(s*1.9)*1.6-d.hp*Math.abs(Math.sin(s*6.5))*7,d.tg,Math.max(0,Math.min(1,(d.sh-.35)/.5))*(1-d.hp));e.push(Math.max(0,Math.min(1,b))*(1-d.hp),d.hp,d.ear,0)});
  gl.uniform4fv(um,m);gl.uniform4fv(ue,e);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.classList.add('on')}
 const go=()=>{if(ready&&!raf&&$('mMenu').classList.contains('show')&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(frame)}};
-const IM=['img/title_bg.webp','img/title_eyes.webp'].map(u=>{const i=new Image();i.src=u;return i});
+const IM=['img/title_bg.webp','img/title_faces.webp'].map(u=>{const i=new Image();i.src=u;return i});
 const load=()=>Promise.all(IM.map(i=>i.complete&&i.naturalWidth?1:new Promise((a,b)=>{i.onload=a;i.onerror=b}))).then(()=>{ready=init();go()}).catch(()=>{});load();
 cv.addEventListener('webglcontextlost',x=>{x.preventDefault();ready=false;cv.classList.remove('on')});cv.addEventListener('webglcontextrestored',load);
 document.addEventListener('visibilitychange',go);new MutationObserver(go).observe($('mMenu'),{attributes:true,attributeFilter:['class']});
